@@ -261,3 +261,50 @@ three cores (0.9954). These inputs support a coupled oxygen, atomic
 and molecular profile fit with the instrument response and a
 telluric-residual check. The molecular-only spectra establish the
 scale and positions of blends for that fit.
+
+## Same-atom engine comparison and UV line opacity (2026-11-26)
+
+The corrected MULTI 2.3 O41f grid on Sirius finished on 2026-11-25 (1,920/1,920
+models in the [Fe/H] −1.5 to +1.0 bounds). Comparing it with the Bride grid tests the
+engines with the atom held fixed. The metric is the maximum |Δlog b| over the four
+triplet levels on log τ500 −3 to 0, at nodes converged in both grids
+(`scripts/rya1282_bride_vs_multi23.py`, `scripts/rya1282_bride_multi_vs_gerber.py`).
+
+| Comparison | Plane-parallel median / p99 | Spherical median / p99 / max |
+| --- | --- | --- |
+| Bride vs corrected MULTI | 0.005 / 0.073 | 0.012 / 0.185 / 1.03 |
+| Bride vs Gerber+2023 records | 0.016 / 0.132 | 0.018 / 0.178 / 0.31 |
+| Corrected MULTI vs Gerber records | 0.013 / 0.124 | 0.015 / 0.173 / 1.05 |
+
+At solar metallicity the plane-parallel Bride–Gerber median is 0.003 dex. All three
+engines with the same atom part only in hot low-gravity spherical models
+(6250–7000 K, log g ≤ 1.5), near log τ500 −3. There they differ by 0.1–0.3 dex, with
+a sign that depends on [Fe/H]. The largest GALAH differences are in the same region.
+Amarsi et al. (2020, Sect. 2.4) measured the background-scattering treatment at
+≤ 0.01 dex for O I, so it cannot explain that gap. Both Balder and the Bride use
+plane-parallel transfer on the spherical inputs.
+
+At 6750 K / log g 1.0 / [Fe/H] +0.5 / A(O) 9.3, the MULTI setup with a solar ABUND
+and unscaled lines, which reproduces the Gerber records in dwarfs to 0.001–0.003 dex,
+differs from the actual Gerber record here. Its distance from the Bride is 0.18 dex,
+against 0.036 dex for the record. The two corrections add 0.06 (ABUND) and 0.07
+(OSSCALE) dex. Our MULTI reproduction is therefore unvalidated for spherical giants
+(`scripts/rya1282_multi23_setup_split.py`).
+
+The Bride grid ran with no background metal-line opacity (`line_haze=None`). With
+the held VALD solar-selected lists (115–2500 nm) as pure absorption
+(`line_haze['absorption_only']`, S = B), the same node moved by 0.179 dex in the
+triplet levels. The haze-off solve reproduced the grid record to 4.6e-10 dex. b(3s ⁵S)
+at log τ −2.8 rose from 1.09 to 1.54, and b(3p ⁵P₃) from 0.23 to 0.32. The distance to
+the corrected MULTI fell from 0.284 to 0.113 dex, and the distance to the Gerber record
+rose from 0.036 to 0.169 dex. Gerber's line table is fixed at solar strength while this
+star is at +0.5. The solve took 36 population steps (26.6 s), against 32 (24.1 s)
+without the haze. With MULTI's scattering ε, the inner J loop did not converge: dJ
+5e-2 with radiation Ng, and 1e-4 after 3,000 iterations without it. The diagonal
+scattering ALI is too slow at albedo near 1. The haze-off solve of
+s6500/1.0/−1.0 at A(O) 8.6 also failed in the default inner loop (dJ 2.8e-6). Its grid
+record came from the isolated retry with radiation Ng disabled.
+
+Driver: `scripts/rya1282_giant_haze_control.py`. Outputs:
+`~/codex/bride_mac_checks/rya1282-giant-haze-v1/abs/`. No grid, binary or product
+was changed.

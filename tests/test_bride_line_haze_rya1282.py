@@ -101,3 +101,35 @@ def test_provider_masks_the_active_atoms_lines_and_keeps_chi_above_sca():
     assert np.all(chi1 >= sca1)
     assert added.max() > 0                                         # the red-optical list does something
     assert np.all((sca1 - sca0) <= added * (1 + 1e-9) + 1e-300)    # scattering part <= the added opacity
+
+
+def test_absorption_only_haze_adds_opacity_but_no_scattering():
+    """RYA-1282: absorption_only puts the haze in chi and eta (S = B), never in sca."""
+    pytest.importorskip('lightweaver')
+    from dataclasses import replace
+    import pipeline.bride_columns as BC
+    from config.constants import require_codex_path
+    from pipeline.multi_atom import read_multi_atom
+    from pipeline.bride_reference import read_marcs_structure
+    from pipeline.bride_line_haze import read_vald_stellar, default_vald_paths
+    paths = default_vald_paths()
+    try:
+        atom = replace(read_multi_atom(require_codex_path('experiments.bride_oxygen_atom')), abundance=8.7)
+        S = read_marcs_structure(require_codex_path('grids.marcs_standard')
+                                 / 'p5750_g+4.5_m0.0_t01_st_z+0.00_a+0.00_c+0.00_n+0.00_o+0.00_r+0.00_s+0.00.mod')
+    except Exception as e:                                         # noqa: BLE001
+        pytest.skip(f'inputs not held here: {e}')
+    if not paths:
+        pytest.skip('VALD lists not held here')
+    lines = read_vald_stellar([p for p in paths if 'redopt' in p.name])
+    kw = dict(lte=True, abundances_dex=S['abundances_dex'], logg_cgs=S['logg_cgs'], vturb_m_s=S['vturb_m_s'], rays=3)
+    c0 = BC.column_context(BC.marcs_column(S), atom, **kw)
+    ca = BC.column_context(BC.marcs_column(S), atom, line_haze=dict(lines=lines, abundances_dex=S['abundances_dex'],
+                                                                     absorption_only=True), **kw)
+    cs = BC.column_context(BC.marcs_column(S), atom, line_haze=dict(lines=lines, abundances_dex=S['abundances_dex']), **kw)
+    chi0, chia, chis = (np.array(c.background.chi) for c in (c0, ca, cs))
+    sca0, scaa, scas = (np.array(c.background.sca) for c in (c0, ca, cs))
+    assert (chia - chi0).max() > 0                                 # the haze is there
+    np.testing.assert_allclose(chia, chis, rtol=1e-12)             # same opacity either way
+    np.testing.assert_array_equal(scaa, sca0)                      # absorption only: no added scattering
+    assert (scas - sca0).max() > 0                                 # negative control: default scatters

@@ -227,7 +227,12 @@ class TsMetalBackground(BackgroundProvider):
         m = self._haze_mask
         k[m] = line_haze(lamA[m], T, self.ne * 1e-6, nHtot, nHI, vt, self.haze['abundances_dex'],
                          self.haze['lines'], self.irwin_path) * 100.
-        eps = multi_line_epsilon(lamA, T, self.ne * 1e-6, eosmet=self.haze.get('eosmet', 0.5))
+        if self.haze.get('absorption_only', False):
+            # RYA-1282: the haze as pure absorption, S = B (the background of Amarsi+2020's
+            # DR3 O grid; their Sect. 2.4 measures the scattering choice at <= 0.01 dex for O I)
+            eps = np.ones((len(lamA), len(T)))
+        else:
+            eps = multi_line_epsilon(lamA, T, self.ne * 1e-6, eosmet=self.haze.get('eosmet', 0.5))
         self._haze = (key, k, eps)
         return k, eps
 
