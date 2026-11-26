@@ -133,3 +133,56 @@ def test_absorption_only_haze_adds_opacity_but_no_scattering():
     np.testing.assert_allclose(chia, chis, rtol=1e-12)             # same opacity either way
     np.testing.assert_array_equal(scaa, sca0)                      # absorption only: no added scattering
     assert (scas - sca0).max() > 0                                 # negative control: default scatters
+
+
+def _vald_file(path, rows):
+    """rows: (species, wave, loggf, elow, eup) in VALD extract-stellar long format."""
+    body = ''.join(
+        f"'{sp}',       {w:.5f}, {gf:.3f},  {el:.4f},  0.5,  {eu:.4f},  0.5,  1.000,  1.000,  1.000, 8.070,-6.000,-7.500, 0.100,\n"
+        "'  LS                                 a'\n'  LS                                 b'\n'_   ref'\n"
+        for sp, w, gf, el, eu in rows)
+    path.write_text(f" 3000.0, 4000.0, {len(rows)}, 9, 1.0 Wavelength region, lines selected, lines processed, Vmicro\n"
+                    "h\nh\n" + body)
+    return path
+
+
+def test_union_takes_each_transition_from_exactly_one_delivery(tmp_path):
+    """A transition already in an earlier group (any HFS component) is not added again; a new
+    transition from a later group comes in with all its rows; the first group keeps all rows."""
+    from pipeline.bride_line_haze import union_vald
+    solar = _vald_file(tmp_path / 's.txt', [('Fe 1', 3500.000, -1.0, 2.0000, 5.5413),
+                                            ('Co 1', 3600.000, -2.0, 1.0000, 4.4430),   # HFS comp 1
+                                            ('Co 1', 3600.010, -2.3, 1.0001, 4.4431)])  # HFS comp 2
+    star = _vald_file(tmp_path / 't.txt', [('Fe 1', 3500.001, -1.1, 2.0010, 5.5420),    # same Fe I, other gf
+                                           ('Co 1', 3600.005, -2.1, 1.0002, 4.4433),    # same Co I, unsplit
+                                           ('Fe 2', 3700.000, -0.5, 3.0000, 6.3500),    # new
+                                           ('Fe 2', 3700.020, -0.9, 3.0001, 6.3501)])   # new, 2nd comp
+    U = union_vald([[solar], [star]])
+    assert U['added_per_group'] == [3, 2]
+    assert len(U['Z']) == 5 and np.all(np.diff(U['wave_A']) >= 0)
+    fe1 = (U['Z'] == 26) & (U['ion'] == 0)
+    assert fe1.sum() == 1 and U['loggf'][fe1][0] == -1.0                    # the earlier delivery's gf
+    assert ((U['Z'] == 26) & (U['ion'] == 1)).sum() == 2
+    # order matters: the star first would take the star's Fe I and drop the solar copy
+    V = union_vald([[star], [solar]])
+    assert V['loggf'][(V['Z'] == 26) & (V['ion'] == 0)][0] == -1.1
+
+
+def test_far_lines_prefilter_is_exact():
+    """Lines beyond strong_window_A of every requested wavelength cannot change the haze."""
+    from pipeline.bride_line_haze import line_haze
+    from pipeline.bride_ts_background import ts_data_dir, TsMetalBackground
+    irw = ts_data_dir() / TsMetalBackground.IRWIN
+    if not irw.exists():
+        pytest.skip('TS data not held here')
+    near = dict(Z=np.array([26, 26]), ion=np.array([0, 1]), wave_A=np.array([3000., 3010.]),
+                loggf=np.array([-1., 0.]), elow_eV=np.array([2., 3.]), eup_eV=np.array([6.1, 7.1]),
+                rad=np.array([8., 8.]), stark=np.array([-6., -6.]), waals=np.array([-7.5, -7.5]))
+    far = {k: np.concatenate([v, v]) for k, v in near.items()}
+    far['wave_A'] = np.array([3000., 3010., 3500., 2000.])
+    T = np.array([5000., 6000.]); ne = np.array([1e13, 1e14]); nH = np.array([1e16, 1e17])
+    ab = np.full(92, -20.); ab[0] = 12.; ab[25] = 7.5
+    w = np.linspace(2990., 3020., 61)
+    a = line_haze(w, T, ne, nH, nH, 1e5, ab, near, irw)
+    b = line_haze(w, T, ne, nH, nH, 1e5, ab, far, irw)
+    assert a.max() > 0 and np.array_equal(a, b)

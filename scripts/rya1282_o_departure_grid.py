@@ -114,10 +114,10 @@ def cmd_audit(a):
 
 
 def _one(args):
-    mid, node, engine, out, workdir = args
+    mid, node, engine, out, workdir, haze = args
     os.environ.setdefault('OMP_NUM_THREADS', '1')
     t0 = time.perf_counter()
-    f = G.run_model(mid, node, engine, out, workdir)
+    f = G.run_model(mid, node, engine, out, workdir, haze_path=haze)
     z = np.load(f)
     return mid, int(z['ok'].sum()), len(z['ok']), time.perf_counter() - t0
 
@@ -146,6 +146,10 @@ def cmd_run(a):
         manifest = dict(engine=a.engine, teff=a.teff, feh=a.feh, logg_min=a.logg_min,
                         a_step=a.a_step, shard=a.shard, limit=a.limit)
     manifest.update(models=len(order), nodes=sum(len(sel[m]['abundances']) for m in order))
+    if a.haze_lines:
+        import hashlib
+        manifest.update(haze_lines=str(Path(a.haze_lines).resolve()),
+                        haze_sha256=hashlib.sha256(Path(a.haze_lines).read_bytes()).hexdigest())
     out.mkdir(parents=True, exist_ok=True)
     manifest_path = out / 'manifest.json'
     if a.retry_from and manifest_path.exists() and json.loads(manifest_path.read_text()) != manifest:
@@ -167,7 +171,7 @@ def cmd_run(a):
                 if (pending or a.retry_from) and _free_gb() < a.min_free_gb:
                     break
                 m = queue.pop(0)
-                pending.add(ex.submit(_one, (m, sel[m], a.engine, str(out), a.workdir)))
+                pending.add(ex.submit(_one, (m, sel[m], a.engine, str(out), a.workdir, a.haze_lines)))
             if not pending:
                 time.sleep(30)
                 continue
@@ -218,6 +222,7 @@ def main():
     r.add_argument('--logg-min', type=float, default=-9.); r.add_argument('--a-step', type=float)
     r.add_argument('--workers', type=int, default=4); r.add_argument('--shard'); r.add_argument('--limit', type=int)
     r.add_argument('--retry-from'); r.add_argument('--workdir'); r.add_argument('--min-free-gb', type=float, default=4.0)
+    r.add_argument('--haze-lines', help='frozen VALD union npz: Bride UV line haze on, as absorption (RYA-1282)')
     t = s.add_parser('status'); t.add_argument('--out', required=True)
     d = s.add_parser('audit'); d.add_argument('--out', required=True); d.add_argument('--aux')
     m = s.add_parser('assemble'); m.add_argument('--aux'); m.add_argument('--npz', required=True); m.add_argument('--bin', required=True)

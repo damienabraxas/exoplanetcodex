@@ -135,11 +135,20 @@ def line_haze(wave_A, T, ne_cm3, nH_cm3, nHI_cm3, vturb_cm_s, abundances_dex, li
     L = {k: v[keep] for k, v in lines.items() if isinstance(v, np.ndarray)}
     out = np.zeros((len(w), len(T)))
     order = np.argsort(L['wave_A']); L = {k: v[order] for k, v in L.items()}
+    # Exact pre-filter (memory): a line farther than strong_window_A from every requested
+    # wavelength is never summed below, so drop it before the (nline, ndep) arrays are built.
+    ws = np.sort(w)
+    if len(ws):
+        p = np.clip(np.searchsorted(ws, L['wave_A']), 1, len(ws) - 1) if len(ws) > 1 else np.zeros(len(L['wave_A']), int)
+        near_any = np.minimum(np.abs(L['wave_A'] - ws[p]), np.abs(L['wave_A'] - ws[np.maximum(p - 1, 0)])) <= strong_window_A
+        L = {k: v[near_any] for k, v in L.items()}
     lw0 = L['wave_A']
     # per-line, per-depth line strength S (cm^-1 Hz) and damping, by element/stage
     nl, nd = len(lw0), len(T)
     S = np.zeros((nl, nd)); dnuD = np.zeros((nl, nd)); gam = np.zeros((nl, nd))
     nu0 = _C_CGS / (lw0 * 1e-8)
+    dnu_w = _C_CGS * window_A * 1e-8 / (lw0 * 1e-8) ** 2
+    wing = np.zeros(nl)
     from lightweaver.atomic_table import PeriodicTable
     for Z in np.unique(L['Z']):
         if Z - 1 >= len(abundances_dex):
@@ -182,12 +191,11 @@ def line_haze(wave_A, T, ne_cm3, nH_cm3, nHI_cm3, vturb_cm_s, abundances_dex, li
                 g6[uns] = 17. * vbar[None, :] ** 0.6 * c6[:, None] ** 0.4
             g += g6 * nHI[None, :]
             gam[idx] = g
+            wing[idx] = (S[idx] * g / (4 * np.pi ** 2 * dnu_w[idx, None] ** 2)).max(axis=1)
     # Lines whose damping wings still matter beyond `window_A` (Mg II h&k, Ca II H&K, Mg I b,
     # ...) are summed out to `strong_window_A`. Criterion: the Lorentz wing at the window edge,
     # kappa = S gam / (4 pi^2 dnu^2), exceeds 1e-9 cm^-1 at some depth (photospheric
     # continua are 1e-10..1e-6 cm^-1).
-    dnu_w = _C_CGS * window_A * 1e-8 / (lw0 * 1e-8) ** 2
-    wing = (S * gam / (4 * np.pi ** 2 * dnu_w[:, None] ** 2)).max(axis=1)
     strong = wing > 1e-9                                   # cm^-1 at the window edge
     lo_i = np.searchsorted(lw0, w - strong_window_A); hi_i = np.searchsorted(lw0, w + strong_window_A)
     nu = _C_CGS / (w * 1e-8)
@@ -210,3 +218,45 @@ def line_haze(wave_A, T, ne_cm3, nH_cm3, nHI_cm3, vturb_cm_s, abundances_dex, li
 def default_vald_paths(root=None):
     root = Path(root) if root is not None else Path.home() / 'codex/bride_inputs/rya1282/vald_haze'
     return sorted(root.glob('vald_solar*_raw.txt'))
+
+
+TARGET_STARS = ('procyon', 'tauboo', '55cnc', 'alpha_cen_a', 'alpha_cen_b')
+
+
+def target_vald_groups(root=None, stars=TARGET_STARS):
+    """Per-target VALD 'extract stellar' deliveries (RYA-1282), one path list per star,
+    solar first. Each star's lines were selected by central depth in THAT star's model,
+    so the union covers hot (Procyon, tau Boo) and metal-rich (55 Cnc, tau Boo) cases the
+    solar selection misses."""
+    root = Path(root) if root is not None else Path.home() / 'codex/bride_inputs/rya1282/vald_targets'
+    groups = [default_vald_paths()]
+    for s in stars:
+        groups.append(sorted(root.glob(f'vald_{s}_*raw.txt')))
+    return groups
+
+
+def union_vald(groups, ndp=2):
+    """Union of several read_vald_stellar line sets without double-counting.
+
+    groups: list of path lists, highest priority first. A transition is keyed by
+    (Z, ion, E_low, E_up) rounded to `ndp` decimals in eV, which collapses the HFS
+    components of one transition. A later group contributes ALL its rows for a
+    transition only if no earlier group holds that transition at all, so one transition's
+    opacity always comes from exactly one delivery. Returns the merged dict plus
+    'added_per_group' (rows contributed by each group)."""
+    keys_seen = set()
+    parts, added = [], []
+    for paths in groups:
+        L = read_vald_stellar(paths)
+        k = list(zip(L['Z'].tolist(), L['ion'].tolist(),
+                     np.round(L['elow_eV'], ndp).tolist(), np.round(L['eup_eV'], ndp).tolist()))
+        take = np.array([kk not in keys_seen for kk in k], dtype=bool)
+        keys_seen.update(k)
+        parts.append({c: L[c][take] for c in ('Z', 'ion', 'wave_A', 'loggf', 'elow_eV', 'eup_eV',
+                                               'rad', 'stark', 'waals')})
+        added.append(int(take.sum()))
+    out = {c: np.concatenate([p[c] for p in parts]) for c in parts[0]}
+    o = np.argsort(out['wave_A'], kind='stable')
+    out = {c: v[o] for c, v in out.items()}
+    out['added_per_group'] = added
+    return out

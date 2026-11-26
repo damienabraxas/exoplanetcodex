@@ -21,6 +21,7 @@ header, then per record a 500-byte model id, int32 ndep, int32 nk, float64 linea
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import shutil
@@ -90,14 +91,24 @@ def _atom():
     return read_multi_atom(require_codex_path('experiments.bride_oxygen_atom'))
 
 
+def load_haze_lines(path):
+    """A frozen VALD line set for the Bride UV line haze (union_vald output saved as npz)."""
+    with np.load(path) as z:
+        return {k: z[k] for k in ('Z', 'ion', 'wave_A', 'loggf', 'elow_eV', 'eup_eV', 'rad', 'stark', 'waals')}
+
+
 def solve_bride(S, A_O, atom=None, *, population_ng=True, radiation_ng=True,
-                radiation_maxiter=500, seconds=3000.):
-    """Bride departures (nk, ndep) at one node; standard column settings (bride_qa_benchmark)."""
+                radiation_maxiter=500, seconds=3000., haze_lines=None):
+    """Bride departures (nk, ndep) at one node; standard column settings (bride_qa_benchmark).
+
+    haze_lines: None (no background metal lines) or a line dict (load_haze_lines); the lines
+    enter as pure absorption, S = B (RYA-1282 11-26: the giant UV-opacity fix)."""
     from pipeline.bride_columns import column_context, marcs_column, solve_column
     atom = replace(atom or _atom(), abundance=float(A_O))
     ab = np.array(S['abundances_dex'], float); ab[7] = A_O
+    lh = None if haze_lines is None else dict(lines=haze_lines, abundances_dex=ab, absorption_only=True)
     ctx = column_context(marcs_column(S), atom, ng=population_ng, abundances_dex=ab, logg_cgs=S['logg_cgs'],
-                         vturb_m_s=S['vturb_m_s'], rays=3)
+                         vturb_m_s=S['vturb_m_s'], rays=3, line_haze=lh)
     n, hist, _, _ = solve_column(ctx, maxiter=6000, seconds=seconds, radiation_ng=radiation_ng,
                                   radiation_maxiter=radiation_maxiter)
     return n / ctx.activeAtoms[0].nStar, len(hist)
@@ -177,7 +188,7 @@ def solve_multi23(S, A_O, *, workdir=None, scale_lines=True, solar_abund=False, 
 ENGINES = {'bride': solve_bride, 'multi23': solve_multi23}
 
 
-def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None) -> Path:
+def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None, haze_path=None) -> Path:
     """Solve every A(O) of one MARCS model; write <out_dir>/<model_id>.npz (skip if present)."""
     out = Path(out_dir) / f'{model_id}.npz'
     if out.exists():
@@ -186,11 +197,15 @@ def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None) -> 
     S['feh'] = node['feh']
     lt = np.asarray(S['logtau_500'], float)
     atom = _atom() if engine == 'bride' else None
+    if haze_path is not None and engine != 'bride':
+        raise ValueError('the line haze is a Bride option')
+    haze = load_haze_lines(haze_path) if haze_path is not None else None
+    haze_sha = hashlib.sha256(Path(haze_path).read_bytes()).hexdigest() if haze_path is not None else ''
     B, ok, steps, secs, err = [], [], [], [], []
     for A in node['abundances']:
         t0 = time.perf_counter()
         try:
-            b, k = (solve_bride(S, A, atom) if engine == 'bride'
+            b, k = (solve_bride(S, A, atom, haze_lines=haze) if engine == 'bride'
                     else solve_multi23(S, A, workdir=workdir))
             b = np.asarray(b, float)
             if b.shape != (41, len(lt)) or not np.all(np.isfinite(b)) or np.any(b <= 0):
@@ -203,7 +218,8 @@ def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None) -> 
     np.savez_compressed(tmp, model_id=model_id, engine=engine, teff=node['teff'], logg=node['logg'],
                         feh=node['feh'], alpha=node['alpha'], vturb=node['vturb'],
                         abundances=np.array(node['abundances']), logtau=lt, b=np.array(B),
-                        ok=np.array(ok), steps=np.array(steps), seconds=np.array(secs), error=np.array(err))
+                        ok=np.array(ok), steps=np.array(steps), seconds=np.array(secs), error=np.array(err),
+                        haze_sha256=haze_sha)
     os.replace(tmp, out)
     return out
 
