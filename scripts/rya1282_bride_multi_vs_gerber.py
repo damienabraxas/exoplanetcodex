@@ -1,4 +1,7 @@
-"""RYA-1282: Bride O41f vs Gerber+2023 records (and corrected MULTI vs Gerber), grid-wide; run on Sirius from a checkout."""
+"""RYA-1282: Bride O41f vs Gerber+2023 records (and corrected MULTI vs Gerber), grid-wide; run on Sirius from a checkout.
+
+usage: python scripts/rya1282_bride_multi_vs_gerber.py [BRIDE_NPZ_DIR [OUT_JSON]]
+"""
 import sys, json, glob, os, numpy as np
 sys.path.insert(0, '.')
 from pathlib import Path
@@ -11,7 +14,9 @@ for line in (base/'auxData_O_MARCS_May-21-2021.txt').open():
     f = line.split(); ptr[(f[0].strip("'"), round(float(f[7]), 2))] = int(f[8])
 TR = [5, 7, 8, 9]; rows = []; BAD = []
 MD = '/mnt/codex-data/grids/nlte/rya1282_o_multi23_corrected/npz'
-for fn in sorted(glob.glob('/home/damienabraxas/scratch/rya1282_bride_final_npz/*.npz')):
+BRIDE = sys.argv[1] if len(sys.argv) > 1 else '/home/damienabraxas/scratch/rya1282_bride_final_npz'
+OUT = sys.argv[2] if len(sys.argv) > 2 else '/home/damienabraxas/scratch/rya1282_bride_vs_gerber.json'
+for fn in sorted(glob.glob(f'{BRIDE}/*.npz')):
     mid = os.path.basename(fn)[:-4]; B = np.load(fn)
     M = np.load(f'{MD}/{mid}.npz') if os.path.exists(f'{MD}/{mid}.npz') else None
     lt = B['logtau']; w = (lt >= -3) & (lt <= 0)
@@ -42,5 +47,5 @@ for g in 'ps':
 out['s_solar_logg_le_1.5_bride'] = st([r['bride_vs_gerber'] for r in rows if r['geom']=='s' and r['feh']==0 and r['logg']<=1.5])
 out['s_solar_logg_le_1.5_multi'] = st([r['multi_vs_gerber'] for r in rows if r['geom']=='s' and r['feh']==0 and r['logg']<=1.5 and r['multi_vs_gerber'] is not None])
 rows.sort(key=lambda r: -r['bride_vs_gerber']); out['bride_worst10'] = rows[:10]
-json.dump(dict(summary=out, rows=rows), open('/home/damienabraxas/scratch/rya1282_bride_vs_gerber.json', 'w'))
+json.dump(dict(summary=out, rows=rows), open(OUT, 'w'))
 print(json.dumps(out, indent=0))

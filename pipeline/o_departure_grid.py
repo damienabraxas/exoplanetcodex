@@ -22,6 +22,7 @@ header, then per record a 500-byte model id, int32 ndep, int32 nk, float64 linea
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -188,7 +189,8 @@ def solve_multi23(S, A_O, *, workdir=None, scale_lines=True, solar_abund=False, 
 ENGINES = {'bride': solve_bride, 'multi23': solve_multi23}
 
 
-def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None, haze_path=None) -> Path:
+def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None, haze_path=None,
+              solve_kwargs=None) -> Path:
     """Solve every A(O) of one MARCS model; write <out_dir>/<model_id>.npz (skip if present)."""
     out = Path(out_dir) / f'{model_id}.npz'
     if out.exists():
@@ -197,6 +199,9 @@ def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None, haz
     S['feh'] = node['feh']
     lt = np.asarray(S['logtau_500'], float)
     atom = _atom() if engine == 'bride' else None
+    solve_kwargs = dict(solve_kwargs or {})
+    if solve_kwargs and engine != 'bride':
+        raise ValueError('solver presets are Bride options')
     if haze_path is not None and engine != 'bride':
         raise ValueError('the line haze is a Bride option')
     haze = load_haze_lines(haze_path) if haze_path is not None else None
@@ -205,7 +210,7 @@ def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None, haz
     for A in node['abundances']:
         t0 = time.perf_counter()
         try:
-            b, k = (solve_bride(S, A, atom, haze_lines=haze) if engine == 'bride'
+            b, k = (solve_bride(S, A, atom, haze_lines=haze, **solve_kwargs) if engine == 'bride'
                     else solve_multi23(S, A, workdir=workdir))
             b = np.asarray(b, float)
             if b.shape != (41, len(lt)) or not np.all(np.isfinite(b)) or np.any(b <= 0):
@@ -219,7 +224,7 @@ def run_model(model_id: str, node: dict, engine: str, out_dir, workdir=None, haz
                         feh=node['feh'], alpha=node['alpha'], vturb=node['vturb'],
                         abundances=np.array(node['abundances']), logtau=lt, b=np.array(B),
                         ok=np.array(ok), steps=np.array(steps), seconds=np.array(secs), error=np.array(err),
-                        haze_sha256=haze_sha)
+                        haze_sha256=haze_sha, solve_kwargs=json.dumps(solve_kwargs, sort_keys=True))
     os.replace(tmp, out)
     return out
 

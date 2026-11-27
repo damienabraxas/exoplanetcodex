@@ -108,16 +108,90 @@ def _retry_selection(source, out, aux, engine):
 
 
 
+def _sha256(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _solve_kwargs(a):
+    """Bride solver presets for retries (v1 recovery: radiation Ng off + 2000 J iterations,
+    then population Ng off as well). Empty = the grid's standard settings."""
+    kw = {}
+    if a.no_radiation_ng:
+        kw['radiation_ng'] = False
+    if a.no_population_ng:
+        kw['population_ng'] = False
+    if a.radiation_maxiter is not None:
+        kw['radiation_maxiter'] = a.radiation_maxiter
+    if a.seconds is not None:
+        kw['seconds'] = a.seconds
+    return kw
+
+
+def cmd_merge(a):
+    """Stage base + retries (in order) as one npz set: a failed base node takes the first retry
+    that solved it. Unchanged models are copied byte for byte. Writes merge.json."""
+    import shutil
+    base = Path(a.base); stage = Path(a.out)
+    files, missing, failed = _audit_manifest(base, a.aux)
+    if missing:
+        sys.exit(f'{len(missing)} base models missing')
+    base_m = json.loads((base / 'manifest.json').read_text())
+    retries = [Path(r) for r in a.retry]
+    for r in retries:
+        m = json.loads((r / 'manifest.json').read_text())
+        if m.get('haze_sha256') != base_m.get('haze_sha256') or m['engine'] != base_m['engine']:
+            raise ValueError(f'{r}: engine or haze differs from the base grid')
+    stage.mkdir(parents=True, exist_ok=False)
+    shutil.copyfile(base / 'manifest.json', stage / 'manifest.json')
+    report = dict(base=str(base.resolve()), retries=[str(r.resolve()) for r in retries],
+                  recovered=[], unresolved=[])
+    for f in files:
+        if f.stem not in failed:
+            shutil.copyfile(f, stage / f.name)
+            continue
+        z = dict(np.load(f)); z['b'] = z['b'].copy(); z['seconds'] = z['seconds'].astype(float)
+        src = np.array([''] * len(z['ok']), dtype=object)
+        for j, A in enumerate(z['abundances']):
+            if z['ok'][j]:
+                continue
+            for r in retries:
+                p = r / f.name
+                if not p.exists():
+                    continue
+                with np.load(p) as q:
+                    if str(q['model_id']) != f.stem or not np.array_equal(q['logtau'], z['logtau']):
+                        raise ValueError(f'{p}: identity mismatch')
+                    k = np.flatnonzero(np.isclose(q['abundances'], A))
+                    if len(k) and q['ok'][k[0]]:
+                        b = q['b'][k[0]]
+                        if not np.isfinite(b).all() or np.any(b <= 0):
+                            raise ValueError(f'{p}: invalid departures at A={A}')
+                        z['b'][j] = b; z['ok'][j] = True; z['error'][j] = ''
+                        z['steps'][j] = q['steps'][k[0]]; z['seconds'][j] = q['seconds'][k[0]]
+                        src[j] = r.name
+                        report['recovered'].append(dict(model=f.stem, A=float(A), source=r.name,
+                                                        solve_kwargs=str(q['solve_kwargs']) if 'solve_kwargs' in q else ''))
+                        break
+            if not z['ok'][j]:
+                report['unresolved'].append(dict(model=f.stem, A=float(A), error=str(z['error'][j])))
+        z['recovered_from'] = src.astype(str)
+        np.savez_compressed(stage / f.name, **z)
+    (stage / 'merge.json').write_text(json.dumps(report, indent=1))
+    print(json.dumps(dict(models=len(files), recovered=len(report['recovered']),
+                          unresolved=len(report['unresolved'])), indent=1))
+
+
 def cmd_audit(a):
     files, missing, failed = _audit_manifest(Path(a.out), a.aux)
     print(json.dumps(dict(present_models=len(files), missing_models=missing, failed=failed), indent=2))
 
 
 def _one(args):
-    mid, node, engine, out, workdir, haze = args
+    mid, node, engine, out, workdir, haze, kw = args
     os.environ.setdefault('OMP_NUM_THREADS', '1')
     t0 = time.perf_counter()
-    f = G.run_model(mid, node, engine, out, workdir, haze_path=haze)
+    f = G.run_model(mid, node, engine, out, workdir, haze_path=haze, solve_kwargs=kw)
     z = np.load(f)
     return mid, int(z['ok'].sum()), len(z['ok']), time.perf_counter() - t0
 
@@ -146,6 +220,14 @@ def cmd_run(a):
         manifest = dict(engine=a.engine, teff=a.teff, feh=a.feh, logg_min=a.logg_min,
                         a_step=a.a_step, shard=a.shard, limit=a.limit)
     manifest.update(models=len(order), nodes=sum(len(sel[m]['abundances']) for m in order))
+    kw = _solve_kwargs(a)
+    if kw:
+        manifest.update(solve_kwargs=kw)
+    if a.retry_from:
+        src_haze = json.loads((Path(a.retry_from) / 'manifest.json').read_text()).get('haze_sha256')
+        own = _sha256(a.haze_lines) if a.haze_lines else None
+        if src_haze != own:
+            raise ValueError('a retry must use the same --haze-lines as the grid it retries')
     if a.haze_lines:
         import hashlib
         manifest.update(haze_lines=str(Path(a.haze_lines).resolve()),
@@ -171,7 +253,7 @@ def cmd_run(a):
                 if (pending or a.retry_from) and _free_gb() < a.min_free_gb:
                     break
                 m = queue.pop(0)
-                pending.add(ex.submit(_one, (m, sel[m], a.engine, str(out), a.workdir, a.haze_lines)))
+                pending.add(ex.submit(_one, (m, sel[m], a.engine, str(out), a.workdir, a.haze_lines, kw)))
             if not pending:
                 time.sleep(30)
                 continue
@@ -222,18 +304,22 @@ def main():
     r.add_argument('--logg-min', type=float, default=-9.); r.add_argument('--a-step', type=float)
     r.add_argument('--workers', type=int, default=4); r.add_argument('--shard'); r.add_argument('--limit', type=int)
     r.add_argument('--retry-from'); r.add_argument('--workdir'); r.add_argument('--min-free-gb', type=float, default=4.0)
+    r.add_argument('--no-radiation-ng', action='store_true'); r.add_argument('--no-population-ng', action='store_true')
+    r.add_argument('--radiation-maxiter', type=int); r.add_argument('--seconds', type=float)
     r.add_argument('--haze-lines', help='frozen VALD union npz: Bride UV line haze on, as absorption (RYA-1282)')
     t = s.add_parser('status'); t.add_argument('--out', required=True)
     d = s.add_parser('audit'); d.add_argument('--out', required=True); d.add_argument('--aux')
     m = s.add_parser('assemble'); m.add_argument('--aux'); m.add_argument('--npz', required=True); m.add_argument('--bin', required=True)
     m.add_argument('--aux-out', required=True); m.add_argument('--header', required=True)
+    g = s.add_parser('merge'); g.add_argument('--base', required=True); g.add_argument('--retry', action='append', default=[])
+    g.add_argument('--out', required=True); g.add_argument('--aux')
     e = s.add_parser('export-departures')
     e.add_argument('--npz', required=True)
     e.add_argument('--model', required=True)
     e.add_argument('--abundance', required=True, type=float)
     e.add_argument('--out', required=True)
     a = p.parse_args()
-    dict(run=cmd_run, status=cmd_status, audit=cmd_audit, assemble=cmd_assemble,
+    dict(run=cmd_run, status=cmd_status, audit=cmd_audit, assemble=cmd_assemble, merge=cmd_merge,
          **{'export-departures': cmd_export_departures})[a.cmd](a)
 
 
