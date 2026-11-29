@@ -5,22 +5,39 @@ adopted reconstruction of the unknown grid producer. No free thickness factor.
 """
 import numpy as np
 import time
+import warnings
 from lightweaver import BoundaryCondition
+
+# Largest |chi| * path through the cap accepted for an inverted (chi < 0) line: beyond one
+# e-fold of amplification the uniform-slab cap is no longer a safe boundary model.
+MAX_INVERSION_DEPTH = 1.0
 
 
 def cap_intensity(chi_m_inv, eta_per_m, length_m, mus):
-    """Exact slab solution with zero external illumination and constant chi/eta."""
+    """Exact slab solution with zero external illumination and constant chi/eta.
+
+    chi < 0 (an NLTE population inversion in a line at the top layer) is kept, as MULTI 2.3
+    (TRPT/ESCAPE warn and carry the negative opacity) and Lightweaver's formal solver do: the
+    same exact expression then gives a weakly amplified slab, I = eta (1 - exp(-chi s)) / chi.
+    A warning is issued; a STRONG inversion (|chi| s > MAX_INVERSION_DEPTH) is refused, since the
+    uniform-slab assumption cannot be trusted there (RYA-1282 11-29)."""
     chi=np.asarray(chi_m_inv,dtype=float);eta=np.asarray(eta_per_m,dtype=float)
     mu=np.asarray(mus,dtype=float)
     if (chi.ndim!=1 or eta.shape!=chi.shape or mu.ndim!=1 or not mu.size
             or not np.isfinite(chi).all() or not np.isfinite(eta).all()
-            or np.any(chi<0) or np.any(eta<0) or not np.isfinite(length_m)
+            or np.any(eta<0) or not np.isfinite(length_m)
             or length_m<0 or not np.isfinite(mu).all() or np.any(mu<=0) or np.any(mu>1)):
-        raise ValueError('Cap requires finite nonnegative coefficients/length and 0<mu<=1')
+        raise ValueError('Cap requires finite coefficients, nonnegative emissivity/length and 0<mu<=1')
     distance=length_m/mu
+    if np.any(chi<0):
+        amp=float(np.max(-chi[chi<0]))*float(distance.max())
+        if amp>MAX_INVERSION_DEPTH:
+            raise ValueError(f'Cap: strong population inversion at the top layer (|chi| s = {amp:.3g})')
+        warnings.warn(f'Cap: negative top-layer opacity kept at {int(np.sum(chi<0))} wavelength(s), '
+                      f'|chi| s <= {amp:.3g} (NLTE inversion)', RuntimeWarning, stacklevel=2)
     attenuation=-np.expm1(-chi[:,None]*distance[None,:])
     factor=np.broadcast_to(distance,attenuation.shape).copy()
-    np.divide(attenuation,chi[:,None],out=factor,where=chi[:,None]>0)
+    np.divide(attenuation,chi[:,None],out=factor,where=chi[:,None]!=0)
     return eta[:,None]*factor
 
 
