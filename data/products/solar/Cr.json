@@ -2,8 +2,8 @@
   "schema": "codex.element_product/1",
   "element": "Cr",
   "star": "solar",
-  "version": "1.232",
-  "updated_at": "2026-11-16T05:10:15Z",
+  "version": "1.233",
+  "updated_at": "2026-11-29T16:35:59Z",
   "products": [
     {
       "element": "Cr",
@@ -718639,6 +718639,388 @@
       "sigma_asplund_stat": 0.12659935163077776,
       "sigma_asplund_syst": 0.04148115340718588,
       "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included"
+    },
+    {
+      "element": "Cr",
+      "ion": "I",
+      "band": "VIS",
+      "instrument": "kpno_solar_atlas",
+      "holding": "solar_kpno_molecfit_corrected",
+      "tier": "ALL",
+      "selector": "SET-CRI_RYA1397_4829",
+      "treatment": "1D-LTE",
+      "display": "Synth \u00b7 1D-LTE",
+      "A": 5.51,
+      "sigma_stat": 0.01,
+      "sigma_syst": 0.058,
+      "n_lines": 1,
+      "n_excluded": 0,
+      "dominant_term": "gf scale (cited lab)",
+      "stat_basis": "quantiser-floor 0.01 dex (RYA-771) \u2014 UNMEASURED: line-to-line scatter at n_lines=1; the floor STANDS IN for a scatter that was never determined, it is not a measurement of one",
+      "route": "SYNTH",
+      "uncertainty": {
+        "schema": "rya587.uncertainty.v1",
+        "scope": {
+          "star": "solar",
+          "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-CRI_RYA1397_4829|SYNTH|1D-LTE|our-all",
+          "pool_sha256": "98df490f55bd1e86eb63722f3479db92a6a041dbb6b25303fdb5cf440e61d495"
+        },
+        "components": [
+          {
+            "name": "measurement",
+            "state": "MEASURED",
+            "sigma_dex": 0.00970005005157,
+            "source": "Asplund+2021 Sect. 2.1: one or two lines -> statistical error from the goodness of the profile fit; each line's chi2-curvature sigma, rescaled to red_chi2 = 1",
+            "evidence": {
+              "method": "profile_likelihood",
+              "likelihood": "synthesis chi2 over the fit window, curvature at the best abundance",
+              "correlation_treatment": "red_chi2 rescaling absorbs pixel correlation and model inadequacy; the worse-constrained side is taken",
+              "n_pixels": 223
+            }
+          },
+          {
+            "name": "stellar.logg",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "solar log g is pinned; delta_logg is definitionally zero (RYA-1089)",
+            "evidence": {
+              "delta": 0.0,
+              "parameter_exists": true
+            }
+          },
+          {
+            "name": "stellar.metallicity",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "solar [Fe/H] is pinned; delta_feh is definitionally zero (RYA-1089)",
+            "evidence": {
+              "delta": 0.0,
+              "parameter_exists": true
+            }
+          },
+          {
+            "name": "stellar.teff",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "sourced DEFINED zero (RYA-1226 convention): the solar Teff allowance is 1 K",
+            "evidence": {
+              "parameter_exists": true,
+              "delta_K": 1.0,
+              "owed_measurement": "a Teff perturbation on this pool"
+            }
+          },
+          {
+            "name": "model_atmosphere",
+            "state": "MEASURED",
+            "sigma_dex": 0.028647619237739272,
+            "source": "Asplund+2021 Sect. 2.1: half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per-line LTE abundances of Scott+2015 I/II (species mean (no pool line in Scott), n=29)",
+            "evidence": {
+              "pool_sha256": "98df490f55bd1e86eb63722f3479db92a6a041dbb6b25303fdb5cf440e61d495",
+              "temperature_structure_dex": 0.027275862068965546,
+              "inhomogeneity_dex": 0.008758620689655173,
+              "mean_3Dmean_minus_HM_dex": -0.05455172413793109,
+              "mean_3D_minus_3Dmean_dex": -0.017517241379310346,
+              "n_scott_lines": 29,
+              "basis": "species mean (no pool line in Scott)",
+              "scott_wavelengths_A": [
+                4373.259,
+                4529.838,
+                4535.127,
+                4541.06,
+                4633.259,
+                4700.599,
+                4708.017,
+                4745.27,
+                4789.34,
+                4801.048,
+                4885.733,
+                4936.336,
+                4953.714,
+                5220.913,
+                5241.454,
+                5272.008,
+                5287.201,
+                5300.743,
+                5304.184,
+                5312.871,
+                5318.81,
+                5340.474,
+                5628.621,
+                5719.809,
+                5781.163,
+                5785.024,
+                5844.592,
+                6882.477,
+                6882.997
+              ]
+            }
+          },
+          {
+            "name": "blends",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "full atomic + molecular synthesis in-window (RYA-1230 turned molecular opacity on in every band); no catalogued-blend deficit",
+            "evidence": {
+              "use_molecules": true,
+              "owed_measurement": "a paired molecule-strength leg on this C/O pool"
+            }
+          },
+          {
+            "name": "nlte",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "this leg applies no departures (nlte_delta_dex = 0 on every line)",
+            "evidence": {
+              "nlte_delta_dex": 0.0
+            }
+          },
+          {
+            "name": "pseudo_continuum",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "outside the near-UV the continuum is observed; it is placed per line by the standing rule and priced on `continuum`",
+            "evidence": {
+              "band": "VIS",
+              "continuum_levels": [
+                0.98828
+              ]
+            }
+          },
+          {
+            "name": "hfs_isotopes",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "modelled: every hyperfine-split pool line is synthesised component by component from the band's synthesis list (lab HFS; as RYA-466/473 Cu, V, Mn and RYA-1217 Al); Asplund+2021 carries no HFS term",
+            "evidence": {
+              "lines": {
+                "4829.365": {
+                  "n_components_canonical": 2,
+                  "n_components_in_synthesis": 2,
+                  "max_component_depth": 0.73,
+                  "synthesis_list": "atomic_lines.tsv"
+                }
+              }
+            }
+          },
+          {
+            "name": "molecular_coupling",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "atomic product; the selector is not a MOL- indicator set",
+            "evidence": {
+              "selector": "SET-CRI_RYA1397_4829"
+            }
+          },
+          {
+            "name": "holding_instrument",
+            "state": "MEASURED",
+            "sigma_dex": 0.0,
+            "source": "SynthesisHandler harness residual MEASURED against the known optical answer (RYA-869)",
+            "evidence": {
+              "harness_residual_dex": 0.0
+            }
+          },
+          {
+            "name": "stellar.xi",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "xi_minus",
+                "xi_plus"
+              ]
+            }
+          },
+          {
+            "name": "continuum",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "q80",
+                "q97",
+                "contref"
+              ]
+            }
+          },
+          {
+            "name": "profile_ew",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "core"
+              ]
+            }
+          },
+          {
+            "name": "telluric",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "cscale"
+              ]
+            }
+          },
+          {
+            "name": "transition_data",
+            "state": "MEASURED",
+            "sigma_dex": 0.0600000000000005,
+            "source": "Maximum abundance excursion when perturbing both shared-upper-level transitions in the same direction within their quoted errors.",
+            "evidence": {
+              "indicator_ids": [
+                "pk_f1317b6df474"
+              ],
+              "pool_sha256": "98df490f55bd1e86eb63722f3479db92a6a041dbb6b25303fdb5cf440e61d495",
+              "line_sigma_dex": [
+                0.0600000000000005
+              ],
+              "weights": [
+                1.0
+              ],
+              "line_sources": [
+                "Sobeck et al. 2007, laboratory Cr I transition strengths"
+              ],
+              "covariance": [
+                [
+                  0.0036000000000000597
+                ]
+              ],
+              "fitted_abundance_dex": {
+                "nominal": 5.51,
+                "both_minus": 5.57,
+                "both_plus": 5.451
+              }
+            }
+          }
+        ],
+        "required_extra": [],
+        "covariance": [
+          [
+            9.409097100296316e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0008206860879904892,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0036000000000000597
+          ]
+        ],
+        "covariance_order": [
+          "measurement",
+          "stellar.logg",
+          "stellar.metallicity",
+          "stellar.teff",
+          "model_atmosphere",
+          "hfs_isotopes",
+          "holding_instrument",
+          "transition_data"
+        ],
+        "covariance_source": "components independent of one another; the shared-source gf correlation lives inside transition_data",
+        "assumptions": "solar log g and [Fe/H] pinned; Teff allowance 1 K",
+        "state": "COMPLETE",
+        "holds": [],
+        "sigma_reported": 0.06719209074730086,
+        "sigma_measured_partial": 0.06719209074730086
+      },
+      "uncertainty_indicator_ids": [
+        "pk_f1317b6df474"
+      ],
+      "grade": "Reference Grade",
+      "sigma_reported": 0.0671920907473008,
+      "provenance": {
+        "host": "Mac",
+        "path": "/Users/ryanschmitt/codex/rya1397-fe-publication-source/data/audit/rya1397/execution/cri-4829-publication-v1/publication/CrI_4823_4836_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-CRI_RYA1397_4829_products.csv",
+        "copied_to": null,
+        "sha256": "07b3d9cb3c985e93ef00bcad44f5217fea7e410f73e3d565522b80d8da111c4c",
+        "artifact_mtime": "2026-11-29T16:35:58Z",
+        "ingested_at": "2026-11-29T16:35:59Z"
+      },
+      "star": "solar",
+      "sigma_asplund": 0.04260020022245731,
+      "sigma_asplund_stat": 0.00970005005157,
+      "sigma_asplund_syst": 0.04148115340718588,
+      "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included"
     }
   ],
   "archive": [
@@ -720169,9 +720551,11 @@
       "EW \u00b7 1D-LTE",
       "Synth \u00b7 1D-LTE",
       "Synth \u00b7 1D-LTE \u00b7 Gerber",
+      "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
       "EW \u00b7 1D-NLTE \u00b7 Bergemann",
       "Synth \u00b7 1D-NLTE \u00b7 Bergemann",
       "Synth \u00b7 1D-NLTE \u00b7 Gerber",
+      "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
       "Synth \u00b7 <3D>-LTE \u00b7 Gerber \u00b7 stagger",
       "Synth \u00b7 <3D>-NLTE \u00b7 Gerber \u00b7 stagger",
       "Synth \u00b7 3D-NLTE \u00b7 Amarsi \u00b7 lab-gf"
@@ -720459,6 +720843,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720474,6 +720864,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|harps|solar_harps_molecfit_corrected|ALL|SET-CR_AGSS21|SYNTH|ENGINE-B-NLTE|our-all",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720525,6 +720921,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720540,6 +720942,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|harps|solar_harps_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720591,6 +720999,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720606,6 +721020,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|harps|solar_harps_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720657,6 +721077,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720672,6 +721098,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|NIR|iag_fts_solar_atlas|solar_iag|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720723,6 +721155,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720738,6 +721176,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|NIR|iag_fts_solar_atlas|solar_iag|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720789,6 +721233,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720804,6 +721254,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|red-optical|iag_fts_solar_atlas|solar_iag|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720855,6 +721311,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720870,6 +721332,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|red-optical|iag_fts_solar_atlas|solar_iag|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720921,6 +721389,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -720936,6 +721410,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -720987,6 +721467,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721002,6 +721488,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721053,6 +721545,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721068,6 +721566,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-CR_AGSS21|SYNTH|ENGINE-B-NLTE|our-all",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721119,6 +721623,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721134,6 +721644,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721185,6 +721701,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721200,6 +721722,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721251,6 +721779,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721266,6 +721800,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721317,6 +721857,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721332,6 +721878,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721383,6 +721935,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721398,6 +721956,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721449,6 +722013,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721464,6 +722034,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721515,6 +722091,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721530,6 +722112,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721581,6 +722169,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721596,6 +722190,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721638,12 +722238,18 @@
             "row": "Synth \u00b7 1D-LTE",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-CR_AGSS21|SYNTH|1D-LTE|our-all",
-            "alternates": 0
+            "alternates": 1
           },
           {
             "row": "Synth \u00b7 1D-LTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-CR_AGSS21|SYNTH|synth-1D-LTE-gerber|our-all",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721662,6 +722268,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-CR_AGSS21|SYNTH|ENGINE-B-NLTE|our-all",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721713,6 +722325,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721728,6 +722346,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721779,6 +722403,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721794,6 +722424,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721845,6 +722481,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721860,6 +722502,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721911,6 +722559,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721926,6 +722580,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -721977,6 +722637,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -721992,6 +722658,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722043,6 +722715,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722058,6 +722736,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722109,6 +722793,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722124,6 +722814,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|harps|solar_harps_molecfit_corrected|ALL|SET-CR_AGSS21|SYNTH|ENGINE-B-NLTE|our-all",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722175,6 +722871,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722190,6 +722892,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|harps|solar_harps_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722241,6 +722949,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722256,6 +722970,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|harps|solar_harps_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722307,6 +723027,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722322,6 +723048,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-CR_AGSS21|SYNTH|ENGINE-B-NLTE|our-all",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722373,6 +723105,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722388,6 +723126,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722439,6 +723183,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722454,6 +723204,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722505,6 +723261,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722520,6 +723282,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722571,6 +723339,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722586,6 +723360,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722637,6 +723417,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722652,6 +723438,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-CR_AGSS21|SYNTH|ENGINE-B-NLTE|our-all",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722703,6 +723495,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722718,6 +723516,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722769,6 +723573,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722784,6 +723594,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722835,6 +723651,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722850,6 +723672,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-B-NLTE|our-graded",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
@@ -722901,6 +723729,12 @@
             "alternates": 0
           },
           {
+            "row": "Synth \u00b7 1D-LTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
+            "alternates": 0
+          },
+          {
             "row": "EW \u00b7 1D-NLTE \u00b7 Bergemann",
             "pending": false,
             "product_key": null,
@@ -722916,6 +723750,12 @@
             "row": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
             "pending": false,
             "product_key": "Cr|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|REFERENCE|REFERENCE|SYNTH|ENGINE-B-NLTE|reference",
+            "alternates": 0
+          },
+          {
+            "row": "Synth \u00b7 1D-NLTE \u00b7 OpenMULTI3D",
+            "pending": false,
+            "product_key": null,
             "alternates": 0
           },
           {
