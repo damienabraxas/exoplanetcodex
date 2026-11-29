@@ -79,7 +79,7 @@ literature_sweep:
     - ion: I
       band: red-optical
       searched: [Berzinsh+1997, Biemont+1994, Andrievsky & Korotin 2026, Takeda 2024, NIST ASD, VALD gf references]
-      result: 'No lab gf. 239 VALD/GES P I rows, all EP > 6.9 eV with estimated ("GUES") or Kurucz gf. The 4s-4p multiplets start at 9175 A (NIR band).'
+      result: 'One Berzinsh+1997 line: P I 9175.81 (4s 4P5/2 - 4p 4D, EP 6.936, log gf -0.81, VALD tag BSB = HFR scaled to a measured 4p lifetime), the blue end of the 4s-4p array, in canonical_gf as gf_109905. No published solar analysis uses it (Scott+2015, Caffau+2007 and AK26 all omit it) and it carries no per-line gf uncertainty, so it is ungraded; the band diagnostic measures it. The other red-optical P I rows are EP > 6.9 eV GES/VALD estimates ("GUES") or Kurucz gf.'
     - ion: I
       band: NIR
       searched: [Berzinsh, Svanberg & Biemont 1997, Biemont+1994 (scan), Scott+2015, Caffau+2007, Caffau+2016, Andrievsky & Korotin 2026, Takeda 2024, Maas+2017/2019/2022, Gakis+2026, NIST ASD]
