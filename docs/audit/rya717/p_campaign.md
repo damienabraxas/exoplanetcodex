@@ -114,6 +114,54 @@ profile fits give about -0.08 dex and Takeda 2024 a few hundredths, so the NLTE 
 the largest model uncertainty for P. Building an OpenMULTI3D deck from the AK26 atom is
 RYA-1415, not part of this release.
 
-## Results
+## Results (P v1.20)
 
-(filled from the ORCH run)
+The ORCH ran 469 cells on Sirius. Ten ran: the ts-lte engine on the five near-infrared
+holdings, once for each published set. The other 459 are held with a stated reason: no
+Gerber or OpenMULTI3D P atom (RYA-1415); no graded P line in any band (no lab gf with a
+stated uncertainty); and no P line above the 0.15 depth floor of the band diagnostic. The
+band diagnostics are in `data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv`.
+Every product's uncertainty is the Asplund-style budget from the cell's own products.
+Coverage is DONE (STALE 0, NOT_RUN 0).
+
+| Holding | Set | Lines | 1D LTE | 1D NLTE (Korotin) |
+|---|---|---:|---:|---:|
+| Kitt Peak 1984, molecfit | P_AGSS21 | 6 | 5.591 +- 0.077 | 5.459 +- 0.101 |
+| Kitt Peak 1984, molecfit | P_AK26 | 10 | 5.591 +- 0.102 | 5.459 +- 0.117 |
+| Kitt Peak, Kurucz 2005 | P_AGSS21 | 2 | 5.537 +- 0.047 | 5.422 +- 0.074 |
+| Kitt Peak, Kurucz 2005 | P_AK26 | 5 | 5.474 +- 0.163 | 5.364 (quarantined) |
+| IAG | P_AGSS21 | 2 | 5.743 +- 0.059 | 5.628 +- 0.082 |
+| IAG | P_AK26 | 5 | 5.623 +- 0.176 | 5.513 +- 0.184 |
+| CRIRES+ Y (full arm) | P_AGSS21 | 4 | 5.498 +- 0.058 | 5.367 +- 0.083 |
+| CRIRES+ Y (full arm) | P_AK26 | 7 | 5.492 +- 0.160 | 5.360 (quarantined) |
+| CRIRES+ Y | P_AGSS21 = P_AK26 | 3 | 5.505 +- 0.024 | 5.373 +- 0.073 |
+
+The headline follows the line-set rule used for Si, Al and Na. AGSS21's value is
+one analysis of Scott et al.'s eight lines, so the headline is that set measured on the
+spectrum that covers most of it: Kitt Peak 1984 (molecfit), six lines, 1D NLTE,
+**5.459 +- 0.101**. That is +0.049 dex from AGSS21 (5.41 +- 0.03) and +0.11 from AG26 /
+AK26 (5.35 +- 0.04). The meteoritic value is 5.48 +- 0.04 (Lodders et al. 2025).
+
+What the numbers say:
+
+- The 1D NLTE correction (-0.11 to -0.13 dex, AK26 grid) is the largest model term. AK26's
+  own profile fits give -0.08. The NLTE term in the budget is half the correction.
+- Flux versus disc centre: our 1D LTE values (5.47-5.74) are 0.05-0.3 dex above AK26's
+  1D LTE (5.43, Jungfraujoch disc-centre intensity). The ORCH compares flux to Asplund's
+  disc-centre fit and expects an offset of this sign (RYA-1311). `--asplund-mu1` was not run.
+- Two very weak lines, 9790.19 and 10769.51 A (AK26 equivalent widths about 1 mA, 0.5%
+  deep), read 6.06-6.46 on every spectrum. In flux at this depth the fit is set by the
+  continuum, not the line. They stay in the pools (median aggregation; at most about
+  0.03 dex on a value). The ORCH's ANOMALOUS_SCATTER gate quarantined the two pools where
+  they dominate the scatter (Kurucz 2005 and Y full arm, P_AK26, 1D NLTE). Whether to
+  quarantine the two lines for P is Ryan's call; they were not removed after seeing the
+  result.
+- IAG covers only 9199-10000 A (two to five lines, including 9525.74 in a telluric core
+  and 9790.19). Coverage flags the IAG P_AGSS21 products as disagreeing with the other
+  holdings (5.743 vs 5.521 in LTE). Flagged, not blocked.
+- Two single-line fits failed and were excluded: 10596.90 on CRIRES+ Y (stuck at the
+  lower bound) and 9750.75 on Kitt Peak molecfit (no minimum found).
+
+Other elements: the six added P lines move canonical_gf rows inside the read windows of
+NIR cells of other elements, so the coverage report marks some of them STALE. They are
+reported, not rerun (see the RYA-717 ticket for the measured list).
