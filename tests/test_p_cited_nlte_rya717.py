@@ -44,3 +44,12 @@ def test_the_p_table_reproduces_the_authors_grid_at_the_sun():
     # bracketing: the solar value lies between the grid's own log g 4 and 5 nodes
     lo, hi = sorted([g[(0.0, 10529.5, 5750)][4], g[(0.0, 10529.5, 5750)][5]])
     assert lo - 0.05 <= got[10581.577] <= hi + 0.05
+
+
+def test_a_1d_only_cited_table_does_not_owe_a_3d_product():
+    from pipeline import coverage_report as c
+    n, why = c.correction_reach("P", "I", "ENGINE-A-3DNLTE", [10581.577])
+    assert n == 0 and "no cited 3D" in why
+    # a table that declares a 3D leg still serves it
+    n_na, _ = c.correction_reach("Na", "I", "ENGINE-A-3DNLTE", [5682.633])
+    assert n_na == 1
