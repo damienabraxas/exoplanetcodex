@@ -26,6 +26,37 @@ entries:
     sigma: 0.03
     role: corroborating (superseded by AG26)
     method: Scott et al. 2015 (A&A 573, A25) 3D-LTE
+  - source: Andrievsky & Korotin 2026
+    citation: A&A 708, A296 (arXiv 2603.14513), Table 1 and Sect. 5
+    bib: andrievsky_korotin2026_p
+    value: 5.35
+    sigma: 0.04
+    role: corroborating (the 1D NLTE value AG26 adopts the correction from)
+    method: 1D NLTE (MULTI, 101-level P I atom), 14 IR P I lines, Jungfraujoch intensity + Kurucz/IAG flux
+  - source: Caffau et al. 2007
+    citation: A&A 473, L9 (arXiv 0708.1607)
+    bib: caffau2007_p
+    value: 5.46
+    sigma: 0.04
+    role: corroborating
+    method: 3D LTE (CO5BOLD), 5 lines of Mult. 1, flux + disc-centre; Berzinsh+1997 HFR(corr) gf
+  - source: Scott et al. 2015 (Paper I)
+    citation: A&A 573, A25, Table 1 (aa24109-14.pdf)
+    bib: scott2015_light
+    value: 5.41
+    sigma: 0.03
+    role: corroborating (the AGSS21 value; line set P_AGSS21)
+    method: 3D LTE, 8 IR P I lines, disc-centre intensity
+  - source: Takeda 2024
+    citation: Acta Astron. 74, 43 (arXiv 2409.02742), Appendix A
+    bib: takeda2024_p
+    role: NLTE context (no adopted value)
+    method: 1D NLTE (56-term P I atom, Drawin k=1 or 1e-3) on Biemont+1994 disc-centre EWs; solar NLTE corrections a few hundredths of a dex (k=1); AK26 quotes 5.31-5.40 across the H-collision choices
+  - source: Lodders, Bergemann & Palme 2025 (meteoritic)
+    citation: Space Science Reviews, CI-chondrite table; local AbundancesLodders.pdf
+    value: 5.48
+    sigma: 0.04
+    role: meteoritic reference (not a photospheric anchor)
 range:
   central: 5.35
   min: 5.31
@@ -35,5 +66,29 @@ range:
   deviate_beyond: 0.08
   derivation: best-external-plus-sigma
   is_statistical_spread: false
-verification_owed:
-  - Minimum anchor only; the element's literature sweep adds per-band references.
+literature_sweep:
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [Roederer+2014 (ApJ 797, 69), Jacobson+2014, Andrievsky & Korotin 2026 Table 1, NIST ASD (P I 300-2500 nm, queried 2026-11-29), VALD3 nearuv extract]
+      result: 'No P I line in 3000-3780 A. The P I UV diagnostics (2135-2155 and 2533-2555 A, 3p3 2D/2P - 4s) lie below the 3000 A near-UV edge -- reachable only from space (HST/STIS); Roederer+2014 measured them in stars, never the Sun. canonical_gf holds 0 P I lines in this band.'
+    - ion: I
+      band: VIS
+      searched: [Scott+2015, AGSS21, AG26, Lodders+2025, Caffau+2007, Andrievsky & Korotin 2026, Berzinsh+1997, Biemont+1994, NIST ASD (600-610 nm, P I and P II), VALD gf references]
+      result: 'No lab gf and no solar P I diagnostic: the VIS P I rows are high-excitation (EP 6.9-8.3 eV) GES/VALD "GUES"/Kurucz lines, all predicted far too weak. The two rows carrying "NIST ASD grade C" (6034.04, 6043.12 A at EP 1.873 eV) are NOT P I transitions -- NIST has no P level near 1.87 eV; the nearest P lines are P II 603.404/604.312 nm at EP 10.7-10.8 eV (class D). Quarantined in problem_children (RYA-717); canonical rows untouched. The old dossier''s "604.4/605.2/605.7 nm subordinate P I lines" are P II lines, not usable in the solar photosphere.'
+    - ion: I
+      band: red-optical
+      searched: [Berzinsh+1997, Biemont+1994, Andrievsky & Korotin 2026, Takeda 2024, NIST ASD, VALD gf references]
+      result: 'No lab gf. 239 VALD/GES P I rows, all EP > 6.9 eV with estimated ("GUES") or Kurucz gf. The 4s-4p multiplets start at 9175 A (NIR band).'
+    - ion: I
+      band: NIR
+      searched: [Berzinsh, Svanberg & Biemont 1997, Biemont+1994 (scan), Scott+2015, Caffau+2007, Caffau+2016, Andrievsky & Korotin 2026, Takeda 2024, Maas+2017/2019/2022, Gakis+2026, NIST ASD]
+      result: 'The solar P diagnostics: P I 4s-4p (9175-11183 A). Two published solar sets registered: P_AGSS21 (Scott+2015, 8 lines) and P_AK26 (Andrievsky & Korotin 2026 Table 1, 14 lines; 6 lines added to canonical_gf element-scoped). All gf are Berzinsh+1997: HFR branching fractions scaled to laser lifetimes measured for 6 of the 13 4p levels (2-sigma 5-17%); the 2P-2P lines carry HFR ab initio values. No per-line gf uncertainty is published, so the sets are ungraded; NIST lists these lines at class D/E from Kurucz & Peytremann 1975 (Coulomb approximation), which is not a grade.'
+    - ion: I
+      band: H
+      searched: [Berzinsh+1997, Andrievsky & Korotin 2026, Nandakumar+2022, Brauner+2023, NIST ASD, VALD gf references]
+      result: 'No lab gf. P I 15711.52 and 16482.93 (4s 2P - 4p 2S, Berzinsh HFR ab initio -0.51/-0.29; VALD tag BSB) are the H-band P diagnostics used in APOGEE/IGRINS giants (Nandakumar+2022 adopt an astrophysical -0.51); AK26 list them with no solar value. The other 21 H-band rows are GUES.'
+    - ion: I
+      band: K
+      searched: [Andrievsky & Korotin 2026, Brauner+2023, NIST ASD, VALD gf references]
+      result: 'No lab gf; 3 GUES P I rows, none a published diagnostic.'
