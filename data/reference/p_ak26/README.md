@@ -13,3 +13,21 @@ Table 1. Local file `Reference documents/Andrievsky_Korotin_2026_PI_NLTE_arXiv26
   is ungraded (no gf sigma is invented; the published bar is the Asplund budget, which carries no gf term).
 - Values transcribed from the authors' printed columns; Elow is printed to 2 decimals and the match is made on
   the canonical (VALD) row, whose gf equals the printed value for all 14 lines.
+
+## NLTE corrections (dNLTE_P.dat, p_ak26_nlte_solar.csv)
+
+`dNLTE_P.dat` is the authors' grid from Zenodo 10.5281/zenodo.18860904 (CC BY 4.0), copied
+unchanged (sha256 df8d09c5...). It holds 1D NLTE corrections for 12 representative P I lines on
+ATLAS9 models with Vt = 2 km/s. `p_ak26_nlte_solar.csv` comes from
+`scripts/rya717_p_ak26_nlte.py`. The script interpolates the grid bilinearly to the Sun
+(5772 K, log g 4.438, [Fe/H] 0, [P/Fe] 0). It maps each solar set line to the representative
+line AK26 group it with in Sect. 7, and writes A_1d_nlte = 5.43 + delta. Here 5.43 is the
+grid's solar LTE abundance. The table is registered in `data/reference/solar_nlte_tables.yaml`
+as a cited 1D NLTE minus 1D LTE correction, not an in-transfer NLTE synthesis. At the Sun the
+corrections are -0.11 to -0.13 dex. Two caveats: the grid's microturbulence (2 km/s) differs
+from ours (1.0 km/s), and grouped lines borrow their representative's value. AK26's own
+direct solar profile fits give about -0.08 dex.
+
+The authors' MULTI model atom (Model_P.zip: atom, photoionisation cross-sections, H-collision
+table, collision routine) is filed under Reference documents/Phosphorus_Zenodo_18860904. It
+is the input that could build an OpenMULTI3D or Gerber P deck (follow-up ticket).
