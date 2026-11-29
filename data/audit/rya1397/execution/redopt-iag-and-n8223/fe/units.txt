@@ -1,0 +1,1 @@
+python3 scripts/derive_band_products.py --element Fe --ion II --lo 7217 --hi 7229 --instrument iag_fts_solar_atlas --holding solar_iag --force-synthesis --skip-engine-b --lines-from-set FEII_RYA1397_7220=rya1397-feii-7220-iag-v1/input.csv
