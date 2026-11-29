@@ -1,0 +1,24 @@
+# Andrievsky & Korotin 2026, A&A 708, A296 (arXiv 2603.14513v1), Table 1 "Phosphorus line parameters and determined
+# phosphorus abundance in the Sun based on the lines used" -- the 14 IR P I lines with a solar EW, transcribed by
+# RYA-717 (2026-11-29) from the local PDF "Reference documents/Andrievsky_Korotin_2026_PI_NLTE_arXiv2603.14513.pdf".
+# Columns as printed: lambda (A, air), Elow (eV, 2 decimals), log gf, EW (mA, disc-centre Jungfraujoch -- Sect. 5),
+# (P/H)_EW, (P/H)_I (intensity profile fit), (P/H)_F (flux profile fit; blank = not printed). All (P/H) are their
+# 1D NON-LTE values. gf per the text: Berzinsh+1997 HFR(corr) where a lifetime exists, else Berzinsh HFR ab initio
+# (the 4s 2P - 4p 2P lines 9790.19, 9903.67, 10204.71). The UV lines (2135-2555 A) and 11183.24 / 15711.52 /
+# 16482.93 carry no solar value in Table 1 and are NOT in this file. ep_eV here = canonical/VALD lower level
+# (Elow printed to 2 decimals); canonical_line_id is filled by the line_sets builder.
+species,wavelength_air_A,ep_printed_eV,loggf,ew_mA,PH_EW,PH_I,PH_F,gf_source
+P I,9525.74,6.98,-0.10,7.7,5.38,5.38,,Berzinsh+1997 HFR(corr)
+P I,9750.74,6.95,-0.18,6.3,5.32,5.32,5.36,Berzinsh+1997 HFR(corr)
+P I,9790.19,7.17,-0.69,0.9,5.30,5.32,,Berzinsh+1997 HFR(a.i.)
+P I,9796.82,6.98,0.27,6.9,5.38,5.34,5.32,Berzinsh+1997 HFR(corr)
+P I,9903.67,7.17,-0.30,3.8,5.39,5.39,5.33,Berzinsh+1997 HFR(a.i.)
+P I,9976.68,6.98,-0.29,2.9,5.12,5.11,5.22,Berzinsh+1997 HFR(corr)
+P I,10204.71,7.21,-0.52,1.9,5.31,5.33,5.33,Berzinsh+1997 HFR(a.i.)
+P I,10511.58,6.93,-0.13,7.8,5.30,5.34,5.34,Berzinsh+1997 HFR(corr)
+P I,10529.52,6.95,0.24,5.3,5.28,5.34,5.32,Berzinsh+1997 HFR(corr)
+P I,10581.57,6.98,0.45,4.7,5.34,5.35,5.34,Berzinsh+1997 HFR(corr)
+P I,10596.90,6.93,-0.21,10.4,5.51,5.39,5.39,Berzinsh+1997 HFR(corr)
+P I,10681.40,6.95,-0.19,7.8,5.36,5.41,5.40,Berzinsh+1997 HFR(corr)
+P I,10769.51,6.95,-1.07,1.0,5.31,5.39,5.41,Berzinsh+1997 HFR(corr)
+P I,10813.14,6.98,-0.41,4.0,5.29,5.34,5.34,Berzinsh+1997 HFR(corr)
