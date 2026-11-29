@@ -2,8 +2,8 @@
   "schema": "codex.element_product/1",
   "element": "Ni",
   "star": "solar",
-  "version": "1.183",
-  "updated_at": "2026-11-27T12:21:18Z",
+  "version": "1.185",
+  "updated_at": "2026-11-29T16:10:56Z",
   "products": [
     {
       "element": "Ni",
@@ -21985,325 +21985,6 @@
       "holding": "solar_iag",
       "tier": "ALL",
       "selector": "SET-NI_ELGUETA2026",
-      "treatment": "ENGINE-B-NLTE",
-      "display": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
-      "A": 5.318,
-      "sigma_stat": 0.01,
-      "sigma_syst": 0.1726,
-      "n_lines": 1,
-      "n_excluded": 0,
-      "dominant_term": "gf scale (UNGRADED)",
-      "stat_basis": "quantiser-floor 0.01 dex (RYA-771) \u2014 UNMEASURED: line-to-line scatter at n_lines=1; the floor STANDS IN for a scatter that was never determined, it is not a measurement of one",
-      "route": "SYNTH",
-      "uncertainty": {
-        "schema": "rya587.uncertainty.v1",
-        "scope": {
-          "star": "solar",
-          "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|ENGINE-B-NLTE|our-all",
-          "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
-        },
-        "components": [
-          {
-            "name": "measurement",
-            "state": "MEASURED",
-            "sigma_dex": 3.5163820093988027,
-            "source": "Asplund+2021 Sect. 2.1: one or two lines -> statistical error from the goodness of the profile fit; each line's chi2-curvature sigma, rescaled to red_chi2 = 1",
-            "evidence": {
-              "method": "profile_likelihood",
-              "likelihood": "synthesis chi2 over the fit window, curvature at the best abundance",
-              "correlation_treatment": "red_chi2 rescaling absorbs pixel correlation and model inadequacy; the worse-constrained side is taken",
-              "n_pixels": 190
-            }
-          },
-          {
-            "name": "transition_data",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (atomic data not included); a pool line carries no published gf sigma",
-            "evidence": {
-              "asplund_budget": true,
-              "indicator_ids": [
-                "pk_d4939bd004b8"
-              ],
-              "line_sources": [
-                "VALD3"
-              ],
-              "unpriced_ids": [
-                "pk_d4939bd004b8"
-              ],
-              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
-            }
-          },
-          {
-            "name": "stellar.logg",
-            "state": "DEFINED",
-            "sigma_dex": 0.0,
-            "source": "solar log g is pinned; delta_logg is definitionally zero (RYA-1089)",
-            "evidence": {
-              "delta": 0.0,
-              "parameter_exists": true
-            }
-          },
-          {
-            "name": "stellar.metallicity",
-            "state": "DEFINED",
-            "sigma_dex": 0.0,
-            "source": "solar [Fe/H] is pinned; delta_feh is definitionally zero (RYA-1089)",
-            "evidence": {
-              "delta": 0.0,
-              "parameter_exists": true
-            }
-          },
-          {
-            "name": "stellar.teff",
-            "state": "DEFINED",
-            "sigma_dex": 0.0,
-            "source": "sourced DEFINED zero (RYA-1226 convention): the solar Teff allowance is 1 K",
-            "evidence": {
-              "parameter_exists": true,
-              "delta_K": 1.0,
-              "owed_measurement": "a Teff perturbation on this pool"
-            }
-          },
-          {
-            "name": "model_atmosphere",
-            "state": "MEASURED",
-            "sigma_dex": 0.021778135761167303,
-            "source": "Asplund+2021 Sect. 2.1: half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per-line LTE abundances of Scott+2015 I/II (species mean (no pool line in Scott), n=17)",
-            "evidence": {
-              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6",
-              "temperature_structure_dex": 0.021764705882352946,
-              "inhomogeneity_dex": 0.0007647058823529354,
-              "mean_3Dmean_minus_HM_dex": -0.04352941176470589,
-              "mean_3D_minus_3Dmean_dex": 0.0015294117647058707,
-              "n_scott_lines": 17,
-              "basis": "species mean (no pool line in Scott)",
-              "scott_wavelengths_A": [
-                4740.166,
-                4811.977,
-                4814.598,
-                4874.793,
-                4886.711,
-                4900.971,
-                4976.135,
-                5157.981,
-                5504.095,
-                5510.009,
-                5537.105,
-                5749.28,
-                6176.82,
-                6204.605,
-                6223.991,
-                6378.258,
-                6414.588
-              ]
-            }
-          },
-          {
-            "name": "blends",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "full atomic + molecular synthesis in-window (RYA-1230 turned molecular opacity on in every band); no catalogued-blend deficit",
-            "evidence": {
-              "use_molecules": true,
-              "owed_measurement": "a paired molecule-strength leg on this C/O pool"
-            }
-          },
-          {
-            "name": "nlte",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "this leg applies no departures (nlte_delta_dex = 0 on every line)",
-            "evidence": {
-              "nlte_delta_dex": 0.0
-            }
-          },
-          {
-            "name": "pseudo_continuum",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "outside the near-UV the continuum is observed; it is placed per line by the standing rule and priced on `continuum`",
-            "evidence": {
-              "band": "NIR",
-              "continuum_levels": [
-                0.98215
-              ]
-            }
-          },
-          {
-            "name": "hfs_isotopes",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "every pool line has hfs_n_components == 1 (canonical_gf)",
-            "evidence": {
-              "hfs_n_components": [
-                1
-              ]
-            }
-          },
-          {
-            "name": "molecular_coupling",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "atomic product; the selector is not a MOL- indicator set",
-            "evidence": {
-              "selector": "SET-NI_ELGUETA2026"
-            }
-          },
-          {
-            "name": "holding_instrument",
-            "state": "MEASURED",
-            "sigma_dex": 0.0,
-            "source": "SynthesisHandler harness residual MEASURED against the known optical answer (RYA-869)",
-            "evidence": {
-              "harness_residual_dex": 0.0
-            }
-          },
-          {
-            "name": "stellar.xi",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "xi_minus",
-                "xi_plus"
-              ]
-            }
-          },
-          {
-            "name": "continuum",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "q80",
-                "q97",
-                "contref"
-              ]
-            }
-          },
-          {
-            "name": "profile_ew",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "core"
-              ]
-            }
-          },
-          {
-            "name": "telluric",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "cscale"
-              ]
-            }
-          }
-        ],
-        "required_extra": [],
-        "covariance": [
-          [
-            12.364942436023561,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.00047428719723183416,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ]
-        ],
-        "covariance_order": [
-          "measurement",
-          "stellar.logg",
-          "stellar.metallicity",
-          "stellar.teff",
-          "model_atmosphere",
-          "holding_instrument"
-        ],
-        "covariance_source": "components independent of one another; the shared-source gf correlation lives inside transition_data",
-        "assumptions": "solar log g and [Fe/H] pinned; Teff allowance 1 K",
-        "state": "COMPLETE",
-        "holds": [],
-        "sigma_reported": 3.5164494484096873,
-        "sigma_measured_partial": 3.5164494484096873
-      },
-      "uncertainty_indicator_ids": [
-        "pk_d4939bd004b8"
-      ],
-      "grade": "Theoretical Codex",
-      "sigma_reported": 3.5164494484096878,
-      "provenance": {
-        "host": "Sirius",
-        "path": "/home/damienabraxas/scratch/rya731/data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_ENGINE-B-NLTE_products.csv",
-        "copied_to": "data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_ENGINE-B-NLTE_products.csv",
-        "sha256": "ea7fd09b96bb8bd414b3a8543fcdfe65541e739928d244c78406de9965b65242",
-        "artifact_mtime": "2026-11-26T10:58:03Z",
-        "ingested_at": "2026-11-26T11:00:38Z"
-      },
-      "star": "solar",
-      "sigma_asplund": 3.5165774160710286,
-      "sigma_asplund_stat": 3.5163820093988027,
-      "sigma_asplund_syst": 0.03707137975894388,
-      "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included"
-    },
-    {
-      "element": "Ni",
-      "ion": "I",
-      "band": "NIR",
-      "instrument": "iag_fts_solar_atlas",
-      "holding": "solar_iag",
-      "tier": "ALL",
-      "selector": "SET-NI_ELGUETA2026",
       "treatment": "synth-1D-LTE-gerber",
       "display": "Synth \u00b7 1D-LTE \u00b7 Gerber",
       "A": 5.236,
@@ -23570,326 +23251,6 @@
       "adoption": "EXPERIMENTAL-NOT-ADOPTED",
       "sigma_asplund": 0.2320465839423931,
       "sigma_asplund_stat": 0.2290662129649466,
-      "sigma_asplund_syst": 0.03707137975894388,
-      "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included"
-    },
-    {
-      "element": "Ni",
-      "ion": "I",
-      "band": "NIR",
-      "instrument": "iag_fts_solar_atlas",
-      "holding": "solar_iag",
-      "tier": "ALL",
-      "selector": "SET-NI_ELGUETA2026",
-      "treatment": "synth-mean3D-NLTE-gerber-stagger",
-      "display": "Synth \u00b7 <3D>-NLTE \u00b7 Gerber \u00b7 stagger",
-      "A": 5.323,
-      "sigma_stat": 0.01,
-      "sigma_syst": 0.1726,
-      "n_lines": 1,
-      "n_excluded": 0,
-      "dominant_term": "gf scale (UNGRADED)",
-      "stat_basis": "quantiser-floor 0.01 dex (RYA-771) \u2014 UNMEASURED: line-to-line scatter at n_lines=1; the floor STANDS IN for a scatter that was never determined, it is not a measurement of one",
-      "route": "SYNTH",
-      "uncertainty": {
-        "schema": "rya587.uncertainty.v1",
-        "scope": {
-          "star": "solar",
-          "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|synth-mean3D-NLTE-gerber-stagger|our-all",
-          "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
-        },
-        "components": [
-          {
-            "name": "measurement",
-            "state": "MEASURED",
-            "sigma_dex": 0.9627883033724636,
-            "source": "Asplund+2021 Sect. 2.1: one or two lines -> statistical error from the goodness of the profile fit; each line's chi2-curvature sigma, rescaled to red_chi2 = 1",
-            "evidence": {
-              "method": "profile_likelihood",
-              "likelihood": "synthesis chi2 over the fit window, curvature at the best abundance",
-              "correlation_treatment": "red_chi2 rescaling absorbs pixel correlation and model inadequacy; the worse-constrained side is taken",
-              "n_pixels": 190
-            }
-          },
-          {
-            "name": "transition_data",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (atomic data not included); a pool line carries no published gf sigma",
-            "evidence": {
-              "asplund_budget": true,
-              "indicator_ids": [
-                "pk_d4939bd004b8"
-              ],
-              "line_sources": [
-                "VALD3"
-              ],
-              "unpriced_ids": [
-                "pk_d4939bd004b8"
-              ],
-              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
-            }
-          },
-          {
-            "name": "stellar.logg",
-            "state": "DEFINED",
-            "sigma_dex": 0.0,
-            "source": "solar log g is pinned; delta_logg is definitionally zero (RYA-1089)",
-            "evidence": {
-              "delta": 0.0,
-              "parameter_exists": true
-            }
-          },
-          {
-            "name": "stellar.metallicity",
-            "state": "DEFINED",
-            "sigma_dex": 0.0,
-            "source": "solar [Fe/H] is pinned; delta_feh is definitionally zero (RYA-1089)",
-            "evidence": {
-              "delta": 0.0,
-              "parameter_exists": true
-            }
-          },
-          {
-            "name": "stellar.teff",
-            "state": "DEFINED",
-            "sigma_dex": 0.0,
-            "source": "sourced DEFINED zero (RYA-1226 convention): the solar Teff allowance is 1 K",
-            "evidence": {
-              "parameter_exists": true,
-              "delta_K": 1.0,
-              "owed_measurement": "a Teff perturbation on this pool"
-            }
-          },
-          {
-            "name": "model_atmosphere",
-            "state": "MEASURED",
-            "sigma_dex": 0.021778135761167303,
-            "source": "Asplund+2021 Sect. 2.1: half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per-line LTE abundances of Scott+2015 I/II (species mean (no pool line in Scott), n=17)",
-            "evidence": {
-              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6",
-              "temperature_structure_dex": 0.021764705882352946,
-              "inhomogeneity_dex": 0.0007647058823529354,
-              "mean_3Dmean_minus_HM_dex": -0.04352941176470589,
-              "mean_3D_minus_3Dmean_dex": 0.0015294117647058707,
-              "n_scott_lines": 17,
-              "basis": "species mean (no pool line in Scott)",
-              "scott_wavelengths_A": [
-                4740.166,
-                4811.977,
-                4814.598,
-                4874.793,
-                4886.711,
-                4900.971,
-                4976.135,
-                5157.981,
-                5504.095,
-                5510.009,
-                5537.105,
-                5749.28,
-                6176.82,
-                6204.605,
-                6223.991,
-                6378.258,
-                6414.588
-              ]
-            }
-          },
-          {
-            "name": "blends",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "full atomic + molecular synthesis in-window (RYA-1230 turned molecular opacity on in every band); no catalogued-blend deficit",
-            "evidence": {
-              "use_molecules": true,
-              "owed_measurement": "a paired molecule-strength leg on this C/O pool"
-            }
-          },
-          {
-            "name": "nlte",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "this leg applies no departures (nlte_delta_dex = 0 on every line)",
-            "evidence": {
-              "nlte_delta_dex": 0.0
-            }
-          },
-          {
-            "name": "pseudo_continuum",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "outside the near-UV the continuum is observed; it is placed per line by the standing rule and priced on `continuum`",
-            "evidence": {
-              "band": "NIR",
-              "continuum_levels": [
-                0.98215
-              ]
-            }
-          },
-          {
-            "name": "hfs_isotopes",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "every pool line has hfs_n_components == 1 (canonical_gf)",
-            "evidence": {
-              "hfs_n_components": [
-                1
-              ]
-            }
-          },
-          {
-            "name": "molecular_coupling",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "atomic product; the selector is not a MOL- indicator set",
-            "evidence": {
-              "selector": "SET-NI_ELGUETA2026"
-            }
-          },
-          {
-            "name": "holding_instrument",
-            "state": "MEASURED",
-            "sigma_dex": 0.0,
-            "source": "SynthesisHandler harness residual MEASURED against the known optical answer (RYA-869)",
-            "evidence": {
-              "harness_residual_dex": 0.0
-            }
-          },
-          {
-            "name": "stellar.xi",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "xi_minus",
-                "xi_plus"
-              ]
-            }
-          },
-          {
-            "name": "continuum",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "q80",
-                "q97",
-                "contref"
-              ]
-            }
-          },
-          {
-            "name": "profile_ew",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "core"
-              ]
-            }
-          },
-          {
-            "name": "telluric",
-            "state": "N/A",
-            "sigma_dex": null,
-            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
-            "evidence": {
-              "asplund_budget": true,
-              "legs_not_run": [
-                "cscale"
-              ]
-            }
-          }
-        ],
-        "required_extra": [],
-        "covariance": [
-          [
-            0.926961317110827,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.00047428719723183416,
-            0.0
-          ],
-          [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ]
-        ],
-        "covariance_order": [
-          "measurement",
-          "stellar.logg",
-          "stellar.metallicity",
-          "stellar.teff",
-          "model_atmosphere",
-          "holding_instrument"
-        ],
-        "covariance_source": "components independent of one another; the shared-source gf correlation lives inside transition_data",
-        "assumptions": "solar log g and [Fe/H] pinned; Teff allowance 1 K",
-        "state": "COMPLETE",
-        "holds": [],
-        "sigma_reported": 0.9630345810551451,
-        "sigma_measured_partial": 0.9630345810551451
-      },
-      "uncertainty_indicator_ids": [
-        "pk_d4939bd004b8"
-      ],
-      "grade": "Theoretical Codex",
-      "sigma_reported": 0.9630345810551452,
-      "provenance": {
-        "host": "Sirius",
-        "path": "/home/damienabraxas/scratch/rya731/data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_synth-mean3D-NLTE-gerber-stagger_products.csv",
-        "copied_to": "data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_synth-mean3D-NLTE-gerber-stagger_products.csv",
-        "sha256": "e206374709062a3d02347def85e963b6e2fb8b7e5c0f42c7081ff001a6412bc5",
-        "artifact_mtime": "2026-11-26T10:58:02Z",
-        "ingested_at": "2026-11-26T11:00:36Z"
-      },
-      "star": "solar",
-      "adoption": "EXPERIMENTAL-NOT-ADOPTED",
-      "sigma_asplund": 0.9635017406876123,
-      "sigma_asplund_stat": 0.9627883033724636,
       "sigma_asplund_syst": 0.03707137975894388,
       "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included"
     },
@@ -641626,6 +640987,649 @@
         "ANOMALOUS_SCATTER"
       ],
       "quarantine_reason": "RYA-1097 gated re-run precedence: this product does NOT pass the RYA-1092 eligibility gate, so it was published into quarantine and did not supersede anything. [ANOMALOUS_SCATTER] line-to-line scatter 0.4126 dex is 5.75x the median of the 4 other pools on the same species/band/holding -- grossly inconsistent with them (threshold 3.0)."
+    },
+    {
+      "element": "Ni",
+      "ion": "I",
+      "band": "NIR",
+      "instrument": "iag_fts_solar_atlas",
+      "holding": "solar_iag",
+      "tier": "ALL",
+      "selector": "SET-NI_ELGUETA2026",
+      "treatment": "ENGINE-B-NLTE",
+      "display": "Synth \u00b7 1D-NLTE \u00b7 Gerber",
+      "A": 5.318,
+      "sigma_stat": 0.01,
+      "sigma_syst": 0.1726,
+      "n_lines": 1,
+      "n_excluded": 0,
+      "dominant_term": "gf scale (UNGRADED)",
+      "stat_basis": "quantiser-floor 0.01 dex (RYA-771) \u2014 UNMEASURED: line-to-line scatter at n_lines=1; the floor STANDS IN for a scatter that was never determined, it is not a measurement of one",
+      "route": "SYNTH",
+      "uncertainty": {
+        "schema": "rya587.uncertainty.v1",
+        "scope": {
+          "star": "solar",
+          "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|ENGINE-B-NLTE|our-all",
+          "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
+        },
+        "components": [
+          {
+            "name": "measurement",
+            "state": "MEASURED",
+            "sigma_dex": 3.5163820093988027,
+            "source": "Asplund+2021 Sect. 2.1: one or two lines -> statistical error from the goodness of the profile fit; each line's chi2-curvature sigma, rescaled to red_chi2 = 1",
+            "evidence": {
+              "method": "profile_likelihood",
+              "likelihood": "synthesis chi2 over the fit window, curvature at the best abundance",
+              "correlation_treatment": "red_chi2 rescaling absorbs pixel correlation and model inadequacy; the worse-constrained side is taken",
+              "n_pixels": 190
+            }
+          },
+          {
+            "name": "transition_data",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (atomic data not included); a pool line carries no published gf sigma",
+            "evidence": {
+              "asplund_budget": true,
+              "indicator_ids": [
+                "pk_d4939bd004b8"
+              ],
+              "line_sources": [
+                "VALD3"
+              ],
+              "unpriced_ids": [
+                "pk_d4939bd004b8"
+              ],
+              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
+            }
+          },
+          {
+            "name": "stellar.logg",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "solar log g is pinned; delta_logg is definitionally zero (RYA-1089)",
+            "evidence": {
+              "delta": 0.0,
+              "parameter_exists": true
+            }
+          },
+          {
+            "name": "stellar.metallicity",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "solar [Fe/H] is pinned; delta_feh is definitionally zero (RYA-1089)",
+            "evidence": {
+              "delta": 0.0,
+              "parameter_exists": true
+            }
+          },
+          {
+            "name": "stellar.teff",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "sourced DEFINED zero (RYA-1226 convention): the solar Teff allowance is 1 K",
+            "evidence": {
+              "parameter_exists": true,
+              "delta_K": 1.0,
+              "owed_measurement": "a Teff perturbation on this pool"
+            }
+          },
+          {
+            "name": "model_atmosphere",
+            "state": "MEASURED",
+            "sigma_dex": 0.021778135761167303,
+            "source": "Asplund+2021 Sect. 2.1: half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per-line LTE abundances of Scott+2015 I/II (species mean (no pool line in Scott), n=17)",
+            "evidence": {
+              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6",
+              "temperature_structure_dex": 0.021764705882352946,
+              "inhomogeneity_dex": 0.0007647058823529354,
+              "mean_3Dmean_minus_HM_dex": -0.04352941176470589,
+              "mean_3D_minus_3Dmean_dex": 0.0015294117647058707,
+              "n_scott_lines": 17,
+              "basis": "species mean (no pool line in Scott)",
+              "scott_wavelengths_A": [
+                4740.166,
+                4811.977,
+                4814.598,
+                4874.793,
+                4886.711,
+                4900.971,
+                4976.135,
+                5157.981,
+                5504.095,
+                5510.009,
+                5537.105,
+                5749.28,
+                6176.82,
+                6204.605,
+                6223.991,
+                6378.258,
+                6414.588
+              ]
+            }
+          },
+          {
+            "name": "blends",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "full atomic + molecular synthesis in-window (RYA-1230 turned molecular opacity on in every band); no catalogued-blend deficit",
+            "evidence": {
+              "use_molecules": true,
+              "owed_measurement": "a paired molecule-strength leg on this C/O pool"
+            }
+          },
+          {
+            "name": "nlte",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "this leg applies no departures (nlte_delta_dex = 0 on every line)",
+            "evidence": {
+              "nlte_delta_dex": 0.0
+            }
+          },
+          {
+            "name": "pseudo_continuum",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "outside the near-UV the continuum is observed; it is placed per line by the standing rule and priced on `continuum`",
+            "evidence": {
+              "band": "NIR",
+              "continuum_levels": [
+                0.98215
+              ]
+            }
+          },
+          {
+            "name": "hfs_isotopes",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "every pool line has hfs_n_components == 1 (canonical_gf)",
+            "evidence": {
+              "hfs_n_components": [
+                1
+              ]
+            }
+          },
+          {
+            "name": "molecular_coupling",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "atomic product; the selector is not a MOL- indicator set",
+            "evidence": {
+              "selector": "SET-NI_ELGUETA2026"
+            }
+          },
+          {
+            "name": "holding_instrument",
+            "state": "MEASURED",
+            "sigma_dex": 0.0,
+            "source": "SynthesisHandler harness residual MEASURED against the known optical answer (RYA-869)",
+            "evidence": {
+              "harness_residual_dex": 0.0
+            }
+          },
+          {
+            "name": "stellar.xi",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "xi_minus",
+                "xi_plus"
+              ]
+            }
+          },
+          {
+            "name": "continuum",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "q80",
+                "q97",
+                "contref"
+              ]
+            }
+          },
+          {
+            "name": "profile_ew",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "core"
+              ]
+            }
+          },
+          {
+            "name": "telluric",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "cscale"
+              ]
+            }
+          }
+        ],
+        "required_extra": [],
+        "covariance": [
+          [
+            12.364942436023561,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.00047428719723183416,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "covariance_order": [
+          "measurement",
+          "stellar.logg",
+          "stellar.metallicity",
+          "stellar.teff",
+          "model_atmosphere",
+          "holding_instrument"
+        ],
+        "covariance_source": "components independent of one another; the shared-source gf correlation lives inside transition_data",
+        "assumptions": "solar log g and [Fe/H] pinned; Teff allowance 1 K",
+        "state": "COMPLETE",
+        "holds": [],
+        "sigma_reported": 3.5164494484096873,
+        "sigma_measured_partial": 3.5164494484096873
+      },
+      "uncertainty_indicator_ids": [
+        "pk_d4939bd004b8"
+      ],
+      "grade": "Theoretical Codex",
+      "sigma_reported": 3.5164494484096878,
+      "provenance": {
+        "host": "Sirius",
+        "path": "/home/damienabraxas/scratch/rya731/data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_ENGINE-B-NLTE_products.csv",
+        "copied_to": "data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_ENGINE-B-NLTE_products.csv",
+        "sha256": "ea7fd09b96bb8bd414b3a8543fcdfe65541e739928d244c78406de9965b65242",
+        "artifact_mtime": "2026-11-26T10:58:03Z",
+        "ingested_at": "2026-11-26T11:00:38Z"
+      },
+      "star": "solar",
+      "sigma_asplund": 3.5165774160710286,
+      "sigma_asplund_stat": 3.5163820093988027,
+      "sigma_asplund_syst": 0.03707137975894388,
+      "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included",
+      "quarantined_at": "2026-11-29T16:10:55Z",
+      "quarantine_reason": "RYA-731 Ryan 2026-11-29: withdrawn as unusable -- single-line IAG FTS near-IR Ni I fit (SET-NI_ELGUETA2026) returns A=5.32, ~1 dex below every other Ni product, with sigma_asplund ~1-3.5 dex; it distorts the product plot and is not a defensible measurement. Moved, not deleted."
+    },
+    {
+      "element": "Ni",
+      "ion": "I",
+      "band": "NIR",
+      "instrument": "iag_fts_solar_atlas",
+      "holding": "solar_iag",
+      "tier": "ALL",
+      "selector": "SET-NI_ELGUETA2026",
+      "treatment": "synth-mean3D-NLTE-gerber-stagger",
+      "display": "Synth \u00b7 <3D>-NLTE \u00b7 Gerber \u00b7 stagger",
+      "A": 5.323,
+      "sigma_stat": 0.01,
+      "sigma_syst": 0.1726,
+      "n_lines": 1,
+      "n_excluded": 0,
+      "dominant_term": "gf scale (UNGRADED)",
+      "stat_basis": "quantiser-floor 0.01 dex (RYA-771) \u2014 UNMEASURED: line-to-line scatter at n_lines=1; the floor STANDS IN for a scatter that was never determined, it is not a measurement of one",
+      "route": "SYNTH",
+      "uncertainty": {
+        "schema": "rya587.uncertainty.v1",
+        "scope": {
+          "star": "solar",
+          "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|synth-mean3D-NLTE-gerber-stagger|our-all",
+          "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
+        },
+        "components": [
+          {
+            "name": "measurement",
+            "state": "MEASURED",
+            "sigma_dex": 0.9627883033724636,
+            "source": "Asplund+2021 Sect. 2.1: one or two lines -> statistical error from the goodness of the profile fit; each line's chi2-curvature sigma, rescaled to red_chi2 = 1",
+            "evidence": {
+              "method": "profile_likelihood",
+              "likelihood": "synthesis chi2 over the fit window, curvature at the best abundance",
+              "correlation_treatment": "red_chi2 rescaling absorbs pixel correlation and model inadequacy; the worse-constrained side is taken",
+              "n_pixels": 190
+            }
+          },
+          {
+            "name": "transition_data",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (atomic data not included); a pool line carries no published gf sigma",
+            "evidence": {
+              "asplund_budget": true,
+              "indicator_ids": [
+                "pk_d4939bd004b8"
+              ],
+              "line_sources": [
+                "VALD3"
+              ],
+              "unpriced_ids": [
+                "pk_d4939bd004b8"
+              ],
+              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6"
+            }
+          },
+          {
+            "name": "stellar.logg",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "solar log g is pinned; delta_logg is definitionally zero (RYA-1089)",
+            "evidence": {
+              "delta": 0.0,
+              "parameter_exists": true
+            }
+          },
+          {
+            "name": "stellar.metallicity",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "solar [Fe/H] is pinned; delta_feh is definitionally zero (RYA-1089)",
+            "evidence": {
+              "delta": 0.0,
+              "parameter_exists": true
+            }
+          },
+          {
+            "name": "stellar.teff",
+            "state": "DEFINED",
+            "sigma_dex": 0.0,
+            "source": "sourced DEFINED zero (RYA-1226 convention): the solar Teff allowance is 1 K",
+            "evidence": {
+              "parameter_exists": true,
+              "delta_K": 1.0,
+              "owed_measurement": "a Teff perturbation on this pool"
+            }
+          },
+          {
+            "name": "model_atmosphere",
+            "state": "MEASURED",
+            "sigma_dex": 0.021778135761167303,
+            "source": "Asplund+2021 Sect. 2.1: half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per-line LTE abundances of Scott+2015 I/II (species mean (no pool line in Scott), n=17)",
+            "evidence": {
+              "pool_sha256": "16bef014ccf994aaa886e2e2b5646687f2e039e3d483a0bcce6ff66dfed98ff6",
+              "temperature_structure_dex": 0.021764705882352946,
+              "inhomogeneity_dex": 0.0007647058823529354,
+              "mean_3Dmean_minus_HM_dex": -0.04352941176470589,
+              "mean_3D_minus_3Dmean_dex": 0.0015294117647058707,
+              "n_scott_lines": 17,
+              "basis": "species mean (no pool line in Scott)",
+              "scott_wavelengths_A": [
+                4740.166,
+                4811.977,
+                4814.598,
+                4874.793,
+                4886.711,
+                4900.971,
+                4976.135,
+                5157.981,
+                5504.095,
+                5510.009,
+                5537.105,
+                5749.28,
+                6176.82,
+                6204.605,
+                6223.991,
+                6378.258,
+                6414.588
+              ]
+            }
+          },
+          {
+            "name": "blends",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "full atomic + molecular synthesis in-window (RYA-1230 turned molecular opacity on in every band); no catalogued-blend deficit",
+            "evidence": {
+              "use_molecules": true,
+              "owed_measurement": "a paired molecule-strength leg on this C/O pool"
+            }
+          },
+          {
+            "name": "nlte",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "this leg applies no departures (nlte_delta_dex = 0 on every line)",
+            "evidence": {
+              "nlte_delta_dex": 0.0
+            }
+          },
+          {
+            "name": "pseudo_continuum",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "outside the near-UV the continuum is observed; it is placed per line by the standing rule and priced on `continuum`",
+            "evidence": {
+              "band": "NIR",
+              "continuum_levels": [
+                0.98215
+              ]
+            }
+          },
+          {
+            "name": "hfs_isotopes",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "every pool line has hfs_n_components == 1 (canonical_gf)",
+            "evidence": {
+              "hfs_n_components": [
+                1
+              ]
+            }
+          },
+          {
+            "name": "molecular_coupling",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "atomic product; the selector is not a MOL- indicator set",
+            "evidence": {
+              "selector": "SET-NI_ELGUETA2026"
+            }
+          },
+          {
+            "name": "holding_instrument",
+            "state": "MEASURED",
+            "sigma_dex": 0.0,
+            "source": "SynthesisHandler harness residual MEASURED against the known optical answer (RYA-869)",
+            "evidence": {
+              "harness_residual_dex": 0.0
+            }
+          },
+          {
+            "name": "stellar.xi",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "xi_minus",
+                "xi_plus"
+              ]
+            }
+          },
+          {
+            "name": "continuum",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "q80",
+                "q97",
+                "contref"
+              ]
+            }
+          },
+          {
+            "name": "profile_ew",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "core"
+              ]
+            }
+          },
+          {
+            "name": "telluric",
+            "state": "N/A",
+            "sigma_dex": null,
+            "source": "not in the Asplund+2021 Sect. 2.1 budget (stat, atmosphere, half the 3D effect, NLTE); RYA-1315 runs only those legs",
+            "evidence": {
+              "asplund_budget": true,
+              "legs_not_run": [
+                "cscale"
+              ]
+            }
+          }
+        ],
+        "required_extra": [],
+        "covariance": [
+          [
+            0.926961317110827,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.00047428719723183416,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "covariance_order": [
+          "measurement",
+          "stellar.logg",
+          "stellar.metallicity",
+          "stellar.teff",
+          "model_atmosphere",
+          "holding_instrument"
+        ],
+        "covariance_source": "components independent of one another; the shared-source gf correlation lives inside transition_data",
+        "assumptions": "solar log g and [Fe/H] pinned; Teff allowance 1 K",
+        "state": "COMPLETE",
+        "holds": [],
+        "sigma_reported": 0.9630345810551451,
+        "sigma_measured_partial": 0.9630345810551451
+      },
+      "uncertainty_indicator_ids": [
+        "pk_d4939bd004b8"
+      ],
+      "grade": "Theoretical Codex",
+      "sigma_reported": 0.9630345810551452,
+      "provenance": {
+        "host": "Sirius",
+        "path": "/home/damienabraxas/scratch/rya731/data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_synth-mean3D-NLTE-gerber-stagger_products.csv",
+        "copied_to": "data/results/orchestrator/budget/solar_Ni/stage/NiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-NI_ELGUETA2026_synth-mean3D-NLTE-gerber-stagger_products.csv",
+        "sha256": "e206374709062a3d02347def85e963b6e2fb8b7e5c0f42c7081ff001a6412bc5",
+        "artifact_mtime": "2026-11-26T10:58:02Z",
+        "ingested_at": "2026-11-26T11:00:36Z"
+      },
+      "star": "solar",
+      "adoption": "EXPERIMENTAL-NOT-ADOPTED",
+      "sigma_asplund": 0.9635017406876123,
+      "sigma_asplund_stat": 0.9627883033724636,
+      "sigma_asplund_syst": 0.03707137975894388,
+      "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included",
+      "quarantined_at": "2026-11-29T16:10:56Z",
+      "quarantine_reason": "RYA-731 Ryan 2026-11-29: withdrawn as unusable -- single-line IAG FTS near-IR Ni I fit (SET-NI_ELGUETA2026) returns A=5.32, ~1 dex below every other Ni product, with sigma_asplund ~1-3.5 dex; it distorts the product plot and is not a defensible measurement. Moved, not deleted."
     }
   ],
   "plot_grid": {
@@ -642164,14 +642168,6 @@
         "reason": "grade 'Theoretical Codex' is UNRECOGNISED -- it is in neither ('Codex Grade', 'Reference Grade', 'Deep Grade') nor (), so nothing decided whether the forest should draw it. Held back and reported rather than dropped; give the grade a rule (tier 'ALL')"
       },
       {
-        "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|ENGINE-B-NLTE|our-all",
-        "tier": "ALL",
-        "grade": "Theoretical Codex",
-        "selector": "SET-NI_ELGUETA2026",
-        "line_set": "our-all",
-        "reason": "grade 'Theoretical Codex' is UNRECOGNISED -- it is in neither ('Codex Grade', 'Reference Grade', 'Deep Grade') nor (), so nothing decided whether the forest should draw it. Held back and reported rather than dropped; give the grade a rule (tier 'ALL')"
-      },
-      {
         "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|synth-1D-LTE-gerber|our-all",
         "tier": "ALL",
         "grade": "Theoretical Codex",
@@ -642197,14 +642193,6 @@
       },
       {
         "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|synth-mean3D-LTE-gerber-stagger|our-all",
-        "tier": "ALL",
-        "grade": "Theoretical Codex",
-        "selector": "SET-NI_ELGUETA2026",
-        "line_set": "our-all",
-        "reason": "grade 'Theoretical Codex' is UNRECOGNISED -- it is in neither ('Codex Grade', 'Reference Grade', 'Deep Grade') nor (), so nothing decided whether the forest should draw it. Held back and reported rather than dropped; give the grade a rule (tier 'ALL')"
-      },
-      {
-        "product_key": "Ni|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-NI_ELGUETA2026|SYNTH|synth-mean3D-NLTE-gerber-stagger|our-all",
         "tier": "ALL",
         "grade": "Theoretical Codex",
         "selector": "SET-NI_ELGUETA2026",
