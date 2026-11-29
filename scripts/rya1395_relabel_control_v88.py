@@ -32,6 +32,12 @@ null. Its n5 arms measured that null: energies identical; strong non-f lines inv
 in log gf < -6 spin-forbidden lines; graded 1802/1825 nm 3d-4f lines 0.02 B / 0.065 C). v88b (--n5-from) re-gates the
 retained v88 n5 arms on the strong-line invariance (no rerun) and reports the order sensitivity by strength bin; at
 n6 only lines that are order-stable at n5 can carry the verdict.
+v88b result: the f relabel turned 777 from +2.3 dex to +0.01/+0.23/-0.04 vs Li and class A gauge gap 2.2 -> 0.15, but
+not to n5 quality (130 nm -0.8..-1.9, the 777 multiplet internally inconsistent). The v78 n6 d block is the other
+ill-conditioned one: even 3d ~ odd 6d (overlap 0.995), multiplier 231 (d) / 88 (d-); same-label even/odd overlaps are
+0.002 (f) and 0.04 (d) because each label is spectroscopic in one parity and a compact correlation orbital in the
+other. v89 (--scheme fd --tag v89 --native-from v88b): f as v88b plus d relabelled {4:3, 6:4, 3:5, 5:6} (best of the
+24 normal-order permutations, multiplier 4.8 / 5.0; n5 native d runs at 14 / 28); n6 relabel arm only.
 At n6 the E1 is the measurement, not a gate: relabel vs native, native vs v79 (the anomalous MCDHF E1),
 both vs the n5 native RCI and vs Li (class medians, energy-scaled gauge gap, key lines).
 """
@@ -53,21 +59,32 @@ import rya1354_mcdhf_eol as E  # noqa: E402
 import rya1395_order_control_v83 as V  # noqa: E402
 import rya1395_rci_n5_v85 as R  # noqa: E402
 
-SCHEMA = 'rya1395.relabel-control-v88b'   # v88 FAILED_RETAINED: gate (e) tolerance had no measured null
+SCHEMA = 'rya1395.relabel-control-{}'   # v88 FAILED_RETAINED (gate (e) tolerance had no measured null); v88b; v89
 STRONG_LOGGF = -1.0
 STRENGTH_BINS = ((-99, -6), (-6, -4), (-4, -2), (-2, -1), (-1, 9))
-SWAP = {'n5': {4: 5, 5: 4}, 'n6': {4: 6, 6: 4}}
+# label maps {letter: {old n: new n}}: the radial function labelled old n is relabelled new n, so that in normal order
+# every pivot of the even/odd overlap block is well conditioned (scheme 'f', v88/v88b; scheme 'fd', v89: v88b left
+# the n6 d block at multiplier 231 (d) / 88 (d-); best permutation [4, 6, 3, 5] -> 4.8 / 5.0, from the v78 n6 orbitals).
+SCHEMES = {'f': {'n5': {'f': {4: 5, 5: 4}}, 'n6': {'f': {4: 6, 6: 4}}},
+           'fd': {'n6': {'f': {4: 6, 6: 4}, 'd': {4: 3, 6: 4, 3: 5, 5: 6}}}}
+NAK = {'d': (2, -3), 'f': (3, -4)}
+SWAP = SCHEMES['f']
 V.ORDER_MSG['relabel'] = 'Normal orbital ordering'
 V.BUDGET = 86400
-F_TOKEN = re.compile(r'(?<!\d)(\d)f')
+TOKEN = re.compile(r'(?<!\d)(\d)([df])')
+
+
+def inverse(swap):
+    return {c: {v: k for k, v in m.items()} for c, m in swap.items()}
 
 
 def swap_text(text, swap):
-    return F_TOKEN.sub(lambda m: f'{swap.get(int(m[1]), int(m[1]))}f', text)
+    """One simultaneous pass, so a permutation never chains (3d -> 5d -> 6d)."""
+    return TOKEN.sub(lambda m: f'{swap.get(m[2], {}).get(int(m[1]), int(m[1]))}{m[2]}', text)
 
 
 def relabel_rwfn(src, dst, swap):
-    """Swap NP of the f orbitals (NAK 3 = f-, -4 = f) in a G92RWF file; every other byte is kept."""
+    """Relabel NP of the d / f orbitals (NAK 2, -3 / 3, -4) in a G92RWF file; every other byte is kept."""
     b = Path(src).read_bytes()
     recs, i = [], 0
     while i < len(b):
@@ -81,11 +98,13 @@ def relabel_rwfn(src, dst, swap):
     seen = Counter()
     for k in range(1, len(recs), 3):
         nn, nak = struct.unpack('<ii', recs[k][:8])
-        if nak in (3, -4) and nn in swap:
-            recs[k][:4] = struct.pack('<i', swap[nn])
-            seen[nn] += 1
-    if any(seen[n] != 2 for n in swap):
-        raise ValueError(f'{src}: expected f- and f for each of {sorted(swap)}, found {dict(seen)}')
+        c = next((c for c, naks in NAK.items() if nak in naks), None)
+        if c in swap and nn in swap[c]:
+            recs[k][:4] = struct.pack('<i', swap[c][nn])
+            seen[f'{nn}{c}'] += 1
+    want = {f'{n}{c}' for c, m in swap.items() for n in m}
+    if set(seen) != want or any(v != 2 for v in seen.values()):
+        raise ValueError(f'{src}: expected both j of each of {sorted(want)}, found {dict(seen)}')
     Path(dst).write_bytes(b''.join(struct.pack('<i', len(r)) + bytes(r) + struct.pack('<i', len(r)) for r in recs))
     return dict(seen)
 
@@ -96,12 +115,16 @@ def mapped_blocks(path, swap):
 
 
 def gate_csfs(native, relabel, swap):
-    a, b = V.blocks(native), mapped_blocks(relabel, swap)
+    a, b = V.blocks(native), mapped_blocks(relabel, inverse(swap))
     key = lambda d: sorted(sorted(c.items()) for c in d.values())  # noqa: E731
     if key(a) != key(b):
         raise ValueError(f'gate (a): relabelled configuration content differs from native '
                          f'({sum(map(sum, (c.values() for c in a.values())))} vs {sum(map(sum, (c.values() for c in b.values())))} CSFs)')
     return dict(blocks=len(a), csfs=sum(sum(c.values()) for c in a.values()))
+
+
+def native_dir(a, layer):
+    return a.native_from if (layer == 'n6' and a.native_from) else a.n5_from if (layer == 'n5' and a.n5_from) else a.out
 
 
 def build(a, receipt, layer, arm, parity):
@@ -142,10 +165,10 @@ def build(a, receipt, layer, arm, parity):
     step('jj2lsj', V.JJ2LSJ_CI)
     if swap:
         os.rename(out / 'state.lsj.lbl', out / 'state.relabelled.lsj.lbl')
-        (out / 'state.lsj.lbl').write_text(swap_text((out / 'state.relabelled.lsj.lbl').read_text(), swap))
+        (out / 'state.lsj.lbl').write_text(swap_text((out / 'state.relabelled.lsj.lbl').read_text(), inverse(swap)))
     case['leading_families'] = E.identity((out / 'state.lsj.lbl').read_text(), parity)
     if swap:
-        case['gate_c'] = V.compare_levels(a.out / f'{layer}_native_{parity}' / 'state.lsj.lbl',
+        case['gate_c'] = V.compare_levels(native_dir(a, layer) / f'{layer}_native_{parity}' / 'state.lsj.lbl',
                                           out / 'state.lsj.lbl', gate=True)
     else:
         case['vs_rmcdhf'] = V.compare_levels(source / 'state.lsj.lbl', out / 'state.lsj.lbl', gate=False)
@@ -182,7 +205,14 @@ def main():
     ap.add_argument('--link', type=Path, required=True, help='runs/relabel_control_v88 symlink on codex-data')
     ap.add_argument('--layers', nargs='+', default=['n5', 'n6'])
     ap.add_argument('--n5-from', type=Path, help='retained v88 run: re-gate its n5 arms instead of rerunning them')
+    ap.add_argument('--native-from', type=Path, help='retained v88b run: reuse its n6 native arm (scheme fd)')
+    ap.add_argument('--scheme', choices=sorted(SCHEMES), default='f')
+    ap.add_argument('--tag', default='v88b', help='schema / declaration tag')
     a = ap.parse_args()
+    global SWAP, SCHEMA
+    SWAP, SCHEMA = SCHEMES[a.scheme], SCHEMA.format(a.tag)
+    if any(layer not in SWAP and not (layer == 'n5' and a.n5_from) for layer in a.layers):
+        raise ValueError(f'scheme {a.scheme} defines no relabelling for {a.layers}')
     if platform.node().lower().split('.')[0] != 'sirius':
         raise RuntimeError('Atomic solvers belong on Sirius')
     for k, v in vars(a).items():
@@ -195,17 +225,18 @@ def main():
     for f in (__file__, E.__file__, V.__file__, V.REP.__file__, R.__file__):
         shutil.copyfile(f, a.out / Path(f).name)
     receipt = dict(schema=SCHEMA, status='RUNNING', scientific_admission='HOLD', adoption_allowed=False,
-                   declared='RYA-1395 (v88b declaration)', started_utc=datetime.now(timezone.utc).isoformat(),
-                   swap={k: {str(x): y for x, y in v.items()} for k, v in SWAP.items()},
+                   declared=f'RYA-1395 ({a.tag} declaration)', started_utc=datetime.now(timezone.utc).isoformat(),
+                   scheme=a.scheme, swap={k: {c: {str(x): y for x, y in m.items()} for c, m in v.items()} for k, v in SWAP.items()},
                    stages={}, transitions={}, comparisons={}, stopped=None)
     V.save(a, receipt)
     try:
         csv_by = {}
         for layer in a.layers:
             for arm in ('native', 'relabel'):
-                if layer == 'n5' and a.n5_from:
-                    src = a.n5_from / f'n5_{arm}_E1' / 'loggf_vs_li2023.csv'
-                    receipt['stages'][f'n5_{arm}'] = dict(reused=str(src), sha256=E.sha(src))
+                reuse = a.n5_from if layer == 'n5' else a.native_from if arm == 'native' else None
+                if reuse:
+                    src = reuse / f'{layer}_{arm}_E1' / 'loggf_vs_li2023.csv'
+                    receipt['stages'][f'{layer}_{arm}'] = dict(reused=str(src), sha256=E.sha(src))
                     csv_by[layer, arm] = src
                     continue
                 built = {p: build(a, receipt, layer, arm, p) for p in ('even', 'odd')}
