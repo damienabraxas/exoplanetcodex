@@ -1,31 +1,30 @@
 {
  "element": "P",
- "n_rows": 722,
+ "n_rows": 728,
  "held_reason": {
-  "UNGRADED_GF": 720,
-  "GRADED_NOT_LAB": 2
+  "UNGRADED_GF": 726,
+  "REGISTRY_EXCLUDED": 2
  },
  "flags": {
-  "UNRATED_GF": 722,
+  "UNRATED_GF": 728,
   "MISSING_GF": 0,
   "PROVENANCE_GAP": 1,
   "GF_DISCREPANCY": 0,
   "SOLAR_DISCREPANCY": 0
  },
  "priority": {
-  "1": 551,
-  "3": 169,
-  "4": 2
+  "1": 728
  },
  "no_graded_route": [
   "P I H",
   "P I K",
   "P I NIR",
+  "P I VIS",
   "P I red-optical",
   "P II VIS",
   "P II red-optical"
  ],
- "with_codex_fit_evidence": 0,
+ "with_codex_fit_evidence": 2,
  "candidate_for": "theoretical grade (RYA-1351) or laboratory measurement",
  "gf_source": "data/linelists/canonical_gf.csv, joined by line_id"
 }
