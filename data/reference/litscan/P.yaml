@@ -76,19 +76,24 @@ literature_sweep:
       band: VIS
       searched: [Scott+2015, AGSS21, AG26, Lodders+2025, Caffau+2007, Andrievsky & Korotin 2026, Berzinsh+1997, Biemont+1994, NIST ASD (600-610 nm, P I and P II), VALD gf references]
       result: 'No lab gf and no solar P I diagnostic: the VIS P I rows are high-excitation (EP 6.9-8.3 eV) GES/VALD "GUES"/Kurucz lines, all predicted far too weak. The two rows carrying "NIST ASD grade C" (6034.04, 6043.12 A at EP 1.873 eV) are NOT P I transitions -- NIST has no P level near 1.87 eV; the nearest P lines are P II 603.404/604.312 nm at EP 10.7-10.8 eV (class D). Quarantined in problem_children (RYA-717); canonical rows untouched. The old dossier''s "604.4/605.2/605.7 nm subordinate P I lines" are P II lines, not usable in the solar photosphere.'
+      diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
     - ion: I
       band: red-optical
       searched: [Berzinsh+1997, Biemont+1994, Andrievsky & Korotin 2026, Takeda 2024, NIST ASD, VALD gf references]
       result: 'One Berzinsh+1997 line: P I 9175.81 (4s 4P5/2 - 4p 4D, EP 6.936, log gf -0.81, VALD tag BSB = HFR scaled to a measured 4p lifetime), the blue end of the 4s-4p array, in canonical_gf as gf_109905. No published solar analysis uses it (Scott+2015, Caffau+2007 and AK26 all omit it) and it carries no per-line gf uncertainty, so it is ungraded; the band diagnostic measures it. The other red-optical P I rows are EP > 6.9 eV GES/VALD estimates ("GUES") or Kurucz gf.'
+      diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
     - ion: I
       band: NIR
       searched: [Berzinsh, Svanberg & Biemont 1997, Biemont+1994 (scan), Scott+2015, Caffau+2007, Caffau+2016, Andrievsky & Korotin 2026, Takeda 2024, Maas+2017/2019/2022, Gakis+2026, NIST ASD]
       result: 'The solar P diagnostics: P I 4s-4p (9175-11183 A). Two published solar sets registered: P_AGSS21 (Scott+2015, 8 lines) and P_AK26 (Andrievsky & Korotin 2026 Table 1, 14 lines; 6 lines added to canonical_gf element-scoped). All gf are Berzinsh+1997: HFR branching fractions scaled to laser lifetimes measured for 6 of the 13 4p levels (2-sigma 5-17%); the 2P-2P lines carry HFR ab initio values. No per-line gf uncertainty is published, so the sets are ungraded; NIST lists these lines at class D/E from Kurucz & Peytremann 1975 (Coulomb approximation), which is not a grade.'
+      diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
     - ion: I
       band: H
       searched: [Berzinsh+1997, Andrievsky & Korotin 2026, Nandakumar+2022, Brauner+2023, NIST ASD, VALD gf references]
       result: 'No lab gf. P I 15711.52 and 16482.93 (4s 2P - 4p 2S, Berzinsh HFR ab initio -0.51/-0.29; VALD tag BSB) are the H-band P diagnostics used in APOGEE/IGRINS giants (Nandakumar+2022 adopt an astrophysical -0.51); AK26 list them with no solar value. The other 21 H-band rows are GUES.'
+      diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
     - ion: I
       band: K
       searched: [Andrievsky & Korotin 2026, Brauner+2023, NIST ASD, VALD gf references]
       result: 'No lab gf; 3 GUES P I rows, none a published diagnostic.'
+      diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
