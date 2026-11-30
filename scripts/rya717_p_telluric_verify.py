@@ -2,10 +2,16 @@
 H-band diagnostics. Telluric absorbers sit at fixed wavelengths; the molecfit transmission
 stored with the frozen KP1984 product (Kitt Peak) and the Paranal CRIRES+ min_mtrans column
 give the absorption at each P line. T_min over +-0.25 A (line core) and +-1.0 A (fit window)."""
-import csv, glob, sys
+import argparse, csv, glob, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 R = Path(__file__).resolve().parents[1]
+ap = argparse.ArgumentParser()
+ap.add_argument("--extra", default=None,
+                help="CSV with wavelength_air_A + set columns: further lines to verify (RYA-717 all-band pass)")
+ap.add_argument("--out", default="data/audit/orchestrator_prepare/solar_P_telluric_verification.csv")
+ap.add_argument("--only-extra", action="store_true", help="verify only the --extra lines")
+args = ap.parse_args()
 sets = {}
 for f in ["data/reference/line_sets/p_agss21_PI.csv", "data/reference/line_sets/p_ak26_PI.csv"]:
     for r in csv.DictReader(open(R / f)):
@@ -13,6 +19,11 @@ for f in ["data/reference/line_sets/p_agss21_PI.csv", "data/reference/line_sets/
         sets.setdefault(round(w, 2), []).append(Path(f).stem)
 for w in (15711.52, 16482.93):
     sets.setdefault(w, []).append("H-band diagnostic (Berzinsh a.i. gf)")
+if args.only_extra:
+    sets = {}
+if args.extra:
+    for r in csv.DictReader(open(R / args.extra)):
+        sets.setdefault(round(float(r["wavelength_air_A"]), 2), []).append(r.get("set") or "extra")
 kp = []
 for f in sorted(glob.glob(str(R / "data/processed/kp1984_telluric_corrected/kp1984_corrected_*.txt"))):
     kp.append(np.loadtxt(f, comments="#", usecols=(0, 2)))
@@ -41,6 +52,6 @@ for w in sorted(sets):
     else:
         row["verdict"] = "TELLURIC_BLEND"
     out.append(row)
-o = R / "data/audit/orchestrator_prepare/solar_P_telluric_verification.csv"
+o = R / args.out
 pd.DataFrame(out).to_csv(o, index=False)
 print(pd.DataFrame(out).to_string())

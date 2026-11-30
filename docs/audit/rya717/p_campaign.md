@@ -165,3 +165,61 @@ What the numbers say:
 Other elements: the six added P lines move canonical_gf rows inside the read windows of
 NIR cells of other elements, so the coverage report marks some of them STALE. They are
 reported, not rerun (see the RYA-717 ticket for the measured list).
+
+## All bands, all instruments (P v1.30)
+
+Ryan asked for every band and every instrument to be checked, CRIRES+ included, with
+theoretical-grade lines where no graded line exists. P v1.20 used only the Asplund/Scott
+and AK26 sets, which all sit in 9200-10820 A.
+
+**Search.** Every P I line in the VALD3 solar extract (and canonical_gf) was listed with its
+solar depth. Seventeen lines in 9545-11572 A were missing from canonical_gf and the IR
+synthesis list. The detectable floor was measured, not assumed: 9903.67 (VALD depth 0.009)
+reads 5.42-5.43 on Kitt Peak and IAG, while 9790.19 and 10769.51 (below 0.005) fail at
+6.06-6.46. Candidates are lines at or above about 0.01 depth
+(`data/audit/rya717/p_theoretical_candidates.csv`).
+
+**Bands with no usable P line.**
+
+| Band | Why |
+|---|---|
+| Near-UV, VIS, red optical | Deepest P I line is 9175.81 A; GES equivalent widths are at most 1.2 mA; nothing reaches the floor in HARPS, KP visible or IAG visible holdings |
+| K (CRIRES+ K) | Only GUES theoretical gf; deepest line about 0.002 deep |
+| 9563.44, 9593.51, 9734.76 | Above the floor, but inside the 9300-9700 A water band (KP window transmission about 0) |
+| 11186.75 | CRIRES+ J window transmission 0.50 (fails the RYA-1214 0.80 rule) |
+| 15711.52 | CRIRES+ H window transmission 0.51 (fails 0.80) |
+
+Telluric verification for every candidate is in
+`data/audit/rya717/p_theoretical_telluric_verification.csv`.
+
+**The P_BERZINSH1997 set.** Three lines pass the floor and the telluric rule:
+10084.28, 11183.24 and 16482.93 A, all from 4s-4p (lower level 7.21 eV), gf from Berzinsh
+et al. 1997 HFR through VALD3 (BSB). They have no lab gf, so the set is graded
+THEORETICAL_CODEX with an adoption block (`data/reference/line_sets/SOURCES.yaml`,
+`data/reference/p_berzinsh1997_tc/`). The gf values were not changed. 10084.28 and
+11183.24 were added to canonical_gf and the IR synthesis list by `prepare --apply` (no
+clashes). Telluric correction: CRIRES+ cells use the RYA-1214 product criterion (window
+transmission at least 0.80); Kitt Peak 11183.24 (core 0.87, window 0.60) goes through the
+RYA-1079 per-pixel mask. The AK26 grid includes 11183.2 and 16482.9; 10084.28 takes the
+9903.7 entry, AK26's representative for that multiplet (`scripts/rya717_p_ak26_nlte.py`).
+
+**Results (1D NLTE, Korotin; theoretical gf).**
+
+| Holding | Lines | 1D LTE | 1D NLTE |
+|---|---|---:|---:|
+| CRIRES+ J | 11183.24 | 5.185 +- 0.057 | 5.053 +- 0.087 |
+| CRIRES+ H (rya1232) | 16482.93 | 5.086 +- 0.240 | 4.991 +- 0.245 |
+| CRIRES+ H (rya1094, Elgueta) | 16482.93 | fit pinned at the edge; no product | - |
+| Kitt Peak 1984, molecfit | 10084.28, 11183.24 | 5.320 +- 0.039 | 5.199 +- 0.072 |
+| CRIRES+ Y (full arm) | 10084.28 | 5.640 +- 0.063 | 5.530 +- 0.084 |
+
+The single-line uncertainties are priced from the fit (Asplund way). 11183.24 agrees between
+CRIRES+ J and masked Kitt Peak (5.185 vs 5.202 in LTE). These lines read 0.3-0.5 dex below
+the Asplund/Scott lines on the same spectra. The likely cause is the HFR gf (Berzinsh et al.
+give no per-line uncertainty); it was not tuned. They are Theoretical Codex products and do
+not enter the headline, which stays at **5.459 +- 0.101** (Asplund/Scott set, Kitt Peak
+1984 molecfit, 1D NLTE).
+
+All 10 earlier P cells reran because the cited NLTE table file changed, and reproduced
+their values exactly. Gerber and OpenMULTI3D cells stay held (no P atom; RYA-1415).
+Coverage: PUBLISHED 26, HELD 568, NOT_RUN 0, STALE 0 -> DONE.

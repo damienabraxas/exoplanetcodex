@@ -1,3 +1,9 @@
+## 2026-11-30 — #647 landed (merged into the RYA-1395 branch)
+
+> **Current as of `main` fd587a03** (PR #647).
+
+- **RYA-1282** — `fd587a03` PR #647: Bride O41f departure grid re-solved with the UV line haze (43,218/43,219 nodes); admission HOLD.
+
 ## 2026-11-30 — #641-#642 landed (merged into the RYA-1395 branch)
 
 > **Current as of `main` 0341a30e** (PR #642).
@@ -12,8 +18,134 @@
 - **RYA-1395** — `700af50c` PR #636: own GRASP O I model through v83b (n3–n5 correlated; n6 E1 anomaly traced to rbiotransform conditioning; rtransition has no reverse-order support). HOLD, report only.
 - **RYA-1395** (this branch) — v84 sized the weight-selected RCI on n5 (MR at weight > 0.05 equals the MCDHF MR; 394k even / 173k odd CSFs after rcsfinteract); v85 RCI done (energies fixed; 777/844/130 within 0.01 dex of Li; D/E gauge gap 0.96 → 0.72); v86 Breit + QED done (the 135.6 nm spin-forbidden lines go from +0.10/+0.14 to 0.00 vs Li; strong lines unchanged; D/E gap 0.72/0.70 → 0.67/0.69); v87/v87b graded by Li's own dT~ rule (control reproduces Li 987/989): C 177 / D 214 / E 603, no A/B, because our Coulomb gauge is ~12% off on the strongest lines (Li 1.5%); Babushkin agrees with Li and with all 27 experimental gf. HOLD, report only. v88 (f-orbital relabel control, external drive) FAILED_RETAINED at the n5 fixture gate: strong lines (log gf ≥ −1, no f level) are order-invariant to 0.0006 dex, but weak and 4f/5f-mixed lines move 0.01–8 dex with orbital order (a numerical floor on lines below log gf −4); v88b re-gates the n5 arms on strong-line invariance and ran n6: the f relabel turns 777 from +2.3 dex to within 0.23 of Li and the class A gauge gap from 2.2 to 0.15, but 130 nm stays 0.8–1.9 dex off; the n6 d block is the remaining ill-conditioned one (multiplier 231). v89 relabels d as well (multipliers ≤ 8) and CURES n6: key lines within 0.05 dex of Li (777 +0.02 consistent, 130 −0.05), classes A/B/C at n5 quality, D/E gauge gap 0.96/0.85 → 0.69/0.64. v90/v90b size the n6 RCI: 1.02M / 418k CSFs, ~117 GB angular (98 GB without 6h) — more than the free disk; v91 stopped at a list gate (rcsfinteract selection is basis dependent under relabelling); v91b (the full n6 RCI, f + d relabelled, Breit + QED) FAILED_RETAINED in even rangular at the 12 GiB cap (SORT of 425.7M V(k=2) coefficients); GRASP2018 rci does not read rangular's files at all (it computes angular coefficients itself and keeps the Hamiltonian on disk when large), so v91c drops rangular, gated by a byte-identical rerun of the v86 odd rci; v91c RUNNING.
 ## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
+## 2026-11-30 — Bride O41f grid with UV line haze; main 94119436 integrated
 
-- **RYA-717** (this branch) — first ORCH publication of P (v1.20): 5.459 ± 0.101 on the Asplund line set (AGSS21 5.41; AG26 5.35). AK26 line set + cited NLTE table registered; litscan and band diagnostics complete; 10581 rail explained; per-line telluric verification. Follow-up RYA-1415 (P atom for OpenMULTI3D). Site PR carries the appendix and Sun table row.
+- **RYA-1282** — Bride O41f departure grid re-solved with an absorption-only VALD UV line haze (solar + all held per-target lists, 321,050 lines): 43,218/43,219 nodes over 3,929 MARCS models ([Fe/H] -1.5..+1.0), retry presets + warm start; top cap and MALI plugin v2 keep a weak NLTE inversion exactly (as MULTI 2.3/Lightweaver); s7000/1.5/+0.5 A(O) 10.1 dropped (Ryan). Bride vs corrected MULTI 2.3 p90 0.028->0.012 (pp), 0.074->0.035 (sph); vs Amarsi+2020 sph p90 0.435->0.402, dwarfs unchanged. Grid experimental, admission HOLD. Superseded PR #598 closed (content carried via #620) (v301).
+
+## 2026-11-19 — Bride collision semantics fixed; RYA-470 landed on main
+
+- **RYA-470** — PR #627 (V line inventory) merged to main as c5d53e7d; not integrated into this branch.
+- **RYA-1282** — Bride MULTI-to-LW converter now applies MULTI GENCL collision semantics (CH downward; CH0 directed with detailed-balance reverse); the RH CH0 reading failed the LTE limit and the RH CH reading misses the Gerber+2023 departures (0.088 vs 0.0047 dex). MARCS 5750/4.5: triplet b within 0.0047 dex of Gerber+2023 MARCS O grid, 7772 NLTE/LTE +13.3% (was +1.2%). collision_convention ledger defect fixed c364add1 (v300).
+
+## 2026-11-18 — Main integration and Claude handoff
+
+- **RYA-1388** — Main78ab9eb0/PR626 integrates ORCH line-subset patch/publish and Fe1.612; main bytes retained, no Bride remeasurement.
+- **RYA-1371** — Resolve main/branch register and bibliography conflicts, retain all v298 science holds, prepare Claude resume record (v299).
+
+## 2026-11-16 — Actual interior radiation probe
+
+- **RYA-1371** — 32new samples expose2.55percent interpolation mismatch; all ancestors retained under cap, global convergence remains open (v298).
+
+## 2026-11-16 — Saved-field quadrature budget
+
+- **RYA-1371** — BF integration and represented-field refinement separated; actual interior radiation and model admission remain open (v297).
+
+## 2026-11-16 — Joint fixed-state oxygen coefficient/rate milestone
+
+- **RYA-1371** — Joint LTE/source-direction inverses verified in coefficients and rates; numerical and physical admission remain open (v296).
+
+## 2026-11-15 — Full oxygen LTE shape and inverse-input milestone
+
+- **RYA-1371** — Both ion stages reconstructed; LTE/inverse-collision coupling measured. Joint operator and absolute EOS remain open (v295).
+
+## 2026-11-15 — Emission and lower-boundary profile axis
+
+- **RYA-1371** — Both emission profiles measured at fixed populations; independent rates pass. Active thermal/LTE closure remains open (v294).
+
+## 2026-11-15 — Thermal component ownership contract
+
+- **RYA-1371** — Background Kirchhoff and collision reciprocity audited on actual full grid; mixed Planck profile measured and disconnected level41 explicit. Background/lower-boundary emission-profile axis next; science HOLD (v293).
+
+## 2026-11-15 — Joint continuum opacity and rate control
+
+- **RYA-1371** — Native alpha opt-in tested with fresh fixed-population RT and independent rates; default exact, residual essentially unchanged. Complete thermal-profile contract next; science HOLD (v292).
+
+## 2026-11-15 — Second native refinement and FUV contract
+
+- **RYA-1371** — Native86048node comparison and full-state FUV factorial diagnostics complete; thermal-profile floor distinguished from remaining consistency/convergence work, no physics adoption (v291).
+
+## 2026-11-15 — Executed native continuum refinement
+
+- **RYA-1371** — Original-grid/observer112binary reproduction exact;59003node native solve and refined-state bridge replay complete, remaining4->41FUV convergence OPEN (v290).
+
+## 2026-11-15 — Native continuum quadrature/refinement preparation
+
+- **RYA-1371** — All22BF/56depth Gaussian integrals expose native sampling sensitivity; dry59003node grid retains all original nodes, no new RT or adoption (v289).
+
+## 2026-11-15 — Saved native radiation controls
+
+- **RYA-1371** — Saved native J/BF reconstruction and separate field/thermal comparisons completed; whole-field reconstruction and continuum quadrature remain OPEN, no new RT or adoption (v288).
+
+## 2026-11-15 — Oxygen continuum interpolation diagnostic
+
+- **RYA-1371** — Compiled native frequency-Hermite oracle distinguishes interpolation contribution from remaining6/7->40 gap; frozen-field max6.26e-4, no RT adoption (v287).
+
+## 2026-11-14 — Main landing reconciliation
+
+> **Current as of `main` 4994897f** (PR #622; ledger reconciliation only, no production files imported).
+
+- **RYA-728** — Merged PR #622 at4994897f: solar Cr199products, coverage DONE with203held cells; unlabelled NLTE pools HELD; emitting-row model fingerprints. NIR Cr I6.11 remains unexplained. Source: ticket close-out2026-11-15T01:28:51Z and merged diff. This branch has not rerun Cr or changed its products.
+
+## 2026-11-14 — Oxygen field feedback and continuum quadrature
+
+- **RYA-1371** — Continuum balance budget localizes peak BF gap and accounts shared-grid BB changes; science HOLD (v285).
+
+- **RYA-1371** — Native background-knot sampling tested; Fe next-element plan/resource/ion coverage audited, science HOLD (v284).
+
+- **RYA-1371** — Adaptive continuum and same-node higher-order checks localize unresolved UV quadrature;83 tests, HOLD (v283).
+
+- **RYA-1371** — Thermal/strength controls bounded; node doubling exposes OII continuum quadrature sensitivity, adaptive checks next (v282).
+
+## 2026-11-12 — Oxygen shared-grid convergence
+
+- **RYA-1371** — Absolute rates verified; fixed-J thermal terms explain only2.8% of residual,8446 field-feedback test next (v281).
+
+- **RYA-1371** — Integrated BB/BF thermal checks isolate rate-formulation difference; fixed-J absolute replay next (v280).
+
+- **RYA-1371** — Native LTE and collision reciprocity reconstructed; joint thermal qualification next, scientific HOLD (v279).
+
+- **RYA-1371** — Shared4/8/16 numerical convergence and analytic thermal convention canary archived; physical qualification remains HOLD (v278).
+
+## 2026-11-11 — native ghost-boundary qualification
+
+- **RYA-1371** — Native refinement/shared-field checks improve rate comparison; all27instrument/11mode UV-IR targets mapped, full validation open (v277).
+
+- **RYA-1371** — Seven physical-rate grid controls expose coarse-grid agreement bias; dominant8446 pumping isolated, native refinement next (v276).
+
+- **RYA-1371** — Native physical-rate export preserves145 binaries; exact-stage closure measured, remaining transfer differences isolated (v275).
+
+- **RYA-1371** — Source ghost geometry brings all O populations within1.24% of native; fresh coupled/restart passes, physical gates open (v274).
+
+## 2026-11-10 — restored source-width component
+
+- **RYA-1371** — Full-source coupled O/restart passes fresh rates; VIS parity close, outer UV/LTE and solar qualification open (v273).
+
+- **RYA-1371** — Compiled collision binding and stale-state guards pass; full atom/UV/BF reconciliation precedes coupled SE (v272).
+
+- **RYA-1371** — All stored native Oxygen upward collision cells reproduce bit-for-bit; backend adapter/coupled SE next (v271).
+
+- **RYA-1371** — Native ground-H/occupation packet preserves EOS/opacity exactly; collision-matrix and coupled-SE qualification next (v270).
+
+- **RYA-1371** — Current ORCH gap-register main integrated; collider roles and source-direction hypotheses retained for SE qualification (v269).
+
+- **RYA-1371** — Full positive widths restore six-window parity; radiative inputs audited, collider/EOS/SE/solar HOLD (v268).
+
+## 2026-11-09 — reviewed foundation and reference-provider continuation
+
+> **Current as of `main` 10f0dc95** (PR #618 RYA-1373; merged diff and ticket comments8990d0ae/a1c68001 verified; current continuation integrates this main after its pinned d1728c92 experiments, v266).
+
+- **RYA-1373** — `10f0dc95` PR #618 lands the Spectroscopic Frontier inventory/schema/coverage matrix; no scientific adoption or public HTML. Publication remains1377 after1370.
+- **RYA-1278** — `d1728c92` PR #619 integrates the completed foundation; Done records software/roadmap integration, not science admission.
+- **RYA-1281** — same landing closes the reviewed checkpoint; scientific HOLD remains and newer1371 work is excluded.
+- **RYA-1371** — clean main-based continuation preserves independent spectra, chemistry and trace-provider checks; branch v244-246 map253-255; v267 exact original DAMP oracle and density/T10K/xi.25-4 width laws measured; source full-width component next, physical collider/EOS/SE/solar gates HOLD.
+## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
+## 2026-11-30 — RYA-717 P all-band pass (this branch)
+
+- **RYA-717** (this branch) — P v1.30: every band and instrument checked; P_BERZINSH1997 Theoretical Codex set (3 lines, theoretical gf) adds CRIRES+ J/H/Y-wide and Kitt Peak products; headline 5.459 ± 0.101 unchanged. Site PR adds the set name and regenerates the P pages and Sun table.
+
+## 2026-11-29 — RYA-717 Solar phosphorus (#642, merged)
+
+- **RYA-717** (#642, merged) — first ORCH publication of P (v1.20): 5.459 ± 0.101 on the Asplund line set (AGSS21 5.41; AG26 5.35). AK26 line set + cited NLTE table registered; litscan and band diagnostics complete; 10581 rail explained; per-line telluric verification. Follow-up RYA-1415 (P atom for OpenMULTI3D). Site PR carries the appendix and Sun table row.
 
 ## 2026-11-27 — #629-#635 landed; RYA-1395 O I atomic model (this branch)
 
