@@ -587,3 +587,45 @@ sets:
     citation: "Sobeck et al. 2007 laboratory Cr I 4829 Å supplemental feature"
     gf_basis: "The 4829.372 Å indicator anchors the fit, which resolves the two Sobeck transitions at 4829.309 and 4829.372 Å."
     solar_literature: false
+
+  - name: AL_PAPOULIA_8772
+    element: Al
+    source: data/audit/rya1397/execution/al-papoulia-redopt-v1/source_indicators.csv
+    where: {set_name: AL_PAPOULIA_8772}
+    species: "Al I"
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band_value: red-optical}
+    match: {canonical_tol_A: 0.005}
+    bib: papoulia2019
+    doi: 10.1051/0004-6361/201833764
+    citation: "Papoulia et al. 2019 Al I transition 31, observed-level match at 8772.865 Å"
+    gf_basis: "Multiconfiguration Dirac-Hartree-Fock calculation matched by observed lower and upper levels."
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-29
+      ticket: RYA-1397
+      gf_origin: theoretical
+      gf_method: Papoulia et al. 2019 multiconfiguration Dirac-Hartree-Fock calculation
+      limitations: "Supplemental one-feature Solar fit. The calculated strength has no published per-line uncertainty."
+
+  - name: AL_PAPOULIA_8774
+    element: Al
+    source: data/audit/rya1397/execution/al-papoulia-redopt-v1/source_indicators.csv
+    where: {set_name: AL_PAPOULIA_8774}
+    species: "Al I"
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band_value: red-optical}
+    match: {canonical_tol_A: 0.005}
+    bib: papoulia2019
+    doi: 10.1051/0004-6361/201833764
+    citation: "Papoulia et al. 2019 Al I transitions 32–33, observed-level match at 8773.896 Å"
+    gf_basis: "Sum of two unresolved multiconfiguration Dirac-Hartree-Fock component strengths."
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-29
+      ticket: RYA-1397
+      gf_origin: theoretical
+      gf_method: Papoulia et al. 2019 multiconfiguration Dirac-Hartree-Fock calculation
+      limitations: "Supplemental one-feature Solar fit. The calculated strengths have no published per-component uncertainty."
