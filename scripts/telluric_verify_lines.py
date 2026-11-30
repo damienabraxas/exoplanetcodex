@@ -15,12 +15,14 @@ Example:
 import argparse
 import csv
 import glob
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 R = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(R))
 KP_GLOB = "data/processed/kp1984_telluric_corrected/kp1984_corrected_*.txt"
 CRIRES = ["data/results/rya1214_crires_jk/solar_crires_plus_h_rya1232_rest.csv",
           "data/results/rya1214_crires_jk/solar_crires_plus_j_rya1219_rest.csv",
