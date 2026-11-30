@@ -22,3 +22,12 @@ This is the analysis behind the AG26 anchor A(S) = 7.06 +/- 0.04.
 
 Geometry: Amarsi's headline (7.06) is from disc-centre intensity; the flux analysis gives 7.03 +/- 0.05 (Sect. 3.4).
 The Codex fits flux, so the flux value is the like-for-like comparison.
+
+## Cited correction table (s_amarsi2025_solar_abundances.csv)
+
+Amarsi et al. 2025 (A&A 703, A35) Table 3: line-by-line solar A(S) from the SAME equivalent widths in 1D LTE (1L), 1D NLTE (1N),
+3D LTE (3L) and 3D NLTE (3N), disc-centre intensity (I) and disc-integrated flux (F, IAG atlas EWs), on the gf of Table 3.
+Differences between columns are gf-independent. 1D = ATMO (Magic+2013 appendix), xi_1D = 1 km/s; 3D = Stagger + Scate/Balder.
+The 675.71 blended triplet (zero weight, single feature gf) is omitted: it has no single canonical row. Transcribed by RYA-724.
+
+Registered in data/reference/solar_nlte_tables.yaml (S I, baseline A_1d_lte = flux 1L; legs 1D = flux 1N, 3D = flux 3N). The *_I columns are kept for the disc-centre comparison only.
