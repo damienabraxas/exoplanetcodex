@@ -689513,6 +689513,3966 @@
     "products": [],
     "recorded_at": "2026-11-24T06:17:19Z"
   },
+  "solar|P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|SET-P_AGSS21": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_1D-LTE_lines.csv",
+        "sha256": "f37a25799aac91db43f50c3a70550493408cd3454e2cab859b76baa598f0ef19"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-A_budgets.txt",
+        "sha256": "38575ee66fbb4fab1c3113e026cc0c99c9b5a078198980ffc6b072ac36cfa559"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-A_lines.csv",
+        "sha256": "3f33c145ae6314b5a1f36d0b1192b357dfb0e8ca50e7f64fcb8314997e283c3a"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-A_products.csv",
+        "sha256": "cbb14780c8d666535dae666b709a3cc35faf5308a52cc05c14b421448cf753b2"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-B_budgets.txt",
+        "sha256": "9f27a5804cd0322c4f9bb3f8021170eebef159a03f3b927fefb051e406499e5a"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-B_lines.csv",
+        "sha256": "f179ee460810dd3229c65ec22a9210795e41eb5e0a6f02e65e7890fc36fd4ec2"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-B_products.csv",
+        "sha256": "b6ca667510e2d759c41b2d31a875c75f009fc518b045c2b1daa41ef0e26e6984"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_budgets.txt",
+        "sha256": "9f27a5804cd0322c4f9bb3f8021170eebef159a03f3b927fefb051e406499e5a"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_products.csv",
+        "sha256": "2545cc6828730e7b89e14e87456c32a7a55f7002bcdf67ddbe99d9a766947d34"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AGSS21_provenance.txt",
+        "sha256": "709b959c66b80ab59ab85deb76922724e50d0821a9dc9fddf523e6650a8d7753"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "f465f786d85eceb6901548d5c59957d3b92f5e4642af3e4b3a8a2be3d9af289f",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "d95f9948fbf90e4055852c667aff2c8eaac80080dcd686c58231fd194899df05",
+        "kind": "holding_manifest",
+        "name": "data/results/rya794/vesta_crires_plus_Y_10280_10680_normalized.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_agss21_PI_graded.csv"
+      },
+      {
+        "digest": "d95f9948fbf90e4055852c667aff2c8eaac80080dcd686c58231fd194899df05",
+        "kind": "spectrum",
+        "name": "vesta_crires_plus_Y_10280_10680_normalized.csv"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "a15dc99883b6549403f2905c5dcaf8345b9d214c2a828da2b2e39cf36af49bcd",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[10270-10690]"
+      },
+      {
+        "digest": "28b12ec4f7bf6195eabb6e7b19e765967f7e678aeba8865d5e5747addd6d0495",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[10270-10690]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "89e6c0af03e01e0ba474ba7cd898033b51904e2dc2117bfc84ab773f88aced81",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[10270-10690]"
+      }
+    ],
+    "inputs_hash": "e5c40088b88a933c780443e1665aba5d7b835e2404c4d20a8c221bb694acdb00",
+    "products": [],
+    "recorded_at": "2026-11-29T18:19:09Z"
+  },
+  "solar|P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|SET-P_AK26": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_1D-LTE_lines.csv",
+        "sha256": "f37a25799aac91db43f50c3a70550493408cd3454e2cab859b76baa598f0ef19"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-A_budgets.txt",
+        "sha256": "38575ee66fbb4fab1c3113e026cc0c99c9b5a078198980ffc6b072ac36cfa559"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-A_lines.csv",
+        "sha256": "3f33c145ae6314b5a1f36d0b1192b357dfb0e8ca50e7f64fcb8314997e283c3a"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-A_products.csv",
+        "sha256": "cbb14780c8d666535dae666b709a3cc35faf5308a52cc05c14b421448cf753b2"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-B_budgets.txt",
+        "sha256": "9f27a5804cd0322c4f9bb3f8021170eebef159a03f3b927fefb051e406499e5a"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-B_lines.csv",
+        "sha256": "f179ee460810dd3229c65ec22a9210795e41eb5e0a6f02e65e7890fc36fd4ec2"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-B_products.csv",
+        "sha256": "b6ca667510e2d759c41b2d31a875c75f009fc518b045c2b1daa41ef0e26e6984"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_budgets.txt",
+        "sha256": "9f27a5804cd0322c4f9bb3f8021170eebef159a03f3b927fefb051e406499e5a"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_products.csv",
+        "sha256": "2545cc6828730e7b89e14e87456c32a7a55f7002bcdf67ddbe99d9a766947d34"
+      },
+      {
+        "path": "data/results/band_products/PI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-P_AK26_provenance.txt",
+        "sha256": "709b959c66b80ab59ab85deb76922724e50d0821a9dc9fddf523e6650a8d7753"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "add41cccbd9432f7b35eb8a879516912112c7e8fa525d8ba9c7a311b38286068",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "d95f9948fbf90e4055852c667aff2c8eaac80080dcd686c58231fd194899df05",
+        "kind": "holding_manifest",
+        "name": "data/results/rya794/vesta_crires_plus_Y_10280_10680_normalized.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_ak26_PI_graded.csv"
+      },
+      {
+        "digest": "d95f9948fbf90e4055852c667aff2c8eaac80080dcd686c58231fd194899df05",
+        "kind": "spectrum",
+        "name": "vesta_crires_plus_Y_10280_10680_normalized.csv"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "a15dc99883b6549403f2905c5dcaf8345b9d214c2a828da2b2e39cf36af49bcd",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[10270-10690]"
+      },
+      {
+        "digest": "28b12ec4f7bf6195eabb6e7b19e765967f7e678aeba8865d5e5747addd6d0495",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[10270-10690]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "89e6c0af03e01e0ba474ba7cd898033b51904e2dc2117bfc84ab773f88aced81",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[10270-10690]"
+      }
+    ],
+    "inputs_hash": "d5a571a08a2d3f7ac27bcd2903f78fa5dbef54417f82e1228c3bfcbe582f1f9f",
+    "products": [],
+    "recorded_at": "2026-11-29T18:19:30Z"
+  },
+  "solar|P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ts-lte|SYNTH|SET-P_AGSS21": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_1D-LTE_lines.csv",
+        "sha256": "f8f209bc62b121d9604b5f4d2d5aeda6b44d024d0db2f1b1409baae1b76c5093"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-A_budgets.txt",
+        "sha256": "0cd4f00964bdd07eceada070bf26e7e9621c7ab51f8e04c764e28779320c88c1"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-A_lines.csv",
+        "sha256": "1d729877357c323df237abc77f5b764ad997096aa5e00bba8f3c97f892beabf2"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-A_products.csv",
+        "sha256": "847ea0a51e641e6c72ba12d00072adee559e60a4ab3574977d4a55b1f4fbf336"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-B_budgets.txt",
+        "sha256": "ee5002f871bf3987c54704ace4710b7e0347b344dd85c225c267c34e6a65f912"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-B_lines.csv",
+        "sha256": "5fa4ddf9b08384f66930ab6a6ca88cc860932708c004972ac69ade2d3e24fc70"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-B_products.csv",
+        "sha256": "f3746c1b3ec8e8fa64ba5334b113a91f484a7e48c203b1f6afbe4d85045bf0ff"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_budgets.txt",
+        "sha256": "ee5002f871bf3987c54704ace4710b7e0347b344dd85c225c267c34e6a65f912"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_products.csv",
+        "sha256": "a2c6d17f429a3a506d3f567263111c6a484ef315e1a04cc17a5f127131ed8b3c"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AGSS21_provenance.txt",
+        "sha256": "575485f6f67240bd4a314454b17309da7b1916d1326c9b9a6381ccb17a73cabc"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "ba52cbeddaa2a3c85e0bddfa7671e052a73068a53d83e569aab9e4729b88b6e3",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "b15732b24b36535a86fb370dac4f1f133fa6fada7235bd09c1f3ef045eedc5c3",
+        "kind": "holding_manifest",
+        "name": "data/results/rya794/vesta_crires_plus_Y_9800_10796_normalized.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_agss21_PI_graded.csv"
+      },
+      {
+        "digest": "b15732b24b36535a86fb370dac4f1f133fa6fada7235bd09c1f3ef045eedc5c3",
+        "kind": "spectrum",
+        "name": "vesta_crires_plus_Y_9800_10796_normalized.csv"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "5be18588ab5a7f85d427a2ffabfdd88c2b41427ed302ad309412f151f1b747a0",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9790-10806]"
+      },
+      {
+        "digest": "7a2e48fba0a6928f5f505cfab660775823742a32f50c001b5dfbd6f9b515a73a",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9790-10806]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "3e0d0169ae6e4e96418e2916c2872b2b345c2332239d2a0af41e6467d472698d",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9790-10806]"
+      }
+    ],
+    "inputs_hash": "ea3b1a91ca3e40b35d2e779f31c55cc65a42eb87799feb967a9c624599163fee",
+    "products": [],
+    "recorded_at": "2026-11-29T18:18:09Z"
+  },
+  "solar|P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ts-lte|SYNTH|SET-P_AK26": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_1D-LTE_lines.csv",
+        "sha256": "31670f0e0fe845c3cae16f311f526f2c23ab0c3fc6e32fd54147c1449a02f431"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-A_budgets.txt",
+        "sha256": "93b23d04d0d4f67fb06bdd48f9b14007c52885d420900b5d7235ab165040e1d5"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-A_lines.csv",
+        "sha256": "8286d200b78c1f601c9d97d5e3fe85b3b0a8ec6cfd7f5f025ce078270180e7f0"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-A_products.csv",
+        "sha256": "0bfc8e8e3a4b24468e78b9c3df32a8c5887c4bfde95068c9bd804a16f01d8b24"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-B_budgets.txt",
+        "sha256": "7a54c4cb4449d2bece5325a972207ba70a84c3ae9278b8025fecdfc054563856"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-B_lines.csv",
+        "sha256": "6dec64630f8d766f7e360e77f377f0e846eba4b75a794ac0722156ae3d728832"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-B_products.csv",
+        "sha256": "3d55faa312480b3ab3ec61973553f504cad4b950b1e81b2cc0f95226c452a145"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_budgets.txt",
+        "sha256": "7a54c4cb4449d2bece5325a972207ba70a84c3ae9278b8025fecdfc054563856"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_products.csv",
+        "sha256": "d32364e10e086bf5b70e68d369df7f8811625052945b93116e21d815407369ec"
+      },
+      {
+        "path": "data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_AK26_provenance.txt",
+        "sha256": "2c58e0ef6d80346444c060282e31cae6d154b9cb603058b613677b230927c61d"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "c6530e1e2ee0d648f364375e5d8f3d3372101ec0e9e3ef6707136c9eb6322203",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "b15732b24b36535a86fb370dac4f1f133fa6fada7235bd09c1f3ef045eedc5c3",
+        "kind": "holding_manifest",
+        "name": "data/results/rya794/vesta_crires_plus_Y_9800_10796_normalized.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_ak26_PI_graded.csv"
+      },
+      {
+        "digest": "b15732b24b36535a86fb370dac4f1f133fa6fada7235bd09c1f3ef045eedc5c3",
+        "kind": "spectrum",
+        "name": "vesta_crires_plus_Y_9800_10796_normalized.csv"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "5be18588ab5a7f85d427a2ffabfdd88c2b41427ed302ad309412f151f1b747a0",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9790-10806]"
+      },
+      {
+        "digest": "7a2e48fba0a6928f5f505cfab660775823742a32f50c001b5dfbd6f9b515a73a",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9790-10806]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "3e0d0169ae6e4e96418e2916c2872b2b345c2332239d2a0af41e6467d472698d",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9790-10806]"
+      }
+    ],
+    "inputs_hash": "4ff7fd9f204b647faeeb693beec9756e68159073403403f8b930fe4e0e3a8533",
+    "products": [],
+    "recorded_at": "2026-11-29T18:18:48Z"
+  },
+  "solar|P|I|NIR|iag_fts_solar_atlas|solar_iag|ts-lte|SYNTH|SET-P_AGSS21": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_1D-LTE_lines.csv",
+        "sha256": "0d803d07794b1e25a0e7e7ef025036c30bee5d00bfa356876755edffa1ac0cf6"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-A_budgets.txt",
+        "sha256": "d3097d11538a9d601af86638edcbce9a8c7ba5f4b6333ae201854bded2679ef2"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-A_lines.csv",
+        "sha256": "7c389a2efe2e7896313bc7be53a7e6b9269223bb07700b1ef1e12ac198cce425"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-A_products.csv",
+        "sha256": "a1f3d03f4022cedb6ca503943bfc52bb40895cece70338fe86b3c9319331d6a9"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-B_budgets.txt",
+        "sha256": "65d85678c45553e96ce151aaf89a684a88c2fb116bae5df13293e5ac4e70a8d8"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-B_lines.csv",
+        "sha256": "6c79082238ecb7ecd70d3bb08e227af4eece24da68ed2efd6d17dd189d430f79"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-B_products.csv",
+        "sha256": "ff5650406198659cb0e21474fb579261cd63c17a155373485d5cddbf333e1845"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_budgets.txt",
+        "sha256": "65d85678c45553e96ce151aaf89a684a88c2fb116bae5df13293e5ac4e70a8d8"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_products.csv",
+        "sha256": "885769b5cb16760e7cf9b0a76071525800b0065a4289b4aecbb600cf79de864d"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AGSS21_provenance.txt",
+        "sha256": "ced3f3311a4eaccba9ff6520ceeead5591710b9aa87da0c8d22468484621655f"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "8f49f5f34874cf6c748ab9314efd6ad36878116ef4f423abd72ccdc0c74656d5",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "0fde5456b5fee61bbc773eeafbfc68d53f3abb2253022f6f420f9e4aff5edca3",
+        "kind": "holding_manifest",
+        "name": "data/catalog/solar_reference_holdings_rya708.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_agss21_PI_graded.csv"
+      },
+      {
+        "digest": "2ddd21b78582a7cb2efaf32ff41c98696c941cacf1a8de4cae5a4cd9d0794546",
+        "kind": "spectrum",
+        "name": "iag_telfree_solaratlas.fits"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9189-10010]"
+      },
+      {
+        "digest": "3553098b920897d47b4e59168d74653180a372b207ed4ce8ded37a1843fb8bf0",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9189-10010]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "49c1d30a7645ae0b4c948b3b360c6ae334abca16e8a4b4632b9629a440dc1a49",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9189-10010]"
+      }
+    ],
+    "inputs_hash": "6e74a684e24cbdd6159f19bfba3455fd08a32c83f8ed8c18bd9a7678b695830e",
+    "products": [],
+    "recorded_at": "2026-11-29T17:50:54Z"
+  },
+  "solar|P|I|NIR|iag_fts_solar_atlas|solar_iag|ts-lte|SYNTH|SET-P_AK26": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_1D-LTE_lines.csv",
+        "sha256": "2e849dcb619e3a1a79f213c7b53df73df867eba59cc830a05363235c2f06fedc"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-A_budgets.txt",
+        "sha256": "2d4fbc0a0eb403d01703b7c862e854c354fa16e6f6b74909bddd6b382603b980"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-A_lines.csv",
+        "sha256": "ca8fe81591715d9c558bcdc3d218d3e74e94ad97fccc311de7318481e0e84fe2"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-A_products.csv",
+        "sha256": "52d7db4841ba3910ffea1cb88ca811a693f70de0578ce558a3f0dc03c141d8f2"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-B_budgets.txt",
+        "sha256": "d5c98c7370c89fc41fc7ff8f0d6d8c7269a8a9e7900bfa5104a4bdb126a91b33"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-B_lines.csv",
+        "sha256": "4c10abcf46d0deb08cf81aa5a1156a04080a43171b103440e617f435126b01c4"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-B_products.csv",
+        "sha256": "6fd067d48cd7df9936e0c15c6dd734a9a999c564e7168a059ccb0f1b0f4fe6d8"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_budgets.txt",
+        "sha256": "d5c98c7370c89fc41fc7ff8f0d6d8c7269a8a9e7900bfa5104a4bdb126a91b33"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_products.csv",
+        "sha256": "1cab9d21a2d5ce9015ffa56638265ad17945d7ec5b65a58e5f18bb656485d39d"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-P_AK26_provenance.txt",
+        "sha256": "68c1c1c89d3e7fe0a3ecb7f6e64666507b89331f0902e59144f3acfada174562"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "c772162da0b22719437e17ceb3793b74f8527a6e09dd2e8e9439df6c277c51a3",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "0fde5456b5fee61bbc773eeafbfc68d53f3abb2253022f6f420f9e4aff5edca3",
+        "kind": "holding_manifest",
+        "name": "data/catalog/solar_reference_holdings_rya708.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_ak26_PI_graded.csv"
+      },
+      {
+        "digest": "2ddd21b78582a7cb2efaf32ff41c98696c941cacf1a8de4cae5a4cd9d0794546",
+        "kind": "spectrum",
+        "name": "iag_telfree_solaratlas.fits"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9189-10010]"
+      },
+      {
+        "digest": "3553098b920897d47b4e59168d74653180a372b207ed4ce8ded37a1843fb8bf0",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9189-10010]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "49c1d30a7645ae0b4c948b3b360c6ae334abca16e8a4b4632b9629a440dc1a49",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9189-10010]"
+      }
+    ],
+    "inputs_hash": "cb6ea6364593206b9540ef3e942a914bf03f9657979e6ae527a73c339a28a977",
+    "products": [],
+    "recorded_at": "2026-11-29T17:58:33Z"
+  },
+  "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|SET-P_AGSS21": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_1D-LTE_lines.csv",
+        "sha256": "6d34356bc00f5857c4b4b512dbf46adb029ff4c12d9308a083a575568a79111b"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_budgets.txt",
+        "sha256": "6c220793d7fd325330b1f280ea32e984ba27a7461fb15384d9da28760702c1f6"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_lines.csv",
+        "sha256": "12101a704f752b470b9e5fb733010fa3480b94dd4bc6ce7a7d8a7494bc6ef842"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_products.csv",
+        "sha256": "69968d1f9ab599209d47dc82c23cf3a0ed5a4224c49f2cf0c3c64987bad8af17"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_budgets.txt",
+        "sha256": "b9ee04ec4a76410f05a4857031b82fa793bfb7ed8187d835e9b668d7735cea0c"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_lines.csv",
+        "sha256": "ce16a5ef679c97600fee7512abc08a72c92377f43a7fc77ba07db25a13bc1e13"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_products.csv",
+        "sha256": "59dc3389db39e79d4f35d2ccd442be9c0dbac731c565ebb6468125738cc8ff3c"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_budgets.txt",
+        "sha256": "b9ee04ec4a76410f05a4857031b82fa793bfb7ed8187d835e9b668d7735cea0c"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_products.csv",
+        "sha256": "67106052d6ab8e0a82ea630438704f7af55be4515a526a0c5e900e8b2a15f16f"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AGSS21_provenance.txt",
+        "sha256": "ea71985b7ebf2306c51774a9ae8a460646420a63fb30fe379f282f69d941a12d"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "59baee600b42a90ab3022f88fbe927a3ce35ae68f2fcb177c7f36e79bed59e18",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "f912d726d69125f7fac809e7166650057be4fd204edac29f08cd545ca625870c",
+        "kind": "holding_manifest",
+        "name": "data/audit/rya929_kurucz2005/intake_manifest.json"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_agss21_PI_graded.csv"
+      },
+      {
+        "digest": "75dd93479b5d3fe63c2e7828f5dbb3ce29f4c672f4f1147e0d30ce41bc8f5adb",
+        "kind": "spectrum",
+        "name": "irradrelwl.dat"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9189-10020]"
+      },
+      {
+        "digest": "3553098b920897d47b4e59168d74653180a372b207ed4ce8ded37a1843fb8bf0",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9189-10020]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "49c1d30a7645ae0b4c948b3b360c6ae334abca16e8a4b4632b9629a440dc1a49",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9189-10020]"
+      }
+    ],
+    "inputs_hash": "9584963beccaf5fd60b6c5245c61d33be5a735d5e5b21bc179c59bb4a3d9d0c5",
+    "products": [],
+    "recorded_at": "2026-11-29T17:52:37Z"
+  },
+  "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|SET-P_AK26": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_1D-LTE_lines.csv",
+        "sha256": "6bda219833f5996dc0c685715bba2d038b91f4ca0bd1ac2c15891b0ff282296f"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-A_budgets.txt",
+        "sha256": "51644a70071173077c1b9b6877e4674ec120543d4dbb2d81ddf37ece9565094e"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-A_lines.csv",
+        "sha256": "84f56c9e3e1f993702cedcecbb25e4fedf8d1036737f0cee8edb27a55483504b"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-A_products.csv",
+        "sha256": "2b54a23d4a4e5aa03be77110cec479f16c9fc2ae0930602e558b780bd693d6ed"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-B_budgets.txt",
+        "sha256": "e79333db11fec5876a4be75d6446b8e7e00ab0bf8d464c2f63a4d73eec28eeba"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-B_lines.csv",
+        "sha256": "7813092a5b0562150341c43a89d0fca24f41564650239779eaedbed631de378b"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-B_products.csv",
+        "sha256": "65c92f7d3bd9694e220b9182ffc4bdcaaf80340cd000c3e26b0dfa335803a819"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_budgets.txt",
+        "sha256": "e79333db11fec5876a4be75d6446b8e7e00ab0bf8d464c2f63a4d73eec28eeba"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_products.csv",
+        "sha256": "a1e73b41006ef22390b168c993fb4537b2e7e11395610dc9bfd74cb9ba63b76d"
+      },
+      {
+        "path": "data/results/band_products/PI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-P_AK26_provenance.txt",
+        "sha256": "05cc20dca02af2e35de68d2084d889afd63aa1e4c17db26e6af5ccae7e3befcf"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "c4f411a34c26efa8dd787c84f7fc06817b967d2685531942197ee3d4699badeb",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "f912d726d69125f7fac809e7166650057be4fd204edac29f08cd545ca625870c",
+        "kind": "holding_manifest",
+        "name": "data/audit/rya929_kurucz2005/intake_manifest.json"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_ak26_PI_graded.csv"
+      },
+      {
+        "digest": "75dd93479b5d3fe63c2e7828f5dbb3ce29f4c672f4f1147e0d30ce41bc8f5adb",
+        "kind": "spectrum",
+        "name": "irradrelwl.dat"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9189-10020]"
+      },
+      {
+        "digest": "3553098b920897d47b4e59168d74653180a372b207ed4ce8ded37a1843fb8bf0",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9189-10020]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "49c1d30a7645ae0b4c948b3b360c6ae334abca16e8a4b4632b9629a440dc1a49",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9189-10020]"
+      }
+    ],
+    "inputs_hash": "b80183fdb0eb5a336fe10f4a7dc58653cfeace00064b9208c4b61415d07bfc04",
+    "products": [],
+    "recorded_at": "2026-11-29T17:58:31Z"
+  },
+  "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-P_AGSS21": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_1D-LTE_lines.csv",
+        "sha256": "60bc2fbb569fcad0df945b21ec2b5dde4ab9071bdd680cbd5ecd2de764182872"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_budgets.txt",
+        "sha256": "4977bc3f9b445f19107ca116bd8eeff567a2184231f7fd2b8dc66baaeb395fde"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_lines.csv",
+        "sha256": "358e0936ad55ffea450380d56e3af9e2f07b6458344294ddb08caf5947b09463"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_products.csv",
+        "sha256": "d70cfbd1a603850d9472118214ff0874a4ff9fce3189aa0be8a371371b4d8250"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_budgets.txt",
+        "sha256": "49a47e61998b40215cacb2ffff36b7999859474ff7739f75f4398662a8b61a4b"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_lines.csv",
+        "sha256": "2bab4153207437e0e5780ded60353fe01009850ae65b845cc3723a8b7a2ec502"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_products.csv",
+        "sha256": "823af6ce2999b1fe463892f5eca3ce7fb2930506a83a8bb936f28bdb889ba038"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_budgets.txt",
+        "sha256": "49a47e61998b40215cacb2ffff36b7999859474ff7739f75f4398662a8b61a4b"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_products.csv",
+        "sha256": "7bf014717d45061bcc5d83836c6bdfc1be2c05db2b625b47ba277b36f3310db0"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AGSS21_provenance.txt",
+        "sha256": "b78d606f3bf8991b94059007ce5b9ac5ef3d675a9df9149f9f5e8ace175addb9"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "f0994f2a6aa9115c58a3e9e9de08d6a4ef1c63f40307875d39f468bc7f62ce70",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "f283852c35bbc972c655ab6103f91c4829f445acee3a739348ba4e3406d210cd",
+        "kind": "holding_manifest",
+        "name": "data/audit/rya940_kp1984_telluric/findings.md"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_agss21_PI_graded.csv"
+      },
+      {
+        "digest": "7acbbb93c79d264b709b0d4d30ea33c368b25dd11605a3d6a0967e7d88bc9a9a",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_10000_11860.txt"
+      },
+      {
+        "digest": "5f254e0fd3b2c42d23130a6db544c7ea6977dba441bb129732af4de05ee81702",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_11860_13000.txt"
+      },
+      {
+        "digest": "030787663ef68bd09a5fc875cea7eaaf94d4506ec67bb94f5789accf58bbadda",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_3000_5800.txt"
+      },
+      {
+        "digest": "d08c998b00f5b0b834aaf2ace5723ee6657e1db3dce992314e8245cc6aa681ac",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_5800_6860.txt"
+      },
+      {
+        "digest": "38cb04946b7c593f1ad59a9e95ac57c6d3faec8e5e4b27a5ec406e35204c9a6f",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_6860_7550.txt"
+      },
+      {
+        "digest": "6a18962ed793b20ad5f2b6c052e22a89f45824c874eac42b64d783376b51c67b",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_7550_8000.txt"
+      },
+      {
+        "digest": "b6b6132e2c9d8f49a3c62db7ac42aa665a24eea66df42b90e349a7394499a6be",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_8000_8900.txt"
+      },
+      {
+        "digest": "ea7b15f5c6649ff7f36334c746e10240b239626060a7d198eb61bc3f3c938992",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_8900_10000.txt"
+      },
+      {
+        "digest": "5453d1402be0d12f08cb21c72c03c9aafb6ca46fc87cca60d2be9e814726beec",
+        "kind": "spectrum",
+        "name": "lm0296"
+      },
+      {
+        "digest": "52e9b69f28f5696092994d6b10ce0d91a273c59c3ee40237cebdf736ff286298",
+        "kind": "spectrum",
+        "name": "lm0300"
+      },
+      {
+        "digest": "49b1bdbd70cc6a898a68d0bb2e522dc1c049d4bbfca8f8032f26c5fec86db5ed",
+        "kind": "spectrum",
+        "name": "lm0304"
+      },
+      {
+        "digest": "df0cb146fb362c0c82ab5023720352c287afe0cd575639c230d9d5eda92d1615",
+        "kind": "spectrum",
+        "name": "lm0308"
+      },
+      {
+        "digest": "b1ec933b39cae7ac6b30ba4111370a6ecd01960f2fd1f1ef11ede8bbe7b9ea62",
+        "kind": "spectrum",
+        "name": "lm0312"
+      },
+      {
+        "digest": "b4e667c6fc9167bb89eba38ba5e12bf60d981144e94dc7807b77c876db551b23",
+        "kind": "spectrum",
+        "name": "lm0316"
+      },
+      {
+        "digest": "4cd3c6cd2c5fbc5523013390f6b95abfa005bad245f3da36cd0548b3f9ad27f6",
+        "kind": "spectrum",
+        "name": "lm0320"
+      },
+      {
+        "digest": "cbfc62304c5967533b5be38859cb94657ccded7d4f68182223a604d54e30d161",
+        "kind": "spectrum",
+        "name": "lm0324"
+      },
+      {
+        "digest": "fed754e7e44a3ebe235a70abf2a12c802c8fd4ba8d96044f9dda291bd74f0aa8",
+        "kind": "spectrum",
+        "name": "lm0328"
+      },
+      {
+        "digest": "ee0ab494f33153aa27efb99807dba0a0f23b6f325ec5be4243154c9596d207bd",
+        "kind": "spectrum",
+        "name": "lm0332"
+      },
+      {
+        "digest": "f8aea1eae677d2b47d4d6d59f5b64d430750cf5864615a959e2a6b3f9f2ddda8",
+        "kind": "spectrum",
+        "name": "lm0336"
+      },
+      {
+        "digest": "3981c26fa0bc47a17f0680cfb3a38d9bea41184e6c5da33d2f9c2d65b7a5cd84",
+        "kind": "spectrum",
+        "name": "lm0340"
+      },
+      {
+        "digest": "6cac06fc200cda7d674e165c8932957c28083556ff140ca18f282d3fcc2fea87",
+        "kind": "spectrum",
+        "name": "lm0344"
+      },
+      {
+        "digest": "2266a0e9636b88cbd03882ac3d7dc09df1e38703bca4f03dc9734346929f6f00",
+        "kind": "spectrum",
+        "name": "lm0348"
+      },
+      {
+        "digest": "02032bfb91258a49cc37666f6c707a303e320f3b47bb8a6e89d0295ba7b6e61f",
+        "kind": "spectrum",
+        "name": "lm0352"
+      },
+      {
+        "digest": "59a3307cef7fb10b01585de19e87164e23c6cbe1d6a3ec40dc4f37a97c3ea1bf",
+        "kind": "spectrum",
+        "name": "lm0356"
+      },
+      {
+        "digest": "6750fe5b6ba01bfbbf7e21a05fb8182ce463e78dbdc7369573e53a658a5b99a1",
+        "kind": "spectrum",
+        "name": "lm0360"
+      },
+      {
+        "digest": "09d7aa4aae6915fcca907241b9e6397240c17b708746e6a19ac431910f8bb940",
+        "kind": "spectrum",
+        "name": "lm0364"
+      },
+      {
+        "digest": "7aba5634fb611e0885d74305936c8c60f28a907ed83c227c4240c47cb184ecc4",
+        "kind": "spectrum",
+        "name": "lm0368"
+      },
+      {
+        "digest": "0ca249f32c98265ea867c4dbb25367ca4560d421845c39f8352b9c21c7b7a655",
+        "kind": "spectrum",
+        "name": "lm0372"
+      },
+      {
+        "digest": "79e58904a62541c98872646ec65b4313261c8ffa6b38b5c29ecab1616b46de88",
+        "kind": "spectrum",
+        "name": "lm0376"
+      },
+      {
+        "digest": "ab09b193d1e7dad90d913e5dd72853798ba33ff2bb8a57b02fd129921ecb4dd3",
+        "kind": "spectrum",
+        "name": "lm0380"
+      },
+      {
+        "digest": "103c661763d59aa5c05a703dead4862fa14ba17b458cd959caf2b920488d2855",
+        "kind": "spectrum",
+        "name": "lm0384"
+      },
+      {
+        "digest": "06b1835249e206a2a04f9d3f01d631d5c9c013e95fa05a8b474a4abb8a0c1840",
+        "kind": "spectrum",
+        "name": "lm0388"
+      },
+      {
+        "digest": "55816757534fa4646e381c699f0ac14e0e21df1f171012e1a287c92c835b306c",
+        "kind": "spectrum",
+        "name": "lm0392"
+      },
+      {
+        "digest": "60ad36f05d452f82add1c7a445dd7cb42f8e79649e1dc85df9095e8d99e609f2",
+        "kind": "spectrum",
+        "name": "lm0396"
+      },
+      {
+        "digest": "b8412a2fbb86a9a68481f5f4fb5e5dda99d458a1effd2b08b572119cfeef0306",
+        "kind": "spectrum",
+        "name": "lm0400"
+      },
+      {
+        "digest": "26c33baa93aac4b628a66223de8bdad74b811882af3cf99aaa208cd2e45a49b4",
+        "kind": "spectrum",
+        "name": "lm0404"
+      },
+      {
+        "digest": "3b9802d78e1653f8ee64b56f5acacc712fd470a476ecf7032cf7cc62a2934eca",
+        "kind": "spectrum",
+        "name": "lm0408"
+      },
+      {
+        "digest": "f8afce0434abeb023a2754198c08c6c61168651af47bcdefc40552bbd1397551",
+        "kind": "spectrum",
+        "name": "lm0412"
+      },
+      {
+        "digest": "64d97950d1f49464ed1e041cc5466e75b972e4114c9103e80b80345ab8125de0",
+        "kind": "spectrum",
+        "name": "lm0416"
+      },
+      {
+        "digest": "9c1dd99716902173a7a61889eead19d0cbb22c9e0084690ddff96bab6d194c01",
+        "kind": "spectrum",
+        "name": "lm0420"
+      },
+      {
+        "digest": "f34b98c6a420d73d725d1931293393dfde48be689c7d206138999fed9b6fd0a0",
+        "kind": "spectrum",
+        "name": "lm0424"
+      },
+      {
+        "digest": "aad4adb89aae3e41982303f7310bc279e343298c80528d0f5d421bf8f268a1af",
+        "kind": "spectrum",
+        "name": "lm0428"
+      },
+      {
+        "digest": "d8b2e14268fe3ca7dd5b52889477ad4f2cfe9df5ea43a4912c0cf9b77265c9d0",
+        "kind": "spectrum",
+        "name": "lm0432"
+      },
+      {
+        "digest": "57ee563f9f0c7ed750f8b4e1b9fe4acce976b8c855a942777dbc76e0f6264328",
+        "kind": "spectrum",
+        "name": "lm0436"
+      },
+      {
+        "digest": "382a0c9c26e3c1893d0aec83865ca86137a325d252770db862a25176d58c523f",
+        "kind": "spectrum",
+        "name": "lm0440"
+      },
+      {
+        "digest": "94504e2de78ce1a8d8b77c2c12a596ece62e279eec87c342689aea68dec352fd",
+        "kind": "spectrum",
+        "name": "lm0444"
+      },
+      {
+        "digest": "15d3b64f1e84bbf7b909a798eb573a9ac65ac8d7bf7cbfdbc190ac6e883d4c41",
+        "kind": "spectrum",
+        "name": "lm0448"
+      },
+      {
+        "digest": "8d435c1c9498fc6deb1ce3d3f9f03d51edf35f3060c351a2f13e3caab3901fa7",
+        "kind": "spectrum",
+        "name": "lm0452"
+      },
+      {
+        "digest": "286845a44992fb26aaccc7950cecb07025793dcb95f4da604bb019008964276d",
+        "kind": "spectrum",
+        "name": "lm0456"
+      },
+      {
+        "digest": "814fdf8e397f1bc356ba957d737ffbc725506254311e80187324741b4c52ce0f",
+        "kind": "spectrum",
+        "name": "lm0460"
+      },
+      {
+        "digest": "56d9520807c0a1561233c8e5ee28ec7139dd659a97422d884c6b675a167da51c",
+        "kind": "spectrum",
+        "name": "lm0464"
+      },
+      {
+        "digest": "cede8c0bcc9b03809bf240bd1cb8690f9b3d5a6c681abf210f33a2c556732ba0",
+        "kind": "spectrum",
+        "name": "lm0468"
+      },
+      {
+        "digest": "f5b6a4f96d7d1cfd515868fb36351c5f573a9f443a333c8fe7646a0beb36543d",
+        "kind": "spectrum",
+        "name": "lm0472"
+      },
+      {
+        "digest": "92d7e07f120b45fba137bc9f004a70c116a7d0545da2e2818bcd56ea310d2898",
+        "kind": "spectrum",
+        "name": "lm0476"
+      },
+      {
+        "digest": "da57a71e5e7bbd87d5f17da643a078fb62f9f1bc868fdd0bde1fb8d748ec7672",
+        "kind": "spectrum",
+        "name": "lm0480"
+      },
+      {
+        "digest": "4e9fad9e1f385c22edbdd7cbf302e42fe466c6e5fbc52e896cc3874bcf29f3f3",
+        "kind": "spectrum",
+        "name": "lm0484"
+      },
+      {
+        "digest": "b3241874e35e4cc569a6ecd58da3cdaaa3bbe2375c55aa96d8896d5e273eaeda",
+        "kind": "spectrum",
+        "name": "lm0488"
+      },
+      {
+        "digest": "8eb4ed31ff3c4b612a75344e2871efcca0ceb7d7dec49a04e1094aca46a9bcdc",
+        "kind": "spectrum",
+        "name": "lm0492"
+      },
+      {
+        "digest": "128f9882281dfb011db5ddd6566e5915fd2f5ff08484a3cb294ff8985ab767fc",
+        "kind": "spectrum",
+        "name": "lm0496"
+      },
+      {
+        "digest": "8bb2cde56490ba21ec90e871d988558f33403d3dfb68efa64d7e1cb63e1857ee",
+        "kind": "spectrum",
+        "name": "lm0500"
+      },
+      {
+        "digest": "6120720f5711fbacbb70ffc17da4dbe905bc06d78a347af58158d99e67290c64",
+        "kind": "spectrum",
+        "name": "lm0504"
+      },
+      {
+        "digest": "9a7deb9e78c2645dd5309aee89a629f5c52180c7653fa8de970bbc420ce31b8f",
+        "kind": "spectrum",
+        "name": "lm0508"
+      },
+      {
+        "digest": "0b537815684be0b608f76c7492db8c709038371f0d3fc209d1c0425a03b0ba33",
+        "kind": "spectrum",
+        "name": "lm0512"
+      },
+      {
+        "digest": "71d881374f8969bb2d2ad16bf9275ff6107cd81662417ad9e3e0bf4a9d185df0",
+        "kind": "spectrum",
+        "name": "lm0516"
+      },
+      {
+        "digest": "632169aedb3b4ede8c68ea42882c218301f0729cdd488a2b97bd34cfb198e968",
+        "kind": "spectrum",
+        "name": "lm0520"
+      },
+      {
+        "digest": "9c01ddc51aa45edfe878e27c1dd38092b9ddafdcfa406089456d2ce06800a767",
+        "kind": "spectrum",
+        "name": "lm0524"
+      },
+      {
+        "digest": "63e9622082831cdbd11968b2900c9588fd64390e27e5158b847a14e3f6d91d55",
+        "kind": "spectrum",
+        "name": "lm0528"
+      },
+      {
+        "digest": "f5d6d84a4b8948915b9d082fd5deae5d5e0756b980eb28c9bd679a21f9255244",
+        "kind": "spectrum",
+        "name": "lm0532"
+      },
+      {
+        "digest": "d3408e2ded825c727b5df3e392ed8dd70b51431dc5cb728550bb590035c6ba04",
+        "kind": "spectrum",
+        "name": "lm0536"
+      },
+      {
+        "digest": "98a09589065d43010b5d5b83fec3f6b58c63c75009070db43534a1de933a6131",
+        "kind": "spectrum",
+        "name": "lm0540"
+      },
+      {
+        "digest": "1a89412eab6092b47850e8ad4314f08236f7cfb2c4f619f26cef0387fe5d5418",
+        "kind": "spectrum",
+        "name": "lm0544"
+      },
+      {
+        "digest": "f5f507296f79f0354627b61ed9e27c0dd1d9d24bb8fb48d20f439f1d8e6f89eb",
+        "kind": "spectrum",
+        "name": "lm0548"
+      },
+      {
+        "digest": "02c36b36693beb0761a0660a9088eb10c810d59815cce6c9237f5ee730490d20",
+        "kind": "spectrum",
+        "name": "lm0552"
+      },
+      {
+        "digest": "2602a879dbe3ea6cc454697278394651b8b51d0339bb7ad3b7a91bb5cf7f2f14",
+        "kind": "spectrum",
+        "name": "lm0556"
+      },
+      {
+        "digest": "f1d361ffb7329573fa478e4e65b6791db0ddaffb8cf205a89c24974faa2cacdb",
+        "kind": "spectrum",
+        "name": "lm0560"
+      },
+      {
+        "digest": "4c200f4d65724f29c52ea739928eb3b8e2dd87f395875727b3f4d9bfe39818e3",
+        "kind": "spectrum",
+        "name": "lm0564"
+      },
+      {
+        "digest": "66ce33ffb4e83939bef10292a7692b34b9ee398f9fc337cea6b35f5e4edf3e58",
+        "kind": "spectrum",
+        "name": "lm0568"
+      },
+      {
+        "digest": "a1e7cfb10c83bfdce6b77e63ecb16993e7e0dfc88feec9b8e5c55f7ace5bba5e",
+        "kind": "spectrum",
+        "name": "lm0572"
+      },
+      {
+        "digest": "28aba19cff82ec3e21878ec1da8e66f5bcd638928fde81d689cc505cd526cf3e",
+        "kind": "spectrum",
+        "name": "lm0576"
+      },
+      {
+        "digest": "82a607d03e9aaa5cb3638436891484d2ac2cbd43269b800b6f35fd08a968fefb",
+        "kind": "spectrum",
+        "name": "lm0580"
+      },
+      {
+        "digest": "2edf1de2e56e15ce8b926f15797e560283ce1bb9dd2b6609e46b4a8cccb282bb",
+        "kind": "spectrum",
+        "name": "lm0584"
+      },
+      {
+        "digest": "682acaba3baa2d5228fae343bda10550a086bccb6fe0e065708a3f2af73e8c4a",
+        "kind": "spectrum",
+        "name": "lm0588"
+      },
+      {
+        "digest": "5226430bf4ea476a0e6f28b096ff0c598c52f39862c705cc4bec0376649bc545",
+        "kind": "spectrum",
+        "name": "lm0592"
+      },
+      {
+        "digest": "802ebf2a5bdc8eef3b6cad36db5e2798862d94d2d6fe3aa99e62d3c0c565d6cf",
+        "kind": "spectrum",
+        "name": "lm0596"
+      },
+      {
+        "digest": "39f75e2bd91d6403603d50a2d210c01031358052a4f28bd350dfd17c924cad66",
+        "kind": "spectrum",
+        "name": "lm0600"
+      },
+      {
+        "digest": "ac4d062430d625b56a7312e73f708af7af0d7c86628d9ac6db2acc3108733461",
+        "kind": "spectrum",
+        "name": "lm0604"
+      },
+      {
+        "digest": "151d9e92740855c9c1aee9ffe1cc08be7d8c2fd1581a5cc51e089aea609f62e4",
+        "kind": "spectrum",
+        "name": "lm0608"
+      },
+      {
+        "digest": "9f821fe6371740754c46caf2de30bc8ccf24490dde45f13d1332af82529fd830",
+        "kind": "spectrum",
+        "name": "lm0612"
+      },
+      {
+        "digest": "3447d2f21c0108a63fcd2cf401892ea3136d85b2b3956c724e20860b653289d6",
+        "kind": "spectrum",
+        "name": "lm0616"
+      },
+      {
+        "digest": "199b529de642ee4d87b9daf9207612b0074bca856bf601a7f0642ca6d4fcdf14",
+        "kind": "spectrum",
+        "name": "lm0620"
+      },
+      {
+        "digest": "0ab6375c0b479634575cff411cba091ffcf9492882acee918e85d70250270eb3",
+        "kind": "spectrum",
+        "name": "lm0624"
+      },
+      {
+        "digest": "2f6d9ebffe94a4b70275667460c961ffc00b916217ccc67bdb41c844eda57557",
+        "kind": "spectrum",
+        "name": "lm0628"
+      },
+      {
+        "digest": "1283c009d52dcf51ee36f88e4a820d70ae5baa9928a190426f2a644dcc84bb7b",
+        "kind": "spectrum",
+        "name": "lm0632"
+      },
+      {
+        "digest": "9a9224946fc7f27ffe0f516b7e1225c905ab136efb6f83bce8e5cabfbfb31afb",
+        "kind": "spectrum",
+        "name": "lm0636"
+      },
+      {
+        "digest": "0ba89c4e4c10ab22d0ec8c97059bba2081d1fd5edf4e49b75d84b38d144b582f",
+        "kind": "spectrum",
+        "name": "lm0640"
+      },
+      {
+        "digest": "77c05746812c4b01cd0138f259c7a699660b79f2b90ba564b41e83a0ec01dd58",
+        "kind": "spectrum",
+        "name": "lm0644"
+      },
+      {
+        "digest": "ec1816713c9d7dad9fb2b6ee7e883d73fb7b7c37501fff9da5d7a25867655118",
+        "kind": "spectrum",
+        "name": "lm0648"
+      },
+      {
+        "digest": "05cc10b380da1d9d85e3933d60c231b1a383120b869effe15bcb87a3cc32fc5d",
+        "kind": "spectrum",
+        "name": "lm0652"
+      },
+      {
+        "digest": "3eac16ff45872faa2cd7783437ebbe2befac8785eb04118687957da4f257a045",
+        "kind": "spectrum",
+        "name": "lm0656"
+      },
+      {
+        "digest": "dca5d368447ddf54e236a470ff9d56e606f92c30321c771c14708fe488b680a4",
+        "kind": "spectrum",
+        "name": "lm0660"
+      },
+      {
+        "digest": "56f9ec753bcf0fbd59dd3753824ef935651d2d562f18b876f286e4bd44e0bcf1",
+        "kind": "spectrum",
+        "name": "lm0664"
+      },
+      {
+        "digest": "023f0bc6c57cc0e6093a3e41e8eb60993f785b555815eceb3eb5b76833983dfa",
+        "kind": "spectrum",
+        "name": "lm0668"
+      },
+      {
+        "digest": "bebde50267d6192bb49bddc331691e80344b2588bb99e469e72af9b797d40d9c",
+        "kind": "spectrum",
+        "name": "lm0672"
+      },
+      {
+        "digest": "450f1f663b95ed5a21a96f6eec9e689edc34bd267cb28d363ea5fec01fb2265c",
+        "kind": "spectrum",
+        "name": "lm0676"
+      },
+      {
+        "digest": "502ac5bfbe1db7e4fcf2fd8714b4a4c226c666985b2ee4026158093d04e6d20a",
+        "kind": "spectrum",
+        "name": "lm0680"
+      },
+      {
+        "digest": "2327d83c5e7495d8b6bab22ba9fab11193b2879f62caccc903e6d43fdcf5643e",
+        "kind": "spectrum",
+        "name": "lm0684"
+      },
+      {
+        "digest": "0a60e5d6d18c688a751436e2eb521b32671d35b509066d289f19be9ebac9bb99",
+        "kind": "spectrum",
+        "name": "lm0688"
+      },
+      {
+        "digest": "3a041010d02ebd62eae873af8b86ed26310dd9505091d0540f5895ca515cd8f4",
+        "kind": "spectrum",
+        "name": "lm0692"
+      },
+      {
+        "digest": "7595bc3b259800b6cb26c768791bd1581c5effc62038a510d763155eebdfccb8",
+        "kind": "spectrum",
+        "name": "lm0696"
+      },
+      {
+        "digest": "27c54da7f12e1a027f1fdc86befc9d2899952758a7cf1048915db09913dbe4d3",
+        "kind": "spectrum",
+        "name": "lm0700"
+      },
+      {
+        "digest": "5cfe9aed216be1c1066707a61c6957f79441d0a1d99e061398cbb1bad0f980ed",
+        "kind": "spectrum",
+        "name": "lm0704"
+      },
+      {
+        "digest": "a1fa50dbf0d32b560ed4e0e13cb507bddf761468d78f021e0083b989b3b3a002",
+        "kind": "spectrum",
+        "name": "lm0708"
+      },
+      {
+        "digest": "f088ebf3c219adf5f174fe127a921f03433bc139bbb2ca2ffaa1b3a7b2f27163",
+        "kind": "spectrum",
+        "name": "lm0712"
+      },
+      {
+        "digest": "4713ec04f097bea962982bcf39255caf6fd88e82a3578d12aa230385cfc30579",
+        "kind": "spectrum",
+        "name": "lm0716"
+      },
+      {
+        "digest": "867ed1bcaa0878e582a182efb268b61f2e5a89398f1fdf9d7c03dec94e7f71a6",
+        "kind": "spectrum",
+        "name": "lm0720"
+      },
+      {
+        "digest": "48d8854dde2d0c78af80675ad1c6e5b9ed4c8c8b9d9865b2313cddcaef658cac",
+        "kind": "spectrum",
+        "name": "lm0724"
+      },
+      {
+        "digest": "4acf75d577b997f1410d10a911a4aec5776d03ef4498ae7b459ae30dba934883",
+        "kind": "spectrum",
+        "name": "lm0728"
+      },
+      {
+        "digest": "09a37db94edeb04ff67740ffc08a2474bea9994afd7b7369289ac16f9a8156bf",
+        "kind": "spectrum",
+        "name": "lm0732"
+      },
+      {
+        "digest": "b6c99ac128953db8a1ac5f22ff55a1e29bf8398bdcbee129ecba0237fe9c4261",
+        "kind": "spectrum",
+        "name": "lm0736"
+      },
+      {
+        "digest": "c718789ca2ea766b54386e8f9bca33a6cfe01defe1917f1252f62ec73a0fad37",
+        "kind": "spectrum",
+        "name": "lm0740"
+      },
+      {
+        "digest": "9753151524d1dc72b05a7e2f70df4d09b99b80c2d6ffc0cbdcdb1bb6c339da14",
+        "kind": "spectrum",
+        "name": "lm0744"
+      },
+      {
+        "digest": "97546f3a1f4bd9d03d01b5c475392f50ebcb47b46014f3a00104420a7da4f3af",
+        "kind": "spectrum",
+        "name": "lm0748"
+      },
+      {
+        "digest": "4b5bba942758d16792a94fae5e9b6de7115d147004abbd3910e7d53b7925d344",
+        "kind": "spectrum",
+        "name": "lm0752"
+      },
+      {
+        "digest": "9afd4f09239bcedc26ab5495af9bb7d39c99f09c2417348669a51c0e9edee82d",
+        "kind": "spectrum",
+        "name": "lm0756"
+      },
+      {
+        "digest": "b65392098c389f6e02a4400ffb98ab69f7ac54608b6fa1e46a48261301a54bdb",
+        "kind": "spectrum",
+        "name": "lm0760"
+      },
+      {
+        "digest": "a9dade5e72374eb67e0fc2333ff55d33f7dd68bd352e56cf805d960a727319a1",
+        "kind": "spectrum",
+        "name": "lm0764"
+      },
+      {
+        "digest": "716dd30ba152b37311522a22117b87553a149c28e8896e50315e9626301cd79c",
+        "kind": "spectrum",
+        "name": "lm0768"
+      },
+      {
+        "digest": "e52d9f03fa57974c51ee04ad9cb89a570ce0f9b6b791d782ecc6f819cd59db9f",
+        "kind": "spectrum",
+        "name": "lm0772"
+      },
+      {
+        "digest": "9783275f35522a1b95749f427b23b144ac38fd46b2bf02620f80b9bf48d9e9aa",
+        "kind": "spectrum",
+        "name": "lm0776"
+      },
+      {
+        "digest": "10de606ae5f3e14a6feb1d402b9e64fa63a574906b67dc0824a04a89ad5fc0a0",
+        "kind": "spectrum",
+        "name": "lm0780"
+      },
+      {
+        "digest": "11e64311e1c1b7f8f98f1645b72be1e959df95f3d535b7fff20a2c522dddc50a",
+        "kind": "spectrum",
+        "name": "lm0784"
+      },
+      {
+        "digest": "ae881af0f234d2b5d716bdea68814f7df054ab15dcf86c0c2bd32342b71b5979",
+        "kind": "spectrum",
+        "name": "lm0788"
+      },
+      {
+        "digest": "449c6dd6cd593e24fe2046ec7658703870c70ee588b1bf54c8b2a046fb76d40c",
+        "kind": "spectrum",
+        "name": "lm0792"
+      },
+      {
+        "digest": "fc14120cdd2af24797d0ed1cccb119e5262a8fc6f7214df095ccf354bd28a700",
+        "kind": "spectrum",
+        "name": "lm0796"
+      },
+      {
+        "digest": "15837f2c58654927db8e696ffe438133fe45a3004a796c35df0275490ecc2160",
+        "kind": "spectrum",
+        "name": "lm0800"
+      },
+      {
+        "digest": "54935701e438c082784ece444d008c4f520b81e20a8de5f13e33d577ae17ef65",
+        "kind": "spectrum",
+        "name": "lm0804"
+      },
+      {
+        "digest": "620ab7ea5ab66f9aa55f7681a36edb4f54d33d1621987cbbc840fc1437d837e2",
+        "kind": "spectrum",
+        "name": "lm0808"
+      },
+      {
+        "digest": "c69e4d54bd02abcb27bb7ee70fe33553f17991a8ddd08018a2fa6b96d22fb0a5",
+        "kind": "spectrum",
+        "name": "lm0812"
+      },
+      {
+        "digest": "fb3918c3be1c52573cf7beb5f19c06f80268b7837f55d8b7bf8d05ea31812034",
+        "kind": "spectrum",
+        "name": "lm0816"
+      },
+      {
+        "digest": "a0dd5392d527f16f459a4907594a0ad7a1e2167cd0d358d8186719feab188383",
+        "kind": "spectrum",
+        "name": "lm0820"
+      },
+      {
+        "digest": "58f928bf4ee42ce6c460d7234ce84d0f01889ff1f07e2ae9545cfb28d78b6c05",
+        "kind": "spectrum",
+        "name": "lm0824"
+      },
+      {
+        "digest": "c629df275c1e22336f071c0d0414ef09a75083e136a6862c67eaffc288ea44d5",
+        "kind": "spectrum",
+        "name": "lm0828"
+      },
+      {
+        "digest": "fd0d1b4ed7b6a18200b9c6de5c0564173a847c8e38bda34c04b46e1ca957e9ef",
+        "kind": "spectrum",
+        "name": "lm0832"
+      },
+      {
+        "digest": "c8d23d33779cd439facf4f5f41d7a22a657e680fdc6785ca8bee17cec5a548f1",
+        "kind": "spectrum",
+        "name": "lm0836"
+      },
+      {
+        "digest": "7823350289012fa45a1411a4b30c7c0e2c4edec7d856dc8724a7546cb9ae29b6",
+        "kind": "spectrum",
+        "name": "lm0840"
+      },
+      {
+        "digest": "5ef1dd7d56b8d60ae0fe574179e25c9179b491859bc59fa814b7c8133a1853af",
+        "kind": "spectrum",
+        "name": "lm0844"
+      },
+      {
+        "digest": "85817c6868a0d9f4e09b9e75c09c60070ca04b0c1bb7e345d0d6f107c0085d6e",
+        "kind": "spectrum",
+        "name": "lm0848"
+      },
+      {
+        "digest": "200c732d2f18cb16b59dbe9754297ed70a0dcae7bf3c6ff7516381ebc3b7ff66",
+        "kind": "spectrum",
+        "name": "lm0852"
+      },
+      {
+        "digest": "1fe6c6be88be9b62f54c69e14d1da36253ad39ea8b8c7807d5a9f27147b74b33",
+        "kind": "spectrum",
+        "name": "lm0856"
+      },
+      {
+        "digest": "4cc31608c64e7457af8ecc8b29d0a2458f6b622000f90fb14bc7ae10a4940ea9",
+        "kind": "spectrum",
+        "name": "lm0860"
+      },
+      {
+        "digest": "e1cfce18be3a027a0e3c5ff27a63376a28c869ddedeb49408cb3fe49f28c4a6f",
+        "kind": "spectrum",
+        "name": "lm0864"
+      },
+      {
+        "digest": "9ca20c0372a45116f95e918b84ff9cf29622b449ad7fc747e2d4f987562a7320",
+        "kind": "spectrum",
+        "name": "lm0868"
+      },
+      {
+        "digest": "2bcb4aa76801b303ec7976f9d80166466430ad5464165ee67fd6b10db93ffab0",
+        "kind": "spectrum",
+        "name": "lm0872"
+      },
+      {
+        "digest": "d47a978d45e41f9d068422fe3680e8b6cb9cd9e72036a5ce79d47f4182bcde0b",
+        "kind": "spectrum",
+        "name": "lm0876"
+      },
+      {
+        "digest": "af84723d8d2d9fd5afb78358226aeccbff0d600c114c804dbeb0f8c167342e29",
+        "kind": "spectrum",
+        "name": "lm0880"
+      },
+      {
+        "digest": "1ddecf9102555641155d7ae8d30e17788aa743158c98158e8ddca50b3f925f87",
+        "kind": "spectrum",
+        "name": "lm0884"
+      },
+      {
+        "digest": "ed3b95675e897d9d712978f33295c3a58858e73fd69b8cd8f453b2d402314f4d",
+        "kind": "spectrum",
+        "name": "lm0888"
+      },
+      {
+        "digest": "978845fc05c49618672ead8877fac66d14c40566631ed46cfdc2aa47339efea1",
+        "kind": "spectrum",
+        "name": "lm0892"
+      },
+      {
+        "digest": "98ef7eeff02804e6cec100208b25207179889ee27fc34b6565a985bc315f01e2",
+        "kind": "spectrum",
+        "name": "lm0896"
+      },
+      {
+        "digest": "a307f4d65502f386d24a2ec277c492302affff4135456780331705498e0b414f",
+        "kind": "spectrum",
+        "name": "lm0900"
+      },
+      {
+        "digest": "da3e4d3e7397293db298ff96c227a6d42e727ee21e5640e9c0a8f30fd8c12d18",
+        "kind": "spectrum",
+        "name": "lm0904"
+      },
+      {
+        "digest": "e91c23310d0bcc6228cdbc13341d74a8ab64b82922ff989eb294e0f15c9e81c3",
+        "kind": "spectrum",
+        "name": "lm0908"
+      },
+      {
+        "digest": "692117647fdb39dd8273fd59ab4b673c33e9b47a172e5aea9722f0137a234980",
+        "kind": "spectrum",
+        "name": "lm0912"
+      },
+      {
+        "digest": "13e393d0e9763ff47d6c1242a80e701c5ba2c48fe6c1609af9be2fd6c53841ce",
+        "kind": "spectrum",
+        "name": "lm0916"
+      },
+      {
+        "digest": "2684a56f154a35d296a023062c6fb4e5bd131256d22a37d3a7bd3e983fff41c2",
+        "kind": "spectrum",
+        "name": "lm0920"
+      },
+      {
+        "digest": "a82e3defea8e1c117f7651736c9cd042bcd0ba1c35b53069f9280c1fd5582a87",
+        "kind": "spectrum",
+        "name": "lm0924"
+      },
+      {
+        "digest": "b765c9ce5d95ae522062c77e78f52777f78f636440ce3005eda29b4865de66e4",
+        "kind": "spectrum",
+        "name": "lm0928"
+      },
+      {
+        "digest": "cc6d3fc7042f101685c2904710072be1476138c1761042a7b3af3edcaf83b13b",
+        "kind": "spectrum",
+        "name": "lm0932"
+      },
+      {
+        "digest": "4331091e09bfced6abac992d86472fc635f26adf166c36a5587a87c9d3d1046c",
+        "kind": "spectrum",
+        "name": "lm0936"
+      },
+      {
+        "digest": "20b9bad2e7fb9a45166e26648ec17fc13b00fafcde16ca3149bbbdd461ad19df",
+        "kind": "spectrum",
+        "name": "lm0940"
+      },
+      {
+        "digest": "6ae02346f0581cde85738e1ebdfe5271e60d290743192950a719c53081edb3a1",
+        "kind": "spectrum",
+        "name": "lm0944"
+      },
+      {
+        "digest": "f86feb64644a06e8435f853b540026885e0bb4e8a67e4e28e4af4b36e006c863",
+        "kind": "spectrum",
+        "name": "lm0948"
+      },
+      {
+        "digest": "aa5a5ef12bf712e4c62b5a3198c8cfa2f6e9110031f551fb3b823e2e44ea7f3e",
+        "kind": "spectrum",
+        "name": "lm0952"
+      },
+      {
+        "digest": "062dd19df824b9942dbf82d0078051f2e9ee883d3d59c996773e4daffe7444ab",
+        "kind": "spectrum",
+        "name": "lm0956"
+      },
+      {
+        "digest": "f318c12587a2b939e9bee0eecc6b41bffe8dd18a49ea6360db31e01644486c60",
+        "kind": "spectrum",
+        "name": "lm0960"
+      },
+      {
+        "digest": "dc81400423d8e5c4cda2254345fc475ef76543f1d974f2ecca2be88ca870b25b",
+        "kind": "spectrum",
+        "name": "lm0964"
+      },
+      {
+        "digest": "d46dd4d503c4c31e437a6ab9fcfc96f0374324c011d7b34f60c7493c9acefd9b",
+        "kind": "spectrum",
+        "name": "lm0968"
+      },
+      {
+        "digest": "88b529b000085352aae42d82b3390c2b42efebe2765ade1bdfa7d448bf177e83",
+        "kind": "spectrum",
+        "name": "lm0972"
+      },
+      {
+        "digest": "893d5c307d9c98aa35eb3b58e04bfad5ce00fa0f02e79e8daf12fb91a288487d",
+        "kind": "spectrum",
+        "name": "lm0976"
+      },
+      {
+        "digest": "6a5f194e486edbad0b4c6da7cc7217508a5f7171b5e197e94ad7103d81d4def9",
+        "kind": "spectrum",
+        "name": "lm0980"
+      },
+      {
+        "digest": "e69c46ef913b6b6a749ce9a0bcf1ad991f05db64511c32146aaa5070d6bb75ae",
+        "kind": "spectrum",
+        "name": "lm0984"
+      },
+      {
+        "digest": "03337f6ae8adb0fe13aac9cd8fdcb1ddaeb82533e1ad03faf48cbeda2625f1b5",
+        "kind": "spectrum",
+        "name": "lm0988"
+      },
+      {
+        "digest": "9772df2de7091062841f64a62437ce22cb9bf447c1dd79ffabcb0bb7824e7bdc",
+        "kind": "spectrum",
+        "name": "lm0992"
+      },
+      {
+        "digest": "c71f0e5fc430f7ff6eb4a5f5b091a0bf0034e324e65291be1da49f928c76351d",
+        "kind": "spectrum",
+        "name": "lm0996"
+      },
+      {
+        "digest": "a6ee222b05d771a4d9e3da8f9660aeb9fe4e802a4da216be380e347f66b9d427",
+        "kind": "spectrum",
+        "name": "lm1000"
+      },
+      {
+        "digest": "eaf93fc037c55203dbc720471f68320caf0e8445b34ae84c33a662c7f0cd64bc",
+        "kind": "spectrum",
+        "name": "lm1004"
+      },
+      {
+        "digest": "fa6dc52bfe06440088e2b7d385b893bb3b93a12c12d54ccaf6b88f15889cd420",
+        "kind": "spectrum",
+        "name": "lm1008"
+      },
+      {
+        "digest": "1570a5a85018e63d39c6447f2527c16815d472f62dd813f9edacfa069c16777f",
+        "kind": "spectrum",
+        "name": "lm1012"
+      },
+      {
+        "digest": "88f1327ce53783fc01f4f0bedcf9e57d7c1bccd211cc5c59d3734b00090d2257",
+        "kind": "spectrum",
+        "name": "lm1016"
+      },
+      {
+        "digest": "c5b81772e46ebc3f9afce5d69112c9694c3d77893e1d8d1528f29363d8a9c564",
+        "kind": "spectrum",
+        "name": "lm1020"
+      },
+      {
+        "digest": "ad4c6c95c9ee10047706acca3e21df3c880b65187872dfbcad008f0a172a72b2",
+        "kind": "spectrum",
+        "name": "lm1024"
+      },
+      {
+        "digest": "80b0b2f7d2930c10e17959c70705e47e801ed88098c27bc51c1795c622c7c467",
+        "kind": "spectrum",
+        "name": "lm1028"
+      },
+      {
+        "digest": "2047d8fef0aca381e4af302b2d64a973eabe7622ce341f71d5fa3ae1904a8bd0",
+        "kind": "spectrum",
+        "name": "lm1032"
+      },
+      {
+        "digest": "e60052e8d6fbcb3dbf74fb7ff6970881f639caba60cda938ee22c73a2adaca40",
+        "kind": "spectrum",
+        "name": "lm1036"
+      },
+      {
+        "digest": "9660a188ec667d5b248f812ffdd8b814adf61de2cee292aba4caa440ffc5f36c",
+        "kind": "spectrum",
+        "name": "lm1040"
+      },
+      {
+        "digest": "5b76c5a362f0ea96a59d66f39fccdcad9f34c975739c72a700a32492f66f31de",
+        "kind": "spectrum",
+        "name": "lm1044"
+      },
+      {
+        "digest": "3a58d234917d8d4539283fc7241c7cafd0d47f7a7490d9cd4f4ea39f32fc46ea",
+        "kind": "spectrum",
+        "name": "lm1048"
+      },
+      {
+        "digest": "452d4c73bbdd1acb754d6568b9892dec67740347ff1f61d2d45a38dc58780341",
+        "kind": "spectrum",
+        "name": "lm1052"
+      },
+      {
+        "digest": "df019e6f1414ed45f55deb7f6f884ca307644385eb89994731516cfb3a66c4b3",
+        "kind": "spectrum",
+        "name": "lm1056"
+      },
+      {
+        "digest": "79200cf4e91e0c8b80a521c5d567b9b6d36fb3f82617a7099794ac93ea786b4f",
+        "kind": "spectrum",
+        "name": "lm1060"
+      },
+      {
+        "digest": "24225abcbd9bd2fb4f356ea9169a2731dcc5438314b59054edc81134cb1ac32f",
+        "kind": "spectrum",
+        "name": "lm1064"
+      },
+      {
+        "digest": "c89b49edfad398e19c3aec124e1b3c2221570bb29438aee45a304cfb57834f33",
+        "kind": "spectrum",
+        "name": "lm1068"
+      },
+      {
+        "digest": "22818e33b8af827c69431f221ce0989aa08583164779ed26f45f4191ece7b077",
+        "kind": "spectrum",
+        "name": "lm1072"
+      },
+      {
+        "digest": "1b971b3aeeca3325f9a98279109db2691ca3addcc0d6fd9d9f24b9d204d964ff",
+        "kind": "spectrum",
+        "name": "lm1076"
+      },
+      {
+        "digest": "7bed1ab96d0d50b240ce8e5b422857bc5e042d078ec85df5cc7c463602665009",
+        "kind": "spectrum",
+        "name": "lm1080"
+      },
+      {
+        "digest": "a04227d20a6305f3103e76b9892f185ecba32761e7018fd6654d28351a65b30b",
+        "kind": "spectrum",
+        "name": "lm1084"
+      },
+      {
+        "digest": "9e6d6fa7ab388557814285bf3f8fac8032d985403d7f364b80377d4bd3dd4b6a",
+        "kind": "spectrum",
+        "name": "lm1088"
+      },
+      {
+        "digest": "651002e10c8bd89000c45e5b52744cd99b3275b5d0a06b00df209a8d7e3d0b5b",
+        "kind": "spectrum",
+        "name": "lm1092"
+      },
+      {
+        "digest": "b436e45e2759b0d9c25eb971fed62f276f65711f097521208ff92dec65cd0d6e",
+        "kind": "spectrum",
+        "name": "lm1096"
+      },
+      {
+        "digest": "b97ddef36ad1d09910c948d84e6292ad960c0b4e06b1bbde935647980b419f2c",
+        "kind": "spectrum",
+        "name": "lm1100"
+      },
+      {
+        "digest": "bb015a8a8409c4a444196ce06be8f29e7cce570c9b5e5cff5c6cd18fd69892b7",
+        "kind": "spectrum",
+        "name": "lm1104"
+      },
+      {
+        "digest": "fa51b843a32af412d265ad97201cc7446e82644be96d976ed8812ce3e0e8faf2",
+        "kind": "spectrum",
+        "name": "lm1108"
+      },
+      {
+        "digest": "b18504f8459611082e4ba8f6cb4fa4fa6e1ec3477192c832f03a136a7dc8d76e",
+        "kind": "spectrum",
+        "name": "lm1112"
+      },
+      {
+        "digest": "a5e4eb1225c005b9282bd6d859fb5822dffa1f81ccb93b4ddc565764f25eaf76",
+        "kind": "spectrum",
+        "name": "lm1116"
+      },
+      {
+        "digest": "f7d60a4b761e2bf5c97b64e2934ffc77fd6465a95a0cdb4040d792a4b1ca331c",
+        "kind": "spectrum",
+        "name": "lm1120"
+      },
+      {
+        "digest": "5fc37a729d1f4d370cb9effafdd0881dfe92297670ab5a9570d4bb8b0d5fa256",
+        "kind": "spectrum",
+        "name": "lm1124"
+      },
+      {
+        "digest": "e397fe0f004cf3c2bb48915cf68887ce514c24f262d29ad9b9b0ac5531cbd49c",
+        "kind": "spectrum",
+        "name": "lm1128"
+      },
+      {
+        "digest": "bc73e6ba56951a6dcb306f69a5ca7794a434bdf899f95ec19b2b2b069e2ab88a",
+        "kind": "spectrum",
+        "name": "lm1132"
+      },
+      {
+        "digest": "f1b1950ee065ed94333d97cf3e9e8a4bb06e7271eb33e95711cbf51be6deaf38",
+        "kind": "spectrum",
+        "name": "lm1136"
+      },
+      {
+        "digest": "f896ce45dfabc2e4ad3104cdbc1d199bcb3af3f0ca9eb304096e6b63475f15b7",
+        "kind": "spectrum",
+        "name": "lm1140"
+      },
+      {
+        "digest": "425f0966f3b7a38c93f74cc62a812dd77d012abb47a0113bcff76a8cc137de79",
+        "kind": "spectrum",
+        "name": "lm1144"
+      },
+      {
+        "digest": "880f6a24276bf0807e9234f90cba58891f9c64732eed230fa6008a18cd29721a",
+        "kind": "spectrum",
+        "name": "lm1148"
+      },
+      {
+        "digest": "5d240b8dc2819e088f31fa48540320ae81bfb1974b26768adf0320ed03b4091f",
+        "kind": "spectrum",
+        "name": "lm1152"
+      },
+      {
+        "digest": "f342c2c952b0a53a961711f80b0d683bc6e99cdb25f4425add51d5100358a188",
+        "kind": "spectrum",
+        "name": "lm1156"
+      },
+      {
+        "digest": "6835cf3a31a210b3abdcee973e4aeadb2a88f364150a5a5818e5daafdb9f1bb6",
+        "kind": "spectrum",
+        "name": "lm1160"
+      },
+      {
+        "digest": "1348dbe6092616561540d8065808b92bdf6dfc0ed3e9761ece4e8cd4a05b32e6",
+        "kind": "spectrum",
+        "name": "lm1164"
+      },
+      {
+        "digest": "fb8bb4ad73f5011cfa3e1b00123383f8a47f51881fdd0512477d306c184c277b",
+        "kind": "spectrum",
+        "name": "lm1168"
+      },
+      {
+        "digest": "4bb04a8d1ffad95a07a1938db98bcf2a93fb0100fc90ccb6d8a0aa1c030ed25e",
+        "kind": "spectrum",
+        "name": "lm1172"
+      },
+      {
+        "digest": "8599bbf25b0e87e62942094cf453385835e07005ee59602b60a5a1e2ce2aa2aa",
+        "kind": "spectrum",
+        "name": "lm1176"
+      },
+      {
+        "digest": "ab82a33dd54e7c51e40ea4ff2d5bcf919dd57f84cd2a7ae0baa8b37f211050ca",
+        "kind": "spectrum",
+        "name": "lm1180"
+      },
+      {
+        "digest": "ff13a0bb6699467ee407eb540775c588669f19bfd3551f7597f9dec22a4d378d",
+        "kind": "spectrum",
+        "name": "lm1184"
+      },
+      {
+        "digest": "cf78f5918b5b44c737fc48775fd452d5972c0f7873743828b129d9feebe7d189",
+        "kind": "spectrum",
+        "name": "lm1188"
+      },
+      {
+        "digest": "0396509bdd12063d1532bed268988833f441d5c20f6bac3015e997ceba018328",
+        "kind": "spectrum",
+        "name": "lm1192"
+      },
+      {
+        "digest": "16aea77787b3e0181d66d4309bcadcfab59e8226492c25247daffdb8c957a58a",
+        "kind": "spectrum",
+        "name": "lm1196"
+      },
+      {
+        "digest": "1abc6a7fdef38a0a44371940ff76daecf45bfb946a018ddfd7b590d9b2a3468a",
+        "kind": "spectrum",
+        "name": "lm1200"
+      },
+      {
+        "digest": "76cb0a0facbb6639b7389705acd7cc2b4a6493c73d63dc027059dc9fa8868a4f",
+        "kind": "spectrum",
+        "name": "lm1204"
+      },
+      {
+        "digest": "95982fa5bbc5fee77f4044590dc9194e04f80e49e035eacfb4b7090c979fdb99",
+        "kind": "spectrum",
+        "name": "lm1208"
+      },
+      {
+        "digest": "a18d5258fdc9e1e0ba517966865dc8103b9ec339602d38dd253f51b404177a59",
+        "kind": "spectrum",
+        "name": "lm1212"
+      },
+      {
+        "digest": "65fa87f01134fad77e10cd66dfdf760542ef83ec14be71063f39f6fcff0568fa",
+        "kind": "spectrum",
+        "name": "lm1216"
+      },
+      {
+        "digest": "bfaa0012d8902c487a1de63c1d111797c44ecaee474fb931564c15e267d80462",
+        "kind": "spectrum",
+        "name": "lm1220"
+      },
+      {
+        "digest": "93dbdb5e485f84749bba4dafb6bd73f28e66b284630a55b40df187e7d778aebf",
+        "kind": "spectrum",
+        "name": "lm1224"
+      },
+      {
+        "digest": "cccddf2de79c8ffea397250d876f48fc6985fb3df3c1c85750140e7c0436ffbd",
+        "kind": "spectrum",
+        "name": "lm1228"
+      },
+      {
+        "digest": "264e5eda7d1f53a74900721239b689f9db7934f1adfd8843afd4bf9d9e1a742b",
+        "kind": "spectrum",
+        "name": "lm1232"
+      },
+      {
+        "digest": "bf8d5054143230a90957427a63554db2f24e9d9350653eac68915df92e17c165",
+        "kind": "spectrum",
+        "name": "lm1236"
+      },
+      {
+        "digest": "d90ef543f0f3191ad8fdc683406f26badf2bbce3a7eb53947b401d1a3c6b1890",
+        "kind": "spectrum",
+        "name": "lm1240"
+      },
+      {
+        "digest": "881636bccd4215af01a9924d814e365a8f6170bcb61c86f420bd6c7635c08e5d",
+        "kind": "spectrum",
+        "name": "lm1244"
+      },
+      {
+        "digest": "7de5cc800b0abe413f002854ec8bacb007e8e982a12caeeb4daafb1489075fd4",
+        "kind": "spectrum",
+        "name": "lm1248"
+      },
+      {
+        "digest": "e78a164c42d2fafde46eef7a97252f028395849da74bd2edc2f47d2f5cfbd4e1",
+        "kind": "spectrum",
+        "name": "lm1252"
+      },
+      {
+        "digest": "6e379941a40ec1009e17240cabb07b94d7479f6bf7158ed5f48d896a708642d9",
+        "kind": "spectrum",
+        "name": "lm1256"
+      },
+      {
+        "digest": "3681ca7d8d33dcaa2e67aca13e4ce83ed071c14b57a7692e74a022b2ec68a68b",
+        "kind": "spectrum",
+        "name": "lm1260"
+      },
+      {
+        "digest": "5a06396e67d1789797e00c12afd694d2f97e3d5b48b811b0a64bfe082f4ac5d1",
+        "kind": "spectrum",
+        "name": "lm1264"
+      },
+      {
+        "digest": "1283f74146a91ee210232fa477cfb79d176b0b93796576a4c5cef18f7aeee076",
+        "kind": "spectrum",
+        "name": "lm1268"
+      },
+      {
+        "digest": "fdd917ae72891bf60bd66e27e14f06b2dc3622ab8a1ad5d38e4aeca29095a349",
+        "kind": "spectrum",
+        "name": "lm1272"
+      },
+      {
+        "digest": "6924503a5e9196287744e7e45c8406a9bd42fb8e4103cf5d39c79ff6584969ed",
+        "kind": "spectrum",
+        "name": "lm1276"
+      },
+      {
+        "digest": "901eeface9ff40fd5d00b1965897ba94a044097dfd685e04acd58354f3459387",
+        "kind": "spectrum",
+        "name": "lm1280"
+      },
+      {
+        "digest": "c762f70f3151ddc7d4b41e6327191a61996b4b0a6ce49d4d0bdd9bd91c2c6473",
+        "kind": "spectrum",
+        "name": "lm1284"
+      },
+      {
+        "digest": "1c87ff3d92134c3b0ffdcfd80824fbd20a2598e659c631aa5e0e3c3652a015db",
+        "kind": "spectrum",
+        "name": "lm1288"
+      },
+      {
+        "digest": "d0729e32b3e76f37dc8f6c70303943c1c584f56d63ec0dc8b8d1e1f2ce3df916",
+        "kind": "spectrum",
+        "name": "lm1292"
+      },
+      {
+        "digest": "a7a93a1ab5e60512dc111cfc9af6d13b4837ba44582d2d8e03fcdd85c0f0c65b",
+        "kind": "spectrum",
+        "name": "lm1296"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "7249cec5539357f883138dcbebc367edb8df1aaa085c0e1f0cdee0b4c06cc967",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9189-13010]"
+      },
+      {
+        "digest": "0d51815b5676e11ce84613201a51b108813dd9ecbe2c0b26f7409135d7a771df",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9189-13010]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "c811b929a67cc7cce248a85d1a5bb300772cefb3f01705bcea168300e904ad70",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9189-13010]"
+      }
+    ],
+    "inputs_hash": "0869e828bc8f50b965091d863b7b8b551e59dfeeea952de5e659ce40a2e80313",
+    "products": [],
+    "recorded_at": "2026-11-29T18:14:59Z"
+  },
+  "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-P_AK26": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_1D-LTE_lines.csv",
+        "sha256": "88a88cbffcef570ab3ccafc14e1391d71be2e51590aea8e76e2e4daa6d7cfecf"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-A_budgets.txt",
+        "sha256": "669178feec9a6c2372e944b20cc67fcec079a014ba8bb0a2d63b34608f543e10"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-A_lines.csv",
+        "sha256": "02ed02a55542a2b443f8577d4bcd7418a28450656fabd407cc06ade5653f226f"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-A_products.csv",
+        "sha256": "560fb06803a2822a148c9a2710a606bac7c82c9c291e20d69c05accfb58dbfad"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-A_provenance.txt",
+        "sha256": "7cad5b4007eb1695833b0a83fea8308d70a3f77358b5739a8140fc389cc8a045"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-B_budgets.txt",
+        "sha256": "d006ef568ce5bd0199fa9150c37d0f9a33acb897b11e26e7388006a45ba7abc4"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-B_lines.csv",
+        "sha256": "6d5d0eb30dab6d326f0328cf6a441ee6fc54601f7f2ca42292a398436b68c37b"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-B_products.csv",
+        "sha256": "c56cd9700098c11d088964d5f86c45631bec054eaecbdc12210b37060a531235"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_budgets.txt",
+        "sha256": "d006ef568ce5bd0199fa9150c37d0f9a33acb897b11e26e7388006a45ba7abc4"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_products.csv",
+        "sha256": "322955cfac4d06ea6d8b3822a1f193b0aaa9f44f9932047980023b84e24e8dee"
+      },
+      {
+        "path": "data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_AK26_provenance.txt",
+        "sha256": "9f3c5c110d52007b47603547a39232622ef826044af5a39d14fd6a5cdb6708e9"
+      }
+    ],
+    "code_commit": "26b8a1a0b438582f7a6a336b737d9206d91544c8-dirty",
+    "inputs": [
+      {
+        "digest": "e6233fb942148c1d4ff30f419c0480af7a5b28a3573278592d1c969936311172",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "f283852c35bbc972c655ab6103f91c4829f445acee3a739348ba4e3406d210cd",
+        "kind": "holding_manifest",
+        "name": "data/audit/rya940_kp1984_telluric/findings.md"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "38160f0a7a1fa8a677a1e00a64e5cb3480b74a02769383ba1f7ad6d6d5a240d9",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_ak26_PI_graded.csv"
+      },
+      {
+        "digest": "7acbbb93c79d264b709b0d4d30ea33c368b25dd11605a3d6a0967e7d88bc9a9a",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_10000_11860.txt"
+      },
+      {
+        "digest": "5f254e0fd3b2c42d23130a6db544c7ea6977dba441bb129732af4de05ee81702",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_11860_13000.txt"
+      },
+      {
+        "digest": "030787663ef68bd09a5fc875cea7eaaf94d4506ec67bb94f5789accf58bbadda",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_3000_5800.txt"
+      },
+      {
+        "digest": "d08c998b00f5b0b834aaf2ace5723ee6657e1db3dce992314e8245cc6aa681ac",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_5800_6860.txt"
+      },
+      {
+        "digest": "38cb04946b7c593f1ad59a9e95ac57c6d3faec8e5e4b27a5ec406e35204c9a6f",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_6860_7550.txt"
+      },
+      {
+        "digest": "6a18962ed793b20ad5f2b6c052e22a89f45824c874eac42b64d783376b51c67b",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_7550_8000.txt"
+      },
+      {
+        "digest": "b6b6132e2c9d8f49a3c62db7ac42aa665a24eea66df42b90e349a7394499a6be",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_8000_8900.txt"
+      },
+      {
+        "digest": "ea7b15f5c6649ff7f36334c746e10240b239626060a7d198eb61bc3f3c938992",
+        "kind": "spectrum",
+        "name": "kp1984_corrected_8900_10000.txt"
+      },
+      {
+        "digest": "5453d1402be0d12f08cb21c72c03c9aafb6ca46fc87cca60d2be9e814726beec",
+        "kind": "spectrum",
+        "name": "lm0296"
+      },
+      {
+        "digest": "52e9b69f28f5696092994d6b10ce0d91a273c59c3ee40237cebdf736ff286298",
+        "kind": "spectrum",
+        "name": "lm0300"
+      },
+      {
+        "digest": "49b1bdbd70cc6a898a68d0bb2e522dc1c049d4bbfca8f8032f26c5fec86db5ed",
+        "kind": "spectrum",
+        "name": "lm0304"
+      },
+      {
+        "digest": "df0cb146fb362c0c82ab5023720352c287afe0cd575639c230d9d5eda92d1615",
+        "kind": "spectrum",
+        "name": "lm0308"
+      },
+      {
+        "digest": "b1ec933b39cae7ac6b30ba4111370a6ecd01960f2fd1f1ef11ede8bbe7b9ea62",
+        "kind": "spectrum",
+        "name": "lm0312"
+      },
+      {
+        "digest": "b4e667c6fc9167bb89eba38ba5e12bf60d981144e94dc7807b77c876db551b23",
+        "kind": "spectrum",
+        "name": "lm0316"
+      },
+      {
+        "digest": "4cd3c6cd2c5fbc5523013390f6b95abfa005bad245f3da36cd0548b3f9ad27f6",
+        "kind": "spectrum",
+        "name": "lm0320"
+      },
+      {
+        "digest": "cbfc62304c5967533b5be38859cb94657ccded7d4f68182223a604d54e30d161",
+        "kind": "spectrum",
+        "name": "lm0324"
+      },
+      {
+        "digest": "fed754e7e44a3ebe235a70abf2a12c802c8fd4ba8d96044f9dda291bd74f0aa8",
+        "kind": "spectrum",
+        "name": "lm0328"
+      },
+      {
+        "digest": "ee0ab494f33153aa27efb99807dba0a0f23b6f325ec5be4243154c9596d207bd",
+        "kind": "spectrum",
+        "name": "lm0332"
+      },
+      {
+        "digest": "f8aea1eae677d2b47d4d6d59f5b64d430750cf5864615a959e2a6b3f9f2ddda8",
+        "kind": "spectrum",
+        "name": "lm0336"
+      },
+      {
+        "digest": "3981c26fa0bc47a17f0680cfb3a38d9bea41184e6c5da33d2f9c2d65b7a5cd84",
+        "kind": "spectrum",
+        "name": "lm0340"
+      },
+      {
+        "digest": "6cac06fc200cda7d674e165c8932957c28083556ff140ca18f282d3fcc2fea87",
+        "kind": "spectrum",
+        "name": "lm0344"
+      },
+      {
+        "digest": "2266a0e9636b88cbd03882ac3d7dc09df1e38703bca4f03dc9734346929f6f00",
+        "kind": "spectrum",
+        "name": "lm0348"
+      },
+      {
+        "digest": "02032bfb91258a49cc37666f6c707a303e320f3b47bb8a6e89d0295ba7b6e61f",
+        "kind": "spectrum",
+        "name": "lm0352"
+      },
+      {
+        "digest": "59a3307cef7fb10b01585de19e87164e23c6cbe1d6a3ec40dc4f37a97c3ea1bf",
+        "kind": "spectrum",
+        "name": "lm0356"
+      },
+      {
+        "digest": "6750fe5b6ba01bfbbf7e21a05fb8182ce463e78dbdc7369573e53a658a5b99a1",
+        "kind": "spectrum",
+        "name": "lm0360"
+      },
+      {
+        "digest": "09d7aa4aae6915fcca907241b9e6397240c17b708746e6a19ac431910f8bb940",
+        "kind": "spectrum",
+        "name": "lm0364"
+      },
+      {
+        "digest": "7aba5634fb611e0885d74305936c8c60f28a907ed83c227c4240c47cb184ecc4",
+        "kind": "spectrum",
+        "name": "lm0368"
+      },
+      {
+        "digest": "0ca249f32c98265ea867c4dbb25367ca4560d421845c39f8352b9c21c7b7a655",
+        "kind": "spectrum",
+        "name": "lm0372"
+      },
+      {
+        "digest": "79e58904a62541c98872646ec65b4313261c8ffa6b38b5c29ecab1616b46de88",
+        "kind": "spectrum",
+        "name": "lm0376"
+      },
+      {
+        "digest": "ab09b193d1e7dad90d913e5dd72853798ba33ff2bb8a57b02fd129921ecb4dd3",
+        "kind": "spectrum",
+        "name": "lm0380"
+      },
+      {
+        "digest": "103c661763d59aa5c05a703dead4862fa14ba17b458cd959caf2b920488d2855",
+        "kind": "spectrum",
+        "name": "lm0384"
+      },
+      {
+        "digest": "06b1835249e206a2a04f9d3f01d631d5c9c013e95fa05a8b474a4abb8a0c1840",
+        "kind": "spectrum",
+        "name": "lm0388"
+      },
+      {
+        "digest": "55816757534fa4646e381c699f0ac14e0e21df1f171012e1a287c92c835b306c",
+        "kind": "spectrum",
+        "name": "lm0392"
+      },
+      {
+        "digest": "60ad36f05d452f82add1c7a445dd7cb42f8e79649e1dc85df9095e8d99e609f2",
+        "kind": "spectrum",
+        "name": "lm0396"
+      },
+      {
+        "digest": "b8412a2fbb86a9a68481f5f4fb5e5dda99d458a1effd2b08b572119cfeef0306",
+        "kind": "spectrum",
+        "name": "lm0400"
+      },
+      {
+        "digest": "26c33baa93aac4b628a66223de8bdad74b811882af3cf99aaa208cd2e45a49b4",
+        "kind": "spectrum",
+        "name": "lm0404"
+      },
+      {
+        "digest": "3b9802d78e1653f8ee64b56f5acacc712fd470a476ecf7032cf7cc62a2934eca",
+        "kind": "spectrum",
+        "name": "lm0408"
+      },
+      {
+        "digest": "f8afce0434abeb023a2754198c08c6c61168651af47bcdefc40552bbd1397551",
+        "kind": "spectrum",
+        "name": "lm0412"
+      },
+      {
+        "digest": "64d97950d1f49464ed1e041cc5466e75b972e4114c9103e80b80345ab8125de0",
+        "kind": "spectrum",
+        "name": "lm0416"
+      },
+      {
+        "digest": "9c1dd99716902173a7a61889eead19d0cbb22c9e0084690ddff96bab6d194c01",
+        "kind": "spectrum",
+        "name": "lm0420"
+      },
+      {
+        "digest": "f34b98c6a420d73d725d1931293393dfde48be689c7d206138999fed9b6fd0a0",
+        "kind": "spectrum",
+        "name": "lm0424"
+      },
+      {
+        "digest": "aad4adb89aae3e41982303f7310bc279e343298c80528d0f5d421bf8f268a1af",
+        "kind": "spectrum",
+        "name": "lm0428"
+      },
+      {
+        "digest": "d8b2e14268fe3ca7dd5b52889477ad4f2cfe9df5ea43a4912c0cf9b77265c9d0",
+        "kind": "spectrum",
+        "name": "lm0432"
+      },
+      {
+        "digest": "57ee563f9f0c7ed750f8b4e1b9fe4acce976b8c855a942777dbc76e0f6264328",
+        "kind": "spectrum",
+        "name": "lm0436"
+      },
+      {
+        "digest": "382a0c9c26e3c1893d0aec83865ca86137a325d252770db862a25176d58c523f",
+        "kind": "spectrum",
+        "name": "lm0440"
+      },
+      {
+        "digest": "94504e2de78ce1a8d8b77c2c12a596ece62e279eec87c342689aea68dec352fd",
+        "kind": "spectrum",
+        "name": "lm0444"
+      },
+      {
+        "digest": "15d3b64f1e84bbf7b909a798eb573a9ac65ac8d7bf7cbfdbc190ac6e883d4c41",
+        "kind": "spectrum",
+        "name": "lm0448"
+      },
+      {
+        "digest": "8d435c1c9498fc6deb1ce3d3f9f03d51edf35f3060c351a2f13e3caab3901fa7",
+        "kind": "spectrum",
+        "name": "lm0452"
+      },
+      {
+        "digest": "286845a44992fb26aaccc7950cecb07025793dcb95f4da604bb019008964276d",
+        "kind": "spectrum",
+        "name": "lm0456"
+      },
+      {
+        "digest": "814fdf8e397f1bc356ba957d737ffbc725506254311e80187324741b4c52ce0f",
+        "kind": "spectrum",
+        "name": "lm0460"
+      },
+      {
+        "digest": "56d9520807c0a1561233c8e5ee28ec7139dd659a97422d884c6b675a167da51c",
+        "kind": "spectrum",
+        "name": "lm0464"
+      },
+      {
+        "digest": "cede8c0bcc9b03809bf240bd1cb8690f9b3d5a6c681abf210f33a2c556732ba0",
+        "kind": "spectrum",
+        "name": "lm0468"
+      },
+      {
+        "digest": "f5b6a4f96d7d1cfd515868fb36351c5f573a9f443a333c8fe7646a0beb36543d",
+        "kind": "spectrum",
+        "name": "lm0472"
+      },
+      {
+        "digest": "92d7e07f120b45fba137bc9f004a70c116a7d0545da2e2818bcd56ea310d2898",
+        "kind": "spectrum",
+        "name": "lm0476"
+      },
+      {
+        "digest": "da57a71e5e7bbd87d5f17da643a078fb62f9f1bc868fdd0bde1fb8d748ec7672",
+        "kind": "spectrum",
+        "name": "lm0480"
+      },
+      {
+        "digest": "4e9fad9e1f385c22edbdd7cbf302e42fe466c6e5fbc52e896cc3874bcf29f3f3",
+        "kind": "spectrum",
+        "name": "lm0484"
+      },
+      {
+        "digest": "b3241874e35e4cc569a6ecd58da3cdaaa3bbe2375c55aa96d8896d5e273eaeda",
+        "kind": "spectrum",
+        "name": "lm0488"
+      },
+      {
+        "digest": "8eb4ed31ff3c4b612a75344e2871efcca0ceb7d7dec49a04e1094aca46a9bcdc",
+        "kind": "spectrum",
+        "name": "lm0492"
+      },
+      {
+        "digest": "128f9882281dfb011db5ddd6566e5915fd2f5ff08484a3cb294ff8985ab767fc",
+        "kind": "spectrum",
+        "name": "lm0496"
+      },
+      {
+        "digest": "8bb2cde56490ba21ec90e871d988558f33403d3dfb68efa64d7e1cb63e1857ee",
+        "kind": "spectrum",
+        "name": "lm0500"
+      },
+      {
+        "digest": "6120720f5711fbacbb70ffc17da4dbe905bc06d78a347af58158d99e67290c64",
+        "kind": "spectrum",
+        "name": "lm0504"
+      },
+      {
+        "digest": "9a7deb9e78c2645dd5309aee89a629f5c52180c7653fa8de970bbc420ce31b8f",
+        "kind": "spectrum",
+        "name": "lm0508"
+      },
+      {
+        "digest": "0b537815684be0b608f76c7492db8c709038371f0d3fc209d1c0425a03b0ba33",
+        "kind": "spectrum",
+        "name": "lm0512"
+      },
+      {
+        "digest": "71d881374f8969bb2d2ad16bf9275ff6107cd81662417ad9e3e0bf4a9d185df0",
+        "kind": "spectrum",
+        "name": "lm0516"
+      },
+      {
+        "digest": "632169aedb3b4ede8c68ea42882c218301f0729cdd488a2b97bd34cfb198e968",
+        "kind": "spectrum",
+        "name": "lm0520"
+      },
+      {
+        "digest": "9c01ddc51aa45edfe878e27c1dd38092b9ddafdcfa406089456d2ce06800a767",
+        "kind": "spectrum",
+        "name": "lm0524"
+      },
+      {
+        "digest": "63e9622082831cdbd11968b2900c9588fd64390e27e5158b847a14e3f6d91d55",
+        "kind": "spectrum",
+        "name": "lm0528"
+      },
+      {
+        "digest": "f5d6d84a4b8948915b9d082fd5deae5d5e0756b980eb28c9bd679a21f9255244",
+        "kind": "spectrum",
+        "name": "lm0532"
+      },
+      {
+        "digest": "d3408e2ded825c727b5df3e392ed8dd70b51431dc5cb728550bb590035c6ba04",
+        "kind": "spectrum",
+        "name": "lm0536"
+      },
+      {
+        "digest": "98a09589065d43010b5d5b83fec3f6b58c63c75009070db43534a1de933a6131",
+        "kind": "spectrum",
+        "name": "lm0540"
+      },
+      {
+        "digest": "1a89412eab6092b47850e8ad4314f08236f7cfb2c4f619f26cef0387fe5d5418",
+        "kind": "spectrum",
+        "name": "lm0544"
+      },
+      {
+        "digest": "f5f507296f79f0354627b61ed9e27c0dd1d9d24bb8fb48d20f439f1d8e6f89eb",
+        "kind": "spectrum",
+        "name": "lm0548"
+      },
+      {
+        "digest": "02c36b36693beb0761a0660a9088eb10c810d59815cce6c9237f5ee730490d20",
+        "kind": "spectrum",
+        "name": "lm0552"
+      },
+      {
+        "digest": "2602a879dbe3ea6cc454697278394651b8b51d0339bb7ad3b7a91bb5cf7f2f14",
+        "kind": "spectrum",
+        "name": "lm0556"
+      },
+      {
+        "digest": "f1d361ffb7329573fa478e4e65b6791db0ddaffb8cf205a89c24974faa2cacdb",
+        "kind": "spectrum",
+        "name": "lm0560"
+      },
+      {
+        "digest": "4c200f4d65724f29c52ea739928eb3b8e2dd87f395875727b3f4d9bfe39818e3",
+        "kind": "spectrum",
+        "name": "lm0564"
+      },
+      {
+        "digest": "66ce33ffb4e83939bef10292a7692b34b9ee398f9fc337cea6b35f5e4edf3e58",
+        "kind": "spectrum",
+        "name": "lm0568"
+      },
+      {
+        "digest": "a1e7cfb10c83bfdce6b77e63ecb16993e7e0dfc88feec9b8e5c55f7ace5bba5e",
+        "kind": "spectrum",
+        "name": "lm0572"
+      },
+      {
+        "digest": "28aba19cff82ec3e21878ec1da8e66f5bcd638928fde81d689cc505cd526cf3e",
+        "kind": "spectrum",
+        "name": "lm0576"
+      },
+      {
+        "digest": "82a607d03e9aaa5cb3638436891484d2ac2cbd43269b800b6f35fd08a968fefb",
+        "kind": "spectrum",
+        "name": "lm0580"
+      },
+      {
+        "digest": "2edf1de2e56e15ce8b926f15797e560283ce1bb9dd2b6609e46b4a8cccb282bb",
+        "kind": "spectrum",
+        "name": "lm0584"
+      },
+      {
+        "digest": "682acaba3baa2d5228fae343bda10550a086bccb6fe0e065708a3f2af73e8c4a",
+        "kind": "spectrum",
+        "name": "lm0588"
+      },
+      {
+        "digest": "5226430bf4ea476a0e6f28b096ff0c598c52f39862c705cc4bec0376649bc545",
+        "kind": "spectrum",
+        "name": "lm0592"
+      },
+      {
+        "digest": "802ebf2a5bdc8eef3b6cad36db5e2798862d94d2d6fe3aa99e62d3c0c565d6cf",
+        "kind": "spectrum",
+        "name": "lm0596"
+      },
+      {
+        "digest": "39f75e2bd91d6403603d50a2d210c01031358052a4f28bd350dfd17c924cad66",
+        "kind": "spectrum",
+        "name": "lm0600"
+      },
+      {
+        "digest": "ac4d062430d625b56a7312e73f708af7af0d7c86628d9ac6db2acc3108733461",
+        "kind": "spectrum",
+        "name": "lm0604"
+      },
+      {
+        "digest": "151d9e92740855c9c1aee9ffe1cc08be7d8c2fd1581a5cc51e089aea609f62e4",
+        "kind": "spectrum",
+        "name": "lm0608"
+      },
+      {
+        "digest": "9f821fe6371740754c46caf2de30bc8ccf24490dde45f13d1332af82529fd830",
+        "kind": "spectrum",
+        "name": "lm0612"
+      },
+      {
+        "digest": "3447d2f21c0108a63fcd2cf401892ea3136d85b2b3956c724e20860b653289d6",
+        "kind": "spectrum",
+        "name": "lm0616"
+      },
+      {
+        "digest": "199b529de642ee4d87b9daf9207612b0074bca856bf601a7f0642ca6d4fcdf14",
+        "kind": "spectrum",
+        "name": "lm0620"
+      },
+      {
+        "digest": "0ab6375c0b479634575cff411cba091ffcf9492882acee918e85d70250270eb3",
+        "kind": "spectrum",
+        "name": "lm0624"
+      },
+      {
+        "digest": "2f6d9ebffe94a4b70275667460c961ffc00b916217ccc67bdb41c844eda57557",
+        "kind": "spectrum",
+        "name": "lm0628"
+      },
+      {
+        "digest": "1283c009d52dcf51ee36f88e4a820d70ae5baa9928a190426f2a644dcc84bb7b",
+        "kind": "spectrum",
+        "name": "lm0632"
+      },
+      {
+        "digest": "9a9224946fc7f27ffe0f516b7e1225c905ab136efb6f83bce8e5cabfbfb31afb",
+        "kind": "spectrum",
+        "name": "lm0636"
+      },
+      {
+        "digest": "0ba89c4e4c10ab22d0ec8c97059bba2081d1fd5edf4e49b75d84b38d144b582f",
+        "kind": "spectrum",
+        "name": "lm0640"
+      },
+      {
+        "digest": "77c05746812c4b01cd0138f259c7a699660b79f2b90ba564b41e83a0ec01dd58",
+        "kind": "spectrum",
+        "name": "lm0644"
+      },
+      {
+        "digest": "ec1816713c9d7dad9fb2b6ee7e883d73fb7b7c37501fff9da5d7a25867655118",
+        "kind": "spectrum",
+        "name": "lm0648"
+      },
+      {
+        "digest": "05cc10b380da1d9d85e3933d60c231b1a383120b869effe15bcb87a3cc32fc5d",
+        "kind": "spectrum",
+        "name": "lm0652"
+      },
+      {
+        "digest": "3eac16ff45872faa2cd7783437ebbe2befac8785eb04118687957da4f257a045",
+        "kind": "spectrum",
+        "name": "lm0656"
+      },
+      {
+        "digest": "dca5d368447ddf54e236a470ff9d56e606f92c30321c771c14708fe488b680a4",
+        "kind": "spectrum",
+        "name": "lm0660"
+      },
+      {
+        "digest": "56f9ec753bcf0fbd59dd3753824ef935651d2d562f18b876f286e4bd44e0bcf1",
+        "kind": "spectrum",
+        "name": "lm0664"
+      },
+      {
+        "digest": "023f0bc6c57cc0e6093a3e41e8eb60993f785b555815eceb3eb5b76833983dfa",
+        "kind": "spectrum",
+        "name": "lm0668"
+      },
+      {
+        "digest": "bebde50267d6192bb49bddc331691e80344b2588bb99e469e72af9b797d40d9c",
+        "kind": "spectrum",
+        "name": "lm0672"
+      },
+      {
+        "digest": "450f1f663b95ed5a21a96f6eec9e689edc34bd267cb28d363ea5fec01fb2265c",
+        "kind": "spectrum",
+        "name": "lm0676"
+      },
+      {
+        "digest": "502ac5bfbe1db7e4fcf2fd8714b4a4c226c666985b2ee4026158093d04e6d20a",
+        "kind": "spectrum",
+        "name": "lm0680"
+      },
+      {
+        "digest": "2327d83c5e7495d8b6bab22ba9fab11193b2879f62caccc903e6d43fdcf5643e",
+        "kind": "spectrum",
+        "name": "lm0684"
+      },
+      {
+        "digest": "0a60e5d6d18c688a751436e2eb521b32671d35b509066d289f19be9ebac9bb99",
+        "kind": "spectrum",
+        "name": "lm0688"
+      },
+      {
+        "digest": "3a041010d02ebd62eae873af8b86ed26310dd9505091d0540f5895ca515cd8f4",
+        "kind": "spectrum",
+        "name": "lm0692"
+      },
+      {
+        "digest": "7595bc3b259800b6cb26c768791bd1581c5effc62038a510d763155eebdfccb8",
+        "kind": "spectrum",
+        "name": "lm0696"
+      },
+      {
+        "digest": "27c54da7f12e1a027f1fdc86befc9d2899952758a7cf1048915db09913dbe4d3",
+        "kind": "spectrum",
+        "name": "lm0700"
+      },
+      {
+        "digest": "5cfe9aed216be1c1066707a61c6957f79441d0a1d99e061398cbb1bad0f980ed",
+        "kind": "spectrum",
+        "name": "lm0704"
+      },
+      {
+        "digest": "a1fa50dbf0d32b560ed4e0e13cb507bddf761468d78f021e0083b989b3b3a002",
+        "kind": "spectrum",
+        "name": "lm0708"
+      },
+      {
+        "digest": "f088ebf3c219adf5f174fe127a921f03433bc139bbb2ca2ffaa1b3a7b2f27163",
+        "kind": "spectrum",
+        "name": "lm0712"
+      },
+      {
+        "digest": "4713ec04f097bea962982bcf39255caf6fd88e82a3578d12aa230385cfc30579",
+        "kind": "spectrum",
+        "name": "lm0716"
+      },
+      {
+        "digest": "867ed1bcaa0878e582a182efb268b61f2e5a89398f1fdf9d7c03dec94e7f71a6",
+        "kind": "spectrum",
+        "name": "lm0720"
+      },
+      {
+        "digest": "48d8854dde2d0c78af80675ad1c6e5b9ed4c8c8b9d9865b2313cddcaef658cac",
+        "kind": "spectrum",
+        "name": "lm0724"
+      },
+      {
+        "digest": "4acf75d577b997f1410d10a911a4aec5776d03ef4498ae7b459ae30dba934883",
+        "kind": "spectrum",
+        "name": "lm0728"
+      },
+      {
+        "digest": "09a37db94edeb04ff67740ffc08a2474bea9994afd7b7369289ac16f9a8156bf",
+        "kind": "spectrum",
+        "name": "lm0732"
+      },
+      {
+        "digest": "b6c99ac128953db8a1ac5f22ff55a1e29bf8398bdcbee129ecba0237fe9c4261",
+        "kind": "spectrum",
+        "name": "lm0736"
+      },
+      {
+        "digest": "c718789ca2ea766b54386e8f9bca33a6cfe01defe1917f1252f62ec73a0fad37",
+        "kind": "spectrum",
+        "name": "lm0740"
+      },
+      {
+        "digest": "9753151524d1dc72b05a7e2f70df4d09b99b80c2d6ffc0cbdcdb1bb6c339da14",
+        "kind": "spectrum",
+        "name": "lm0744"
+      },
+      {
+        "digest": "97546f3a1f4bd9d03d01b5c475392f50ebcb47b46014f3a00104420a7da4f3af",
+        "kind": "spectrum",
+        "name": "lm0748"
+      },
+      {
+        "digest": "4b5bba942758d16792a94fae5e9b6de7115d147004abbd3910e7d53b7925d344",
+        "kind": "spectrum",
+        "name": "lm0752"
+      },
+      {
+        "digest": "9afd4f09239bcedc26ab5495af9bb7d39c99f09c2417348669a51c0e9edee82d",
+        "kind": "spectrum",
+        "name": "lm0756"
+      },
+      {
+        "digest": "b65392098c389f6e02a4400ffb98ab69f7ac54608b6fa1e46a48261301a54bdb",
+        "kind": "spectrum",
+        "name": "lm0760"
+      },
+      {
+        "digest": "a9dade5e72374eb67e0fc2333ff55d33f7dd68bd352e56cf805d960a727319a1",
+        "kind": "spectrum",
+        "name": "lm0764"
+      },
+      {
+        "digest": "716dd30ba152b37311522a22117b87553a149c28e8896e50315e9626301cd79c",
+        "kind": "spectrum",
+        "name": "lm0768"
+      },
+      {
+        "digest": "e52d9f03fa57974c51ee04ad9cb89a570ce0f9b6b791d782ecc6f819cd59db9f",
+        "kind": "spectrum",
+        "name": "lm0772"
+      },
+      {
+        "digest": "9783275f35522a1b95749f427b23b144ac38fd46b2bf02620f80b9bf48d9e9aa",
+        "kind": "spectrum",
+        "name": "lm0776"
+      },
+      {
+        "digest": "10de606ae5f3e14a6feb1d402b9e64fa63a574906b67dc0824a04a89ad5fc0a0",
+        "kind": "spectrum",
+        "name": "lm0780"
+      },
+      {
+        "digest": "11e64311e1c1b7f8f98f1645b72be1e959df95f3d535b7fff20a2c522dddc50a",
+        "kind": "spectrum",
+        "name": "lm0784"
+      },
+      {
+        "digest": "ae881af0f234d2b5d716bdea68814f7df054ab15dcf86c0c2bd32342b71b5979",
+        "kind": "spectrum",
+        "name": "lm0788"
+      },
+      {
+        "digest": "449c6dd6cd593e24fe2046ec7658703870c70ee588b1bf54c8b2a046fb76d40c",
+        "kind": "spectrum",
+        "name": "lm0792"
+      },
+      {
+        "digest": "fc14120cdd2af24797d0ed1cccb119e5262a8fc6f7214df095ccf354bd28a700",
+        "kind": "spectrum",
+        "name": "lm0796"
+      },
+      {
+        "digest": "15837f2c58654927db8e696ffe438133fe45a3004a796c35df0275490ecc2160",
+        "kind": "spectrum",
+        "name": "lm0800"
+      },
+      {
+        "digest": "54935701e438c082784ece444d008c4f520b81e20a8de5f13e33d577ae17ef65",
+        "kind": "spectrum",
+        "name": "lm0804"
+      },
+      {
+        "digest": "620ab7ea5ab66f9aa55f7681a36edb4f54d33d1621987cbbc840fc1437d837e2",
+        "kind": "spectrum",
+        "name": "lm0808"
+      },
+      {
+        "digest": "c69e4d54bd02abcb27bb7ee70fe33553f17991a8ddd08018a2fa6b96d22fb0a5",
+        "kind": "spectrum",
+        "name": "lm0812"
+      },
+      {
+        "digest": "fb3918c3be1c52573cf7beb5f19c06f80268b7837f55d8b7bf8d05ea31812034",
+        "kind": "spectrum",
+        "name": "lm0816"
+      },
+      {
+        "digest": "a0dd5392d527f16f459a4907594a0ad7a1e2167cd0d358d8186719feab188383",
+        "kind": "spectrum",
+        "name": "lm0820"
+      },
+      {
+        "digest": "58f928bf4ee42ce6c460d7234ce84d0f01889ff1f07e2ae9545cfb28d78b6c05",
+        "kind": "spectrum",
+        "name": "lm0824"
+      },
+      {
+        "digest": "c629df275c1e22336f071c0d0414ef09a75083e136a6862c67eaffc288ea44d5",
+        "kind": "spectrum",
+        "name": "lm0828"
+      },
+      {
+        "digest": "fd0d1b4ed7b6a18200b9c6de5c0564173a847c8e38bda34c04b46e1ca957e9ef",
+        "kind": "spectrum",
+        "name": "lm0832"
+      },
+      {
+        "digest": "c8d23d33779cd439facf4f5f41d7a22a657e680fdc6785ca8bee17cec5a548f1",
+        "kind": "spectrum",
+        "name": "lm0836"
+      },
+      {
+        "digest": "7823350289012fa45a1411a4b30c7c0e2c4edec7d856dc8724a7546cb9ae29b6",
+        "kind": "spectrum",
+        "name": "lm0840"
+      },
+      {
+        "digest": "5ef1dd7d56b8d60ae0fe574179e25c9179b491859bc59fa814b7c8133a1853af",
+        "kind": "spectrum",
+        "name": "lm0844"
+      },
+      {
+        "digest": "85817c6868a0d9f4e09b9e75c09c60070ca04b0c1bb7e345d0d6f107c0085d6e",
+        "kind": "spectrum",
+        "name": "lm0848"
+      },
+      {
+        "digest": "200c732d2f18cb16b59dbe9754297ed70a0dcae7bf3c6ff7516381ebc3b7ff66",
+        "kind": "spectrum",
+        "name": "lm0852"
+      },
+      {
+        "digest": "1fe6c6be88be9b62f54c69e14d1da36253ad39ea8b8c7807d5a9f27147b74b33",
+        "kind": "spectrum",
+        "name": "lm0856"
+      },
+      {
+        "digest": "4cc31608c64e7457af8ecc8b29d0a2458f6b622000f90fb14bc7ae10a4940ea9",
+        "kind": "spectrum",
+        "name": "lm0860"
+      },
+      {
+        "digest": "e1cfce18be3a027a0e3c5ff27a63376a28c869ddedeb49408cb3fe49f28c4a6f",
+        "kind": "spectrum",
+        "name": "lm0864"
+      },
+      {
+        "digest": "9ca20c0372a45116f95e918b84ff9cf29622b449ad7fc747e2d4f987562a7320",
+        "kind": "spectrum",
+        "name": "lm0868"
+      },
+      {
+        "digest": "2bcb4aa76801b303ec7976f9d80166466430ad5464165ee67fd6b10db93ffab0",
+        "kind": "spectrum",
+        "name": "lm0872"
+      },
+      {
+        "digest": "d47a978d45e41f9d068422fe3680e8b6cb9cd9e72036a5ce79d47f4182bcde0b",
+        "kind": "spectrum",
+        "name": "lm0876"
+      },
+      {
+        "digest": "af84723d8d2d9fd5afb78358226aeccbff0d600c114c804dbeb0f8c167342e29",
+        "kind": "spectrum",
+        "name": "lm0880"
+      },
+      {
+        "digest": "1ddecf9102555641155d7ae8d30e17788aa743158c98158e8ddca50b3f925f87",
+        "kind": "spectrum",
+        "name": "lm0884"
+      },
+      {
+        "digest": "ed3b95675e897d9d712978f33295c3a58858e73fd69b8cd8f453b2d402314f4d",
+        "kind": "spectrum",
+        "name": "lm0888"
+      },
+      {
+        "digest": "978845fc05c49618672ead8877fac66d14c40566631ed46cfdc2aa47339efea1",
+        "kind": "spectrum",
+        "name": "lm0892"
+      },
+      {
+        "digest": "98ef7eeff02804e6cec100208b25207179889ee27fc34b6565a985bc315f01e2",
+        "kind": "spectrum",
+        "name": "lm0896"
+      },
+      {
+        "digest": "a307f4d65502f386d24a2ec277c492302affff4135456780331705498e0b414f",
+        "kind": "spectrum",
+        "name": "lm0900"
+      },
+      {
+        "digest": "da3e4d3e7397293db298ff96c227a6d42e727ee21e5640e9c0a8f30fd8c12d18",
+        "kind": "spectrum",
+        "name": "lm0904"
+      },
+      {
+        "digest": "e91c23310d0bcc6228cdbc13341d74a8ab64b82922ff989eb294e0f15c9e81c3",
+        "kind": "spectrum",
+        "name": "lm0908"
+      },
+      {
+        "digest": "692117647fdb39dd8273fd59ab4b673c33e9b47a172e5aea9722f0137a234980",
+        "kind": "spectrum",
+        "name": "lm0912"
+      },
+      {
+        "digest": "13e393d0e9763ff47d6c1242a80e701c5ba2c48fe6c1609af9be2fd6c53841ce",
+        "kind": "spectrum",
+        "name": "lm0916"
+      },
+      {
+        "digest": "2684a56f154a35d296a023062c6fb4e5bd131256d22a37d3a7bd3e983fff41c2",
+        "kind": "spectrum",
+        "name": "lm0920"
+      },
+      {
+        "digest": "a82e3defea8e1c117f7651736c9cd042bcd0ba1c35b53069f9280c1fd5582a87",
+        "kind": "spectrum",
+        "name": "lm0924"
+      },
+      {
+        "digest": "b765c9ce5d95ae522062c77e78f52777f78f636440ce3005eda29b4865de66e4",
+        "kind": "spectrum",
+        "name": "lm0928"
+      },
+      {
+        "digest": "cc6d3fc7042f101685c2904710072be1476138c1761042a7b3af3edcaf83b13b",
+        "kind": "spectrum",
+        "name": "lm0932"
+      },
+      {
+        "digest": "4331091e09bfced6abac992d86472fc635f26adf166c36a5587a87c9d3d1046c",
+        "kind": "spectrum",
+        "name": "lm0936"
+      },
+      {
+        "digest": "20b9bad2e7fb9a45166e26648ec17fc13b00fafcde16ca3149bbbdd461ad19df",
+        "kind": "spectrum",
+        "name": "lm0940"
+      },
+      {
+        "digest": "6ae02346f0581cde85738e1ebdfe5271e60d290743192950a719c53081edb3a1",
+        "kind": "spectrum",
+        "name": "lm0944"
+      },
+      {
+        "digest": "f86feb64644a06e8435f853b540026885e0bb4e8a67e4e28e4af4b36e006c863",
+        "kind": "spectrum",
+        "name": "lm0948"
+      },
+      {
+        "digest": "aa5a5ef12bf712e4c62b5a3198c8cfa2f6e9110031f551fb3b823e2e44ea7f3e",
+        "kind": "spectrum",
+        "name": "lm0952"
+      },
+      {
+        "digest": "062dd19df824b9942dbf82d0078051f2e9ee883d3d59c996773e4daffe7444ab",
+        "kind": "spectrum",
+        "name": "lm0956"
+      },
+      {
+        "digest": "f318c12587a2b939e9bee0eecc6b41bffe8dd18a49ea6360db31e01644486c60",
+        "kind": "spectrum",
+        "name": "lm0960"
+      },
+      {
+        "digest": "dc81400423d8e5c4cda2254345fc475ef76543f1d974f2ecca2be88ca870b25b",
+        "kind": "spectrum",
+        "name": "lm0964"
+      },
+      {
+        "digest": "d46dd4d503c4c31e437a6ab9fcfc96f0374324c011d7b34f60c7493c9acefd9b",
+        "kind": "spectrum",
+        "name": "lm0968"
+      },
+      {
+        "digest": "88b529b000085352aae42d82b3390c2b42efebe2765ade1bdfa7d448bf177e83",
+        "kind": "spectrum",
+        "name": "lm0972"
+      },
+      {
+        "digest": "893d5c307d9c98aa35eb3b58e04bfad5ce00fa0f02e79e8daf12fb91a288487d",
+        "kind": "spectrum",
+        "name": "lm0976"
+      },
+      {
+        "digest": "6a5f194e486edbad0b4c6da7cc7217508a5f7171b5e197e94ad7103d81d4def9",
+        "kind": "spectrum",
+        "name": "lm0980"
+      },
+      {
+        "digest": "e69c46ef913b6b6a749ce9a0bcf1ad991f05db64511c32146aaa5070d6bb75ae",
+        "kind": "spectrum",
+        "name": "lm0984"
+      },
+      {
+        "digest": "03337f6ae8adb0fe13aac9cd8fdcb1ddaeb82533e1ad03faf48cbeda2625f1b5",
+        "kind": "spectrum",
+        "name": "lm0988"
+      },
+      {
+        "digest": "9772df2de7091062841f64a62437ce22cb9bf447c1dd79ffabcb0bb7824e7bdc",
+        "kind": "spectrum",
+        "name": "lm0992"
+      },
+      {
+        "digest": "c71f0e5fc430f7ff6eb4a5f5b091a0bf0034e324e65291be1da49f928c76351d",
+        "kind": "spectrum",
+        "name": "lm0996"
+      },
+      {
+        "digest": "a6ee222b05d771a4d9e3da8f9660aeb9fe4e802a4da216be380e347f66b9d427",
+        "kind": "spectrum",
+        "name": "lm1000"
+      },
+      {
+        "digest": "eaf93fc037c55203dbc720471f68320caf0e8445b34ae84c33a662c7f0cd64bc",
+        "kind": "spectrum",
+        "name": "lm1004"
+      },
+      {
+        "digest": "fa6dc52bfe06440088e2b7d385b893bb3b93a12c12d54ccaf6b88f15889cd420",
+        "kind": "spectrum",
+        "name": "lm1008"
+      },
+      {
+        "digest": "1570a5a85018e63d39c6447f2527c16815d472f62dd813f9edacfa069c16777f",
+        "kind": "spectrum",
+        "name": "lm1012"
+      },
+      {
+        "digest": "88f1327ce53783fc01f4f0bedcf9e57d7c1bccd211cc5c59d3734b00090d2257",
+        "kind": "spectrum",
+        "name": "lm1016"
+      },
+      {
+        "digest": "c5b81772e46ebc3f9afce5d69112c9694c3d77893e1d8d1528f29363d8a9c564",
+        "kind": "spectrum",
+        "name": "lm1020"
+      },
+      {
+        "digest": "ad4c6c95c9ee10047706acca3e21df3c880b65187872dfbcad008f0a172a72b2",
+        "kind": "spectrum",
+        "name": "lm1024"
+      },
+      {
+        "digest": "80b0b2f7d2930c10e17959c70705e47e801ed88098c27bc51c1795c622c7c467",
+        "kind": "spectrum",
+        "name": "lm1028"
+      },
+      {
+        "digest": "2047d8fef0aca381e4af302b2d64a973eabe7622ce341f71d5fa3ae1904a8bd0",
+        "kind": "spectrum",
+        "name": "lm1032"
+      },
+      {
+        "digest": "e60052e8d6fbcb3dbf74fb7ff6970881f639caba60cda938ee22c73a2adaca40",
+        "kind": "spectrum",
+        "name": "lm1036"
+      },
+      {
+        "digest": "9660a188ec667d5b248f812ffdd8b814adf61de2cee292aba4caa440ffc5f36c",
+        "kind": "spectrum",
+        "name": "lm1040"
+      },
+      {
+        "digest": "5b76c5a362f0ea96a59d66f39fccdcad9f34c975739c72a700a32492f66f31de",
+        "kind": "spectrum",
+        "name": "lm1044"
+      },
+      {
+        "digest": "3a58d234917d8d4539283fc7241c7cafd0d47f7a7490d9cd4f4ea39f32fc46ea",
+        "kind": "spectrum",
+        "name": "lm1048"
+      },
+      {
+        "digest": "452d4c73bbdd1acb754d6568b9892dec67740347ff1f61d2d45a38dc58780341",
+        "kind": "spectrum",
+        "name": "lm1052"
+      },
+      {
+        "digest": "df019e6f1414ed45f55deb7f6f884ca307644385eb89994731516cfb3a66c4b3",
+        "kind": "spectrum",
+        "name": "lm1056"
+      },
+      {
+        "digest": "79200cf4e91e0c8b80a521c5d567b9b6d36fb3f82617a7099794ac93ea786b4f",
+        "kind": "spectrum",
+        "name": "lm1060"
+      },
+      {
+        "digest": "24225abcbd9bd2fb4f356ea9169a2731dcc5438314b59054edc81134cb1ac32f",
+        "kind": "spectrum",
+        "name": "lm1064"
+      },
+      {
+        "digest": "c89b49edfad398e19c3aec124e1b3c2221570bb29438aee45a304cfb57834f33",
+        "kind": "spectrum",
+        "name": "lm1068"
+      },
+      {
+        "digest": "22818e33b8af827c69431f221ce0989aa08583164779ed26f45f4191ece7b077",
+        "kind": "spectrum",
+        "name": "lm1072"
+      },
+      {
+        "digest": "1b971b3aeeca3325f9a98279109db2691ca3addcc0d6fd9d9f24b9d204d964ff",
+        "kind": "spectrum",
+        "name": "lm1076"
+      },
+      {
+        "digest": "7bed1ab96d0d50b240ce8e5b422857bc5e042d078ec85df5cc7c463602665009",
+        "kind": "spectrum",
+        "name": "lm1080"
+      },
+      {
+        "digest": "a04227d20a6305f3103e76b9892f185ecba32761e7018fd6654d28351a65b30b",
+        "kind": "spectrum",
+        "name": "lm1084"
+      },
+      {
+        "digest": "9e6d6fa7ab388557814285bf3f8fac8032d985403d7f364b80377d4bd3dd4b6a",
+        "kind": "spectrum",
+        "name": "lm1088"
+      },
+      {
+        "digest": "651002e10c8bd89000c45e5b52744cd99b3275b5d0a06b00df209a8d7e3d0b5b",
+        "kind": "spectrum",
+        "name": "lm1092"
+      },
+      {
+        "digest": "b436e45e2759b0d9c25eb971fed62f276f65711f097521208ff92dec65cd0d6e",
+        "kind": "spectrum",
+        "name": "lm1096"
+      },
+      {
+        "digest": "b97ddef36ad1d09910c948d84e6292ad960c0b4e06b1bbde935647980b419f2c",
+        "kind": "spectrum",
+        "name": "lm1100"
+      },
+      {
+        "digest": "bb015a8a8409c4a444196ce06be8f29e7cce570c9b5e5cff5c6cd18fd69892b7",
+        "kind": "spectrum",
+        "name": "lm1104"
+      },
+      {
+        "digest": "fa51b843a32af412d265ad97201cc7446e82644be96d976ed8812ce3e0e8faf2",
+        "kind": "spectrum",
+        "name": "lm1108"
+      },
+      {
+        "digest": "b18504f8459611082e4ba8f6cb4fa4fa6e1ec3477192c832f03a136a7dc8d76e",
+        "kind": "spectrum",
+        "name": "lm1112"
+      },
+      {
+        "digest": "a5e4eb1225c005b9282bd6d859fb5822dffa1f81ccb93b4ddc565764f25eaf76",
+        "kind": "spectrum",
+        "name": "lm1116"
+      },
+      {
+        "digest": "f7d60a4b761e2bf5c97b64e2934ffc77fd6465a95a0cdb4040d792a4b1ca331c",
+        "kind": "spectrum",
+        "name": "lm1120"
+      },
+      {
+        "digest": "5fc37a729d1f4d370cb9effafdd0881dfe92297670ab5a9570d4bb8b0d5fa256",
+        "kind": "spectrum",
+        "name": "lm1124"
+      },
+      {
+        "digest": "e397fe0f004cf3c2bb48915cf68887ce514c24f262d29ad9b9b0ac5531cbd49c",
+        "kind": "spectrum",
+        "name": "lm1128"
+      },
+      {
+        "digest": "bc73e6ba56951a6dcb306f69a5ca7794a434bdf899f95ec19b2b2b069e2ab88a",
+        "kind": "spectrum",
+        "name": "lm1132"
+      },
+      {
+        "digest": "f1b1950ee065ed94333d97cf3e9e8a4bb06e7271eb33e95711cbf51be6deaf38",
+        "kind": "spectrum",
+        "name": "lm1136"
+      },
+      {
+        "digest": "f896ce45dfabc2e4ad3104cdbc1d199bcb3af3f0ca9eb304096e6b63475f15b7",
+        "kind": "spectrum",
+        "name": "lm1140"
+      },
+      {
+        "digest": "425f0966f3b7a38c93f74cc62a812dd77d012abb47a0113bcff76a8cc137de79",
+        "kind": "spectrum",
+        "name": "lm1144"
+      },
+      {
+        "digest": "880f6a24276bf0807e9234f90cba58891f9c64732eed230fa6008a18cd29721a",
+        "kind": "spectrum",
+        "name": "lm1148"
+      },
+      {
+        "digest": "5d240b8dc2819e088f31fa48540320ae81bfb1974b26768adf0320ed03b4091f",
+        "kind": "spectrum",
+        "name": "lm1152"
+      },
+      {
+        "digest": "f342c2c952b0a53a961711f80b0d683bc6e99cdb25f4425add51d5100358a188",
+        "kind": "spectrum",
+        "name": "lm1156"
+      },
+      {
+        "digest": "6835cf3a31a210b3abdcee973e4aeadb2a88f364150a5a5818e5daafdb9f1bb6",
+        "kind": "spectrum",
+        "name": "lm1160"
+      },
+      {
+        "digest": "1348dbe6092616561540d8065808b92bdf6dfc0ed3e9761ece4e8cd4a05b32e6",
+        "kind": "spectrum",
+        "name": "lm1164"
+      },
+      {
+        "digest": "fb8bb4ad73f5011cfa3e1b00123383f8a47f51881fdd0512477d306c184c277b",
+        "kind": "spectrum",
+        "name": "lm1168"
+      },
+      {
+        "digest": "4bb04a8d1ffad95a07a1938db98bcf2a93fb0100fc90ccb6d8a0aa1c030ed25e",
+        "kind": "spectrum",
+        "name": "lm1172"
+      },
+      {
+        "digest": "8599bbf25b0e87e62942094cf453385835e07005ee59602b60a5a1e2ce2aa2aa",
+        "kind": "spectrum",
+        "name": "lm1176"
+      },
+      {
+        "digest": "ab82a33dd54e7c51e40ea4ff2d5bcf919dd57f84cd2a7ae0baa8b37f211050ca",
+        "kind": "spectrum",
+        "name": "lm1180"
+      },
+      {
+        "digest": "ff13a0bb6699467ee407eb540775c588669f19bfd3551f7597f9dec22a4d378d",
+        "kind": "spectrum",
+        "name": "lm1184"
+      },
+      {
+        "digest": "cf78f5918b5b44c737fc48775fd452d5972c0f7873743828b129d9feebe7d189",
+        "kind": "spectrum",
+        "name": "lm1188"
+      },
+      {
+        "digest": "0396509bdd12063d1532bed268988833f441d5c20f6bac3015e997ceba018328",
+        "kind": "spectrum",
+        "name": "lm1192"
+      },
+      {
+        "digest": "16aea77787b3e0181d66d4309bcadcfab59e8226492c25247daffdb8c957a58a",
+        "kind": "spectrum",
+        "name": "lm1196"
+      },
+      {
+        "digest": "1abc6a7fdef38a0a44371940ff76daecf45bfb946a018ddfd7b590d9b2a3468a",
+        "kind": "spectrum",
+        "name": "lm1200"
+      },
+      {
+        "digest": "76cb0a0facbb6639b7389705acd7cc2b4a6493c73d63dc027059dc9fa8868a4f",
+        "kind": "spectrum",
+        "name": "lm1204"
+      },
+      {
+        "digest": "95982fa5bbc5fee77f4044590dc9194e04f80e49e035eacfb4b7090c979fdb99",
+        "kind": "spectrum",
+        "name": "lm1208"
+      },
+      {
+        "digest": "a18d5258fdc9e1e0ba517966865dc8103b9ec339602d38dd253f51b404177a59",
+        "kind": "spectrum",
+        "name": "lm1212"
+      },
+      {
+        "digest": "65fa87f01134fad77e10cd66dfdf760542ef83ec14be71063f39f6fcff0568fa",
+        "kind": "spectrum",
+        "name": "lm1216"
+      },
+      {
+        "digest": "bfaa0012d8902c487a1de63c1d111797c44ecaee474fb931564c15e267d80462",
+        "kind": "spectrum",
+        "name": "lm1220"
+      },
+      {
+        "digest": "93dbdb5e485f84749bba4dafb6bd73f28e66b284630a55b40df187e7d778aebf",
+        "kind": "spectrum",
+        "name": "lm1224"
+      },
+      {
+        "digest": "cccddf2de79c8ffea397250d876f48fc6985fb3df3c1c85750140e7c0436ffbd",
+        "kind": "spectrum",
+        "name": "lm1228"
+      },
+      {
+        "digest": "264e5eda7d1f53a74900721239b689f9db7934f1adfd8843afd4bf9d9e1a742b",
+        "kind": "spectrum",
+        "name": "lm1232"
+      },
+      {
+        "digest": "bf8d5054143230a90957427a63554db2f24e9d9350653eac68915df92e17c165",
+        "kind": "spectrum",
+        "name": "lm1236"
+      },
+      {
+        "digest": "d90ef543f0f3191ad8fdc683406f26badf2bbce3a7eb53947b401d1a3c6b1890",
+        "kind": "spectrum",
+        "name": "lm1240"
+      },
+      {
+        "digest": "881636bccd4215af01a9924d814e365a8f6170bcb61c86f420bd6c7635c08e5d",
+        "kind": "spectrum",
+        "name": "lm1244"
+      },
+      {
+        "digest": "7de5cc800b0abe413f002854ec8bacb007e8e982a12caeeb4daafb1489075fd4",
+        "kind": "spectrum",
+        "name": "lm1248"
+      },
+      {
+        "digest": "e78a164c42d2fafde46eef7a97252f028395849da74bd2edc2f47d2f5cfbd4e1",
+        "kind": "spectrum",
+        "name": "lm1252"
+      },
+      {
+        "digest": "6e379941a40ec1009e17240cabb07b94d7479f6bf7158ed5f48d896a708642d9",
+        "kind": "spectrum",
+        "name": "lm1256"
+      },
+      {
+        "digest": "3681ca7d8d33dcaa2e67aca13e4ce83ed071c14b57a7692e74a022b2ec68a68b",
+        "kind": "spectrum",
+        "name": "lm1260"
+      },
+      {
+        "digest": "5a06396e67d1789797e00c12afd694d2f97e3d5b48b811b0a64bfe082f4ac5d1",
+        "kind": "spectrum",
+        "name": "lm1264"
+      },
+      {
+        "digest": "1283f74146a91ee210232fa477cfb79d176b0b93796576a4c5cef18f7aeee076",
+        "kind": "spectrum",
+        "name": "lm1268"
+      },
+      {
+        "digest": "fdd917ae72891bf60bd66e27e14f06b2dc3622ab8a1ad5d38e4aeca29095a349",
+        "kind": "spectrum",
+        "name": "lm1272"
+      },
+      {
+        "digest": "6924503a5e9196287744e7e45c8406a9bd42fb8e4103cf5d39c79ff6584969ed",
+        "kind": "spectrum",
+        "name": "lm1276"
+      },
+      {
+        "digest": "901eeface9ff40fd5d00b1965897ba94a044097dfd685e04acd58354f3459387",
+        "kind": "spectrum",
+        "name": "lm1280"
+      },
+      {
+        "digest": "c762f70f3151ddc7d4b41e6327191a61996b4b0a6ce49d4d0bdd9bd91c2c6473",
+        "kind": "spectrum",
+        "name": "lm1284"
+      },
+      {
+        "digest": "1c87ff3d92134c3b0ffdcfd80824fbd20a2598e659c631aa5e0e3c3652a015db",
+        "kind": "spectrum",
+        "name": "lm1288"
+      },
+      {
+        "digest": "d0729e32b3e76f37dc8f6c70303943c1c584f56d63ec0dc8b8d1e1f2ce3df916",
+        "kind": "spectrum",
+        "name": "lm1292"
+      },
+      {
+        "digest": "a7a93a1ab5e60512dc111cfc9af6d13b4837ba44582d2d8e03fcdd85c0f0c65b",
+        "kind": "spectrum",
+        "name": "lm1296"
+      },
+      {
+        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "ece4d0ba1ded4a776974ab435f1152e032dc0be2d3f9aca78c7fe707682ffbbd",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "7249cec5539357f883138dcbebc367edb8df1aaa085c0e1f0cdee0b4c06cc967",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[9189-13010]"
+      },
+      {
+        "digest": "0d51815b5676e11ce84613201a51b108813dd9ecbe2c0b26f7409135d7a771df",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv[9189-13010]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "c811b929a67cc7cce248a85d1a5bb300772cefb3f01705bcea168300e904ad70",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[9189-13010]"
+      }
+    ],
+    "inputs_hash": "9692dc0fb84a470479f80d1c0a5ffd4d73a43b90dcd51ba9de7e40e658bcbe25",
+    "products": [],
+    "recorded_at": "2026-11-29T18:17:12Z"
+  },
   "solar|Si|II|H|crires_plus|solar_crires_plus_h_rya1094|ts-lte|SYNTH|GRADED": {
     "artifacts": [
       {

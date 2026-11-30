@@ -65,3 +65,16 @@ tables:
     model: amarsi
     bibliography_key: amarsi2017_si
     citation: "Amarsi & Asplund 2017, MNRAS 464, 264, Table 2 (3D NLTE, the lines A21 adopts); MARCS LTE baseline from Scott et al. 2015a Table on the same disk-centre EWs; Si II 6371 assumed LTE by the authors (RYA-1350)"
+  - element: P
+    ions: [I]
+    star: solar
+    source: data/reference/p_ak26/p_ak26_nlte_solar.csv
+    species_column: species
+    wavelength_column: wavelength_air_A
+    canonical_id_column: canonical_line_id
+    match_tol_A: 0.01
+    baseline: A_1d_lte
+    legs: {1D: A_1d_nlte}
+    model: korotin
+    bibliography_key: andrievsky_korotin2026_zenodo
+    citation: "Andrievsky & Korotin 2026, A&A 708 A296, Zenodo 10.5281/zenodo.18860904 dNLTE_P.dat; 1D NLTE minus 1D LTE on ATLAS9 (Vt 2 km/s) at the Sun, [P/Fe]=0, grouped lines take their representative's value (scripts/rya717_p_ak26_nlte.py)"

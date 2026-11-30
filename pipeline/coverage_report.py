@@ -273,8 +273,11 @@ def correction_reach(symbol: str, ion: str, treatment: str, waves: list[float]) 
     else:
         import yaml
         reg = rm.ROOT / "data/reference/solar_nlte_tables.yaml"
+        # RYA-717: only a table that DECLARES a 3D leg serves ENGINE-A-3DNLTE. The P table
+        # (Andrievsky & Korotin 2026) is 1D-only; counting it here reported 10 P cells as
+        # owed work that no input can produce.
         tables = [t for t in (yaml.safe_load(reg.read_text()).get("tables") or [])
-                  if t["element"] == symbol and ion in t["ions"]]
+                  if t["element"] == symbol and ion in t["ions"] and "3D" in (t.get("legs") or {})]
         if not tables:
             return 0, f"no cited 3D NLTE table for {symbol} {ion} (solar_nlte_tables.yaml)"
         held = []

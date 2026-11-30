@@ -1,9 +1,19 @@
+## 2026-11-30 — #641-#642 landed (merged into the RYA-1395 branch)
+
+> **Current as of `main` 0341a30e** (PR #642).
+
+- **RYA-1397** — `46d452a0` PR #641: Solar Cr I 4829 Å abundance published.
+- **RYA-717** — `0341a30e` PR #642: Solar phosphorus first ORCH publication (P v1.20, 5.459 ± 0.101).
+
 ## 2026-11-27 — RYA-1395 landed (#636); n5 RCI running (this branch)
 
 > **Current as of `main` 700af50c** (PR #636).
 
 - **RYA-1395** — `700af50c` PR #636: own GRASP O I model through v83b (n3–n5 correlated; n6 E1 anomaly traced to rbiotransform conditioning; rtransition has no reverse-order support). HOLD, report only.
 - **RYA-1395** (this branch) — v84 sized the weight-selected RCI on n5 (MR at weight > 0.05 equals the MCDHF MR; 394k even / 173k odd CSFs after rcsfinteract); v85 RCI done (energies fixed; 777/844/130 within 0.01 dex of Li; D/E gauge gap 0.96 → 0.72); v86 Breit + QED done (the 135.6 nm spin-forbidden lines go from +0.10/+0.14 to 0.00 vs Li; strong lines unchanged; D/E gap 0.72/0.70 → 0.67/0.69); v87/v87b graded by Li's own dT~ rule (control reproduces Li 987/989): C 177 / D 214 / E 603, no A/B, because our Coulomb gauge is ~12% off on the strongest lines (Li 1.5%); Babushkin agrees with Li and with all 27 experimental gf. HOLD, report only. v88 (f-orbital relabel control, external drive) FAILED_RETAINED at the n5 fixture gate: strong lines (log gf ≥ −1, no f level) are order-invariant to 0.0006 dex, but weak and 4f/5f-mixed lines move 0.01–8 dex with orbital order (a numerical floor on lines below log gf −4); v88b re-gates the n5 arms on strong-line invariance and ran n6: the f relabel turns 777 from +2.3 dex to within 0.23 of Li and the class A gauge gap from 2.2 to 0.15, but 130 nm stays 0.8–1.9 dex off; the n6 d block is the remaining ill-conditioned one (multiplier 231). v89 relabels d as well (multipliers ≤ 8) and CURES n6: key lines within 0.05 dex of Li (777 +0.02 consistent, 130 −0.05), classes A/B/C at n5 quality, D/E gauge gap 0.96/0.85 → 0.69/0.64. v90 sizes the n6 RCI (RUNNING).
+## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
+
+- **RYA-717** (this branch) — first ORCH publication of P (v1.20): 5.459 ± 0.101 on the Asplund line set (AGSS21 5.41; AG26 5.35). AK26 line set + cited NLTE table registered; litscan and band diagnostics complete; 10581 rail explained; per-line telluric verification. Follow-up RYA-1415 (P atom for OpenMULTI3D). Site PR carries the appendix and Sun table row.
 
 ## 2026-11-27 — #629-#635 landed; RYA-1395 O I atomic model (this branch)
 

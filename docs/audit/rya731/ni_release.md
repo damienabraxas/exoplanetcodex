@@ -72,3 +72,7 @@ The two Gerber mean-3D LTE Ni II products are now published: 6.679 ± 0.132 (Kur
 ## Coverage DONE (2026-11-27)
 
 The Ni rows of the Mac `ispec_nearuv_3000_3780/atomic_lines.tsv` copy that built the OpenMULTI3D cells are identical to the Sirius list's Ni rows, numeric and text columns alike (1,496 rows). The two files differ only in other species' formatting and Fe I NLTE labels. The 36 OpenMULTI3D Ni ledger records were restamped to the Sirius list's digest, and each record carries a `restamped` note. No rerun was needed. Coverage on Sirius: CODE_DRIFT 237, HELD 519, NOT_RUN 0, STALE 0, **DONE**.
+
+## v1.185 — two IAG near-IR single-line products withdrawn (2026-11-29)
+
+Ryan withdrew the IAG FTS near-IR Ni I products on the one Elgueta (2026) line: ENGINE-B-NLTE (A = 5.318 ± 3.52) and mean-3D NLTE (A = 5.323 ± 0.96). The fit returns a value about 1 dex below every other Ni product, with an uncertainty of 1–3.5 dex, so it is not a usable measurement and it distorted the product plot. Both rows moved to `quarantine` in full, with the reason (`publish_product.py --quarantine-where`); nothing else in the feed changed. 243 products remain; the headline 6.283 ± 0.044 is unchanged.
