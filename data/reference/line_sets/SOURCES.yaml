@@ -221,6 +221,18 @@ sets:
     gf_basis: "Berzinsh et al. 1997, as the authors used"
     solar_literature: true
 
+  - name: P_AK26
+    element: P
+    source: data/reference/p_ak26/ak26_table1_solar.csv
+    species: {column: species}
+    columns: {wavelength: wavelength_air_A, ep: ep_printed_eV, loggf: loggf, band_value: NIR}
+    match: {canonical_tol_A: 0.02}
+    bib: andrievsky_korotin2026_p
+    doi: 10.1051/0004-6361/202658851
+    citation: "Andrievsky & Korotin 2026 (A&A 708, A296) Table 1: 14 solar P I"
+    gf_basis: "Berzinsh et al. 1997 HFR(corr), HFR ab initio for the 2P-2P lines, as the authors used"
+    solar_literature: true
+
   - name: S_AGSS21
     element: S
     source: data/reference/agss21_cited_sets/agss21_reference_lines.csv
@@ -562,4 +574,16 @@ sets:
     gf_basis: "Palmeri+2017 uncorrected gf, ~10% as Storm+2024 states"
     # Lodders' Y source, registered for comparison; AGSS21 keeps Grevesse's Y II set (Y_AGSS21),
     # which shares 4900/5087/5200 -- only Y_AGSS21 adopts its gf (RYA-1268).
+    solar_literature: false
+
+  - name: CRI_RYA1397_4829
+    element: Cr
+    source: data/audit/rya1397/execution/cri-4829-publication-v1/reference_indicator.csv
+    species: "Cr I"
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band_value: VIS}
+    match: {canonical_tol_A: 0.01, window: resolver}
+    bib: sobeck2007
+    doi: 10.1086/519987
+    citation: "Sobeck et al. 2007 laboratory Cr I 4829 Å supplemental feature"
+    gf_basis: "The 4829.372 Å indicator anchors the fit, which resolves the two Sobeck transitions at 4829.309 and 4829.372 Å."
     solar_literature: false

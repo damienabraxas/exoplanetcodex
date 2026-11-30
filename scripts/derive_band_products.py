@@ -2868,7 +2868,18 @@ def engine_a_model(element: str) -> str | None:
         return "amarsi"
     from config.constants import NLTE_CORRECTION_ELEMENTS
     if element not in NLTE_CORRECTION_ELEMENTS:
-        return None
+        # RYA-717: an element with no registered grid may still have a CITED solar 1D table
+        # (P: Andrievsky & Korotin 2026). engine_a_delta already serves its deltas, so an
+        # axis is needed or _emit_departure refuses the product after the 1D-LTE one is
+        # written (the cell FAILS). The axis is the table's own declared model family.
+        import yaml
+        from pipeline import solar_nlte_tables
+        cited = {t["model"] for t in
+                 (yaml.safe_load(solar_nlte_tables.REGISTRY.read_text())["tables"] or [])
+                 if t["element"] == element and "1D" in t["legs"]}
+        if len(cited) > 1:
+            raise ValueError(f"ambiguous cited 1D model axis for {element}: {sorted(cited)}")
+        return cited.pop() if cited else None
     spec = NLTE_CORRECTION_ELEMENTS.get(element, {})
     if not spec:
         # RYA-470: an element with NO registered Engine-A source (V: no NLTE model atom exists)
