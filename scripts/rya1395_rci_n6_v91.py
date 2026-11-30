@@ -7,17 +7,28 @@ runs/rci_n6_v91 on codex-data is a symlink to it.
 Per parity, on the v78 n6 MCDHF orbitals (read only):
     the v90 RCI scheme (1s closed, 2s opened, SD from n=2 + outer into 6s,6p,6d,6f,6g,6h; MR = the v78 MCDHF MR;
     even MR + 2s2p4 ns/nd n=3..6) REGENERATED with the references relabelled by the v89 'fd' map, then
-    rcsfinteract DC against the relabelled MR -> rangular -> rci (v86 physics: Breit static limit + VP + SE n<=2)
+    rcsfinteract DC against the relabelled MR -> rci (v86 physics: Breit static limit + VP + SE n<=2)
     -> jj2lsj; labels mapped back. Orbitals: v78 rwfn.out with the same relabelling (v88 relabel_rwfn).
 Then rbiotransform + rtransition E1 and the Li 2023 Table A2 report.
 
+v91c: NO rangular. v91b (FAILED_RETAINED) stopped in even rangular at the 12 GiB cap (SORT of 425,734,461 V(k=2)
+coefficients), and its driver was then OOM-killed hashing an 11.9 GB rangular tmp file. GRASP2018 rci does not read
+rangular's mcp files: it reads only isodata, name.c, name.w and computes the spin-angular coefficients itself
+(rci90/rci92.f90 inputs; setham_gg.f90 ONESCALAR/RKCO_GG). It writes the Hamiltonian to rci.res and keeps it in core
+only when 1.5 x nonzeros <= 268,435,456 (maneig.f90 NINCOR), else Davidson reads it from disk, so rci memory is bounded.
+Gate (b) is therefore on rci.res: free >= 1.5 x (v86 n5 rci.res of that parity) x (sum over J blocks of N^2, v91c / v86)
++ 10 GB. rci.res is deleted after E1 (regenerable; size kept). Files are hashed streamed; rci.res and any tmp.* are
+not hashed; the receipt is saved before hashing.
+
 Gates (the first failure stops the run; FAILED_RETAINED):
+  (0) control: v86's n5 odd rci rerun with the v91c rci call, from only state.c, state.w, isodata (no mcp.* present),
+      gives a state.cm byte-identical to v86's (proves rci needs no angular files and the call is unchanged);
   (a) per J block, the relabelled FULL and MR lists mapped back have the configuration content of v90's (v88
       gate_csfs). v91 (FAILED_RETAINED) gated the rcsfinteract-reduced list: jj CSFs couple in orbital order, so
       relabelling gives a unitarily equivalent but different basis, and rcsfinteract's 'interacts with the MR'
       selection is basis dependent (even 1,004,617 vs v90 1,019,933; full and MR identical). The reduced list
       is the same rule applied in the relabelled basis; its per-block counts vs v90 are reported (v91b);
-  (b) disk: free space before rangular >= 1.5 x the v90 angular estimate for that parity + 10 GB;
+  (b) disk: free space before rci >= the rci.res estimate above;
   (c) identity: leading physical families per J equal the targets (E.identity, labels mapped back);
   (d) rbiotransform reports normal orbital ordering;
   (e) E1 complete and finite: every transition of the v89 n6 E1 present, no extra, all log gf finite.
@@ -27,6 +38,8 @@ vs Li by class, both gauges, energy-scaled gauge gap, key lines. Angular files a
 (regenerable; the measured size is kept in the receipt).
 """
 import argparse
+import hashlib
+import re
 import json
 import math
 import os
@@ -45,12 +58,42 @@ import rya1395_rci_breit_qed_v86 as B  # noqa: E402
 import rya1395_relabel_control_v88 as L  # noqa: E402
 import rya1395_rci_sizing_v84 as S  # noqa: E402
 
-SCHEMA = 'rya1395.rci-n6-v91b'   # v91 FAILED_RETAINED: gate (a) compared the basis-dependent reduced list
+SCHEMA = 'rya1395.rci-n6-v91c'   # v91: gate (a) on the basis-dependent reduced list; v91b: rangular out of memory
 SWAP = L.SCHEMES['fd']['n6']
-BUDGET = {'rangular': 172800, 'rci': 432000, 'jj2lsj': 7200}
+BUDGET = {'rci': 432000, 'jj2lsj': 7200}
 V.BUDGET = 259200          # rbiotransform / rtransition inside V.e1
 V.ORDER_MSG['rci'] = 'Normal orbital ordering'
 DISK_MARGIN_GB, DISK_FACTOR = 10, 1.5
+SKIP_HASH = re.compile(r'^(rci\.res|tmp\.\d+|mcp\.\d+)$')
+
+
+def sha_stream(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1 << 24), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def v86_blocks(v86, parity):
+    return [int(n) for n in re.findall(r'Block\s+\d+\s*,\s*ncf\s*=\s*(\d+)', (v86 / parity / 'rci.stdout').read_text())]
+
+
+def control(a, receipt):
+    out = a.out / 'control_v86_odd'
+    out.mkdir()
+    src = a.v86 / 'odd'
+    for name in ('state.c', 'state.w', 'isodata'):
+        shutil.copyfile(src / name, out / name)
+    lv = E.levels_stdin(E.block_order(out / 'state.c'), 'odd')
+    step = E.timed(a.grasp_bin / 'rci', f'y\nstate\n{B.RCI_BREIT_QED}{lv}', out, BUDGET['rci'], E.MEM_CAP_BYTES)
+    want, got = sha_stream(src / 'state.cm'), sha_stream(out / 'state.cm')
+    receipt['control_v86_odd'] = dict(rci=step, v86_state_cm_sha256=want, rerun_state_cm_sha256=got, identical=want == got,
+                                      mcp_present=sorted(p.name for p in out.glob('mcp.*')))
+    V.save(a, receipt)
+    if want != got:
+        raise ValueError('gate (0): rci without angular files does not reproduce the v86 odd state.cm')
+    (out / 'rci.res').unlink()
 
 
 def build(a, receipt, parity, sizing):
@@ -81,9 +124,15 @@ def build(a, receipt, parity, sizing):
         raise ValueError(f'{src}: rwfn.out and state.w differ')
     case['rwfn_relabelled'] = L.relabel_rwfn(src / 'rwfn.out', out / 'state.w', SWAP)
     case['orbitals_sha256'] = E.sha(out / 'state.w')
-    need = DISK_FACTOR * sum(b['estimate']['angular_gb'] for b in sizing[parity]['blocks'].values()) + DISK_MARGIN_GB
+    ref_blocks = v86_blocks(a.v86, parity)
+    if not ref_blocks:
+        raise ValueError(f'{parity}: no block sizes in the v86 rci.stdout')
+    ratio = sum(n * n for n in inv['blocks'].values()) / sum(n * n for n in ref_blocks)
+    ref_res = (a.v86 / parity / 'rci.res').stat().st_size / 1024 ** 3
+    need = DISK_FACTOR * ref_res * ratio + DISK_MARGIN_GB
     free = shutil.disk_usage(out).free / 1024 ** 3
-    case['disk'] = dict(free_gb=round(free, 1), required_gb=round(need, 1))
+    case['disk'] = dict(free_gb=round(free, 1), required_gb=round(need, 1), v86_rci_res_gb=round(ref_res, 2),
+                        sum_n2_ratio_vs_v86=round(ratio, 3), v86_blocks=ref_blocks)
     if free < need:
         raise ValueError(f'gate (b) {parity}: {free:.1f} GB free < {need:.1f} GB required')
 
@@ -91,11 +140,10 @@ def build(a, receipt, parity, sizing):
         case['steps'][exe] = E.timed(a.grasp_bin / exe, stdin, out, BUDGET[exe], E.MEM_CAP_BYTES)
         V.save(a, receipt)
 
-    run('rangular', 'y\n')
-    case['angular_gb_measured'] = round(sum(p.stat().st_size for p in out.glob('mcp.*')) / 1024 ** 3, 2)
     os.link(out / 'rcsf.inp', out / 'state.c')
     lv = E.levels_stdin(E.block_order(out / 'rcsf.inp'), parity)
     run('rci', f'y\nstate\n{B.RCI_BREIT_QED}{lv}')
+    case['rci_res_gb_measured'] = round((out / 'rci.res').stat().st_size / 1024 ** 3, 2)
     run('jj2lsj', V.JJ2LSJ_CI)
     os.rename(out / 'state.lsj.lbl', out / 'state.relabelled.lsj.lbl')
     (out / 'state.lsj.lbl').write_text(L.swap_text((out / 'state.relabelled.lsj.lbl').read_text(), L.inverse(SWAP)))
@@ -111,7 +159,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for k in ('grasp-bin', 'v78', 'v89', 'v86', 'v90', 'nist-table', 'li-table', 'out'):
         ap.add_argument(f'--{k}', type=Path, required=True)
-    ap.add_argument('--link', type=Path, required=True, help='runs/rci_n6_v91 symlink on codex-data')
+    ap.add_argument('--link', type=Path, required=True, help='runs/rci_n6_v91c symlink on codex-data')
     a = ap.parse_args()
     if platform.node().lower().split('.')[0] != 'sirius':
         raise RuntimeError('Atomic solvers belong on Sirius')
@@ -131,13 +179,14 @@ def main():
     for m in (sys.modules[__name__], E, F, V, V.REP, R, B, L, S):
         shutil.copyfile(m.__file__, a.out / Path(m.__file__).name)
     receipt = dict(schema=SCHEMA, status='RUNNING', scientific_admission='HOLD', adoption_allowed=False,
-                   declared='RYA-1395 (v91b declaration)', started_utc=datetime.now(timezone.utc).isoformat(),
+                   declared='RYA-1395 (v91c declaration)', started_utc=datetime.now(timezone.utc).isoformat(),
                    relabel={c: {str(x): y for x, y in m.items()} for c, m in SWAP.items()},
                    rci_physics=dict(transverse=True, frequency_scale=1e-6, vacuum_polarisation=True, self_energy_n_max=B.QED_NMAX),
                    budgets_s=dict(BUDGET, rbiotransform=V.BUDGET, rtransition=V.BUDGET),
                    v90_estimate_totals=sizing['estimate_totals'], stages={}, transitions={}, comparisons={}, stopped=None)
     V.save(a, receipt)
     try:
+        control(a, receipt)
         built = {p: build(a, receipt, p, sizing) for p in ('even', 'odd')}
         rci_csv = V.e1(a, receipt, 'n6', 'rci', built['even'], built['odd'])
         v89_csv = a.v89 / 'n6_relabel_E1' / 'loggf_vs_li2023.csv'
@@ -150,9 +199,8 @@ def main():
             raise ValueError(f'gate (e): E1 incomplete or non-finite: {r["shared"]} shared, {r["only_ref"]} v89-only, '
                              f'{r["only_got"]} RCI-only, max|dB| {r["max_abs_dB"]}')
         for p in ('even', 'odd'):
-            for f in built[p].glob('mcp.*'):
-                f.unlink()
-        receipt['angular_deleted_after_e1'] = True
+            (built[p] / 'rci.res').unlink()
+        receipt['rci_res_deleted_after_e1'] = True
         receipt['status'] = 'RCI_COMPLETED_REVIEW_REQUIRED'
     except E.BudgetExceeded as exc:
         receipt.update(status='MEASURED_STOP_REVIEW_REQUIRED', stopped=str(exc))
@@ -161,9 +209,10 @@ def main():
         raise
     finally:
         receipt['finished_utc'] = datetime.now(timezone.utc).isoformat()
-        receipt['files'] = {str(p.relative_to(a.out)): dict(sha256=E.sha(p), bytes=p.stat().st_size)
+        V.save(a, receipt)
+        receipt['files'] = {str(p.relative_to(a.out)): dict(sha256=sha_stream(p), bytes=p.stat().st_size)
                             for p in sorted(a.out.rglob('*'))
-                            if p.is_file() and p.name != 'receipt.json' and not p.name.startswith('mcp.')}
+                            if p.is_file() and p.name != 'receipt.json' and not SKIP_HASH.match(p.name)}
         V.save(a, receipt)
 
 
