@@ -1,0 +1,139 @@
+*********************************************************************
+Not optimized version loaded!
+*********************************************************************
+*********************************************************************
+Not optimized version loaded!
+*********************************************************************
+*********************************************************************
+Not optimized version loaded!
+*********************************************************************
+mode=control argv=['scripts/derive_band_products.py', '--element', 'Cr', '--ion', 'I', '--lo', '4823', '--hi', '4836', '--instrument', 'kpno_solar_atlas', '--holding', 'solar_kpno_molecfit_corrected', '--force-synthesis', '--skip-engine-b', '--lines-from-set', 'CRI_RYA1397_4829=/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/input.csv', '--out', '/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/control']
+
+[synthesis route — VIS]  R=500000
+  [gf] canonical gf single-sourcing (RYA-353) attempted per LINE; coverage is reported by the application itself, not assumed from a wavelength bound (RYA-1045)
+  [synth] Loading GESv6_atom_hfs_iso.420_920nm linelist (first call — cached)...
+  [synth] NLTE level labels merged from the sidecar: 7507 lines
+  [synth] canonical gf applied to all 126637 physical lines (0 uncovered)
+  [synth] GESv6_atom_hfs_iso.420_920nm linelist: 141233 lines loaded
+  [holding] kpno_solar_atlas -> solar_kpno_molecfit_corrected (pre_normalised=True)
+            RYA-933: serves the WHOLE band -- corrected flux inside the six RYA-940 bands, the untouched 1984 atlas outside them, and a REFUSAL inside a registered telluric band RYA-940 could not fit (H2O 7160-7340). Until then this reader returned only the six corrected windows and nothing else, so every graded VIS line fell outside it and the band measured zero lines -- the holding had never produced a single product. RYA-940 telluric-corrected 1984 atlas. Same conventions as solar_kpno -- air, residual flux, unity IS the continuum -- differing only by the six corrected telluric bands. Listed AFTER solar_kpno on purpose: reachable by name, selection order unchanged, so no existing measurement silently switches product. NaN marks a quarantined saturated core.
+  1 Cr I candidates from the NAMED SET CRI_RYA1397_4829 (depth floor NOT applied -- that is what the set is for) (half-width +/-0.62 A, min separation 4.0 A)
+  [half-width] 20.51 sigma_D at the 5345 A band centre (0.6216 -> 0.62); contains the full fitted FWHM of all 87 graded VIS Fe I lines on both arms, margin 1.55x on the widest (half-FWHM 0.401 A). RYA-967, from RYA-959's measured profiles.
+[2026-11-29 09:13:00,757] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:09,127] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:17,255] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:25,274] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:33,304] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:33,468] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:33,632] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:33,794] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:33,964] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:34,126] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:34,290] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:34,450] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:42,419] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:13:49,747] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+  [gf rung] gf rung 1 (gf scale (UNGRADED)): MIXED POOL: 0 of 1 Cr I lines carry a published per-line gf sigma (lab, literature or NIST class); the rest are systematic:K07/SCALE-MISMATCH x1. A pool is graded only if every line in it is
+
+  ENGINE-A: NOT PRODUCED — no finite NLTE correction supplied; 1 of 1 line(s) unserved. The 1D-LTE product above stands alone and is NOT an NLTE value.
+
+  A(Cr I; VIS, 1D-LTE) = 5.560 +/- n/a  (n=1, excluded 0)
+  NOTE sigma here is the line SCATTER (std, ddof=1) that build_product reports for
+  every band; RYA-759 published a MAD. Same lines, different dispersion statistic —
+  the VALUE is the number to compare.
+  wrote /home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/control/CrI_4823_4836_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-CRI_RYA1397_4829_products.csv
+mode=nominal argv=['scripts/derive_band_products.py', '--element', 'Cr', '--ion', 'I', '--lo', '4823', '--hi', '4836', '--instrument', 'kpno_solar_atlas', '--holding', 'solar_kpno_molecfit_corrected', '--force-synthesis', '--skip-engine-b', '--lines-from-set', 'CRI_RYA1397_4829=/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/input.csv', '--out', '/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/nominal']
+
+[synthesis route — VIS]  R=500000
+  [gf] canonical gf single-sourcing (RYA-353) attempted per LINE; coverage is reported by the application itself, not assumed from a wavelength bound (RYA-1045)
+  [holding] kpno_solar_atlas -> solar_kpno_molecfit_corrected (pre_normalised=True)
+            RYA-933: serves the WHOLE band -- corrected flux inside the six RYA-940 bands, the untouched 1984 atlas outside them, and a REFUSAL inside a registered telluric band RYA-940 could not fit (H2O 7160-7340). Until then this reader returned only the six corrected windows and nothing else, so every graded VIS line fell outside it and the band measured zero lines -- the holding had never produced a single product. RYA-940 telluric-corrected 1984 atlas. Same conventions as solar_kpno -- air, residual flux, unity IS the continuum -- differing only by the six corrected telluric bands. Listed AFTER solar_kpno on purpose: reachable by name, selection order unchanged, so no existing measurement silently switches product. NaN marks a quarantined saturated core.
+  1 Cr I candidates from the NAMED SET CRI_RYA1397_4829 (depth floor NOT applied -- that is what the set is for) (half-width +/-0.62 A, min separation 4.0 A)
+  [half-width] 20.51 sigma_D at the 5345 A band centre (0.6216 -> 0.62); contains the full fitted FWHM of all 87 graded VIS Fe I lines on both arms, margin 1.55x on the widest (half-FWHM 0.401 A). RYA-967, from RYA-959's measured profiles.
+[2026-11-29 09:13:52,743] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:00,718] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:08,669] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:16,731] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:24,721] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:26,830] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:26,992] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:27,157] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:27,318] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:27,501] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:27,659] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:27,820] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:35,869] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:43,137] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+  [gf rung] gf rung 3 (gf scale (cited lab)): every one of the 1 Cr I lines carries a published per-line gf sigma (GF-LAB x1); RMS 0.0580 dex (1.41x the generic bound 0.041) MEASURES the quantity the bound only estimates, so it supersedes it — larger or smaller (RYA-850, RYA-1233)
+
+  ENGINE-A: NOT PRODUCED — no finite NLTE correction supplied; 1 of 1 line(s) unserved. The 1D-LTE product above stands alone and is NOT an NLTE value.
+
+  A(Cr I; VIS, 1D-LTE) = 5.510 +/- n/a  (n=1, excluded 0)
+  NOTE sigma here is the line SCATTER (std, ddof=1) that build_product reports for
+  every band; RYA-759 published a MAD. Same lines, different dispersion statistic —
+  the VALUE is the number to compare.
+  wrote /home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/nominal/CrI_4823_4836_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-CRI_RYA1397_4829_products.csv
+mode=both_minus argv=['scripts/derive_band_products.py', '--element', 'Cr', '--ion', 'I', '--lo', '4823', '--hi', '4836', '--instrument', 'kpno_solar_atlas', '--holding', 'solar_kpno_molecfit_corrected', '--force-synthesis', '--skip-engine-b', '--lines-from-set', 'CRI_RYA1397_4829=/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/input.csv', '--out', '/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/both_minus']
+
+[synthesis route — VIS]  R=500000
+  [gf] canonical gf single-sourcing (RYA-353) attempted per LINE; coverage is reported by the application itself, not assumed from a wavelength bound (RYA-1045)
+  [holding] kpno_solar_atlas -> solar_kpno_molecfit_corrected (pre_normalised=True)
+            RYA-933: serves the WHOLE band -- corrected flux inside the six RYA-940 bands, the untouched 1984 atlas outside them, and a REFUSAL inside a registered telluric band RYA-940 could not fit (H2O 7160-7340). Until then this reader returned only the six corrected windows and nothing else, so every graded VIS line fell outside it and the band measured zero lines -- the holding had never produced a single product. RYA-940 telluric-corrected 1984 atlas. Same conventions as solar_kpno -- air, residual flux, unity IS the continuum -- differing only by the six corrected telluric bands. Listed AFTER solar_kpno on purpose: reachable by name, selection order unchanged, so no existing measurement silently switches product. NaN marks a quarantined saturated core.
+  1 Cr I candidates from the NAMED SET CRI_RYA1397_4829 (depth floor NOT applied -- that is what the set is for) (half-width +/-0.62 A, min separation 4.0 A)
+  [half-width] 20.51 sigma_D at the 5345 A band centre (0.6216 -> 0.62); contains the full fitted FWHM of all 87 graded VIS Fe I lines on both arms, margin 1.55x on the widest (half-FWHM 0.401 A). RYA-967, from RYA-959's measured profiles.
+[2026-11-29 09:14:45,300] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:14:53,324] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:01,241] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:09,199] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:17,201] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:17,363] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:17,526] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:17,689] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:17,850] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:18,006] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:18,163] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:18,323] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:26,216] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:33,486] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+  [gf rung] gf rung 1 (gf scale (UNGRADED)): MIXED POOL: 0 of 1 Cr I lines carry a published per-line gf sigma (lab, literature or NIST class); the rest are systematic:K07/SCALE-MISMATCH x1. A pool is graded only if every line in it is
+
+  ENGINE-A: NOT PRODUCED — no finite NLTE correction supplied; 1 of 1 line(s) unserved. The 1D-LTE product above stands alone and is NOT an NLTE value.
+
+  A(Cr I; VIS, 1D-LTE) = 5.570 +/- n/a  (n=1, excluded 0)
+  NOTE sigma here is the line SCATTER (std, ddof=1) that build_product reports for
+  every band; RYA-759 published a MAD. Same lines, different dispersion statistic —
+  the VALUE is the number to compare.
+  wrote /home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/both_minus/CrI_4823_4836_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-CRI_RYA1397_4829_products.csv
+mode=both_plus argv=['scripts/derive_band_products.py', '--element', 'Cr', '--ion', 'I', '--lo', '4823', '--hi', '4836', '--instrument', 'kpno_solar_atlas', '--holding', 'solar_kpno_molecfit_corrected', '--force-synthesis', '--skip-engine-b', '--lines-from-set', 'CRI_RYA1397_4829=/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/input.csv', '--out', '/home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/both_plus']
+
+[synthesis route — VIS]  R=500000
+  [gf] canonical gf single-sourcing (RYA-353) attempted per LINE; coverage is reported by the application itself, not assumed from a wavelength bound (RYA-1045)
+  [holding] kpno_solar_atlas -> solar_kpno_molecfit_corrected (pre_normalised=True)
+            RYA-933: serves the WHOLE band -- corrected flux inside the six RYA-940 bands, the untouched 1984 atlas outside them, and a REFUSAL inside a registered telluric band RYA-940 could not fit (H2O 7160-7340). Until then this reader returned only the six corrected windows and nothing else, so every graded VIS line fell outside it and the band measured zero lines -- the holding had never produced a single product. RYA-940 telluric-corrected 1984 atlas. Same conventions as solar_kpno -- air, residual flux, unity IS the continuum -- differing only by the six corrected telluric bands. Listed AFTER solar_kpno on purpose: reachable by name, selection order unchanged, so no existing measurement silently switches product. NaN marks a quarantined saturated core.
+  1 Cr I candidates from the NAMED SET CRI_RYA1397_4829 (depth floor NOT applied -- that is what the set is for) (half-width +/-0.62 A, min separation 4.0 A)
+  [half-width] 20.51 sigma_D at the 5345 A band centre (0.6216 -> 0.62); contains the full fitted FWHM of all 87 graded VIS Fe I lines on both arms, margin 1.55x on the widest (half-FWHM 0.401 A). RYA-967, from RYA-959's measured profiles.
+[2026-11-29 09:15:35,653] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:43,509] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:51,487] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:15:59,426] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:07,412] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:09,584] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:11,430] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:11,575] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:11,720] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:11,864] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:12,008] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:12,152] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:12,296] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:19,215] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+[2026-11-29 09:16:25,535] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved!
+  [gf rung] gf rung 1 (gf scale (UNGRADED)): MIXED POOL: 0 of 1 Cr I lines carry a published per-line gf sigma (lab, literature or NIST class); the rest are systematic:K07/SCALE-MISMATCH x1. A pool is graded only if every line in it is
+
+  ENGINE-A: NOT PRODUCED — no finite NLTE correction supplied; 1 of 1 line(s) unserved. The 1D-LTE product above stands alone and is NOT an NLTE value.
+
+  A(Cr I; VIS, 1D-LTE) = 5.451 +/- n/a  (n=1, excluded 0)
+  NOTE sigma here is the line SCATTER (std, ddof=1) that build_product reports for
+  every band; RYA-759 published a MAD. Same lines, different dispersion statistic —
+  the VALUE is the number to compare.
+  wrote /home/damienabraxas/scratch/rya1397-feii-v1/rya1397-cri-4829-release-v1/both_plus/CrI_4823_4836_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-CRI_RYA1397_4829_products.csv
+synth_cache: calls=61 new_syntheses=99 dir=/home/damienabraxas/scratch/rya1397-feii-v1/data/cache/synth
