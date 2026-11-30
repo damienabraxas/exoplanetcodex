@@ -1,3 +1,7 @@
+## 2026-11-30 — Bride O41f grid with UV line haze; main 94119436 integrated
+
+- **RYA-1282** — Bride O41f departure grid re-solved with an absorption-only VALD UV line haze (solar + all held per-target lists, 321,050 lines): 43,218/43,219 nodes over 3,929 MARCS models ([Fe/H] -1.5..+1.0), retry presets + warm start; top cap and MALI plugin v2 keep a weak NLTE inversion exactly (as MULTI 2.3/Lightweaver); s7000/1.5/+0.5 A(O) 10.1 dropped (Ryan). Bride vs corrected MULTI 2.3 p90 0.028->0.012 (pp), 0.074->0.035 (sph); vs Amarsi+2020 sph p90 0.435->0.402, dwarfs unchanged. Grid experimental, admission HOLD. Superseded PR #598 closed (content carried via #620) (v301).
+
 ## 2026-11-19 — Bride collision semantics fixed; RYA-470 landed on main
 
 - **RYA-470** — PR #627 (V line inventory) merged to main as c5d53e7d; not integrated into this branch.
