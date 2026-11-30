@@ -13,7 +13,9 @@ telluric-correctable IR holding gets a P measurement. Selection, applied to ever
 3. Telluric: the RYA-1214 product criterion (window min molecfit transmission >= 0.80, +-1 A),
    per holding, from `data/audit/rya717/p_theoretical_telluric_verification.csv`.
    Dropped: 9563.44, 9593.51, 9734.76 (0.95 um H2O, window T ~0), 11186.75 (CRIRES J 0.50),
-   15711.52 (CRIRES H 0.51). 11183.24 passes on CRIRES J (0.85) but not on Kitt Peak (0.60).
+   15711.52 (CRIRES H 0.51). 11183.24 passes on CRIRES J (0.85). On Kitt Peak (window T 0.60)
+   the ORCH's own KP method applies instead: the RYA-1079 per-pixel telluric mask (raw/corrected
+   pair) removes the absorbed pixels from the fit. Fixed before any measurement.
 
 Candidates and verdicts: `data/audit/rya717/p_theoretical_candidates.csv`.
 Blind: no abundance from any of these lines was seen before adoption.
