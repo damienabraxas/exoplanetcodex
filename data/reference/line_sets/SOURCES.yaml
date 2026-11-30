@@ -233,6 +233,33 @@ sets:
     gf_basis: "Berzinsh et al. 1997 HFR(corr), HFR ab initio for the 2P-2P lines, as the authors used"
     solar_literature: true
 
+  - name: P_BERZINSH1997
+    element: P
+    source: data/reference/p_berzinsh1997_tc/p_berzinsh1997_tc_lines.csv
+    # RYA-717 all-band pass: the calculated-gf P I lines outside P_AGSS21/P_AK26 that clear the
+    # measured depth floor and the RYA-1214 telluric criterion (selection in the README).
+    species: {column: species}
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band: band, gf_source: gf_source}
+    match: {canonical_tol_A: 0.02}
+    bib: berzinsh1997_p
+    doi: 1997A&A...326..412B
+    citation: "Berzinsh, Svanberg & Biemont 1997 (A&A 326, 412) HFR gf via VALD3 (BSB); set selected by the Codex (RYA-717)"
+    gf_basis: "Berzinsh+1997 HFR calculation (VALD3 BSB), no per-line uncertainty"
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-29
+      ticket: RYA-717 / RYA-1351
+      gf_origin: theoretical
+      gf_method: Berzinsh et al. 1997 HFR (relativistic Hartree-Fock) calculation, delivered by VALD3 (BSB)
+      limitations: >-
+        No laboratory gf and no published gf uncertainty. Ryan 2026-11-29: "check all bands all
+        instruments, including CRIRES, even if we have to find theoretical grade lines". Blind:
+        no abundance from these three lines was seen before adoption. 11183.24 and 16482.93 sit
+        beside telluric absorption (CRIRES J window T 0.85, H 0.90; molecfit-corrected).
+        The published sigma is the Asplund budget, which carries no gf term.
+
   - name: S_AGSS21
     element: S
     source: data/reference/agss21_cited_sets/agss21_reference_lines.csv
