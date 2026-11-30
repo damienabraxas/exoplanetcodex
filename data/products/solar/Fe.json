@@ -1331718,7 +1331718,12 @@
       "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included",
       "grade": "Ungraded",
       "xi_state": "MEASURED",
-      "sigma_xi": 0.04367999999999998
+      "sigma_xi": 0.04367999999999998,
+      "xi_value_kms": 1.0,
+      "delta_xi_kms": 0.2912,
+      "dA_dxi_dex_per_kms": -0.14999999999999994,
+      "telluric_state": "corrected: ESO molecfit 4.4.4, six registered bands (RYA-940)",
+      "sigma_syst_complete": 0.06193282254740174
     },
     {
       "element": "Fe",
@@ -1332098,7 +1332103,12 @@
       "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included",
       "grade": "Ungraded",
       "xi_state": "MEASURED",
-      "sigma_xi": 0.04367999999999998
+      "sigma_xi": 0.04367999999999998,
+      "xi_value_kms": 1.0,
+      "delta_xi_kms": 0.2912,
+      "dA_dxi_dex_per_kms": -0.14999999999999994,
+      "telluric_state": "corrected: ESO molecfit 4.4.4, six registered bands (RYA-940)",
+      "sigma_syst_complete": 0.0688162372459288
     },
     {
       "element": "Fe",
@@ -1332454,7 +1332464,12 @@
       "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included",
       "grade": "Ungraded",
       "xi_state": "MEASURED",
-      "sigma_xi": 0.0058239999999999984
+      "sigma_xi": 0.0058239999999999984,
+      "xi_value_kms": 1.0,
+      "delta_xi_kms": 0.2912,
+      "dA_dxi_dex_per_kms": -0.019999999999999993,
+      "telluric_state": "corrected: Kurucz-2005 product is delivered telluric-corrected",
+      "sigma_syst_complete": 0.007692137284266123
     },
     {
       "element": "Fe",
@@ -1332833,7 +1332848,12 @@
       "sigma_asplund_basis": "Asplund, Amarsi & Grevesse 2021 Sect. 2.1: statistical (+) half the mean (<3D> - Holweger & Mueller 1974) (+) half the mean (3D - <3D>), per line from Scott+2015 I/II (+) NLTE (half the correction, floor 0.03); molecules: Amarsi+2021 compositional term instead of NLTE, trend term not priced; atomic data and observational terms not included",
       "grade": "Ungraded",
       "xi_state": "MEASURED",
-      "sigma_xi": 0.008735999999999997
+      "sigma_xi": 0.008735999999999997,
+      "xi_value_kms": 1.0,
+      "delta_xi_kms": 0.2912,
+      "dA_dxi_dex_per_kms": -0.029999999999999992,
+      "telluric_state": "corrected: as delivered \u2014 measured telluric-free to 0.1% in the O2 A-band core (RYA-783/786)",
+      "sigma_syst_complete": 0.03216858243690576
     }
   ],
   "superseded": [
