@@ -119,8 +119,13 @@
 - **RYA-1281** — same landing closes the reviewed checkpoint; scientific HOLD remains and newer1371 work is excluded.
 - **RYA-1371** — clean main-based continuation preserves independent spectra, chemistry and trace-provider checks; branch v244-246 map253-255; v267 exact original DAMP oracle and density/T10K/xi.25-4 width laws measured; source full-width component next, physical collider/EOS/SE/solar gates HOLD.
 ## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
+## 2026-11-30 — RYA-717 P all-band pass (this branch)
 
-- **RYA-717** (this branch) — first ORCH publication of P (v1.20): 5.459 ± 0.101 on the Asplund line set (AGSS21 5.41; AG26 5.35). AK26 line set + cited NLTE table registered; litscan and band diagnostics complete; 10581 rail explained; per-line telluric verification. Follow-up RYA-1415 (P atom for OpenMULTI3D). Site PR carries the appendix and Sun table row.
+- **RYA-717** (this branch) — P v1.30: every band and instrument checked; P_BERZINSH1997 Theoretical Codex set (3 lines, theoretical gf) adds CRIRES+ J/H/Y-wide and Kitt Peak products; headline 5.459 ± 0.101 unchanged. Site PR adds the set name and regenerates the P pages and Sun table.
+
+## 2026-11-29 — RYA-717 Solar phosphorus (#642, merged)
+
+- **RYA-717** (#642, merged) — first ORCH publication of P (v1.20): 5.459 ± 0.101 on the Asplund line set (AGSS21 5.41; AG26 5.35). AK26 line set + cited NLTE table registered; litscan and band diagnostics complete; 10581 rail explained; per-line telluric verification. Follow-up RYA-1415 (P atom for OpenMULTI3D). Site PR carries the appendix and Sun table row.
 
 ## 2026-11-27 — #629-#635 landed; RYA-1395 O I atomic model (this branch)
 

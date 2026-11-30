@@ -332,6 +332,51 @@
    "canonical_tier": "PUBLISHED-SET",
    "canonical_sigma": null,
    "d_loggf": 0.0
+  },
+  {
+   "set": "P_BERZINSH1997",
+   "species": "P I",
+   "wavelength_A": 10084.277,
+   "ep_eV": 7.2127,
+   "solar_literature": false,
+   "authors_loggf": 0.14,
+   "authors_sigma_dex": null,
+   "authors_gf_source": "BSB",
+   "canonical_wavelength_A": 10084.277,
+   "canonical_loggf": 0.14,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": null,
+   "d_loggf": 0.0
+  },
+  {
+   "set": "P_BERZINSH1997",
+   "species": "P I",
+   "wavelength_A": 11183.24,
+   "ep_eV": 7.2127,
+   "solar_literature": false,
+   "authors_loggf": 0.4,
+   "authors_sigma_dex": null,
+   "authors_gf_source": "BSB",
+   "canonical_wavelength_A": 11183.24,
+   "canonical_loggf": 0.4,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": null,
+   "d_loggf": 0.0
+  },
+  {
+   "set": "P_BERZINSH1997",
+   "species": "P I",
+   "wavelength_A": 16482.932,
+   "ep_eV": 7.2127,
+   "solar_literature": false,
+   "authors_loggf": -0.29,
+   "authors_sigma_dex": null,
+   "authors_gf_source": "BSB",
+   "canonical_wavelength_A": 16482.932,
+   "canonical_loggf": -0.29,
+   "canonical_tier": "OTHER",
+   "canonical_sigma": null,
+   "d_loggf": 0.0
   }
  ],
  "adopt": [],
@@ -619,6 +664,7 @@
   "litscan": true,
   "set_bib_keys": [
    "andrievsky_korotin2026_p",
+   "berzinsh1997_p",
    "scott2015_light"
   ],
   "missing_bib_keys": []
@@ -653,7 +699,7 @@
   {
    "species": "P I",
    "band": "NIR",
-   "n_lines": 14,
+   "n_lines": 16,
    "holdings": [
     "solar_crires_plus_j_rya1219",
     "solar_crires_plus_y_rya794",
@@ -663,7 +709,7 @@
     "solar_kpno_molecfit_corrected"
    ],
    "scientific_role": "lab_gf",
-   "why_needed": "14 P I lines in the NIR band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input)"
+   "why_needed": "16 P I lines in the NIR band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input)"
   },
   {
    "species": "P I",
@@ -696,7 +742,7 @@
    "ion": "I",
    "band": "H",
    "in_list": 23,
-   "set": 0,
+   "set": 1,
    "reference": 0,
    "codex": 0,
    "ungraded": 23,
@@ -726,11 +772,11 @@
   {
    "ion": "I",
    "band": "NIR",
-   "in_list": 14,
-   "set": 22,
+   "in_list": 16,
+   "set": 24,
    "reference": 0,
    "codex": 0,
-   "ungraded": 14,
+   "ungraded": 16,
    "lab_table": 0,
    "lab_unadopted": [],
    "lab_absent": [],
