@@ -1,3 +1,7 @@
+## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
+
+- **RYA-717** (this branch) — first ORCH publication of P (v1.20): 5.459 ± 0.101 on the Asplund line set (AGSS21 5.41; AG26 5.35). AK26 line set + cited NLTE table registered; litscan and band diagnostics complete; 10581 rail explained; per-line telluric verification. Follow-up RYA-1415 (P atom for OpenMULTI3D). Site PR carries the appendix and Sun table row.
+
 ## 2026-11-27 — #629-#635 landed; RYA-1395 O I atomic model (this branch)
 
 > **Current as of `main` ff9641e6** (PR #635).
