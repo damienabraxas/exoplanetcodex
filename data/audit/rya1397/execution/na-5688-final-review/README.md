@@ -1,0 +1,5 @@
+# Na I 5688 Å line disposition
+
+In the standard fit window, the combined Lind strength gives 6.375 on the Kurucz atlas and 6.377 on IAG. Reduced chi-square is 12.884 and 12.672. Resolving the two components and using the published 0.30 Å solar analysis window gives 6.361 and 6.365, with reduced chi-square 45.005 and 41.816. Both treatments exceed the project synthesis threshold of 10. The adjacent 8194 Å comparison previously gave 37.804 after correcting the oscillator strengths. Both features remain excluded from this supplemental release. Existing sodium products are preserved.
+
+The split test uses a shared broadening template, the Lind component strengths, and the observed wavelengths. Upper level energies are inferred from the parent wavenumber and the observed wavelength difference. [Lind et al. line data](https://wwwmpa.mpa-garching.mpg.de/mpa/publications/preprints/pp2011/MPA3003.pdf) · [Solar profile window, Table 3](https://www.aanda.org/articles/aa/pdf/2024/03/aa47858-23.pdf)

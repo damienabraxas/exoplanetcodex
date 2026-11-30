@@ -159,7 +159,7 @@ def main():
                             A_ew = float('nan')
                         else:
                             A_ew = float(np.interp(np.log10(ew_o), np.log10(cog_ew), cabund))
-                        rows.append(dict(holding=hold, atom=atom, treatment=f'1D-{kind.upper()}', continuum_leg=leg, line=line['name'],
+                        rows.append(dict(holding=hold, atom=atom, treatment=f'synth-1D-{kind.upper()}-openmulti3d', continuum_leg=leg, line=line['name'],
                                          wavelength_air_A=c0, A_profile=round(A_fit, 4), fwhm_kms=round(fwhm, 3),
                                          shift_A=round(shift, 4), rms=round(rms, 5),
                                          at_grid_edge=bool(A_fit <= abund[0] + 1e-3 or A_fit >= abund[-1] - 1e-3),

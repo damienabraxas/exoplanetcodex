@@ -55,6 +55,13 @@ DECKS = {
                    atom_sha256="9dc06ba050bfa0db2af144bdddd5d796b18add30aff075bf9030be0eefaf749d",
                    abundance_axis=_axis(8.30, 9.10), convlim=1e-4, seconds=600, threads=4,
                    h_collisions="Belyaev + Kaulakys, closed by Drawin"),
+    # RYA-731: Keeper ni538qm, byte-identical to the Gerber deck's (sha256 checked on Sirius
+    # 2026-11-21). Ni I only: no Ni II bound-bound transition (nlte_atom_reach/atom.ni538qm.json).
+    # Axis covers Gerber's solar-node range 5.1-6.8 and solar 6.2 +/- 1.0.
+    "Ni": dict(Z=28, nk=538, atom="atom.ni538qm",
+               atom_sha256="dcbebdf513f9a39643604ee2610b99fbfd0a942fdbe051f64d21f8714d3a0872",
+               abundance_axis=_axis(5.10, 7.20), convlim=1e-4, seconds=3600, threads=4,
+               h_collisions="as in the Keeper atom header (ni538qm)"),
 }
 
 _CACHE: dict = {}

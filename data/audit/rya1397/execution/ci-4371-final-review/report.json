@@ -1,0 +1,169 @@
+{
+ "ticket": "RYA-1230",
+ "products": [
+  {
+   "unit": 0,
+   "stem": "CI_4366_4377_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-CI_LI2021_4371_1D-LTE_lines.csv",
+   "A": 8.321,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-CI_LI2021_4371",
+   "element": "C",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "CI_4366_4377_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-CI_LI2021_4371_products.csv",
+   "sigma_reported": 0.05847076237980919,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0382746600804776
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.041393
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.015508062419270961
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 1,
+   "stem": "CI_4366_4377_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-CI_LI2021_4371_1D-LTE_lines.csv",
+   "A": 8.318,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-CI_LI2021_4371",
+   "element": "C",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "CI_4366_4377_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-CI_LI2021_4371_products.csv",
+   "sigma_reported": 0.05728239211175044,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0364333912372198
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.041393
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.015508062419270961
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  }
+ ]
+}

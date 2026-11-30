@@ -1,0 +1,2 @@
+python3 scripts/derive_band_products.py --element Al --ion I --lo 8768 --hi 8779 --instrument iag_fts_solar_atlas --holding solar_iag --force-synthesis --skip-engine-b --lines-from-set AL_PAPOULIA_8772=rya1397-al-papoulia-vis-v2/8772.csv
+python3 scripts/derive_band_products.py --element Al --ion I --lo 8768 --hi 8779 --instrument iag_fts_solar_atlas --holding solar_iag --force-synthesis --skip-engine-b --lines-from-set AL_PAPOULIA_8774=rya1397-al-papoulia-vis-v2/8774.csv

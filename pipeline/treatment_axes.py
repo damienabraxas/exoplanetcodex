@@ -72,7 +72,9 @@ NLTE_SCALES = ("1D-NLTE", "<3D>-NLTE", "3D-NLTE")
 #: arXiv 2611.09370) on the MPG Keeper atoms -- Ryan 2026-11-18: a publication engine
 #: wherever it has a model atom. Distinct from `gerber` (Gerber+2023 decks) even where the
 #: atom file is byte-identical: the solver differs, and that is the axis.
-MODELS = ("none", "bergemann", "amarsi", "gerber", "openmulti3d")
+#: RYA-717: `korotin` is the Andrievsky & Korotin MULTI family (P I atom, 102 levels; Zenodo
+#: 10.5281/zenodo.18860904), served as a CITED solar 1D NLTE - 1D LTE table on ATLAS9.
+MODELS = ("none", "bergemann", "amarsi", "gerber", "openmulti3d", "korotin")
 
 #: `stagger-mean3d` is the ⟨3D⟩ STAGGER model (Magic et al. 2013) averaged on constant
 #: tau500 surfaces -- `data/atmospheres/stagger_avg3d_rya442/sun_avg3d_stagger.mod`,
@@ -166,9 +168,16 @@ PLOT_ROW_AXIS = (
     ("1D-LTE",                           "PROFILEFIT", False),
     ("1D-LTE",                           "SYNTH",      False),
     ("synth-1D-LTE-gerber",              "SYNTH",      False),
+    # RYA-1392: its LTE comparand closes the 1D-LTE block, keeping the ratified ladder
+    # (all 1D-LTE rows, then 1D-NLTE, then <3D>, then 3D).
+    ("synth-1D-LTE-openmulti3d",         "SYNTH",      False),
     ("ENGINE-A",                         "PROFILEFIT", False),
     ("ENGINE-A",                         "SYNTH",      False),
     ("ENGINE-B-NLTE",                    "SYNTH",      False),
+    # RYA-1392 (Ryan 2026-11-20: "the Multi3d product will be its own product"): the
+    # OpenMULTI3D 1D NLTE row, after Gerber's. Before this the OM products were in the
+    # feed but `off_axis` in every section.
+    ("synth-1D-NLTE-openmulti3d",        "SYNTH",      False),
     ("synth-mean3D-LTE-gerber-stagger",  "SYNTH",      False),
     ("synth-mean3D-NLTE-gerber-stagger", "SYNTH",      False),
     # RYA-1106: this row carried "EW-3D" to match the stranded handler's route. The
@@ -252,7 +261,7 @@ _LEGACY_ATMOS = {"gerber": "marcs-ges"}
 _LEGACY_ATMOS_DEFAULT = "atlas9"
 
 DISPLAY_MODEL = {"bergemann": "Bergemann", "amarsi": "Amarsi", "gerber": "Gerber",
-                 "openmulti3d": "OpenMULTI3D"}
+                 "openmulti3d": "OpenMULTI3D", "korotin": "Korotin"}
 DISPLAY_ROUTE = {"ew": "EW", "synth": "Synth"}
 #: 🔴 There is deliberately NO entry for an unknown route. A display name is the NAME OF A
 #: PRODUCT, not a status report about it: a placeholder like "route?" is not the name of

@@ -89,6 +89,8 @@ FIRST_IP_EV = {
     # (0.020 eV low, the known mg86d energy offset); NIST is the rule here. Mg I labels
     # do not use this value.
     "Mg": 7.646236,
+    # RYA-731, NIST ASD: Ni I 61619.77 cm-1 = 7.639878 eV (for the Ni II GES labels).
+    "Ni": 7.639878,
 }
 
 #: A quoted species header inside the linelist, e.g. `'Cr I    LTE'`.

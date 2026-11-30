@@ -53,6 +53,30 @@ sets:
     gf_basis: "VALD3 (2015-01-21, v968) laboratory atomic data, as the authors used"
     solar_literature: false
 
+  - name: SI_RYA1397_H
+    element: Si
+    source: data/audit/rya1397/execution/sii_h_crires_v1/input.csv
+    species: "Si I"
+    columns: {wavelength: wavelength_published_A, ep: ep_eV, loggf: loggf_published, band: band_published}
+    match: {canonical_tol_A: 0.005}
+    bib: elgueta2026
+    doi: 10.1051/0004-6361/202659148
+    citation: "RYA-1397 three-line H-band subset of Elgueta et al. 2026 (A&A 710, A111)"
+    gf_basis: "Canonical K07 calculated gf matching the Elgueta table for these three transitions"
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-24
+      ticket: RYA-1397
+      gf_origin: theoretical
+      gf_method: Kurucz calculation (canonical K07 tag)
+      limitations: >-
+        No laboratory gf or published gf uncertainty for this pool. The Asplund-style
+        reported uncertainty excludes gf uncertainty. The three-line CRIRES+ synthesis
+        result was reviewed before adoption. No supported departure correction was
+        available for these lines.
+
   - name: SI_BERGEMANN2013
     element: Si
     source: data/audit/rya1218_si_protocol/si_nir_line_pool.csv
@@ -197,6 +221,18 @@ sets:
     gf_basis: "Berzinsh et al. 1997, as the authors used"
     solar_literature: true
 
+  - name: P_AK26
+    element: P
+    source: data/reference/p_ak26/ak26_table1_solar.csv
+    species: {column: species}
+    columns: {wavelength: wavelength_air_A, ep: ep_printed_eV, loggf: loggf, band_value: NIR}
+    match: {canonical_tol_A: 0.02}
+    bib: andrievsky_korotin2026_p
+    doi: 10.1051/0004-6361/202658851
+    citation: "Andrievsky & Korotin 2026 (A&A 708, A296) Table 1: 14 solar P I"
+    gf_basis: "Berzinsh et al. 1997 HFR(corr), HFR ab initio for the 2P-2P lines, as the authors used"
+    solar_literature: true
+
   - name: S_AGSS21
     element: S
     source: data/reference/agss21_cited_sets/agss21_reference_lines.csv
@@ -294,6 +330,63 @@ sets:
         the 11-15 solar diagnostic (median 5.60-5.58 against Asplund 2021 5.62 and our
         optical lab-gf 5.68) was seen before adoption. The published sigma is the Asplund
         budget, which carries no gf term.
+
+  - name: NI_ELGUETA2026
+    element: Ni
+    source: data/audit/rya1058_elgueta/normalized_lines.csv
+    # The authors' Sun robust flag (all four criteria Y), as CR_ELGUETA2026: 10 Ni I lines,
+    # 2 Y, 1 J, 7 H.
+    where: {species: NiI, sun_Gd_rob: "Y"}
+    species: "Ni I"
+    columns: {wavelength: wavelength_A, ep: lower_ep_eV, loggf: elgueta_loggf, band: band}
+    match: {canonical_id_col: canonical_line_id}
+    bib: elgueta2026
+    doi: 10.1051/0004-6361/202659148
+    citation: "Elgueta et al. 2026 (A&A 710, A111), Sun/G-dwarf Rob=Y"
+    gf_basis: "VALD3 = Kurucz calculated gf, as the authors used (no Ni I lab gf beyond 7789 A, Wood+2014 the reddest; Smith+2021: none in the APOGEE window; Elgueta calibrate no gf)"
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-22
+      ticket: RYA-731 / RYA-1351
+      gf_origin: theoretical
+      gf_method: Kurucz (semi-empirical calculation), delivered by VALD3
+      limitations: >-
+        No laboratory gf and no published gf uncertainty for any line. Not a blind benchmark:
+        the 11-21 ungraded diagnostic (5 of these lines measured, median 6.05; CRIRES+ H all
+        16 lines 6.02, KPNO NIR 6.18) was seen before adoption, against Asplund 2021 6.20. The
+        published sigma is the Asplund budget, which carries no gf term.
+
+  - name: NI_CLEAR2026
+    element: Ni
+    source: data/audit/rya731_ni2_clear2026/ni2_clear2026_lines.csv
+    # The 26 Ni II lines the ORCH's own depth gate considers in the solar spectrum (3000-6910 A;
+    # the RYA-731 ungraded diagnostic), each matched to ONE Clear+2026 transition on both J values
+    # and both level energies (<= 1 cm-1; 4362.10's lower level was revised 3.3 cm-1 by the
+    # Clear+2022 FTS levels). The set is ours; the gf is Clear's.
+    where: {species: "Ni II"}
+    species: "Ni II"
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: clear2026_loggf, band: band}
+    match: {canonical_id_col: canonical_line_id}
+    bib: clear2026_ni2
+    doi: 10.1051/0004-6361/202557443
+    citation: "Clear, Uylings & Raassen 2026 (A&A 706, A120), calculated Ni II gf (Zenodo 18152832 Table A2)"
+    gf_basis: "Clear+2026 semi-empirical (orthogonal operator) gf on the Clear+2022 FTS energy levels; replaces Kurucz K03 (VALD3). Median 0.08 dex below K03, range -0.66..+0.12"
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-22
+      ticket: RYA-731 / RYA-1351
+      gf_origin: theoretical
+      gf_method: Clear+2026 orthogonal-operator calculation fitted to experimental Ni II levels
+      limitations: >-
+        No laboratory gf for any of these lines (NIST has none; Chen+2026 and Hartman+2017 measure
+        other transitions) and no per-line gf uncertainty. Not a blind benchmark: the 11-21
+        ungraded diagnostic on K03 gf (KPNO near-UV, 18 lines, median 6.51, mean 6.49 +/- 0.33)
+        was seen before adoption; Clear's lower gf moves these lines further up, about +0.08.
+        No Ni II NLTE: atom.ni538qm has no Ni II bound-bound transition.
 
   - name: MN_AGSS21
     element: Mn
@@ -482,3 +575,57 @@ sets:
     # Lodders' Y source, registered for comparison; AGSS21 keeps Grevesse's Y II set (Y_AGSS21),
     # which shares 4900/5087/5200 -- only Y_AGSS21 adopts its gf (RYA-1268).
     solar_literature: false
+
+  - name: CRI_RYA1397_4829
+    element: Cr
+    source: data/audit/rya1397/execution/cri-4829-publication-v1/reference_indicator.csv
+    species: "Cr I"
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band_value: VIS}
+    match: {canonical_tol_A: 0.01, window: resolver}
+    bib: sobeck2007
+    doi: 10.1086/519987
+    citation: "Sobeck et al. 2007 laboratory Cr I 4829 Å supplemental feature"
+    gf_basis: "The 4829.372 Å indicator anchors the fit, which resolves the two Sobeck transitions at 4829.309 and 4829.372 Å."
+    solar_literature: false
+
+  - name: AL_PAPOULIA_8772
+    element: Al
+    source: data/audit/rya1397/execution/al-papoulia-redopt-v1/source_indicators.csv
+    where: {set_name: AL_PAPOULIA_8772}
+    species: "Al I"
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band_value: red-optical}
+    match: {canonical_tol_A: 0.005}
+    bib: papoulia2019
+    doi: 10.1051/0004-6361/201833764
+    citation: "Papoulia et al. 2019 Al I transition 31, observed-level match at 8772.865 Å"
+    gf_basis: "Multiconfiguration Dirac-Hartree-Fock calculation matched by observed lower and upper levels."
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-29
+      ticket: RYA-1397
+      gf_origin: theoretical
+      gf_method: Papoulia et al. 2019 multiconfiguration Dirac-Hartree-Fock calculation
+      limitations: "Supplemental one-feature Solar fit. The calculated strength has no published per-line uncertainty."
+
+  - name: AL_PAPOULIA_8774
+    element: Al
+    source: data/audit/rya1397/execution/al-papoulia-redopt-v1/source_indicators.csv
+    where: {set_name: AL_PAPOULIA_8774}
+    species: "Al I"
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band_value: red-optical}
+    match: {canonical_tol_A: 0.005}
+    bib: papoulia2019
+    doi: 10.1051/0004-6361/201833764
+    citation: "Papoulia et al. 2019 Al I transitions 32–33, observed-level match at 8773.896 Å"
+    gf_basis: "Sum of two unresolved multiconfiguration Dirac-Hartree-Fock component strengths."
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-29
+      ticket: RYA-1397
+      gf_origin: theoretical
+      gf_method: Papoulia et al. 2019 multiconfiguration Dirac-Hartree-Fock calculation
+      limitations: "Supplemental one-feature Solar fit. The calculated strengths have no published per-component uncertainty."

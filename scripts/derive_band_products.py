@@ -241,7 +241,9 @@ _EW_MATCH_TOL_A = 0.005
 
 def _match_into_list(want: np.ndarray, w_sorted: np.ndarray,
                      idx_sorted: np.ndarray,
-                     tol_A: float | None = None) -> tuple[list, list]:
+                     tol_A: float | None = None, *,
+                     want_ep: np.ndarray | None = None,
+                     ep_all: np.ndarray | None = None) -> tuple[list, list]:
     """Wavelengths -> row indices in the synthesis list. Shared by every selector.
 
     Nearest-within-tolerance, never a rounded key (RYA-703/704). Factored out rather than
@@ -253,15 +255,40 @@ def _match_into_list(want: np.ndarray, w_sorted: np.ndarray,
     4-decimal precision. A caller matching a PUBLISHED set passes that set's own derived
     window instead (RYA-1214) -- widening it here for everyone would loosen the EW
     comparison the constant was measured for.
+
+    RYA-731 -- `want_ep` (the wanted lines' lower EP, aligned with `want`) and `ep_all`
+    (the synthesis list's lower_state_eV, indexed like the list) make the match a
+    TRANSITION match. Wavelength alone pairs a lab line with whatever row is nearest, and
+    two transitions of one species can share a wavelength: Ni I 3566.372 is five
+    hyperfine rows of the EP 0.423 lab line (Wood+2014) plus an unrelated EP 3.679 VALD3
+    line, and the EP 3.679 row came first; Ni I 3413.476 (EP 0.165) took the EP 3.539 row
+    0.001 A nearer than its own components. The pool row then carried the VALD
+    transition's identity, the grader read it as systematic:K07, and every near-UV Ni I
+    Reference product was refused at publish. Among rows within `tol`, one whose EP
+    agrees within _GRADED_MASK_EP_TOL_EV wins; with none, the nearest row is kept as
+    before. Without `want_ep` the behaviour is unchanged.
     """
     tol = _EW_MATCH_TOL_A if tol_A is None else float(tol_A)
     keep, missing = [], []
-    for w in want:
+    for i, w in enumerate(want):
         j = int(np.searchsorted(w_sorted, w))
         best, bi = np.inf, -1
         for k in (j - 1, j, j + 1):
             if 0 <= k < len(w_sorted) and abs(w_sorted[k] - w) < best:
                 best, bi = abs(w_sorted[k] - w), k
+        if bi >= 0 and best <= tol and want_ep is not None and ep_all is not None \
+                and np.isfinite(want_ep[i]):
+            lo_k = hi_k = bi
+            while lo_k - 1 >= 0 and abs(w_sorted[lo_k - 1] - w) <= tol:
+                lo_k -= 1
+            while hi_k + 1 < len(w_sorted) and abs(w_sorted[hi_k + 1] - w) <= tol:
+                hi_k += 1
+            agree = [k for k in range(lo_k, hi_k + 1)
+                     if abs(float(ep_all[idx_sorted[k]]) - float(want_ep[i]))
+                     <= _GRADED_MASK_EP_TOL_EV]
+            if agree:
+                bi = min(agree, key=lambda k: (abs(w_sorted[k] - w), k))
+                best = abs(w_sorted[bi] - w)
         if bi >= 0 and best <= tol:
             keep.append(idx_sorted[bi])
         else:
@@ -406,8 +433,11 @@ def _cand_deep_graded(linelist, *, lo_A: float, hi_A: float, species: str) -> pd
     order = np.argsort(w_A[idx_all])
     idx_sorted, w_sorted = idx_all[order], w_A[idx_all][order]
 
+    _d = deep.sort_values("wavelength_air_A")
     keep, missing = _match_into_list(
-        np.sort(deep.wavelength_air_A.values.astype(float)), w_sorted, idx_sorted)
+        _d.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
+        want_ep=_d.excitation_potential_eV.values.astype(float),
+        ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
     if missing:
         # LOUD (RYA-711/833). A graded line the synthesis list does not carry is not
         # "not recovered" — it was never a candidate, and the distinction is the whole
@@ -509,8 +539,11 @@ def _cand_graded(linelist, *, lo_A: float, hi_A: float, species: str,
         raise SystemExit(f"no {species!r} rows in the synthesis list")
     order = np.argsort(w_A[idx_all])
     idx_sorted, w_sorted = idx_all[order], w_A[idx_all][order]
+    _s = sel.sort_values("wavelength_air_A")
     keep, missing = _match_into_list(
-        np.sort(sel.wavelength_air_A.values.astype(float)), w_sorted, idx_sorted)
+        _s.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
+        want_ep=_s.excitation_potential_eV.values.astype(float),
+        ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
     if missing:
         print(f"  [graded] {len(missing)} of {len(sel)} are NOT in the synthesis list "
               f"(>{_EW_MATCH_TOL_A} A from any row) — never candidates, reported rather "
@@ -613,8 +646,11 @@ def _cand_reference(linelist, *, lo_A: float, hi_A: float, species: str) -> pd.D
         raise SystemExit(f"no {species!r} rows in the synthesis list")
     order = np.argsort(w_A[idx_all])
     idx_sorted, w_sorted = idx_all[order], w_A[idx_all][order]
+    _l = lab.sort_values("wavelength_air_A")
     keep, missing = _match_into_list(
-        np.sort(lab.wavelength_air_A.values.astype(float)), w_sorted, idx_sorted)
+        _l.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
+        want_ep=_l.excitation_potential_eV.values.astype(float),
+        ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
     if missing:
         # LOUD (RYA-711/833/977): a lab line the synthesis list does not carry was never
         # a candidate, which is a different statement from "measured and rejected".
@@ -781,8 +817,28 @@ def _cand_from_ew_artifact(linelist, ew_csv: Path, *, lo_A: float, hi_A: float,
     idx_sorted = idx_all[order]
     w_sorted = w_A[idx_sorted]
 
-    keep, missing = _match_into_list(want.values, w_sorted, idx_sorted, tol_A=tol)
+    if source_label == "lines-from-set:NI_CLEAR2026":
+        # Clear's set adopts its own theoretical gf, scoped to the matched transitions.
+        # The surrounding blends retain the window's usual gf scale.
+        ep = np.asarray(linelist["lower_state_eV"], dtype=float)
+        keep, missing = [], []
+        for row in ew.loc[want.index].itertuples():
+            distance = np.abs(w_sorted - row.wavelength_air_A)
+            hits = idx_sorted[(distance <= row.match_tol_A)
+                              & (np.abs(ep[idx_sorted] - row.ep_eV) <= _GRADED_MASK_EP_TOL_EV)]
+            if not len(hits):
+                missing.append((row.wavelength_air_A, float(distance.min())))
+                continue
+            if len(hits) != 1 or int(hits[0]) in keep or not np.isfinite(row.loggf_published):
+                raise SystemExit(f"--{source_label}: ambiguous transition or invalid source gf "
+                                 f"at {row.wavelength_air_A:.4f} A (EP {row.ep_eV:.4f} eV)")
+            keep.append(int(hits[0]))
+            linelist["loggf"][hits[0]] = row.loggf_published
+        print(f"  [{source_label}] applied Clear et al. (2026) log gf to {len(keep)} transitions")
+    else:
+        keep, missing = _match_into_list(want.values, w_sorted, idx_sorted, tol_A=tol)
     if (missing and "ep_eV" in ew.columns and source_label.startswith("lines-from-set")
+            and source_label != "lines-from-set:NI_CLEAR2026"
             and {"lower_state_cm1", "upper_state_cm1"} <= set(linelist.dtype.names)):
         miss_w = [w for w, _ in missing]
         eps = [float(ew.loc[want.index[list(want.values).index(w)], "ep_eV"]) for w in miss_w]
@@ -1005,6 +1061,10 @@ def synthesis_stem(a) -> str:
     stem += "_SYNTH"
     stem += _selector_tag(a)
     stem += conditioning_tag(a)
+    # RYA-470: the IR-HFS free-continuum special case is a different MEASUREMENT of the
+    # same lines, published beside the standard product -- never under its name.
+    if getattr(a, "free_continuum", False):
+        stem += "_FREECONT"
     return stem
 
 
@@ -1517,6 +1577,9 @@ def synthesis_route(a, pol) -> None:
                                  species=species_token(a.element, a.ion))
     elif getattr(a, "lines_from_set", None):
         _name, _, _csv = str(a.lines_from_set).partition("=")
+        if _name == "NI_CLEAR2026":
+            ctx["linelist"] = ctx["linelist"].copy()
+            prov_gf["detail"] += "; selected Ni II transitions use Clear et al. (2026) log gf"
         cand = _cand_from_ew_artifact(ctx["linelist"], Path(_csv),
                                       lo_A=a.lo, hi_A=a.hi,
                                       species=species_token(a.element, a.ion),
@@ -1696,6 +1759,11 @@ def synthesis_route(a, pol) -> None:
             # synthesised without the molecules its band declares. False everywhere but
             # the near-UV, where `**fit_kw` is otherwise unchanged.
             _mol_kw = {"use_molecules": True} if cfg.use_molecules else {}
+            # RYA-470 (Ryan 2026-11-18): the IR-HFS special case fits a continuum scale
+            # jointly with A(X) on every line of THIS product; the standard product is a
+            # separate run without the flag. Same injection point, same reason as above.
+            if getattr(a, "free_continuum", False):
+                _mol_kw["free_continuum"] = True
             _prior = _patch.prior(treatment, w, float(r.ep_eV)) if _patch is not None else None
             res = None
             if _prior is not None:
@@ -1763,7 +1831,9 @@ def synthesis_route(a, pol) -> None:
                 continuum_level=_f(getattr(_continuum_by_line.get(round(w, 3)),
                                            "level_at_centre", None)),
                 continuum_method=(lambda _r: f"{_r.method}; {_r.reason}" if _r else "")(
-                    _continuum_by_line.get(round(w, 3))),
+                    _continuum_by_line.get(round(w, 3)))
+                + (f"; FREE CONTINUUM scale {res.get('continuum_scale')} (RYA-470)"
+                   if getattr(a, "free_continuum", False) and isinstance(res, dict) else ""),
                 # The REW saturation ceiling is an EW-INVERSION concept and there is no EW
                 # here at all. Inheriting it would quarantine lines on a quantity that does
                 # not exist (RYA-770/342).
@@ -2582,6 +2652,10 @@ def synthesis_route(a, pol) -> None:
                             provenance=source,
                             aggregation=aggregation_for(getattr(a, "lines_from_set", None)))
         if p_a.value is not None:
+            if model is None and treatment.startswith("ENGINE-A"):
+                raise ValueError(f"no RYA-906 model-axis mapping for {a.element}: an {treatment} "
+                                 f"product was produced from {source!r} but the element has no "
+                                 f"registered Engine-A source to name its model axis")
             pd.DataFrame([asdict_line(l) for l in rows_a]).to_csv(
                 out / f"{stem}_{treatment}_lines.csv", index=False)
             b_a = build_budget(a.element, 0.5 * (a.lo + a.hi), p_a.n_lines,
@@ -2779,14 +2853,40 @@ def engine_a_source(element: str) -> str:
     return f"{spec['grid']} ({spec['ref']}){tail}; PER-LINE additive correction"
 
 
-def engine_a_model(element: str) -> str:
-    """Physics-model axis for the registered Engine-A source."""
+def engine_a_model(element: str) -> str | None:
+    """Physics-model axis for the registered Engine-A source.
+
+    RYA-731: None for an element with NO registered Engine-A source (Ni: neither Amarsi 2020
+    nor the MPIA grid covers it). Such an element gets no Engine-A product -- `_emit_departure`
+    prints NOT PRODUCED -- so it needs no axis; asking for one used to crash the whole cell
+    after the 1D-LTE product was measured. `_emit_departure` still refuses to WRITE an
+    Engine-A product whose axis is None.
+    """
     if element == "Fe":
         return "bergemann"
     if nlte_cno_species(element, "I"):
         return "amarsi"
     from config.constants import NLTE_CORRECTION_ELEMENTS
+    if element not in NLTE_CORRECTION_ELEMENTS:
+        # RYA-717: an element with no registered grid may still have a CITED solar 1D table
+        # (P: Andrievsky & Korotin 2026). engine_a_delta already serves its deltas, so an
+        # axis is needed or _emit_departure refuses the product after the 1D-LTE one is
+        # written (the cell FAILS). The axis is the table's own declared model family.
+        import yaml
+        from pipeline import solar_nlte_tables
+        cited = {t["model"] for t in
+                 (yaml.safe_load(solar_nlte_tables.REGISTRY.read_text())["tables"] or [])
+                 if t["element"] == element and "1D" in t["legs"]}
+        if len(cited) > 1:
+            raise ValueError(f"ambiguous cited 1D model axis for {element}: {sorted(cited)}")
+        return cited.pop() if cited else None
     spec = NLTE_CORRECTION_ELEMENTS.get(element, {})
+    if not spec:
+        # RYA-470: an element with NO registered Engine-A source (V: no NLTE model atom exists)
+        # has no model to name. engine_a_source() already says so, and _emit_departure then
+        # writes "NOT PRODUCED"; raising here crashed every V cell AFTER its 1D-LTE products
+        # were written, so the ORCH marked them FAILED.
+        return "none"
     if spec.get("model_axis"):
         return spec["model_axis"]
     source = f"{spec.get('grid', '')} {spec.get('ref', '')}".lower()
@@ -2874,6 +2974,10 @@ def main() -> None:
                          "the synth leg picks its own (stronger) lines and any difference "
                          "in A(X) conflates method with selection — RYA-842, line "
                          "selection dominates.")
+    ap.add_argument("--free-continuum", action="store_true",
+                    help="RYA-470 IR-HFS special case: fit a continuum scale jointly with "
+                         "A(X) per line (Takeda 1995 / Elgueta 2024). Own stem (_FREECONT); "
+                         "the standard product is the run without it.")
     ap.add_argument("--lines-from-set", default=None, metavar="NAME=CSV",
                     help="RYA-1214: drive the SYNTHESIS route over a NAMED PUBLISHED line "
                          "set, listed in CSV by `wavelength_air_A`. Same machinery as "

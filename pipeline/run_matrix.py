@@ -484,6 +484,14 @@ def _openmulti3d_hold(d: RunDescriptor) -> str:
     if str(getattr(d, "star", "sun")).lower() not in ("sun", "solar"):
         return (f"ENGINE: the OpenMULTI3D deck is solved on the solar MARCS node only; "
                 f"{d.star} needs its own solve")
+    if d.engine_deck == "openmulti3d-nlte":
+        from pipeline.gerber_nlte import atom_ion_reach
+        from pipeline.species import parse_ion
+
+        atom = omn.DECKS[d.element]["atom"]
+        reach = atom_ion_reach(atom)
+        if reach and reach.get(parse_ion(d.ion)) is False:
+            return f"ENGINE: {atom} has no bound-bound transitions for {d.element} {d.ion}"
     return ""
 
 
@@ -843,7 +851,10 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
     element = validate_element(element)
     symbol, pinned_ion = split_symbol(element)
 
-    want_ions = [pinned_ion] if pinned_ion else (ions or graded_ions(symbol))
+    # RYA-731: an ion with no graded line but an adopted Theoretical Codex set (Ni II on
+    # Clear+2026 gf) is measured on that set ONLY -- it gets no lab-pool cell.
+    tc_only = [i for i in theoretical_codex_ions(symbol, star) if i not in graded_ions(symbol)]
+    want_ions = [pinned_ion] if pinned_ion else (ions or graded_ions(symbol) + tc_only)
     if not want_ions:
         raise MatrixError(
             f"the graded pool in {CANONICAL_GF.name} holds no line of {symbol!r} at any "
@@ -906,17 +917,27 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
                         # RYA-1233 (process step 7): every cell measures a GRADED pool,
                         # one cell per pool this route can measure.
                         lab_pools = [k for k, v in POOLS.items()
-                                     if (m is None or m in v["methods"])]
+                                     if (m is None or m in v["methods"])
+                                     and ion not in tc_only]
                         set_pools = sets_here if m in (None, "synthesis") else []
+                        # RYA-470 (Ryan 2026-11-18): in the IR, a species with a hyperfine
+                        # multiplet in the window ALSO gets the free-continuum special case,
+                        # as a second cell beside the standard one -- never instead of it.
+                        from pipeline import band_policy, free_continuum as _fc
+                        conts = [None]
+                        if m == "synthesis" and _fc.applies(
+                                symbol, ion, band_policy.resolve(0.5 * (lo + hi)).name, lo, hi):
+                            conts.append(_fc.FREE)
                         for pool in [p for p in set_pools + lab_pools
                                      if not pools or p in pools
                                      or (p.startswith(SET_POOL_PREFIX) and "set" in pools)]:
-                            out.append(RunDescriptor(
-                                element=symbol, ion=ion, instrument=inst, holding=hid,
-                                lo_A=lo, hi_A=hi, engine_deck=deck, method=m, pool=pool,
-                                star=star))
+                            for cont in conts:
+                                out.append(RunDescriptor(
+                                    element=symbol, ion=ion, instrument=inst, holding=hid,
+                                    lo_A=lo, hi_A=hi, engine_deck=deck, method=m, pool=pool,
+                                    star=star, continuum=cont))
     out.sort(key=lambda d: (d.lo_A, d.instrument, d.holding, d.ion, d.engine_deck,
-                            d.method or "", d.pool or ""))
+                            d.method or "", d.pool or "", d.continuum or ""))
     return out
 
 
@@ -1226,10 +1247,22 @@ def route_of(descriptor: RunDescriptor) -> str:
 def pool_tier(descriptor: RunDescriptor) -> str:
     """The feed's `tier` / `selector` token for this cell's pool ('' if none). A published
     line set's token is its set name -- the selector its products are published under."""
+    from pipeline import free_continuum as _fc
     if descriptor.pool and descriptor.pool.startswith(SET_POOL_PREFIX):
         # The publish path's own token (rya1230 budget assembler `_selector`): SET-<NAME>.
-        return "SET-" + descriptor.pool[len(SET_POOL_PREFIX):]
-    return POOLS[descriptor.pool]["tier"] if descriptor.pool in POOLS else ""
+        base = "SET-" + descriptor.pool[len(SET_POOL_PREFIX):]
+    else:
+        base = POOLS[descriptor.pool]["tier"] if descriptor.pool in POOLS else ""
+    # RYA-470: the IR hyperfine special case publishes beside the standard product, under
+    # its own selector, so the two can never share an identity, a ledger key or a cell.
+    return (_fc.selector(base or None, descriptor.continuum == _fc.FREE) or "")
+
+
+def theoretical_codex_ions(symbol: str, star: str = "solar") -> list[str]:
+    """Ions of this element holding an adopted Theoretical Codex set (RYA-1351 / RYA-731)."""
+    from pipeline.line_sets import theoretical_codex
+    return [i for i in _ION_ORDER
+            if any(theoretical_codex(r["set_name"]) for r in line_sets_for(symbol, i, star))]
 
 
 def line_sets_for(symbol: str, ion: str, star: str = "solar") -> list[dict]:
@@ -1408,13 +1441,20 @@ def artifacts_written(d: RunDescriptor, since: float) -> list[dict]:
     cell started. The lo/hi are globbed because a synthesis cell may be clipped to its
     line list (`--clip-to-synthesis-list`), which renames the stem to the real range.
     """
+    from pipeline import free_continuum as _fc
     out = ARTIFACT_ROOT / deck_out_dir(d.engine_deck)
-    tag = pool_tier(d)
+    free = d.continuum == _fc.FREE
+    tag = _fc.base_selector(pool_tier(d)) or ""
+    if tag == "ALL" and free:
+        tag = ""                              # no selector: derive writes no selector tag
     if d.pool and d.pool.startswith(SET_POOL_PREFIX):
         tag = tag.upper()                     # derive's stem tag for --lines-from-set: SET-<NAME>
     pat = (f"{d.element}{d.ion}_*_*_{d.instrument}_{d.holding}_{route_of(d)}"
            f"{'_' + tag if tag else ''}_*")
-    hits = [f for f in out.glob(pat) if f.is_file() and f.stat().st_mtime >= since - 1]
+    # RYA-470: the standard cell's glob also matches the special case's `_FREECONT` stem;
+    # each cell takes only its own files.
+    hits = [f for f in out.glob(pat) if f.is_file() and f.stat().st_mtime >= since - 1
+            and _fc.is_free_stem(f.name) == free]
     return [{"path": str(f.relative_to(ARTIFACT_ROOT)), "sha256": _file_fingerprint(f)}
             for f in sorted(hits)]
 

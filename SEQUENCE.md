@@ -114,6 +114,51 @@
 - **RYA-1278** — `d1728c92` PR #619 integrates the completed foundation; Done records software/roadmap integration, not science admission.
 - **RYA-1281** — same landing closes the reviewed checkpoint; scientific HOLD remains and newer1371 work is excluded.
 - **RYA-1371** — clean main-based continuation preserves independent spectra, chemistry and trace-provider checks; branch v244-246 map253-255; v267 exact original DAMP oracle and density/T10K/xi.25-4 width laws measured; source full-width component next, physical collider/EOS/SE/solar gates HOLD.
+## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
+
+- **RYA-717** (this branch) — first ORCH publication of P (v1.20): 5.459 ± 0.101 on the Asplund line set (AGSS21 5.41; AG26 5.35). AK26 line set + cited NLTE table registered; litscan and band diagnostics complete; 10581 rail explained; per-line telluric verification. Follow-up RYA-1415 (P atom for OpenMULTI3D). Site PR carries the appendix and Sun table row.
+
+## 2026-11-27 — #629-#635 landed; RYA-1395 O I atomic model (this branch)
+
+> **Current as of `main` ff9641e6** (PR #635).
+
+- **RYA-1396** — `4f1e69e9` PR #629: Solar element literature holdings and acquisitions audit.
+- **RYA-1397** — `85852d9f` PR #630: validated Solar V I reference patch published.
+- **RYA-1397** — `c058aa97` PR #631: Solar Si I H-band Theoretical Codex product released.
+- **RYA-1397** — `e31f2ca5` PR #632: outstanding Solar line gaps reconciled; diagnostic runs archived.
+- **RYA-731** — `db6c775c` PR #633: Solar nickel products released.
+- **RYA-731** — `2a580916` PR #634: Solar Ni II near-UV LTE products published (Ni v1.167).
+- **RYA-1397** — `ff9641e6` PR #635: Fe II 7515 released; Fe I uncertainties completed.
+- **RYA-1395** (this branch) — our own GRASP O I model: s0 and correlated layers n3-n5 complete (key solar lines within 0.05 dex of Li 2023, Babushkin). n6 E1 anomalous (rbiotransform overlap conditioning); the v83/v83b reverse-order control found GRASP rtransition has no reverse-order support. n5 is the usable correlated model. HOLD, report only.
+
+## 2026-11-26 — Solar Ni release
+
+- **RYA-731** — Stage 223 Solar Ni I products, including OpenMULTI3D and the theoretical infrared set. Ni II remains held.
+- **RYA-731** — Ni v1.167: publish six Ni II near-UV LTE products (Clear+2026 gf) with the model-atmosphere term from the paired ATLAS9 / MARCS.GES fits. The two mean-3D LTE Ni II products stay held.
+- **RYA-731** — Ni v1.177 / v1.181: publish the 14 near-UV Ni I Reference Grade products (ts-lte, Gerber and OpenMULTI3D decks). Lab lines are now matched by transition (wavelength and lower-level energy), and the gate credits lab gf without a DOI. Coverage NOT_RUN 0.
+- **RYA-731** — Ni v1.183: publish the two Ni II near-UV mean-3D LTE products. Model-atmosphere term = half the pool's own mean-3D effect, in quadrature with the 1D grid term.
+
+## 2026-11-24 — RYA-1396 landed and RYA-1397 V I patch staged
+
+> **Current as of `main` 4f1e69e9** (PR #629).
+
+- **RYA-1396** — `4f1e69e9` PR #629 landed the Solar literature acquisition audit.
+- **RYA-1397** (this branch) — V I HARPS VIS reference-set product v1.24 adds three features and retains all 27 prior fits. Fe II and Mg II benchmark runs reproduce their existing products. Si I H-band theory diagnostic measured and held for named adoption and budget review. The [campaign reconciliation](data/audit/rya1397/solar_campaign_reconciliation.csv) records remaining work.
+
+## 2026-11-23 — RYA-1354 landed and RYA-1396 literature audit prepared
+
+> **Current as of `main` 18361078** (PR #628).
+
+- **RYA-1354** — `18361078` PR #628 includes the v70c Mg I van der Waals wing study. The harness gate failed and the result remains report-only / HOLD. See the [merged report](docs/audit/rya1354/mg1_vdw_wings_v70c.md) and [Linear result](https://linear.app/ryans-adventure-zone/issue/RYA-1354#comment-91c07865-ca9c-43b0-bfd0-eba6eec9cead).
+- **RYA-1396** (this branch) — The [literature audit](data/audit/rya1396/README.md) records holdings for all 27 Solar elements, with Fe II tracked separately, 61 verified local PDF entries, and remaining evidence gaps.
+
+## 2026-11-17 — RYA-1388 landed; RYA-470 V line inventory (this branch)
+
+> **Current as of `main` 78ab9eb0** (PR #626).
+
+- **RYA-1388** — `78ab9eb0` PR #626: ORCH line-list patch mode; Fe HARPS VIS continuum-gate lines refit; live-status tracker written as compact JSON (175 MB indented -> 68 MB).
+- **RYA-470** (this branch) — V line inventory: Holmes+2016 V I lab gf (181 lines, only lab V I gf past 1.6 um) outranks Lawler+2014 in 8900-9100 A only; 12 ion x band literature sweep rows; V_AGSS21 30/30 V I graded (set lines now told apart from a neighbour within 0.01 A by lower level); V gap register with 4 lab lines absent from canonical_gf.
+
 ## 2026-11-15 — RYA-728 landed; RYA-1350 Ti republished, Fe/Ca gate checked
 
 > **Current as of `main` 4994897f** (PR #622).

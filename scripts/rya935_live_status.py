@@ -1061,8 +1061,8 @@ def main() -> None:
           f"{len(status['elements'])} species tracked -> {args.out}")
     unattributed = sum(1 for p in products if p["holding"] is None)
     status["unattributed_products"] = unattributed
-    status["variant_products"] = sum(1 for p in products if p["is_variant"])
-    status["run_contexts"] = sorted({p["run_context"] for p in products})
+    status["variant_products"] = sum(1 for p in products if p.get("is_variant"))
+    status["run_contexts"] = sorted({p["run_context"] for p in products if p.get("run_context")})
     for row in products:
         row.update(telluric_state_of(row, row.get("committed")))
     status["pre_correction_products"] = sum(
