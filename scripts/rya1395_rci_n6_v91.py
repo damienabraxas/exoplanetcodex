@@ -12,8 +12,11 @@ Per parity, on the v78 n6 MCDHF orbitals (read only):
 Then rbiotransform + rtransition E1 and the Li 2023 Table A2 report.
 
 Gates (the first failure stops the run; FAILED_RETAINED):
-  (a) per J block, the relabelled list mapped back has the same configuration content as the v90 DC-reduced list
-      (v88 gate_csfs), so the CI space is v90's;
+  (a) per J block, the relabelled FULL and MR lists mapped back have the configuration content of v90's (v88
+      gate_csfs). v91 (FAILED_RETAINED) gated the rcsfinteract-reduced list: jj CSFs couple in orbital order, so
+      relabelling gives a unitarily equivalent but different basis, and rcsfinteract's 'interacts with the MR'
+      selection is basis dependent (even 1,004,617 vs v90 1,019,933; full and MR identical). The reduced list
+      is the same rule applied in the relabelled basis; its per-block counts vs v90 are reported (v91b);
   (b) disk: free space before rangular >= 1.5 x the v90 angular estimate for that parity + 10 GB;
   (c) identity: leading physical families per J equal the targets (E.identity, labels mapped back);
   (d) rbiotransform reports normal orbital ordering;
@@ -42,7 +45,7 @@ import rya1395_rci_breit_qed_v86 as B  # noqa: E402
 import rya1395_relabel_control_v88 as L  # noqa: E402
 import rya1395_rci_sizing_v84 as S  # noqa: E402
 
-SCHEMA = 'rya1395.rci-n6-v91'
+SCHEMA = 'rya1395.rci-n6-v91b'   # v91 FAILED_RETAINED: gate (a) compared the basis-dependent reduced list
 SWAP = L.SCHEMES['fd']['n6']
 BUDGET = {'rangular': 172800, 'rci': 432000, 'jj2lsj': 7200}
 V.BUDGET = 259200          # rbiotransform / rtransition inside V.e1
@@ -68,7 +71,9 @@ def build(a, receipt, parity, sizing):
     step, table, inv = F.reduce(a.grasp_bin, gen, parity, 6, 'DC', gen / 'full' / 'rcsf.out', gen / 'mr' / 'rcsf.out')
     case['steps']['rcsfinteract_DC'] = step
     case['blocks'] = inv['blocks']
-    case['csfs'] = L.gate_csfs(a.v90 / parity / 'DC' / 'rcsf.out', gen / 'DC' / 'rcsf.out', SWAP)
+    case['csfs'] = {sub: L.gate_csfs(a.v90 / parity / sub / 'rcsf.out', gen / sub / 'rcsf.out', SWAP) for sub in ('full', 'mr')}
+    case['dc_blocks_vs_v90'] = {k: dict(v91b=inv['blocks'].get(k, 0), v90=b['dc_reduced'])
+                                for k, b in sizing[parity]['blocks'].items()}
     V.save(a, receipt)
     os.link(gen / 'DC' / 'rcsf.out', out / 'rcsf.inp')
     shutil.copyfile(src / 'isodata', out / 'isodata')
@@ -126,7 +131,7 @@ def main():
     for m in (sys.modules[__name__], E, F, V, V.REP, R, B, L, S):
         shutil.copyfile(m.__file__, a.out / Path(m.__file__).name)
     receipt = dict(schema=SCHEMA, status='RUNNING', scientific_admission='HOLD', adoption_allowed=False,
-                   declared='RYA-1395 (v91 declaration)', started_utc=datetime.now(timezone.utc).isoformat(),
+                   declared='RYA-1395 (v91b declaration)', started_utc=datetime.now(timezone.utc).isoformat(),
                    relabel={c: {str(x): y for x, y in m.items()} for c, m in SWAP.items()},
                    rci_physics=dict(transverse=True, frequency_scale=1e-6, vacuum_polarisation=True, self_energy_n_max=B.QED_NMAX),
                    budgets_s=dict(BUDGET, rbiotransform=V.BUDGET, rtransition=V.BUDGET),
