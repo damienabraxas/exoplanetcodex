@@ -66,12 +66,14 @@ STRENGTH_BINS = ((-99, -6), (-6, -4), (-4, -2), (-2, -1), (-1, 9))
 # every pivot of the even/odd overlap block is well conditioned (scheme 'f', v88/v88b; scheme 'fd', v89: v88b left
 # the n6 d block at multiplier 231 (d) / 88 (d-); best permutation [4, 6, 3, 5] -> 4.8 / 5.0, from the v78 n6 orbitals).
 SCHEMES = {'f': {'n5': {'f': {4: 5, 5: 4}}, 'n6': {'f': {4: 6, 6: 4}}},
-           'fd': {'n6': {'f': {4: 6, 6: 4}, 'd': {4: 3, 6: 4, 3: 5, 5: 6}}}}
-NAK = {'d': (2, -3), 'f': (3, -4)}
+           'fd': {'n6': {'f': {4: 6, 6: 4}, 'd': {4: 3, 6: 4, 3: 5, 5: 6}}},
+           # fds (prepared, not run): plus s 4 <-> 6, the n6 s-block multiplier 8.0 -> 1.05 with 1s, 2s fixed
+           'fds': {'n6': {'f': {4: 6, 6: 4}, 'd': {4: 3, 6: 4, 3: 5, 5: 6}, 's': {4: 6, 6: 4}}}}
+NAK = {'s': (-1,), 'd': (2, -3), 'f': (3, -4)}
 SWAP = SCHEMES['f']
 V.ORDER_MSG['relabel'] = 'Normal orbital ordering'
 V.BUDGET = 86400
-TOKEN = re.compile(r'(?<!\d)(\d)([df])')
+TOKEN = re.compile(r'(?<!\d)(\d)([sdf])')
 
 
 def inverse(swap):
@@ -103,7 +105,7 @@ def relabel_rwfn(src, dst, swap):
             recs[k][:4] = struct.pack('<i', swap[c][nn])
             seen[f'{nn}{c}'] += 1
     want = {f'{n}{c}' for c, m in swap.items() for n in m}
-    if set(seen) != want or any(v != 2 for v in seen.values()):
+    if set(seen) != want or any(v != len(NAK[k[-1]]) for k, v in seen.items()):
         raise ValueError(f'{src}: expected both j of each of {sorted(want)}, found {dict(seen)}')
     Path(dst).write_bytes(b''.join(struct.pack('<i', len(r)) + bytes(r) + struct.pack('<i', len(r)) for r in recs))
     return dict(seen)

@@ -18,6 +18,10 @@ Declared on RYA-1395 before launch. No solver runs; no energy, rate or grade com
    These are ESTIMATES, labelled as such; the RCI stage is declared separately with them.
 
 Any refusal or failed check stops the run: FAILED_RETAINED.
+
+v90 (--layer n6 --source runs/mcdhf_layers_v78 --tag v90): the same sizing on the v78 n6 model (the v89 f+d relabel
+made its E1 usable). Active set 6s,6p,6d,6f,6g,6h in both parities (the v78 MCDHF set); even 2s families
+ns/nd n = 3..6. CSF counts do not depend on orbital labels, so sizing uses the native labels.
 """
 import argparse
 from collections import defaultdict
@@ -31,11 +35,15 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rya1354_rci_feasibility as F  # noqa: E402
 
-SCHEMA = 'rya1395.rci-sizing-v84'
+SCHEMA = 'rya1395.rci-sizing-{}'
 THRESHOLD = 0.05
-ACTIVE = {'even': '5s,6p,5d,5f,5g', 'odd': '6s,5p,5d,5f,5g'}
+LAYERS = {   # per layer: the MCDHF active set of each parity, and the even 2s families capped at that set
+    'n5': dict(active={'even': '5s,6p,5d,5f,5g', 'odd': '6s,5p,5d,5f,5g'}, even_2s={'s': range(3, 6), 'd': range(3, 6)}),
+    'n6': dict(active={'even': '6s,6p,6d,6f,6g,6h', 'odd': '6s,6p,6d,6f,6g,6h'}, even_2s={'s': range(3, 7), 'd': range(3, 7)}),
+}
+ACTIVE = LAYERS['n5']['active']
 TWOJ = {'even': '0,10', 'odd': '0,8'}
-EVEN_2S_FAMILIES = {'s': range(3, 6), 'd': range(3, 6)}   # capped at the even n5 set (s <= 5s, d <= 5d)
+EVEN_2S_FAMILIES = LAYERS['n5']['even_2s']
 V52 = dict(csfs=33575, rangular_s=282.0, rci_s=495.0, angular_gb=1.12, t_exp=2.2, disk_exp=1.56)
 L = 'spdfgh'
 TOKEN = re.compile(r'^(\d+)([spdfgh])(?:\((\d+)\))?')
@@ -106,17 +114,21 @@ def cost(n):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--grasp-bin', type=Path, required=True)
-    ap.add_argument('--v77', type=Path, required=True)
+    ap.add_argument('--v77', '--source', dest='source', type=Path, required=True, help='MCDHF layers run')
+    ap.add_argument('--layer', choices=sorted(LAYERS), default='n5')
+    ap.add_argument('--tag', default='v84')
     ap.add_argument('--out', type=Path, required=True)
     a = ap.parse_args()
+    global ACTIVE, EVEN_2S_FAMILIES
+    ACTIVE, EVEN_2S_FAMILIES = LAYERS[a.layer]['active'], LAYERS[a.layer]['even_2s']
     a.out.mkdir()
-    receipt = dict(schema=SCHEMA, started=datetime.now(timezone.utc).isoformat(), status='RUNNING',
+    receipt = dict(schema=SCHEMA.format(a.tag), layer=a.layer, source=str(a.source), started=datetime.now(timezone.utc).isoformat(), status='RUNNING',
                    threshold=THRESHOLD, active=ACTIVE, twoj=TWOJ, v52_scaling=V52, estimates_are_not_measurements=True)
     rpath = a.out / 'receipt.json'
     rpath.write_text(json.dumps(receipt, indent=1))
     try:
         for parity in ('even', 'odd'):
-            lbl = a.v77 / f'n5_{parity}' / 'state.lsj.lbl'
+            lbl = a.source / f'{a.layer}_{parity}' / 'state.lsj.lbl'
             lv, chosen, ambiguous = select(lbl)
             mr = sorted(set(chosen) | set(ambiguous), key=lambda c: [(int(o[:-1]), L.index(o[-1]), k) for o, k in c])
             refs = [ref_line(c) for c in mr]
