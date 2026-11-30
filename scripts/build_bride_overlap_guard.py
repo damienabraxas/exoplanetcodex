@@ -81,7 +81,10 @@ CAP_RESPONSE=r'''
                     if (atmos.Ndim != 1) throw std::runtime_error("Cap preconditioning requires 1D");
                     const f64 length = params->get_as<f64>("BrideCapLengthM");
                     const f64 direction = std::abs(atmos.muz(mu));
-                    if (!(length >= 0.0) || !std::isfinite(length) || !(direction > 0.0) || !(chiTot(0) >= 0.0))
+                    // RYA-1282 11-29: a weak NLTE inversion (chiTot < 0) is kept, as in the cap
+                    // itself (bride_top_cap.cap_intensity); the same exact expression applies.
+                    if (!(length >= 0.0) || !std::isfinite(length) || !(direction > 0.0) || !std::isfinite(chiTot(0))
+                        || -chiTot(0) * length / direction > 1.0)
                         throw std::runtime_error("Invalid fixed-cap derivative coefficients");
                     const f64 response = chiTot(0) == 0.0 ? length / direction : -std::expm1(-chiTot(0) * length / direction) / chiTot(0);
                     PsiStar(0) += response;

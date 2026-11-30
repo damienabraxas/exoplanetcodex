@@ -82,7 +82,8 @@ def test_actual_backend_isothermal_cap_matches_independent_slab():
     assert max(result['final_J_change'],result['final_boundary_change'])<1e-12
 
 
-def test_native_cap_constructor_and_diagnostic_ray_grid():
+@pytest.mark.parametrize('ray_count',[1,3])
+def test_native_cap_constructor_and_diagnostic_ray_grid(ray_count):
     import json
     from config.constants import codex_path,require_codex_path
     from pipeline.bride_reference import read_marcs_structure,make_reference_context
@@ -103,9 +104,27 @@ def test_native_cap_constructor_and_diagnostic_ray_grid():
         cap.update_from_context(ctx,old)
     before=cap.chi.copy()
     from pipeline.bride_observables import flux_quadrature
-    mu,weight=flux_quadrature(3)
+    mu,weight=(np.array([1.]),np.array([1.]))if ray_count==1 else flux_quadrature(ray_count)
     grid,outer=emergent_rays(ctx,np.linspace(777.2,777.3,7),mu,weight)
-    assert grid.shape==outer.shape==(7,3)
+    assert grid.shape==outer.shape==(7,ray_count)
     assert np.isfinite(outer).all() and np.all(outer>0)
     assert np.any(outer!=grid)
     np.testing.assert_array_equal(cap.chi,before)
+
+
+def test_weak_inversion_is_kept_exactly_and_a_strong_one_refused():
+    """RYA-1282 11-29: chi < 0 at the top (NLTE line inversion) is carried, as MULTI 2.3 and
+    Lightweaver do; the slab then amplifies, I = eta (exp(|chi| s) - 1) / |chi|."""
+    mu=np.array([.1127,.5,1.]);L=1.77e7;eta=5.6e-21
+    chi=np.array([-7.9e-16])                     # measured: s7000/2.5/+1.0, A(O) 10.6, haze on
+    with pytest.warns(RuntimeWarning,match='negative top-layer opacity'):
+        got=cap_intensity(chi,[eta],L,mu)
+    s=L/mu
+    np.testing.assert_allclose(got[0],eta*np.expm1(7.9e-16*s)/7.9e-16,rtol=1e-12)
+    assert np.all(got[0]>eta*s)                  # amplified, not attenuated
+    # continuous through chi = 0 from both sides
+    for c in (-1e-30,1e-30):
+        np.testing.assert_allclose(cap_intensity([c],[eta],L,mu)[0],eta*s,rtol=1e-12)
+    with pytest.raises(ValueError,match='strong population inversion'):
+        cap_intensity([-2./L],[eta],L,[1.])
+    with pytest.raises(ValueError):cap_intensity([1.],[-1.],1.,mu)  # emissivity stays >= 0
