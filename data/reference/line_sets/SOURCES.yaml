@@ -385,6 +385,34 @@ sets:
         16 lines 6.02, KPNO NIR 6.18) was seen before adoption, against Asplund 2021 6.20. The
         published sigma is the Asplund budget, which carries no gf term.
 
+  - name: P_NAHAR2025
+    element: P
+    source: data/reference/p_nahar2025_tc/p_nahar2025_tc_lines.csv
+    # RYA-717: P I 17112.45, the one H-band 4p-3d line that stays above the depth floor once
+    # VALD's GUES gf is replaced by a calculated one (selection in the README).
+    species: {column: species}
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band: band, gf_source: gf_source}
+    match: {canonical_tol_A: 0.02}
+    bib: nahar_shafique2025_p
+    doi: 10.1139/cjp-2023-0272
+    citation: "Nahar & Shafique 2025 (Can. J. Phys. 103, 100), BPRM P I gf on NORAD-Atomic-Data; set selected by the Codex (RYA-717)"
+    gf_basis: "Nahar & Shafique 2025 Breit-Pauli R-matrix calculation; replaces the VALD3 GUES estimate (+0.5 -> -0.116)"
+    gf_replaces_canonical: true
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-11-30
+      ticket: RYA-717 / RYA-1351
+      gf_origin: theoretical
+      gf_method: Nahar & Shafique 2025 Breit-Pauli R-matrix (BPRM) E1 calculation, observed level energies (NORAD p1.f.e1.txt)
+      limitations: >-
+        No laboratory gf and no per-line uncertainty. On the 15 4s-4p lines shared with
+        Berzinsh et al. 1997 the BPRM gf is 0.07 dex lower, scatter 0.11 dex. Ryan 2026-11-30:
+        "ok downloaded those docs, proceed" (Nahar & Shafique 2024/2025, Melendez & Barbuy 1999,
+        Matsunaga et al. 2026). Blind: no abundance from this line was seen before adoption.
+        About 1% deep, at the measured detectability floor. No cited NLTE correction.
+
   - name: NI_CLEAR2026
     element: Ni
     source: data/audit/rya731_ni2_clear2026/ni2_clear2026_lines.csv

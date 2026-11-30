@@ -84,16 +84,16 @@ literature_sweep:
       diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
     - ion: I
       band: NIR
-      searched: [Berzinsh, Svanberg & Biemont 1997, Biemont+1994 (scan), Scott+2015, Caffau+2007, Caffau+2016, Andrievsky & Korotin 2026, Takeda 2024, Maas+2017/2019/2022, Gakis+2026, NIST ASD]
+      searched: [Berzinsh, Svanberg & Biemont 1997, Biemont+1994 (scan), Scott+2015, Caffau+2007, Caffau+2016, Andrievsky & Korotin 2026, Takeda 2024, Maas+2017/2019/2022, Gakis+2026, NIST ASD, Matsunaga+2026 (WINERED Y/J: 9796.83, 10511.58, 10529.52, 10581.57, 10596.89, all in P_AGSS21/P_AK26), Nahar & Shafique 2025 (BPRM gf; 4s-4p within -0.07 +- 0.11 dex of Berzinsh)]
       result: 'The solar P diagnostics: P I 4s-4p (9175-11183 A). Two published solar sets registered: P_AGSS21 (Scott+2015, 8 lines) and P_AK26 (Andrievsky & Korotin 2026 Table 1, 14 lines; 6 lines added to canonical_gf element-scoped). All gf are Berzinsh+1997: HFR branching fractions scaled to laser lifetimes measured for 6 of the 13 4p levels (2-sigma 5-17%); the 2P-2P lines carry HFR ab initio values. No per-line gf uncertainty is published, so the sets are ungraded; NIST lists these lines at class D/E from Kurucz & Peytremann 1975 (Coulomb approximation), which is not a grade.'
       diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
     - ion: I
       band: H
-      searched: [Berzinsh+1997, Andrievsky & Korotin 2026, Nandakumar+2022, Brauner+2023, NIST ASD, VALD gf references]
-      result: 'No lab gf. P I 15711.52 and 16482.93 (4s 2P - 4p 2S, Berzinsh HFR ab initio -0.51/-0.29; VALD tag BSB) are the H-band P diagnostics used in APOGEE/IGRINS giants (Nandakumar+2022 adopt an astrophysical -0.51); AK26 list them with no solar value. The other 21 H-band rows are GUES.'
+      searched: [Berzinsh+1997, Andrievsky & Korotin 2026, Nandakumar+2022, Brauner+2023, Melendez & Barbuy 1999, Nahar & Shafique 2025 (NORAD BPRM), NIST ASD, VALD gf references]
+      result: 'No lab gf. P I 15711.52 and 16482.93 (4s 2P - 4p 2S, Berzinsh HFR ab initio -0.51/-0.29; VALD tag BSB) are the H-band P diagnostics used in APOGEE/IGRINS giants (Nandakumar+2022 adopt an astrophysical -0.51); AK26 list them with no solar value. The other 21 H-band rows are GUES. Nahar & Shafique 2025 (BPRM, NORAD p1.f.e1.txt) give calculated gf for the 4p-3d/5s lines from 8.2 eV: 16590.05 -1.01, 16803.37 -0.95, 17112.45 -0.12 (GUES +0.5), so only 17112.45 stays near 1% depth -> Theoretical Codex set P_NAHAR2025. Melendez & Barbuy 1999 list 17112.48 at a solar-fitted +0.42 (circular for the Sun). Cross-check: data/audit/rya717/p_nahar2025_gf_crosscheck.csv.'
       diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv
     - ion: I
       band: K
-      searched: [Andrievsky & Korotin 2026, Brauner+2023, NIST ASD, VALD gf references]
-      result: 'No lab gf; 3 GUES P I rows, none a published diagnostic.'
+      searched: [Andrievsky & Korotin 2026, Brauner+2023, Nahar & Shafique 2025 (NORAD BPRM), NIST ASD, VALD gf references]
+      result: 'No lab gf; 3 GUES P I rows, none a published diagnostic. The deepest P I line between H and K, 18007.59 (Nahar BPRM -0.09), sits in the 1.8 um water band outside every CRIRES+ setting.'
       diagnostic: data/audit/orchestrator_prepare/solar_P_band_diagnostics.csv

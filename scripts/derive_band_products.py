@@ -67,7 +67,7 @@ from pipeline.treatment_axes import axes_for  # RYA-906
 from pipeline import treatment_axes as taxes  # RYA-1040: <3D> tokens, never typed
 from pipeline.band_products import (build_product, LineMeasurement, products_frame,  # noqa: E402
                                      no_data_reason)
-from pipeline.line_sets import aggregation_for
+from pipeline.line_sets import aggregation_for, gf_replaces_canonical
 from pipeline.error_budget import build as build_budget  # noqa: E402
 from pipeline.error_budget import assert_stat_publishable  # noqa: E402  RYA-907
 from pipeline.error_budget import round_dex  # noqa: E402  RYA-1084
@@ -817,8 +817,11 @@ def _cand_from_ew_artifact(linelist, ew_csv: Path, *, lo_A: float, hi_A: float,
     idx_sorted = idx_all[order]
     w_sorted = w_A[idx_sorted]
 
-    if source_label == "lines-from-set:NI_CLEAR2026":
-        # Clear's set adopts its own theoretical gf, scoped to the matched transitions.
+    _set_name = source_label.partition(":")[2] if source_label.startswith("lines-from-set:") else ""
+    _own_gf = bool(_set_name) and gf_replaces_canonical(_set_name)
+    if _own_gf:
+        # The set adopts its own theoretical gf (Clear 2026 for Ni II; any set flagged
+        # gf_replaces_canonical in SOURCES.yaml), scoped to the matched transitions.
         # The surrounding blends retain the window's usual gf scale.
         ep = np.asarray(linelist["lower_state_eV"], dtype=float)
         keep, missing = [], []
@@ -834,11 +837,13 @@ def _cand_from_ew_artifact(linelist, ew_csv: Path, *, lo_A: float, hi_A: float,
                                  f"at {row.wavelength_air_A:.4f} A (EP {row.ep_eV:.4f} eV)")
             keep.append(int(hits[0]))
             linelist["loggf"][hits[0]] = row.loggf_published
-        print(f"  [{source_label}] applied Clear et al. (2026) log gf to {len(keep)} transitions")
+        print(f"  [{source_label}] applied "
+              + ("Clear et al. (2026)" if _set_name == "NI_CLEAR2026" else "the set's own")
+              + f" log gf to {len(keep)} transitions")
     else:
         keep, missing = _match_into_list(want.values, w_sorted, idx_sorted, tol_A=tol)
     if (missing and "ep_eV" in ew.columns and source_label.startswith("lines-from-set")
-            and source_label != "lines-from-set:NI_CLEAR2026"
+            and not _own_gf
             and {"lower_state_cm1", "upper_state_cm1"} <= set(linelist.dtype.names)):
         miss_w = [w for w, _ in missing]
         eps = [float(ew.loc[want.index[list(want.values).index(w)], "ep_eV"]) for w in miss_w]
@@ -1577,9 +1582,11 @@ def synthesis_route(a, pol) -> None:
                                  species=species_token(a.element, a.ion))
     elif getattr(a, "lines_from_set", None):
         _name, _, _csv = str(a.lines_from_set).partition("=")
-        if _name == "NI_CLEAR2026":
+        if gf_replaces_canonical(_name):
             ctx["linelist"] = ctx["linelist"].copy()
-            prov_gf["detail"] += "; selected Ni II transitions use Clear et al. (2026) log gf"
+            prov_gf["detail"] += ("; selected Ni II transitions use Clear et al. (2026) log gf"
+                                  if _name == "NI_CLEAR2026" else
+                                  f"; the {_name} transitions use the set's own published log gf")
         cand = _cand_from_ew_artifact(ctx["linelist"], Path(_csv),
                                       lo_A=a.lo, hi_A=a.hi,
                                       species=species_token(a.element, a.ion),
