@@ -118,6 +118,78 @@ Conclusions:
 | OpenMULTI3D / Bride | none: no S model atom in the OM decks (the Amarsi atom is not public as a MULTI file) | -- |
 | <3D> / Stagger 3D LTE in-transfer | not run for S | -- |
 
-## 7. Results -- pending the ORCH run
+## 7. Results -- ORCH run 2026-11-30 (Sirius, `run_pipeline.py --star solar --element S --jobs 2 --publish`)
 
-(filled after `run_pipeline.py --star solar --element S --publish`)
+88 cells published, 0 held, 32 dropped (Deep, by rule). Products: `data/products/solar/S.json`; per-line CSVs and
+budgets: `data/results/orchestrator/budget/solar_S/`. Engines that have no S deck are HELD with the reason named
+(Gerber 1D/<3D>, OpenMULTI3D/Bride): see Sect. 6.
+
+Main published cells (A(S), Asplund-style sigma, n lines):
+
+| Band | Holding | Grade | 1D LTE | 1D NLTE (ENGINE-A) | 3D NLTE (cited A25) | Lines |
+|---|---|---|---|---|---|---|
+| NIR | KP1984 molecfit (flux) | Reference | 7.341 +/- 0.024 (3) | 7.181 +/- 0.093 | 7.191 +/- 0.091 | 1045 nm triplet, Zerne gf |
+| NIR | CRIRES+ Y (Vesta, flux) | Reference | 7.249 +/- 0.035 (3) | 7.108 +/- 0.088 | 7.108 +/- 0.089 | 1045 nm triplet |
+| H | CRIRES+ H rya1232 | Codex | 7.009-7.060 (9) | 6.982-7.039 (PySME) | -- | NIST C/C+ (BSR) |
+| H | CRIRES+ H rya1094 | Codex | 7.012-7.057 (9-10) | 6.990-7.038 | -- | same |
+| K | CRIRES+ K | Codex | 6.910-6.947 (4) | 6.892-6.929 | -- | 3 of 4 TELLURIC_BLEND (see below) |
+| red-opt | KP1984 molecfit | Reference | 7.573 +/- 0.024 (2) | 7.543 | 7.534 | 8679.64 / 8680.46 (NIST C) |
+| red-opt | KP1984 molecfit | Codex | 7.383 +/- 0.081 (4) | 7.277 | 7.180 (1) | incl. 8670.24 / 8694.71 |
+| VIS | KP / HARPS | Reference (set) | 6.79-7.82 (1-3) | 6.77-7.80 | 6.76-7.79 | 4694/4695/6757 |
+
+## 8. Validation and defects found by the run
+
+**W1 (Warning) -- the 1045 nm triplet reads +0.1 to +0.2 dex above Amarsi+2025 with the same gf and broadening.**
+Measured, step by step (scripts in the RYA-724 scratch record; numbers reproducible from the atlases on Sirius):
+1. Broadening is identical: the IR list's log gamma6 = -7.333 equals ABO sigma = 625, alpha = 0.228 (Amarsi Table 1).
+2. Observed full-profile flux EWs (Voigt fit, free continuum) agree across four independent disc-integrated spectra:
+   IAG Reiners 2016 13.24/6.37/10.54 pm, IAG Baker 2020 13.19/6.48/10.49, KP1984 13.24/6.40/10.51,
+   CRIRES+ Vesta 12.75/6.12/9.91. Amarsi Table 2 W_F (IAG) = 11.30/5.42/9.35 -- reproduced only by integrating
+   +/-0.27 A around each core (11.0/5.9/9.0): their W_F omits the damping wings (~15% of the EW).
+3. Our 1D LTE MARCS model (xi 1.0) full-profile EW at A = 7.13: 12.23/5.92/9.63 pm; the observed 13.2/6.4/10.5 pm
+   inverts to ~7.21/7.20/7.21 by EW. The profile fit gives 7.29/7.34/7.35 (KP): a further ~+0.1 dex, because the fit
+   weights the core, which NLTE deepens and 1D LTE cannot reproduce.
+4. The cited NLTE/3D corrections (Amarsi Table 3, flux) are same-EW differences. Applied to a profile-fit LTE
+   abundance of a strongly NLTE line, they under-correct by roughly the core bias.
+Conclusion: the triplet's 1D LTE profile-fit value is biased high (~+0.1) for a known reason; the EW-convention
+difference (~+0.08) is a real disagreement with Amarsi's W_F about the wings, not a fit failure (chi2_r 1.2-3.0).
+Not a gf problem. Follow-up: an EW-route (or NLTE-synthesis) cell for strongly NLTE lines.
+
+**W2 (Warning) -- 8679.64 / 8680.46 (NIST C) give 7.57.** They sit in the wing of N I 8680.28 (strong). Graded by
+NIST class, not used by any solar study. Reported, not culled (culling is Ryan's act).
+
+**W3 (Warning) -- 8670.24 carries a BQZ gf of -1.21 in canonical_gf** vs Scott -0.879, Amarsi -0.87, NIST -0.908
+(D+). The line gives 7.93 in every holding; with the literature gf it would be ~7.6, still high: the KP fit finds
+0.00 pm with a free Voigt (the line is 0.47 pm in flux, at the noise). Not adopted (ungraded set line; rule).
+
+**W4 (Warning) -- VIS set lines are unreliable in our holdings.** 4695.44 (0.74 pm) ranges 6.79 (KP 2005) to 7.82
+(HARPS); 4694.11 7.15-7.48; 6757.15 7.03-7.07 (consistent). Sub-1 pm lines on continuum-limited atlases.
+
+**K band.** 22707.74 / 22795.03 / 22888.49 are TELLURIC_BLEND by the CRIRES+ Paranal transmission (core T 0.85-0.91)
+and 22526.05 is WEAK_TELLURIC_CORRECTED; the K value (6.91-6.95) rests on corrected-but-absorbed pixels.
+
+Literature comparison (photospheric; meteoritic CI 7.14 +/- 0.04 is separate):
+
+| Source | A(S) | Basis |
+|---|---|---|
+| AG26 | 7.06 +/- 0.04 | 3D NLTE disc-centre (Amarsi 2025) |
+| Amarsi+2025 flux | 7.03 +/- 0.05 | 3D NLTE flux, IAG |
+| AGSS21 / Scott+2015 | 7.12 +/- 0.03 | 3D LTE + 1D NLTE, S_H 0.4 tuned |
+| Caffau & Ludwig 2007 | 7.15 +/- 0.05 | [S I] 1082 nm, 3D LTE |
+| Lodders+2025 | 7.16 +/- 0.11 | compilation |
+| Codex triplet 3D NLTE | 7.11 (CRIRES) - 7.19 (KP) | profile fit + cited A25 corrections (W1: biased ~+0.1) |
+| Codex H band 1D NLTE | 6.98-7.04 | NIST C/C+ BSR gf, 9-10 lines |
+| Codex 1045 by EW (diagnostic) | ~7.21 1D LTE -> ~7.04 with A25 flux 3N-1L | not an ORCH product |
+
+Recommendation (evidence, not tuning): the ORCH product is the record. Read with W1, the two independent routes
+that avoid the profile-core bias -- the triplet by EW with Amarsi's flux 3D NLTE corrections (~7.04) and the H band
+in 1D NLTE (6.98-7.04) -- agree with AG26 7.06 +/- 0.04. The old Codex 7.486 (Costa Silva gf) is retired.
+
+## 9. Atomic Lab / Theoretical Codex candidates
+
+- S I 4694.11, 4695.44, 8670.18, 8694.63: theory-only gf (CIV3 vs GRASP differ 0.08-0.15 dex). Li+2026 GRASP gives
+  per-line estimated classes (VizieR table in `data/reference/s_li2026/`).
+- S I 6743/6748/6757 (Mult. 8): BSR (NIST D+) vs GRASP class B differ 0.07-0.14 dex; Costa Silva values solar-calibrated.
+- H-band 15400-16597 and K-band lines: NIST C/C+ from BSR only; GRASP comparison is the next independent check.
+- 9212.9/9228.1/9237.5: PySME NLTE not derivable (unbracketed EW at grid nodes); telluric anyway.
+- 7725.05 [S I]-type 1D-1S: no LS-allowed upper level in the grid's label table.
