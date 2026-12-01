@@ -48,23 +48,6 @@ THEORETICAL_CODEX = "THEORETICAL_CODEX"
 ADOPTION_KEYS = ("approved_by", "date", "ticket", "gf_origin", "gf_method", "limitations")
 
 
-#: Sets whose own log gf replaces the canonical gf on their matched transitions in the synthesis.
-#: NI_CLEAR2026 predates the SOURCES.yaml flag and keeps its entry untouched (RYA-731).
-_GF_REPLACES_LEGACY = ("NI_CLEAR2026",)
-
-
-def gf_replaces_canonical(set_name: str) -> bool:
-    """True when the set's published log gf, not canonical_gf, goes on its matched transitions.
-
-    Declared in SOURCES.yaml as `gf_replaces_canonical: true` (RYA-717: P_NAHAR2025 carries a
-    calculated gf for a line whose canonical row is a VALD 'GUES' estimate). Only the set's own
-    transitions move; blends in the window keep canonical gf."""
-    if set_name in _GF_REPLACES_LEGACY:
-        return True
-    spec = next((s for s in load_sources() if s["name"] == set_name), None)
-    return bool(spec and spec.get("gf_replaces_canonical"))
-
-
 def theoretical_codex(set_name: str) -> dict | None:
     """The adoption record of a Theoretical Codex set (RYA-1351), or None for any other set.
 
