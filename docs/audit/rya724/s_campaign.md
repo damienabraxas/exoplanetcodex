@@ -179,10 +179,10 @@ Literature comparison (photospheric; meteoritic CI 7.14 +/- 0.04 is separate):
 | Lodders+2025 | 7.16 +/- 0.11 | compilation |
 | Codex triplet 3D NLTE | 7.11 (CRIRES) - 7.19 (KP) | profile fit + cited A25 corrections (W1: biased ~+0.1) |
 | Codex H band 1D NLTE | 6.98-7.04 | NIST C/C+ BSR gf, 9-10 lines |
-| Codex 1045 by EW (diagnostic) | ~7.21 1D LTE -> ~7.04 with A25 flux 3N-1L | not an ORCH product |
+| Codex 1045 by EW (diagnostic) | 7.21/7.20/7.21 1D LTE -> 7.04/7.08/7.05 with A25 flux 3N-1L | not an ORCH product |
 
 Recommendation (evidence, not tuning): the ORCH product is the record. Read with W1, the two independent routes
-that avoid the profile-core bias -- the triplet by EW with Amarsi's flux 3D NLTE corrections (~7.04) and the H band
+that avoid the profile-core bias -- the triplet by EW with Amarsi's flux 3D NLTE corrections (7.04-7.08) and the H band
 in 1D NLTE (6.98-7.04) -- agree with AG26 7.06 +/- 0.04. The old Codex 7.486 (Costa Silva gf) is retired.
 
 ## 9. Atomic Lab / Theoretical Codex candidates
