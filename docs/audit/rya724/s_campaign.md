@@ -57,6 +57,19 @@ Read in full from the local PDF unless marked. "NOT HELD" = paywalled; values us
 GRASP (machine-readable, per-line class) and Korotin & Kiselev 2024. Also new: Civis+2024 revised S I levels.
 Still not held: Zerne 1997 full text, Deb & Hibbert 2008, Zatsarinny & Bartschat 2006 (library queue, RYA-1283).
 
+**Post-run sweep (2026-12-02).** Six stellar/collision papers were listed as unchecked when the ORCH ran; checked
+afterwards. None adds an S I line or changes a gf, so the run stands.
+
+| Source | Held | Finding |
+|---|---|---|
+| Caffau+2007, A&A 470 699 | yes | Solar 1045 nm triplet: flux EW 13.66 / 6.87 / 10.65 pm; log gf 0.26 / -0.43 / 0.04 (ours 0.25 / -0.447 / 0.03). Takeda 1D NLTE 7.31 vs 675.7 nm 7.14: independent record of the triplet-high offset (W1, RYA-1416); their EWs match our full-profile EWs, not Amarsi's W_F. |
+| Caffau+2005, A&A 441 533 | yes | 74 stars, optical multiplets; quotes literature solar 7.20-7.22, no solar measurement. |
+| Matrozis+2013 | yes | [S I] 1082 nm in giants; adopts Grevesse+2007 7.14. |
+| Duffau+2017, A&A 604 A128 | yes | GES 1301 stars; adopts 7.16. |
+| Ryde 2006, A&A 455 L13 | NOT HELD | [S I] 1082 nm, disk stars (abstract). |
+| Belyaev & Voronov 2020, ApJ | NOT HELD | S+H rates inside Amarsi's atom; we use Amarsi's corrections, no direct use. |
+| "Kochukhov 2024" | -- | No such S paper found; the entry in my unchecked list was wrong. |
+
 ## 4. Line inventory (Phase 3)
 
 Canonical S I rows: 2201 (near-UV 23, VIS 1404, red-optical 505, NIR 19, H 87, K 76; I-band counts from prepare).
