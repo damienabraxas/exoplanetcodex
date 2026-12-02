@@ -198,6 +198,42 @@ Recommendation (evidence, not tuning): the ORCH product is the record. Read with
 that avoid the profile-core bias -- the triplet by EW with Amarsi's flux 3D NLTE corrections (7.04-7.08) and the H band
 in 1D NLTE (6.98-7.04) -- agree with AG26 7.06 +/- 0.04. The old Codex 7.486 (Costa Silva gf) is retired.
 
+### 8b. VIS holdings disagreement -> S I 4695.443 quarantined (2026-12-02)
+
+`--coverage` flagged 14 holding disagreements; the VIS ones (HARPS 7.4-7.8 vs KP2005 6.76-6.91 on the S_AGSS21 /
+S_AMARSI2025 sets) are one line. Per line, same line list, three spectra:
+
+| line | KP2005 | KP1984 | HARPS |
+|---|---|---|---|
+| 4694.113 | 7.148 | -- | 7.205 |
+| 4695.443 | 6.785 (chi2 5.8) | 7.383 (chi2 7.8) | 7.822 (chi2 66) |
+| 6757.150 | 7.066 | -- | 7.031 |
+
+4694 and 6757 agree across holdings (6757 sits on Amarsi's 7.06). 4695.443 does not, and the cause is measured:
+
+* S-removed synthesis (GESv6 + canonical gf, MARCS 1D LTE) is clean at 4695.44 (0.997-0.999): no V/Nb/Gd blend
+  contributes. At A = 7.06 the line is 8% deep, EW 5.7 mA in +/-0.2 A.
+* The observed model-clean pixels either side of the line differ by 2% in BOTH spectra (1.02 at 4695.29-4695.35,
+  1.00 at 4695.56-4695.62, model 0.999). Over +/-0.2 A each 1% of continuum is ~4 mA of EW, i.e. the whole line,
+  ~0.4 dex. The result is set by where the continuum is put, not by the Sun.
+* The fixed +/-0.62 A synthesis window also contains strong Fe/Cr/Ce features at 4694.85, 4695.13 and 4696.04; a
+  one-parameter fit absorbs their residuals into A(S) (HARPS chi2 66).
+
+Disposition: `data/registry/problem_children.csv` S I 4695.443, CONTINUUM_LIMITED, exclude, active. Measured and
+tabled, not aggregated. Amarsi+2025 keep the line (3D fit, their own continuum); this is a limit of our 1D fixed-window
+fit on a 5 mA line, not a claim about the line.
+
+### 8c. Engine reach, re-checked 2026-12-02
+
+* Gerber+2023 decks cover H, O, Na, Mg, Si, Ca, Ti, Mn, Fe, Co, Ni, Sr, Ba: no S. Gerber 1D and mean-3D legs stay
+  HELD for want of an input, not a run.
+* Amarsi's Zenodo record (v7, 17064337) holds S departure coefficients (already our ENGINE-A grid) but no model atom.
+  RYA-402 (Family-B) routed Amarsi grids through PySME; that stands.
+* OpenMULTI3D / Bride need an S MULTI atom. Amarsi's ingredients are public except one: levels (NIST), gf (Li+2026,
+  held), photoionisation (Opacity Project), e-collisions (OpenADAS), H collisions Kaulakys (formula) + Belyaev &
+  Voronov 2020 charge transfer (paywalled, NOT HELD). Building that atom is a project, not a run.
+* Asplund geometry (mu=1, Liege): owed by the checklist; run 2026-12-02 (`--asplund-mu1`).
+
 ## 9. Atomic Lab / Theoretical Codex candidates
 
 - S I 4694.11, 4695.44, 8670.18, 8694.63: theory-only gf (CIV3 vs GRASP differ 0.08-0.15 dex). Li+2026 GRASP gives
