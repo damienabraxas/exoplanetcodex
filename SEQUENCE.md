@@ -1,3 +1,10 @@
+## 2026-12-02 — #648-#649 landed (merged into the RYA-1395 branch)
+
+> **Current as of `main` 7cd8cfc8** (PR #649).
+
+- **RYA-724** — `657f2c7f` PR #648: Solar sulfur (NIST S I g-weight fix).
+- **RYA-717** — `7cd8cfc8` PR #649: Solar phosphorus, Nahar H-band follow-up.
+
 ## 2026-11-30 — #647 landed (merged into the RYA-1395 branch)
 
 > **Current as of `main` fd587a03** (PR #647).
