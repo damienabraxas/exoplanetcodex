@@ -241,7 +241,10 @@ def auto_labels(element: str, elow_eV: float, eup_eV: float, tol: float = 0.06, 
 #: Grids whose `.grd` level array `read_amarsi_grid` mis-parses (RYA-545: Mallinson 2024 Ti,
 #: same v1.10 container, different layout). Their levels are read from the grid's own shipped
 #: label table -- the file its README says line labels must match, in the grid's level order.
-_LABEL_TABLE = {'Ti': 'label_Ti.txt'}
+#: S (RYA-724): the Amarsi+2025 ama51 grid carries conf/spec/J but no level energies, so
+#: labels_by_selection_rules cannot place a line; label_S.txt (same Zenodo record) lists the same
+#: 181 levels in the grid's order -- checked level by level (configuration and J, 0 mismatches).
+_LABEL_TABLE = {'Ti': 'label_Ti.txt', 'S': 'label_S.txt'}
 
 
 def _label_levels(element: str) -> dict:
