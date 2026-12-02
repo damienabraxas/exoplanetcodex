@@ -118,6 +118,10 @@
 - **RYA-1278** — `d1728c92` PR #619 integrates the completed foundation; Done records software/roadmap integration, not science admission.
 - **RYA-1281** — same landing closes the reviewed checkpoint; scientific HOLD remains and newer1371 work is excluded.
 - **RYA-1371** — clean main-based continuation preserves independent spectra, chemistry and trace-provider checks; branch v244-246 map253-255; v267 exact original DAMP oracle and density/T10K/xi.25-4 width laws measured; source full-width component next, physical collider/EOS/SE/solar gates HOLD.
+## 2026-12-02 — RYA-717 P H-band gf ledger patch (this branch)
+
+- **RYA-717** (this branch) — canonical_gf + H synthesis list: P I 16590.05, 16803.37, 17112.45 VALD GUES +0.5 replaced by Nahar & Shafique 2025 BPRM gf (-1.006, -0.950, -0.116); the ORCH reruns every cell whose window sees them.
+
 ## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
 ## 2026-11-30 — RYA-717 P all-band pass (this branch)
 
