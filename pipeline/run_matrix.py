@@ -1479,6 +1479,37 @@ def _every_line_failed_synthesis(arts: list[dict]) -> str:
     return ""
 
 
+def _moved_out_of_reach(d, resolved, rec: dict, published: list[dict], symbol: str,
+                        manifest_path, why: str) -> tuple[bool, str]:
+    """RYA-724: the dispatcher's 'is this work current' uses the SAME test as the coverage
+    report (`coverage_report._staleness`), not the raw hash alone.
+
+    The scoped inputs (canonical_gf, the problem_children registry) are hashed by WAVELENGTH
+    window, not by element: an S I quarantine row at 4695 A moved the digest of every
+    element's VIS cell, so the next Ti/Fe/... publish would have re-run cells whose lines,
+    gf and culls had not changed. Coverage already knows a cull reaches only its own species
+    and a gf row only the span a fit reads; the dispatcher did not, so the two disagreed.
+
+    Current here means `_staleness` finds nothing moved that the cell can see: no data input
+    AND no stage script (a code change still re-runs, exactly as before). The ledger is not
+    rewritten, so the record keeps naming what the products were actually built on.
+    """
+    try:
+        from pipeline import coverage_report as cr
+        now = input_fingerprints(d, resolved, manifest_path=manifest_path)
+        window = (float(d.lo_A) - GF_SCOPE_PAD_A, float(d.hi_A) + GF_SCOPE_PAD_A)
+        for p in published:
+            status, what = cr._staleness(rec, now, symbol, window, cr._pool_waves(p),
+                                         tuple(t for t in [p.get("treatment")] if t))
+            if status:
+                return False, f"{why}; {status}: {what}"
+    except Exception as exc:                                   # noqa: BLE001
+        return False, f"{why}; scoped re-check unavailable ({type(exc).__name__}: {exc})"
+    return True, (f"{len(published)} published product(s) current: the inputs hash moved only on "
+                  f"rows this cell cannot see (another species' cull or gf outside its span; "
+                  f"coverage_report._staleness). Ledger unchanged.")
+
+
 def is_current(products: list[dict], want_hash: str,
                recorded: dict | None) -> tuple[bool, str]:
     """(is this cell's work current, why-not).
@@ -2143,6 +2174,10 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         lkey = ledger_key(star, d, cell.band)
         current, why = is_current(published, want, ledger.get(lkey))
         _rec = ledger.get(lkey) or {}
+        if not current and not force and published and _rec.get("inputs") \
+                and str(why).startswith("recorded inputs_hash"):
+            current, why = _moved_out_of_reach(d, resolved, _rec, published, symbol,
+                                               manifests.get(d.holding), why)
         if force:
             current, why = False, ("FORCED (--force, RYA-1315): re-run on request; the ledger "
                                    "said: " + why)
