@@ -77,23 +77,24 @@ def _git_text(commit: str | None, rel: str, _cache: dict = {}) -> str | None:
     return _cache[key]
 
 
-def _git_table(commit: str | None, rel: str, _cache: dict = {}):
+def _git_table(commit: str | None, rel: str, _cache: dict = {}, *, sep: str = ","):
     """`_git_text` parsed as strings; None if unreadable."""
     import io
     import pandas as pd
-    key = (commit, rel)
+    key = (commit, rel, sep)
     if key not in _cache:
         text = _git_text(commit, rel)
         try:
             _cache[key] = (None if text is None else
-                           pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=False))
+                           pd.read_csv(io.StringIO(text), sep=sep, dtype=str,
+                                       keep_default_na=False))
         except Exception:
             _cache[key] = None
     return _cache[key]
 
 
 def _built_table(kind: str, rel: str, commit: str | None, digest: str | None,
-                 lo: float, hi: float):
+                 lo: float, hi: float, element: str | None = None):
     """The table a build read, recovered from its recorded commit -- only when re-hashing that
     commit's file with the build's own scoped fingerprint gives the RECORDED digest. A build
     from a dirty tree records `<sha>-dirty` (RYA-1315 Ti: 7b28c94f-dirty); its data files
@@ -108,9 +109,21 @@ def _built_table(kind: str, rel: str, commit: str | None, digest: str | None,
     with tempfile.TemporaryDirectory() as tmp:
         f = Path(tmp) / Path(rel).name
         f.write_text(text, encoding="utf-8")
-        got = (rm._rows_fingerprint(f, "wavelength_air_A", lo, hi) if kind == "ledger_scoped"
-               else rm.registry_fingerprint(round(lo), round(hi), f))
-    return _git_table(sha, rel) if got == digest else None
+        if kind == "synthesis_list":
+            # RYA-717: the list's identity filters other elements' scoped additions through
+            # the sidecar beside it, so the build's sidecar must sit beside the copy too.
+            from pipeline.published_line_add import SCOPED_ADDITIONS
+            side = _git_text(sha, str(Path(rel).parent / SCOPED_ADDITIONS))
+            if side is not None:
+                (Path(tmp) / SCOPED_ADDITIONS).write_text(side, encoding="utf-8")
+            got = rm._rows_fingerprint(f, "wave_A", lo, hi, sep="\t", for_element=element)
+        elif kind == "ledger_scoped":
+            got = rm._rows_fingerprint(f, "wavelength_air_A", lo, hi)
+        else:
+            got = rm.registry_fingerprint(round(lo), round(hi), f)
+    if got != digest:
+        return None
+    return _git_table(sha, rel, sep="\t") if kind == "synthesis_list" else _git_table(sha, rel)
 
 
 def _registry_moved(rel: str, commit: str | None, digest: str | None,
@@ -150,9 +163,24 @@ def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, s
     import pandas as pd
     rel = name.rsplit("[", 1)[0]
     lo, hi = window
-    old, new = _built_table(kind, rel, commit, digest, lo, hi), _git_table(None, rel)
+    old = _built_table(kind, rel, commit, digest, lo, hi, element=symbol)
+    new = _git_table(None, rel, sep="\t") if kind == "synthesis_list" else _git_table(None, rel)
     if old is None or new is None:
         return None
+    if kind == "synthesis_list":
+        # RYA-717: a synthesis-list row is blend opacity for the fit that reads it. Without the
+        # cell's own lines every row in the window counts; with them, only rows inside the span
+        # a fit reads around one of its lines (the same envelope as the gf ledger below).
+        def trows(t):
+            w = pd.to_numeric(t["wave_A"], errors="coerce")
+            return set(map(tuple, t[(w >= lo) & (w <= hi)].values.tolist()))
+        moved = trows(old) ^ trows(new)
+        if waves:
+            from pipeline.local_continuum import ENV_HALF_WIDTH_A
+            span = ENV_HALF_WIDTH_A + 0.5
+            wi = list(old.columns).index("wave_A")
+            moved = {r for r in moved if any(abs(float(r[wi]) - w) <= span for w in waves)}
+        return bool(moved)
     if kind == "ledger_scoped":
         def rows(t):
             w = pd.to_numeric(t["wavelength_air_A"], errors="coerce")
@@ -194,7 +222,8 @@ def _staleness(rec: dict, now: list[dict], symbol: str, window: tuple[float, flo
             if _registry_moved(name.rsplit("[", 1)[0], rec.get("code_commit"), old[key],
                                tokens) is not False:
                 data.append(name)
-        elif kind in ("ledger_scoped", "registry_scoped") and key in old and key in cur:
+        elif kind in ("ledger_scoped", "registry_scoped", "synthesis_list") \
+                and key in old and key in cur:
             moved = _input_moved(kind, name, rec.get("code_commit"), old[key], symbol,
                                  window, waves)
             if moved is not False:
@@ -249,6 +278,24 @@ def _pool_waves(record: dict | None) -> list[float]:
     if not ids or gf is None:
         return []
     return [float(w) for w in gf[gf["physical_id"].isin(ids)]["wavelength_air_A"]]
+
+
+def unchanged_for_its_lines(d, products: list[dict], rec: dict | None, now: list[dict],
+                            symbol: str) -> tuple[bool, str]:
+    """RYA-717 (Ryan 2026-12-02: "it is fucking dumb we cant just run one line and not all of
+    them"): whether a published cell whose window-wide inputs hash moved is still current
+    because nothing its OWN lines can see changed. The run uses this before re-running, so a
+    one-line gf patch re-runs only the cells that fit a line within the continuum envelope of
+    it -- the same verdict `--coverage` reports. Code drift and any other input still re-run."""
+    if not rec or not rec.get("inputs") or not products:
+        return False, "no recorded build inputs or no published product"
+    waves = sorted({w for p in products for w in _pool_waves(p)})
+    if not waves:
+        return False, "the cell's own line wavelengths are unknown"
+    window = (float(d.lo_A) - rm.GF_SCOPE_PAD_A, float(d.hi_A) + rm.GF_SCOPE_PAD_A)
+    tokens = tuple(sorted({str(p.get("treatment")) for p in products if p.get("treatment")}))
+    out, why = _staleness(rec, now, symbol, window, waves, tokens)
+    return out == "", why
 
 
 def correction_reach(symbol: str, ion: str, treatment: str, waves: list[float]) -> tuple[int, str]:

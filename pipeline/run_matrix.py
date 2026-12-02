@@ -2174,6 +2174,18 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
                 ledger[lkey] = {"inputs_hash": want, "artifacts": []}
             current, why = True, (f"ADOPTED: {len(published)} published product(s) carry full "
                                   f"RYA-587 budgets (RYA-1232 hand campaign); recorded at {want[:12]}")
+        elif not current and _rec.get("inputs") and published:
+            # RYA-717: the window-wide hash moved, but a cell re-runs only when something its
+            # own lines can see changed (coverage_report's line-scoped verdict). A one-line gf
+            # patch no longer re-runs every cell of every element in the band.
+            from pipeline.coverage_report import unchanged_for_its_lines
+            _now = input_fingerprints(d, resolved, manifest_path=manifests.get(d.holding))
+            _ok, _why = unchanged_for_its_lines(d, published, _rec, _now, symbol)
+            if _ok:
+                current, why = True, (f"{len(published)} published product(s) current: the "
+                                      f"inputs moved only outside the span this cell's lines "
+                                      f"read (recorded {str(_rec.get('inputs_hash'))[:12]}, "
+                                      f"now {want[:12]})")
         if published:
             cell.A = published[0].get("A")
             cell.n_lines = published[0].get("n_lines")
