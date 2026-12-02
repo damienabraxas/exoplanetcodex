@@ -160,6 +160,7 @@ def main():
     ap.add_argument('--li-table', type=Path, required=True)
     ap.add_argument('--table3', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--tag', default='v86', help='names the graded CSV (graded_<tag>.csv); v92 grades v91c')
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=False)
     receipt = dict(schema=SCHEMA, status='RUNNING', scientific_admission='HOLD', adoption_allowed=False,
@@ -187,7 +188,7 @@ def main():
         receipt['experimental_gf'] = experimental(rows, a.table3)
         cols = ['lam_vac_nm', 'lower', 'upper', 'loggf_B', 'loggf_C_scaled', 'dT', 'A_B', 'dT_tilde', 'acc',
                 'li_loggf_B', 'li_acc', 'd_B', 'model_order_flipped']
-        with open(a.out / 'graded_v86.csv', 'w', newline='') as fh:
+        with open(a.out / f'graded_{a.tag}.csv', 'w', newline='') as fh:
             w = csv.DictWriter(fh, fieldnames=cols, extrasaction='ignore')
             w.writeheader()
             w.writerows(rows)
