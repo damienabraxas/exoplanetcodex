@@ -24,5 +24,15 @@
     "C+": 12,
     "B+": 4,
     "B": 1
+  },
+  "gweight_repair_rya724": {
+    "date": "2026-11-30",
+    "defect": "NIST ASD displays g=2J for S I; log_gf recomputed with g_i=2J_i+1 from NIST's own J_i (CSV export, data/audit/rya724/nist_s_i_raw). NIST f-values unchanged.",
+    "script": "scripts/rya724_fix_nist_s_i_gweights.py",
+    "log": "data/audit/rya724/nist_s_i_gweight_repair.csv",
+    "counts": {
+      "REPAIRED": 455,
+      "UNMATCHED_KEPT": 6
+    }
   }
 }

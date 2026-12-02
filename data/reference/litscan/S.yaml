@@ -37,3 +37,31 @@ range:
   is_statistical_spread: false
 verification_owed:
   - Minimum anchor only; the element's literature sweep adds per-band references.
+literature_sweep:
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [Biemont+1998 (ApJ 502, 1010), Podobedova+2009 (JPCRD 38, 171), Li+2026 (A&A 707, A141, VizieR J/A+A/707/A141), NIST ASD (S I 300-2500 nm, queried 2026-11-30), Amarsi+2025, Scott+2015, VALD3 nearuv extract]
+      result: 'No solar S I diagnostic and no graded gf in 3000-3780 A. canonical_gf holds 23 S I rows here, all VALD3 high-excitation (EP >= 2.75 eV; the resonance 3p4-4s lines are at 1807-1826 A, space-UV, chromospheric for the Sun). No published solar or stellar analysis uses a near-UV S I line. NIST lists no S I line in the band above class D.'
+      diagnostic: data/audit/orchestrator_prepare/solar_S_band_diagnostics.csv
+    - ion: I
+      band: VIS
+      searched: [Amarsi+2025 (A&A 703, A35), Scott+2015, AGSS21, AG26, Lodders+2025, Costa Silva+2020, Caffau+2007, Takeda+2005, Li+2026, Podobedova+2009, NIST ASD]
+      result: 'Published solar diagnostics: S I 4694.11/4695.44 (4s 5S - 5p 5P, Scott+2015, Amarsi+2025) and the 6743/6748/6757 Mult. 8 (4p 5P - 5d 5D; 6757 in Scott, zero weight in Amarsi+2025 because the components gf are uncertain: BSR vs GRASP differ by 0.07-0.08 dex). No VIS S I line has a lab gf with an error: the 469.5 nm gf are theory (CIV3/GRASP/BSR mean); NIST lists them at class D-C, below C+ after the RYA-724 g-weight repair. Costa Silva+2020 Mult. 8 gf are SOLAR-CALIBRATED (A(S)=7.12 assumed) and are never a grade (docs/audit/rya724/s_campaign.md Sect. 5).'
+      diagnostic: data/audit/orchestrator_prepare/solar_S_band_diagnostics.csv
+    - ion: I
+      band: red-optical
+      searched: [Amarsi+2025, Scott+2015, Takeda+2005, Korotin & Kiselev 2024, Li+2026, Podobedova+2009, NIST ASD (g-weight repaired, RYA-724)]
+      result: 'S I 8670.18/8694.63 (4p 5P - 4d 5D; Scott+2015 and Amarsi+2025) and the 9212.9/9228.1/9237.5 4s 5S - 4p 5P triplet. After the RYA-724 repair of the NIST g-weight defect (NIST shows g=2J for S I) the NIST C-class gf adopt: 4 graded red-optical lines (8679.64/8680.46/8694.71 C and the 921-923 triplet C). The 921-923 nm lines are telluric (H2O, T_core 0.42-0.96, data/audit/orchestrator_prepare/solar_S_telluric_verification.csv) and are not used by any solar analysis.'
+    - ion: I
+      band: NIR
+      searched: [Zerne+1997 (Phys. Scr. 56, 459; abstract), Amarsi+2025, Scott+2015, Caffau & Ludwig 2007, Caffau+2016, Takeda+2005, Korotin & Kiselev 2024, Li+2026, NIST ASD]
+      result: 'The S I 1045 nm triplet (4s 3S - 4p 3P): the only lab gf with per-line errors (Zerne+1997 laser lifetime + branching, 0.009-0.011 dex, fully correlated through the shared lifetime); Li+2026 GRASP class A agrees to 0.01 dex. Strong NLTE (-0.12 to -0.19 dex in flux, Amarsi+2025 Table 3). Telluric CLEAN. [S I] 1082 nm (Caffau & Ludwig 2007, 7.15 +/- 0.05) is a forbidden line in a blend, not in canonical_gf; recorded as literature. 9649.57 and 11390.12 are TELLURIC_BLEND.'
+    - ion: I
+      band: H
+      searched: [Caffau+2016 (GIANO), Nandakumar+2024, Korotin & Kiselev 2024, Civis+2024 (ApJS 274, 32, FTIR levels), Li+2026, NIST ASD]
+      result: '11 graded H-band S I lines after the g-weight repair (NIST C/C+; Zatsarinny & Bartschat 2006 BSR): 15400-15422 (EP 8.70 eV) and 15469-15478 (EP 8.05 eV), the APOGEE S I set, and 16542-16597 (EP 8.42 eV). Used in stellar work (Nandakumar+2024 APOGEE/IGRINS) but in no solar abundance study. Telluric: 15469-16593 CLEAN, 15400-15422 WEAK_TELLURIC_CORRECTED, 16597.24 TELLURIC_BLEND (CRIRES+ Paranal transmission).'
+    - ion: I
+      band: K
+      searched: [Li+2026, Civis+2024, NIST ASD, Podobedova+2009]
+      result: '4 graded K-band S I lines (NIST C, BSR): 22526.05 WEAK_TELLURIC_CORRECTED; 22707.74/22795.03/22888.49 TELLURIC_BLEND; 18929.26 in the 1.9 um water gap (no transmission model, no product may be reported). No published solar K-band S analysis.'

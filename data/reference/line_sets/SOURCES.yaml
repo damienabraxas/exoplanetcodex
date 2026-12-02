@@ -274,6 +274,21 @@ sets:
     gf_basis: "the gf the authors used (Scott+2015 Table 1 refs)"
     solar_literature: true
 
+  - name: S_AMARSI2025
+    element: S
+    source: data/reference/s_amarsi2025/amarsi2025_table3_lines.csv
+    # RYA-724: the analysis behind the AG26 anchor (7.06 +/- 0.04). Six of its seven diagnostics; the
+    # zero-weighted 675.7 nm blended triplet is left out (README).
+    species: {column: species}
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band: band,
+              loggf_sigma: loggf_sigma_dex, gf_source: gf_basis_per_line}
+    match: {canonical_id_col: canonical_line_id}
+    bib: amarsi2025_s
+    doi: 10.1051/0004-6361/202556728
+    citation: "Amarsi, Li, Grevesse & Jurewicz 2025 (A&A 703, A35) Tables 1-3: 6 S I (675.7 nm triplet zero-weighted)"
+    gf_basis: "the gf the authors adopted (Table 3): Zerne+1997 for 1045 nm, mean CIV3+GRASP for the weak lines"
+    solar_literature: true
+
   - name: SC_AGSS21
     element: Sc
     source: data/reference/agss21_cited_sets/agss21_reference_lines.csv

@@ -78,3 +78,16 @@ tables:
     model: korotin
     bibliography_key: andrievsky_korotin2026_zenodo
     citation: "Andrievsky & Korotin 2026, A&A 708 A296, Zenodo 10.5281/zenodo.18860904 dNLTE_P.dat; 1D NLTE minus 1D LTE on ATLAS9 (Vt 2 km/s) at the Sun, [P/Fe]=0, grouped lines take their representative's value (scripts/rya717_p_ak26_nlte.py)"
+  - element: S
+    ions: [I]
+    star: solar
+    source: data/reference/s_amarsi2025/s_amarsi2025_solar_abundances.csv
+    species_column: species
+    wavelength_column: wavelength_air_A
+    canonical_id_column: canonical_line_id
+    match_tol_A: 0.01
+    baseline: A_1d_lte
+    legs: {1D: A_1d_nlte, 3D: A_3d_nlte}
+    model: amarsi
+    bibliography_key: amarsi2025_s
+    citation: "Amarsi, Li, Grevesse & Jurewicz 2025, A&A 703 A35, Table 3 disc-integrated FLUX columns (IAG EWs); same EWs, ATMO 1D LTE baseline; 3D = Stagger + Balder 3D NLTE (RYA-724)"
