@@ -1,3 +1,9 @@
+## 2026-12-02 — RYA-724 solar S landed (#648)
+
+> **Current as of `main` 7cd8cfc8** (PR #649; #648 landed as 657f2c7f).
+
+- **RYA-724** — `657f2c7f` PR #648: first ORCH publication of solar S (feed v1.88; 88 published, 0 held, 32 Deep dropped; coverage DONE). NIST ASD S I statistical-weight defect (g=2J) repaired in the NIST pull (455 rows; graded S I 2 -> 27). Amarsi+2025 flux 1D/3D NLTE registered as a cited table; PySME S grid extended to 19 graded lines; per-line telluric verification. Triplet 3D NLTE 7.11-7.19 (profile fit, ~+0.1 biased: RYA-1416); by EW 7.04-7.08; H band 1D NLTE 6.98-7.04. Restales P (RYA-1417). Record: docs/audit/rya724/s_campaign.md. Follow-up on this branch: post-run literature sweep; S I 4695.443 quarantined (CONTINUUM_LIMITED).
+
 ## 2026-11-30 — Bride O41f grid with UV line haze; main 94119436 integrated
 
 - **RYA-1282** — Bride O41f departure grid re-solved with an absorption-only VALD UV line haze (solar + all held per-target lists, 321,050 lines): 43,218/43,219 nodes over 3,929 MARCS models ([Fe/H] -1.5..+1.0), retry presets + warm start; top cap and MALI plugin v2 keep a weak NLTE inversion exactly (as MULTI 2.3/Lightweaver); s7000/1.5/+0.5 A(O) 10.1 dropped (Ryan). Bride vs corrected MULTI 2.3 p90 0.028->0.012 (pp), 0.074->0.035 (sph); vs Amarsi+2020 sph p90 0.435->0.402, dwarfs unchanged. Grid experimental, admission HOLD. Superseded PR #598 closed (content carried via #620) (v301).
