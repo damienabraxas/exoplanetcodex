@@ -4,7 +4,7 @@ PREPARE solar S  -> READY to measure
   I line inventory (in list / set / reference / codex / ungraded / lab table):
       S I   H               87 /   0 /    0 /   11 /    76 /    0
       S I   K               76 /   0 /    0 /    4 /    72 /    0
-      S I   NIR             19 /   6 /    0 /    6 /    13 /    0
+      S I   NIR             19 /   6 /    0 /    8 /    11 /    0
       S I   VIS           1404 /   4 /    0 /    0 /  1404 /    0
       S I   near-UV         23 /   0 /    0 /    0 /    23 /    0
       S I   red-optical    505 /   4 /    0 /    4 /   501 /    0
