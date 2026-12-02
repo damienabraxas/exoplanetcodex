@@ -2,8 +2,8 @@
 
 > **Current as of `main` 7cd8cfc8** (PR #649).
 
-- **RYA-724** — `657f2c7f` PR #648: Solar sulfur (NIST S I g-weight fix).
-- **RYA-717** — `7cd8cfc8` PR #649: Solar phosphorus, Nahar H-band follow-up.
+- **RYA-724** — `657f2c7f` PR #648: first ORCH run for Solar sulfur (88 published, 0 held, 32 dropped).
+- **RYA-717** — `7cd8cfc8` PR #649: P H-band Theoretical Codex set P_NAHAR2025 (P I 17112.45 kept as a held candidate).
 
 ## 2026-11-30 — #647 landed (merged into the RYA-1395 branch)
 
