@@ -121,7 +121,7 @@
 ## 2026-12-02 — RYA-717 P H-band gf ledger patch (this branch)
 
 - **RYA-724** — `657f2c7f` PR #648: Solar sulfur through the ORCH (S published).
-- **RYA-717** (this branch) — canonical_gf + H synthesis list: P I 16590.05, 16803.37, 17112.45 VALD GUES +0.5 replaced by Nahar & Shafique 2025 BPRM gf (-1.006, -0.950, -0.116); the ORCH reruns every cell whose window sees them.
+- **RYA-717** (this branch) — canonical_gf + H synthesis list: P I 16590.05, 16803.37, 17112.45 VALD GUES +0.5 replaced by Nahar & Shafique 2025 BPRM gf (-1.006, -0.950, -0.116). The ORCH now re-runs only cells whose own lines see a changed ledger/synthesis-list row (run_matrix uses coverage_report's line-scoped verdict): of 106 H cells it reran P's 4 and S's 4 (S I 16590.98 sits 1 A from P I 16590.05; S values unchanged). P v1.36: new set P_NAHAR2025 (17112.45) 6.325 / 6.455 on CRIRES+ H, ~0.9 dex above the headline (Nahar gf too low, or an unmodelled blend); headline unchanged 5.459; Y-wide AK26 1D-LTE quarantined by the RYA-1092 scatter gate.
 
 ## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
 ## 2026-11-30 — RYA-717 P all-band pass (this branch)

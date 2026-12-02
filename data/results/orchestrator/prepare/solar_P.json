@@ -1,7 +1,7 @@
 {
  "star": "solar",
  "element": "P",
- "generated": "2026-11-29",
+ "generated": "2026-12-02",
  "sets": [
   {
    "set": "P_AGSS21",
@@ -377,6 +377,21 @@
    "canonical_tier": "OTHER",
    "canonical_sigma": null,
    "d_loggf": 0.0
+  },
+  {
+   "set": "P_NAHAR2025",
+   "species": "P I",
+   "wavelength_A": 17112.447,
+   "ep_eV": 8.2504,
+   "solar_literature": false,
+   "authors_loggf": -0.116,
+   "authors_sigma_dex": null,
+   "authors_gf_source": "NAHAR2025",
+   "canonical_wavelength_A": 17112.447,
+   "canonical_loggf": -0.116,
+   "canonical_tier": "OTHER",
+   "canonical_sigma": null,
+   "d_loggf": 0.0
   }
  ],
  "adopt": [],
@@ -665,6 +680,7 @@
   "set_bib_keys": [
    "andrievsky_korotin2026_p",
    "berzinsh1997_p",
+   "nahar_shafique2025_p",
    "scott2015_light"
   ],
   "missing_bib_keys": []
@@ -742,7 +758,7 @@
    "ion": "I",
    "band": "H",
    "in_list": 23,
-   "set": 1,
+   "set": 2,
    "reference": 0,
    "codex": 0,
    "ungraded": 23,
