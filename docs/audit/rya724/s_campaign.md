@@ -223,6 +223,28 @@ Disposition: `data/registry/problem_children.csv` S I 4695.443, CONTINUUM_LIMITE
 tabled, not aggregated. Amarsi+2025 keep the line (3D fit, their own continuum); this is a limit of our 1D fixed-window
 fit on a 5 mA line, not a claim about the line.
 
+Feed after the quarantine (v1.108, 2026-12-02; only S|I|VIS records moved, no other element):
+
+| VIS, S_AGSS21 set | KP2005 | KP1984 | HARPS |
+|---|---|---|---|
+| 1D-LTE (n=2: 4694.113, 6757.150) | 7.107 | 7.272 | 7.118 |
+| ENGINE-A 1D NLTE (n=1: 6757.150; 4694 has no departure) | 7.049 | 7.051 | 7.014 |
+
+Withdrawn into `quarantine` with the reason, artifacts kept in `budget/solar_S/superseded/`: the 9 VIS products built
+on 4695.443 alone -- S_AMARSI2025 ENGINE-A and ENGINE-A-3DNLTE (x3 holdings; the set has no other VIS line) and
+S_AGSS21 ENGINE-A-3DNLTE (x3; no other VIS line has a cited 3D-NLTE correction). Withdrawn with
+`publish_product.py --quarantine-where band=VIS --quarantine-where selector=...` (repeat = AND, added here).
+
+Defects in the ORCH found on the way (Warning; logged, not fixed here):
+
+* A treatment that a rebuild correctly does NOT produce (its only line quarantined) leaves its earlier
+  `stage/*_<treatment>_products.csv` in place. Neither the `--patch` path nor a `--force` rebuild removes it, and publish
+  sweeps it back in as current. Fix belongs in `derive_band_products` (remove the stale stage file on NOT PRODUCED)
+  or in `_withdraw_superseded` (a cell that RAN and did not re-emit a treatment withdraws it, even in a narrowed run).
+* The ANOMALOUS_SCATTER gate takes n=1 pools as peers. Their sigma_stat is the 0.01 dex quantiser floor, stated as
+  UNMEASURED, so a sound 2-line pool reads 6-29x "anomalous". The stale n=1 products above quarantined the rebuilt
+  1D-LTE products this way until they were withdrawn.
+
 ### 8c. Engine reach, re-checked 2026-12-02
 
 * Gerber+2023 decks cover H, O, Na, Mg, Si, Ca, Ti, Mn, Fe, Co, Ni, Sr, Ba: no S. Gerber 1D and mean-3D legs stay
