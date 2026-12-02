@@ -14,9 +14,58 @@
     "file": "S_Amarsi2025_PySME.csv",
     "schema": "element, ion, wave_A, teff_K, logg, feh, delta_nlte",
     "nodes": "10 (Teff 5100-6200, logg 4.0-4.7, [Fe/H] -0.3..+0.4) spanning FGK dwarfs incl. solar + 55 Cnc.",
-    "delta_range": {"6748.68": [-0.023, -0.006], "6757.15": [-0.030, -0.007]}
+    "delta_range": {
+      "6748.68": [
+        -0.023,
+        -0.006
+      ],
+      "6757.15": [
+        -0.03,
+        -0.007
+      ]
+    }
   },
   "scope_note": "Grid covers the 6748/6757 standard diagnostics (which we measure). Our other measured S I lines (5606/5822/5961/5706) are addable with their own grid level labels; 5706 (143 mA) is strong -> exclude.",
   "registered": "config.constants.NLTE_CORRECTION_ELEMENTS['S'] (flag NLTE_Amarsi2025_PySME_1D); Beast YAML S verdict GET-GRID -> LOCKED.",
-  "derived": "2026-06-21"
+  "derived": "2026-06-21",
+  "extensions": [
+    {
+      "ticket": "RYA-1233",
+      "date": "2026-11-30",
+      "ion": 1,
+      "added_waves": [
+        8679.64,
+        8680.46,
+        9649.571,
+        11390.122,
+        15400.077,
+        15403.784,
+        15422.275,
+        15469.816,
+        15475.616,
+        15478.482,
+        16542.66,
+        16576.621,
+        16590.984,
+        16593.22,
+        16597.236,
+        22526.053,
+        22707.738,
+        22795.026,
+        22888.491
+      ],
+      "why": "prepare check D: 23 gf-graded S I lines had no ENGINE-A row",
+      "atomic_data": "log gf + EP from canonical_gf (the values the measurement used); vdW from the covering synthesis list (RYA-410 rule); labels by pysme_nlte.labels_by_selection_rules",
+      "existing_rows": "untouched",
+      "script": "scripts/extend_nlte_grid.py"
+    }
+  ],
+  "not_derivable_by_ion": {
+    "1": {
+      "7725.046": "S: no LS-allowed upper level within 0.06 eV of 2.750 eV from 3s2.3p4 1D J=2",
+      "9212.863": "Unbracketed NLTE EW or non-monotonic LTE curve at one or more nodes (no value)",
+      "9228.093": "Unbracketed NLTE EW or non-monotonic LTE curve at one or more nodes (no value)",
+      "9237.538": "Unbracketed NLTE EW or non-monotonic LTE curve at one or more nodes (no value)"
+    }
+  }
 }
