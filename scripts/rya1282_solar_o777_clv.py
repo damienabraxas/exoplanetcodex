@@ -18,10 +18,15 @@ data/reference/hm74; Pereira: reproduces the observed EWs), 'marcs' (MARCS 5750/
 grid's own solar-type model; Pereira: no S_H fits it). Arms: lte | nohaze (the v1 physics) |
 abs (haze grid physics) | scat (haze with MULTI's van Regemorter split).
 
+H-collision sensitivity: env CLV_H_SCALE multiplies every tabulated O+H rate (CH, CH0: the
+atom's Barklem + Kaulakys co-added data) by that factor; 0 = no H collisions. Output name
+gets _H<factor>.
+
 usage: rya1282_solar_o777_clv.py MODEL ARM OUT_DIR [A_O ...]
 """
 from dataclasses import replace
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -98,11 +103,16 @@ def main():
     template = _load_model(MARCS_SUN)
     S = hm74_structure(template) if model == 'hm74' else template
     haze = None if arm in ('lte', 'nohaze') else load_haze_lines(HAZE)
+    hscale = float(os.environ.get('CLV_H_SCALE', '1'))
+    tag = f'{model}_{arm}' + ('' if hscale == 1 else f'_H{hscale:g}')
     rows = []
     for A in grid:
         t0 = time.monotonic()
         ab = np.array(S['abundances_dex'], float); ab[7] = A
         atom = replace(_atom(), abundance=A)
+        if hscale != 1:
+            atom = replace(atom, collisions=[replace(c, rates=np.asarray(c.rates) * hscale)
+                                             if c.kind in ('CH', 'CH0') else c for c in atom.collisions])
         lh = None if haze is None else dict(lines=haze, abundances_dex=ab, absorption_only=arm == 'abs', eosmet=0.5)
         ctx = column_context(marcs_column(S), atom, ng=True, abundances_dex=ab, logg_cgs=S['logg_cgs'],
                              vturb_m_s=S['vturb_m_s'], rays=3, line_haze=lh, lte=arm == 'lte',
@@ -128,13 +138,13 @@ def main():
                           if np.all(np.diff(x) > 0) else float('nan'))
         fit[f'{lam:.3f}'] = per_mu
     allA = np.array(list(fit.values()))
-    res = dict(model=S['model_id'], arm=arm, mu=MU.tolist(), grid=rows, A_per_line_mu=fit,
+    res = dict(model=S['model_id'], arm=arm, h_scale=hscale, mu=MU.tolist(), grid=rows, A_per_line_mu=fit,
                A_mean=float(np.nanmean(allA)), A_limb_minus_centre=float(np.nanmean(allA[:, -1] - allA[:, 0])),
                A_spread_over_mu=float(np.nanmean(np.nanmax(allA, 1) - np.nanmin(allA, 1))),
                source='Pereira, Asplund & Kiselman 2009b, Table 1')
     out.mkdir(parents=True, exist_ok=True)
-    (out / f'{model}_{arm}.json').write_text(json.dumps(res, indent=1) + '\n')
-    print(json.dumps({k: res[k] for k in ('model', 'arm', 'A_mean', 'A_limb_minus_centre', 'A_spread_over_mu')}))
+    (out / f'{tag}.json').write_text(json.dumps(res, indent=1) + '\n')
+    print(json.dumps({k: res[k] for k in ('model', 'arm', 'h_scale', 'A_mean', 'A_limb_minus_centre', 'A_spread_over_mu')}))
 
 
 if __name__ == '__main__':

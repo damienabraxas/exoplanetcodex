@@ -98,3 +98,28 @@ Findings:
 * The solar residual (+0.07 dex limb) is the target for atom work: an O+H collision comparison
   on HM74 (O41f vs Drawin S_H 0.85 vs Barklem/Belyaev quantum rates), then 1.5D on the held
   STAGGER snapshot (disk centre) for the 3D part.
+
+## 3. O+H collision sensitivity on HM74 (12-02)
+
+Same test, Bride without haze, every tabulated O+H rate (CH, CH0: Barklem + Kaulakys co-added)
+scaled by a factor (env `CLV_H_SCALE`; ×0 is refused by the CH0 log interpolation, so ×1e-4
+stands for "none"). A(O) per μ, mean of the three lines:
+
+| O+H × | μ 0.999 | 0.793 | 0.608 | 0.424 | 0.197 | limb − centre | σ (15 points) | mean |
+|---|---|---|---|---|---|---|---|---|
+| 1e-4 | 8.639 | 8.648 | 8.629 | 8.628 | 8.650 | +0.011 | 0.025 | 8.639 |
+| 0.1 | 8.656 | 8.668 | 8.651 | 8.653 | 8.675 | +0.019 | 0.017 | 8.661 |
+| 0.25 | 8.674 | 8.688 | 8.674 | 8.679 | 8.703 | +0.029 | 0.014 | 8.684 |
+| 0.5 | 8.696 | 8.714 | 8.703 | 8.713 | 8.741 | +0.045 | 0.017 | 8.714 |
+| **1 (atom as is)** | 8.725 | 8.749 | 8.744 | 8.760 | 8.797 | +0.072 | 0.025 | 8.755 |
+| 2 | 8.756 | 8.786 | 8.789 | 8.818 | 8.874 | +0.118 | 0.040 | 8.805 |
+| 4 | 8.784 | 8.821 | 8.833 | 8.876 | 8.961 | +0.178 | 0.062 | 8.855 |
+
+* In 1D HM74 the trend shrinks monotonically as H collisions weaken but never reaches zero, even
+  with none (+0.011); the tightest scatter is at ×0.25 (σ 0.014, mean 8.684).
+* Amarsi+2018a (`Reference documents/1803.10531.pdf`) used these rates unscaled in full 3D NLTE
+  and found the same data flat to 0.02 dex (8.69 ± 0.03), with a pronounced difference between
+  their ⟨3D⟩ and full-3D trends. So a 1D calibration of the O+H rates would compensate for the
+  atmosphere, not correct the atom: **no scaling is proposed**. The atom stays as is.
+* To beat the available models on the Sun the Bride needs the 3D test: the G5 1.5D path gives
+  disk centre on the held STAGGER snapshot; the limb needs inclined rays through the 3D cube (G6).
