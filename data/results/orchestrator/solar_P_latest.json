@@ -2,8 +2,8 @@
   "schema": "codex.orchestrator_run/1",
   "star": "solar",
   "element": "P",
-  "generated_at": "2026-11-30T04:50:09Z",
-  "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+  "generated_at": "2026-12-02T23:33:44Z",
+  "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
   "dry_run": false,
   "scope": {},
   "environment": {
@@ -41,7 +41,7 @@
       "step": 9,
       "name": "iron first",
       "ok": true,
-      "evidence": "245 published Fe product(s) for solar"
+      "evidence": "246 published Fe product(s) for solar"
     }
   ],
   "prepare": {
@@ -58,14 +58,14 @@
     "applied_by_rule": {},
     "assumed_for_forecast": []
   },
-  "cells_total": 504,
+  "cells_total": 518,
   "counts": {
-    "DONE": 0,
-    "SKIP": 15,
+    "DONE": 13,
+    "SKIP": 4,
     "FAILED": 0,
     "BLOCKED": 0,
     "NOT_READY": 0,
-    "HELD": 489,
+    "HELD": 501,
     "WOULD_RUN": 0,
     "UNPUBLISHED": 0
   },
@@ -4452,15 +4452,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AGSS21",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash 5edf4e5357d3 recorded 2026-11-30T03:46:12Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 1929ab2ff3ac",
       "A": 5.743,
       "n_lines": 2,
       "product_key": "P|I|NIR|iag_fts_solar_atlas|solar_iag|SYNTH|SET-P_AGSS21",
-      "inputs_hash": "5edf4e5357d3446d0ae6e6851d66895888583aa44beb9779391074c779985d00",
+      "inputs_hash": "1929ab2ff3ac47075b49b08c6c2e3bb39289c599524401439076de7af399faaf",
       "lo_A": 9199.0,
       "hi_A": 10000.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -4470,15 +4472,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AK26",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash 1e36bd680905 recorded 2026-11-30T03:47:22Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 12a86eccd7c4",
       "A": 5.623,
       "n_lines": 5,
       "product_key": "P|I|NIR|iag_fts_solar_atlas|solar_iag|SYNTH|SET-P_AK26",
-      "inputs_hash": "1e36bd6809058bc340cbfd6d126a89919d783657e74374cf644bc77e32a249b2",
+      "inputs_hash": "12a86eccd7c4739079802624ce6175427066c7b85faf837074b9f0e6a1ea5d00",
       "lo_A": 9199.0,
       "hi_A": 10000.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -5082,15 +5086,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AGSS21",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash f42e43c9fe17 recorded 2026-11-30T03:47:04Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 135341217ffb",
       "A": 5.537,
       "n_lines": 2,
       "product_key": "P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|SYNTH|SET-P_AGSS21",
-      "inputs_hash": "f42e43c9fe1706ba8c981b2e5270c3c6d7ed099612019c314cbfa61f54f41f7f",
+      "inputs_hash": "135341217ffbe4de1f9c6e406d6fde6d9d2f6b5e24575aad32ba06d10f50adca",
       "lo_A": 9199.0,
       "hi_A": 10010.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -5100,15 +5106,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AK26",
-      "status": "SKIP",
-      "reason": "1 published product(s) current at inputs_hash 6fbb86f2d319 recorded 2026-11-30T04:06:38Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 1 published product(s) recorded at inputs_hash 69ad09a97dab",
       "A": 5.474,
       "n_lines": 5,
       "product_key": "P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|SYNTH|SET-P_AK26",
-      "inputs_hash": "6fbb86f2d319f4d287550c10782e814524b8e6860ffc25f5194cd58c0f2808dd",
+      "inputs_hash": "69ad09a97dab65ede1e1fb08e6515ca3f2bd2f4933b4347f3701db2b9c1f52b5",
       "lo_A": 9199.0,
       "hi_A": 10010.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -5820,15 +5828,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AGSS21",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash 1a101e50739d recorded 2026-11-30T04:09:44Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash f80bad6801fd",
       "A": 5.591,
       "n_lines": 6,
       "product_key": "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|SYNTH|SET-P_AGSS21",
-      "inputs_hash": "1a101e50739d40a663dd60956535762d25c4e138982b7e96584b0142def296f0",
+      "inputs_hash": "f80bad6801fdd2f8078e516ba7f943ab9758011639b518d970ed29d2e97f867e",
       "lo_A": 9199.0,
       "hi_A": 13000.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -5838,15 +5848,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AK26",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash eb8ada446229 recorded 2026-11-30T04:11:47Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 0a86d498010f",
       "A": 5.591,
       "n_lines": 10,
       "product_key": "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|SYNTH|SET-P_AK26",
-      "inputs_hash": "eb8ada44622925299325ffce1545484df00829de0f1f5a3153d6ee5267be5804",
+      "inputs_hash": "0a86d498010ff0005066a0f3cb90f28435bc0e36410e4508dbb9376fbc824176",
       "lo_A": 9199.0,
       "hi_A": 13000.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -5856,15 +5868,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_BERZINSH1997",
-      "status": "SKIP",
-      "reason": "built 2026-11-30T04:27:16Z at inputs_hash 45bdaeb7ad7f, inputs unchanged, 12 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-P_BERZINSH1997_1D-LTE_lines.csv)",
-      "A": null,
-      "n_lines": null,
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash b1a7280e3678",
+      "A": 5.32,
+      "n_lines": 2,
       "product_key": "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|SYNTH|SET-P_BERZINSH1997",
-      "inputs_hash": "45bdaeb7ad7f5ac0e51b324f4e8f1e538fb626cdaed62cdbfe9fd8cc4eb60295",
+      "inputs_hash": "b1a7280e3678a0ade76a5a60e16e6b401f525317836bf96203da42883de3314e",
       "lo_A": 9199.0,
       "hi_A": 13000.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -6576,15 +6590,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AGSS21",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash 8811000ad747 recorded 2026-11-30T04:32:23Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 94b3abc27fb2",
       "A": 5.498,
       "n_lines": 4,
       "product_key": "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|SYNTH|SET-P_AGSS21",
-      "inputs_hash": "8811000ad74729ba5ef1b424a1d9d4a5b7dd55d9cb63a8a7d647efd4593f0c21",
+      "inputs_hash": "94b3abc27fb25576837e2fd94d59810055dc21d25e28ea3037d6064416053159",
       "lo_A": 9800.0,
       "hi_A": 10796.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -6594,15 +6610,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AK26",
-      "status": "SKIP",
-      "reason": "1 published product(s) current at inputs_hash d3095f323b02 recorded 2026-11-30T04:35:27Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 1 published product(s) recorded at inputs_hash e217661e469b",
       "A": 5.492,
       "n_lines": 7,
       "product_key": "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|SYNTH|SET-P_AK26",
-      "inputs_hash": "d3095f323b023b68bc682d34e3a9cf4ae79b4a9bd0f9051faf4334e4ac21182e",
+      "inputs_hash": "e217661e469b265bc17cc65a734eaa1ffe71d4063c0fb78fabcb889ba0581e6a",
       "lo_A": 9800.0,
       "hi_A": 10796.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -6612,15 +6630,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_BERZINSH1997",
-      "status": "SKIP",
-      "reason": "built 2026-11-30T04:46:40Z at inputs_hash c9ba6eb71662, inputs unchanged, 12 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-P_BERZINSH1997_1D-LTE_lines.csv)",
-      "A": null,
-      "n_lines": null,
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 74b1b6451e2c",
+      "A": 5.64,
+      "n_lines": 1,
       "product_key": "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|SYNTH|SET-P_BERZINSH1997",
-      "inputs_hash": "c9ba6eb716626ae3a25ff56159f1cdbdfa7e296caa5dcb8814275cbf8de1c810",
+      "inputs_hash": "74b1b6451e2c9475c1d08bcee46eda1654e441002059a0fd5c4822a15a9c58ed",
       "lo_A": 9800.0,
       "hi_A": 10796.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -7224,15 +7244,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AGSS21",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash fcedacb6d35a recorded 2026-11-30T04:47:23Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash dc3004e8c766",
       "A": 5.505,
       "n_lines": 3,
       "product_key": "P|I|NIR|crires_plus|solar_crires_plus_y_rya794|SYNTH|SET-P_AGSS21",
-      "inputs_hash": "fcedacb6d35a385d2ab10326c7e1f2d6a463b5deb7b74b722d5c83ada88fad96",
+      "inputs_hash": "dc3004e8c7660ea3f82cc2c7b5e6978be2578d384dcfcf12ea34899bfb91fd2d",
       "lo_A": 10280.0,
       "hi_A": 10680.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -7242,15 +7264,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_AK26",
-      "status": "SKIP",
-      "reason": "2 published product(s) current at inputs_hash 39e135533d5c recorded 2026-11-30T04:47:28Z",
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 7cddbe30c24b",
       "A": 5.505,
       "n_lines": 3,
       "product_key": "P|I|NIR|crires_plus|solar_crires_plus_y_rya794|SYNTH|SET-P_AK26",
-      "inputs_hash": "39e135533d5ce2c482b054e49b9e62d50731e249a0e7bad75d9ecfe8898e5107",
+      "inputs_hash": "7cddbe30c24b8663d49d248be6164f801eaa8db8bab83e15a0c015a76ad143fb",
       "lo_A": 10280.0,
       "hi_A": 10680.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "NIR",
@@ -7746,15 +7770,17 @@
       "engine": "ts-lte",
       "route": "SYNTH",
       "pool": "SET-P_BERZINSH1997",
-      "status": "SKIP",
-      "reason": "built 2026-11-30T04:47:15Z at inputs_hash 6c66a38babd2, inputs unchanged, 12 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-P_BERZINSH1997_1D-LTE_lines.csv)",
-      "A": null,
-      "n_lines": null,
+      "status": "DONE",
+      "reason": "ran 1 step(s); 2 published product(s) recorded at inputs_hash 1ecb1b4b5582",
+      "A": 5.185,
+      "n_lines": 1,
       "product_key": "P|I|NIR|crires_plus|solar_crires_plus_j_rya1219|SYNTH|SET-P_BERZINSH1997",
-      "inputs_hash": "6c66a38babd2cd9640fc0bc27615d3cf3084bb9452fe3b53426497450f9a31e1",
+      "inputs_hash": "1ecb1b4b5582aad43e8a519a5060b311dd9d6baf76cec91df8c6ff902e7ecaa1",
       "lo_A": 11159.94,
       "hi_A": 13000.0,
-      "steps": []
+      "steps": [
+        "derive_products:ok"
+      ]
     },
     {
       "band": "H",
@@ -7823,6 +7849,24 @@
       "A": null,
       "n_lines": null,
       "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_BERZINSH1997",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1094",
+      "ion": "I",
+      "engine": "gerber-1d-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber deck for P (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_NAHAR2025",
       "inputs_hash": "",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
@@ -7905,6 +7949,24 @@
       "instrument": "crires_plus",
       "holding": "solar_crires_plus_h_rya1094",
       "ion": "I",
+      "engine": "gerber-mean3d",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber mean-3D deck for P (decks exist for Al, Ca, Cr, Fe, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1094",
+      "ion": "I",
       "engine": "gerber-mean3d-lte",
       "route": "SYNTH",
       "pool": "GRADED",
@@ -7967,6 +8029,24 @@
       "A": null,
       "n_lines": null,
       "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_BERZINSH1997",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1094",
+      "ion": "I",
+      "engine": "gerber-mean3d-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber mean-3D deck for P (decks exist for Al, Ca, Cr, Fe, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_NAHAR2025",
       "inputs_hash": "",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
@@ -8049,6 +8129,24 @@
       "instrument": "crires_plus",
       "holding": "solar_crires_plus_h_rya1094",
       "ion": "I",
+      "engine": "gerber-nlte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber deck for P (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1094",
+      "ion": "I",
       "engine": "openmulti3d-1d-lte",
       "route": "SYNTH",
       "pool": "GRADED",
@@ -8121,6 +8219,24 @@
       "instrument": "crires_plus",
       "holding": "solar_crires_plus_h_rya1094",
       "ion": "I",
+      "engine": "openmulti3d-1d-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no OpenMULTI3D deck for P (decks exist for Ni, O); RYA-1371 adds one per Keeper atom",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1094",
+      "ion": "I",
       "engine": "openmulti3d-nlte",
       "route": "SYNTH",
       "pool": "GRADED",
@@ -8183,6 +8299,24 @@
       "A": null,
       "n_lines": null,
       "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_BERZINSH1997",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1094",
+      "ion": "I",
+      "engine": "openmulti3d-nlte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no OpenMULTI3D deck for P (decks exist for Ni, O); RYA-1371 adds one per Keeper atom",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_NAHAR2025",
       "inputs_hash": "",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
@@ -8251,11 +8385,29 @@
       "route": "SYNTH",
       "pool": "SET-P_BERZINSH1997",
       "status": "SKIP",
-      "reason": "built 2026-11-30T04:47:40Z at inputs_hash 81309da33136, inputs unchanged, 8 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_BERZINSH1997_1D-LTE_lines.csv)",
+      "reason": "built 2026-12-02T22:39:17Z at inputs_hash ea51a28de975, inputs unchanged, 8 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_BERZINSH1997_1D-LTE_lines.csv)",
       "A": null,
       "n_lines": null,
       "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_BERZINSH1997",
-      "inputs_hash": "81309da33136a286bf3230e447b007d29921fe2a6e670629ce0a35e619e00e16",
+      "inputs_hash": "ea51a28de975dc78417ac6cae3503494b539e92f781b3a870697cb33c835921e",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1094",
+      "ion": "I",
+      "engine": "ts-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "SKIP",
+      "reason": "built 2026-12-02T22:38:52Z at inputs_hash 95e94ebaa382, inputs unchanged, 8 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_1D-LTE_lines.csv)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1094|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "95e94ebaa38240b44cad3d3b4923220261052ddfbc9ef0162ec4cd85f2332d98",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
       "steps": []
@@ -8327,6 +8479,24 @@
       "A": null,
       "n_lines": null,
       "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_BERZINSH1997",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1232",
+      "ion": "I",
+      "engine": "gerber-1d-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber deck for P (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_NAHAR2025",
       "inputs_hash": "",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
@@ -8409,6 +8579,24 @@
       "instrument": "crires_plus",
       "holding": "solar_crires_plus_h_rya1232",
       "ion": "I",
+      "engine": "gerber-mean3d",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber mean-3D deck for P (decks exist for Al, Ca, Cr, Fe, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1232",
+      "ion": "I",
       "engine": "gerber-mean3d-lte",
       "route": "SYNTH",
       "pool": "GRADED",
@@ -8471,6 +8659,24 @@
       "A": null,
       "n_lines": null,
       "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_BERZINSH1997",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1232",
+      "ion": "I",
+      "engine": "gerber-mean3d-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber mean-3D deck for P (decks exist for Al, Ca, Cr, Fe, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_NAHAR2025",
       "inputs_hash": "",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
@@ -8553,6 +8759,24 @@
       "instrument": "crires_plus",
       "holding": "solar_crires_plus_h_rya1232",
       "ion": "I",
+      "engine": "gerber-nlte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no Gerber deck for P (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1232",
+      "ion": "I",
       "engine": "openmulti3d-1d-lte",
       "route": "SYNTH",
       "pool": "GRADED",
@@ -8625,6 +8849,24 @@
       "instrument": "crires_plus",
       "holding": "solar_crires_plus_h_rya1232",
       "ion": "I",
+      "engine": "openmulti3d-1d-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no OpenMULTI3D deck for P (decks exist for Ni, O); RYA-1371 adds one per Keeper atom",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1232",
+      "ion": "I",
       "engine": "openmulti3d-nlte",
       "route": "SYNTH",
       "pool": "GRADED",
@@ -8687,6 +8929,24 @@
       "A": null,
       "n_lines": null,
       "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_BERZINSH1997",
+      "inputs_hash": "",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1232",
+      "ion": "I",
+      "engine": "openmulti3d-nlte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "HELD",
+      "reason": "ENGINE: no OpenMULTI3D deck for P (decks exist for Ni, O); RYA-1371 adds one per Keeper atom",
+      "A": null,
+      "n_lines": null,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_NAHAR2025",
       "inputs_hash": "",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
@@ -8755,11 +9015,29 @@
       "route": "SYNTH",
       "pool": "SET-P_BERZINSH1997",
       "status": "SKIP",
-      "reason": "built 2026-11-30T04:47:45Z at inputs_hash 3367d53a73f4, inputs unchanged, 12 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_BERZINSH1997_1D-LTE_lines.csv)",
+      "reason": "2 published product(s) current at inputs_hash 2aaa1a351c6a recorded 2026-12-02T22:42:37Z",
+      "A": 5.086,
+      "n_lines": 1,
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_BERZINSH1997",
+      "inputs_hash": "2aaa1a351c6a410d851980bc76a68cc0737bb8b9398e8ef6296dd853c3100cfb",
+      "lo_A": 15007.11,
+      "hi_A": 17493.69,
+      "steps": []
+    },
+    {
+      "band": "H",
+      "instrument": "crires_plus",
+      "holding": "solar_crires_plus_h_rya1232",
+      "ion": "I",
+      "engine": "ts-lte",
+      "route": "SYNTH",
+      "pool": "SET-P_NAHAR2025",
+      "status": "SKIP",
+      "reason": "built 2026-12-02T22:42:21Z at inputs_hash 11125de77e06, inputs unchanged, 8 artifact(s) on disk; NOT YET PUBLISHED (data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_1D-LTE_lines.csv)",
       "A": null,
       "n_lines": null,
-      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_BERZINSH1997",
-      "inputs_hash": "3367d53a73f4d0c5f29c776028b7bd50ee6ef650e23e73eed91ae75d58543d97",
+      "product_key": "P|I|H|crires_plus|solar_crires_plus_h_rya1232|SYNTH|SET-P_NAHAR2025",
+      "inputs_hash": "11125de77e06f9b5fd70822bc8bdac6fa1264003579606bef838aaaa7260413b",
       "lo_A": 15007.11,
       "hi_A": 17493.69,
       "steps": []
@@ -9562,26 +9840,32 @@
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-1d-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-1d-lte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-1d-lte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-1d-lte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d-lte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d-lte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d-lte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-mean3d-lte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-nlte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-nlte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-nlte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-nlte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1094|I|gerber-nlte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-1d-lte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-1d-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-1d-lte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-1d-lte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-1d-lte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-nlte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-nlte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-nlte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-nlte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1094|I|openmulti3d-nlte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|ts-lte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|ts-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1094|I|ts-lte|SYNTH|REFERENCE",
@@ -9589,26 +9873,32 @@
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-1d-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-1d-lte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-1d-lte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-1d-lte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d-lte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d-lte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d-lte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-mean3d-lte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-nlte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-nlte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-nlte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-nlte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1232|I|gerber-nlte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-1d-lte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-1d-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-1d-lte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-1d-lte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-1d-lte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-nlte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-nlte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-nlte|SYNTH|REFERENCE",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-nlte|SYNTH|SET-P_BERZINSH1997",
+    "H|crires_plus|solar_crires_plus_h_rya1232|I|openmulti3d-nlte|SYNTH|SET-P_NAHAR2025",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|ts-lte|SYNTH|GRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|ts-lte|SYNTH|DEEPGRADED",
     "H|crires_plus|solar_crires_plus_h_rya1232|I|ts-lte|SYNTH|REFERENCE",
@@ -9659,15 +9949,15 @@
     "element_verdict": "REVIEW",
     "benchmark": true,
     "benchmark_basis": "system_catalog: is_gbs=false role=calibration_anchor",
-    "n_products_judged": 18,
+    "n_products_judged": 26,
     "n_failed_cells": 0,
     "counts": {
-      "IN_BAND": 3,
-      "OUT_OF_BAND": 15,
+      "IN_BAND": 4,
+      "OUT_OF_BAND": 22,
       "NO_REFERENCE": 0,
       "REPORTED": 0
     },
-    "n_scale_mismatch": 18,
+    "n_scale_mismatch": 26,
     "cells": [
       {
         "treatment": "1D-LTE",
@@ -9692,7 +9982,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -9717,7 +10007,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -9742,7 +10032,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -9767,7 +10057,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -9792,7 +10082,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -9817,7 +10107,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -9842,7 +10132,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -9867,7 +10157,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -9892,7 +10182,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -9917,7 +10207,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -9942,7 +10232,57 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
+      },
+      {
+        "treatment": "1D-LTE",
+        "A": 5.32,
+        "scale": "1D-LTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": -0.03,
+        "deviate": false,
+        "scale_mismatch": "product on 1D-LTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "IN_BAND",
+        "delta": 0.0,
+        "band": "NIR",
+        "instrument": "kpno_solar_atlas",
+        "holding": "solar_kpno_molecfit_corrected",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
+        "cell_status": "DONE"
+      },
+      {
+        "treatment": "ENGINE-A",
+        "A": 5.199,
+        "scale": "1D-NLTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": -0.151,
+        "deviate": true,
+        "scale_mismatch": "product on 1D-NLTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "OUT_OF_BAND",
+        "delta": -0.111,
+        "band": "NIR",
+        "instrument": "kpno_solar_atlas",
+        "holding": "solar_kpno_molecfit_corrected",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -9967,7 +10307,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -9992,7 +10332,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -10017,7 +10357,57 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
+      },
+      {
+        "treatment": "1D-LTE",
+        "A": 5.64,
+        "scale": "1D-LTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": 0.29,
+        "deviate": true,
+        "scale_mismatch": "product on 1D-LTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "OUT_OF_BAND",
+        "delta": 0.25,
+        "band": "NIR",
+        "instrument": "crires_plus",
+        "holding": "solar_crires_plus_y_wide_rya1054",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
+        "cell_status": "DONE"
+      },
+      {
+        "treatment": "ENGINE-A",
+        "A": 5.53,
+        "scale": "1D-NLTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": 0.18,
+        "deviate": true,
+        "scale_mismatch": "product on 1D-NLTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "OUT_OF_BAND",
+        "delta": 0.14,
+        "band": "NIR",
+        "instrument": "crires_plus",
+        "holding": "solar_crires_plus_y_wide_rya1054",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -10042,7 +10432,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -10067,7 +10457,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AGSS21",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "1D-LTE",
@@ -10092,7 +10482,7 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
-        "cell_status": "SKIP"
+        "cell_status": "DONE"
       },
       {
         "treatment": "ENGINE-A",
@@ -10117,6 +10507,106 @@
         "engine": "ts-lte",
         "route": "SYNTH",
         "pool": "SET-P_AK26",
+        "cell_status": "DONE"
+      },
+      {
+        "treatment": "1D-LTE",
+        "A": 5.185,
+        "scale": "1D-LTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": -0.165,
+        "deviate": true,
+        "scale_mismatch": "product on 1D-LTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "OUT_OF_BAND",
+        "delta": -0.125,
+        "band": "NIR",
+        "instrument": "crires_plus",
+        "holding": "solar_crires_plus_j_rya1219",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
+        "cell_status": "DONE"
+      },
+      {
+        "treatment": "ENGINE-A",
+        "A": 5.053,
+        "scale": "1D-NLTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": -0.297,
+        "deviate": true,
+        "scale_mismatch": "product on 1D-NLTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "OUT_OF_BAND",
+        "delta": -0.257,
+        "band": "NIR",
+        "instrument": "crires_plus",
+        "holding": "solar_crires_plus_j_rya1219",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
+        "cell_status": "DONE"
+      },
+      {
+        "treatment": "1D-LTE",
+        "A": 5.086,
+        "scale": "1D-LTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": -0.264,
+        "deviate": true,
+        "scale_mismatch": "product on 1D-LTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "OUT_OF_BAND",
+        "delta": -0.224,
+        "band": "H",
+        "instrument": "crires_plus",
+        "holding": "solar_crires_plus_h_rya1232",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
+        "cell_status": "SKIP"
+      },
+      {
+        "treatment": "ENGINE-A",
+        "A": 4.991,
+        "scale": "1D-NLTE",
+        "tier": "report",
+        "literature": {
+          "central": 5.35,
+          "min": 5.31,
+          "max": 5.39,
+          "scale": "as adopted by AG26 (3L+1N)"
+        },
+        "offset_vs_central": -0.359,
+        "deviate": true,
+        "scale_mismatch": "product on 1D-NLTE, literature on as adopted by AG26 (3L+1N): not scale-consistent until moved onto as adopted by AG26 (3L+1N)",
+        "status": "OUT_OF_BAND",
+        "delta": -0.319,
+        "band": "H",
+        "instrument": "crires_plus",
+        "holding": "solar_crires_plus_h_rya1232",
+        "ion": "I",
+        "engine": "ts-lte",
+        "route": "SYNTH",
+        "pool": "SET-P_BERZINSH1997",
         "cell_status": "SKIP"
       }
     ]

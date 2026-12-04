@@ -690070,7 +690070,7 @@
         "sha256": "72e4ac3d427b4dc29549acb039687b13a662cbe45e7124715c8ebce2c5bee228"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "32da50eba45e5bfd89860d2f19d1bfd9dc484d6fb8cef461cbad59297e7e859c",
@@ -690108,7 +690108,7 @@
         "name": "vesta_crires_plus_H_15007_17494_normalized.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -690123,12 +690123,12 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "8be744d027d64a55e74d384d8effbe0f012be2fa3a8f0b3a1d78ec2c712a7414",
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[14997-17504]"
       },
       {
-        "digest": "0ba0eae716ce6863f7e424aa163b50aa0831e926e8c41129f775599cf8512673",
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
         "kind": "synthesis_list",
         "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
       },
@@ -690153,9 +690153,131 @@
         "name": "data/registry/problem_children.csv[14997-17504]"
       }
     ],
-    "inputs_hash": "81309da33136a286bf3230e447b007d29921fe2a6e670629ce0a35e619e00e16",
+    "inputs_hash": "ea51a28de975dc78417ac6cae3503494b539e92f781b3a870697cb33c835921e",
     "products": [],
-    "recorded_at": "2026-11-30T04:47:40Z"
+    "recorded_at": "2026-12-02T22:39:17Z"
+  },
+  "solar|P|I|H|crires_plus|solar_crires_plus_h_rya1094|ts-lte|SYNTH|SET-P_NAHAR2025": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_1D-LTE_lines.csv",
+        "sha256": "85bc5753168b3d726423341fa923b4f6d73e95a430da930543dded172cf877f8"
+      },
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_ENGINE-B_budgets.txt",
+        "sha256": "40e2c2e63784796a1866bad4c5a3539fb243c35706d1cd766c12b58f04d836e7"
+      },
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_ENGINE-B_lines.csv",
+        "sha256": "3608bc4f62d922461e10b66263ff102b83c118090d14e0832cd85b8c54459ce6"
+      },
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_ENGINE-B_products.csv",
+        "sha256": "3737e435006d5b145d7fbce4420b5b7379372551ed2f900692dc0d7c6310133f"
+      },
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_budgets.txt",
+        "sha256": "40e2c2e63784796a1866bad4c5a3539fb243c35706d1cd766c12b58f04d836e7"
+      },
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_products.csv",
+        "sha256": "a8baefa70d99f127c61568aa6b4234da8c9e8cd49c5b1c590836f08e8924d5c1"
+      },
+      {
+        "path": "data/results/band_products/PI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-P_NAHAR2025_provenance.txt",
+        "sha256": "4a70da44541ef1de1b192c08767fa701bf7eb72af923645a80060c8314b3a96c"
+      }
+    ],
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
+    "inputs": [
+      {
+        "digest": "8b93c82619d6cca36295c41b0862def7f59b10b6ca2ead6541d27210887eac3a",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "c91cbdea37ba6f84e4867d2d24e5b0cc6e9b66ba7a1bcd9ac89cff9d8be91bad",
+        "kind": "holding_manifest",
+        "name": "data/results/rya1048/vesta_crires_plus_H_15007_17494_normalized.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "9df17b74f9eee57e29c13424dbb0855fcc10b4faf219135431cbbe67131f53e1",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_nahar2025_PI.csv"
+      },
+      {
+        "digest": "c91cbdea37ba6f84e4867d2d24e5b0cc6e9b66ba7a1bcd9ac89cff9d8be91bad",
+        "kind": "spectrum",
+        "name": "vesta_crires_plus_H_15007_17494_normalized.csv"
+      },
+      {
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "9a4b93eb1a6d9fba990dbea0f45fa0823dd86d8f6632e683c9a7d288322f7fa0",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[14997-17504]"
+      },
+      {
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "d46fc6e100ef9aae6f7a53ef83b6fd8d8b66a5433b583a19c4a0302507362ef4",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[14997-17504]"
+      }
+    ],
+    "inputs_hash": "95e94ebaa38240b44cad3d3b4923220261052ddfbc9ef0162ec4cd85f2332d98",
+    "products": [],
+    "recorded_at": "2026-12-02T22:38:52Z"
   },
   "solar|P|I|H|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|SET-P_BERZINSH1997": {
     "artifacts": [
@@ -690208,7 +690330,7 @@
         "sha256": "b3cf27f4d1849607ef111fd8a26e7267e648d6d8710502ac367d59474d96da3d"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "cffa22749e8fdae54854bda21db816347c9aa014679650e102f9788596ba3dc1",
@@ -690246,7 +690368,7 @@
         "name": "solar_crires_plus_h_rya1232_rest.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -690261,12 +690383,12 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "8be744d027d64a55e74d384d8effbe0f012be2fa3a8f0b3a1d78ec2c712a7414",
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[14997-17504]"
       },
       {
-        "digest": "0ba0eae716ce6863f7e424aa163b50aa0831e926e8c41129f775599cf8512673",
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
         "kind": "synthesis_list",
         "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
       },
@@ -690291,9 +690413,134 @@
         "name": "data/registry/problem_children.csv[14997-17504]"
       }
     ],
-    "inputs_hash": "3367d53a73f4d0c5f29c776028b7bd50ee6ef650e23e73eed91ae75d58543d97",
+    "inputs_hash": "2aaa1a351c6a410d851980bc76a68cc0737bb8b9398e8ef6296dd853c3100cfb",
+    "products": [
+      "P|I|H|crires_plus|solar_crires_plus_h_rya1232|ALL|SET-P_BERZINSH1997|SYNTH|1D-LTE|our-all",
+      "P|I|H|crires_plus|solar_crires_plus_h_rya1232|ALL|SET-P_BERZINSH1997|SYNTH|ENGINE-A|our-all"
+    ],
+    "recorded_at": "2026-12-02T22:42:37Z"
+  },
+  "solar|P|I|H|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|SET-P_NAHAR2025": {
+    "artifacts": [
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_1D-LTE_lines.csv",
+        "sha256": "27e92a1aaabb555c6b14d870291148a47c68e57b224f6d1ea204ed8a82e08bc6"
+      },
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_ENGINE-B_budgets.txt",
+        "sha256": "40e2c2e63784796a1866bad4c5a3539fb243c35706d1cd766c12b58f04d836e7"
+      },
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_ENGINE-B_lines.csv",
+        "sha256": "bd06aefaf83a285a1b37d37ba89ce6f1825bdff20aabecc521816caed83b6535"
+      },
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_ENGINE-B_products.csv",
+        "sha256": "6f01fe30104f79ff6257423ee4d2b7607d75ab62cec19f171d1b94d040c1adc7"
+      },
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_ENGINE-B_provenance.txt",
+        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
+      },
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_budgets.txt",
+        "sha256": "40e2c2e63784796a1866bad4c5a3539fb243c35706d1cd766c12b58f04d836e7"
+      },
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_products.csv",
+        "sha256": "765d96dfbb4b29b9c7b5f1fc34ea124fba723d35bd337f3872905953f661c1fc"
+      },
+      {
+        "path": "data/results/band_products/PI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-P_NAHAR2025_provenance.txt",
+        "sha256": "fd8d0c16d46456bf4cf5ba59a0d0a4e9aa43a89a174fcfa480f71b4c782edce9"
+      }
+    ],
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
+    "inputs": [
+      {
+        "digest": "e5bde7b9e3dac1340731ef013b6f2f89ee326d4b21d2d59aaab2c1faf8ed4100",
+        "kind": "descriptor",
+        "name": "run_descriptor"
+      },
+      {
+        "digest": "synthesis",
+        "kind": "method",
+        "name": "resolved_method"
+      },
+      {
+        "digest": "3ab660dfc76d93b1b13cf6a77149c7e77ed7a8b609e0abe2fc90653713b7a4a6",
+        "kind": "stage_script",
+        "name": "scripts/derive_band_products.py"
+      },
+      {
+        "digest": "6264436254bd173f1b74273d6469a0361876a82e562fa85ece792d5d2ac8b490",
+        "kind": "holding_manifest",
+        "name": "data/audit/rya1232_crires_h/corrected_products_manifest.csv"
+      },
+      {
+        "digest": "median",
+        "kind": "line_set_recipe",
+        "name": "aggregation"
+      },
+      {
+        "digest": "9df17b74f9eee57e29c13424dbb0855fcc10b4faf219135431cbbe67131f53e1",
+        "kind": "line_set",
+        "name": "data/reference/line_sets/p_nahar2025_PI.csv"
+      },
+      {
+        "digest": "691120184f92993f6508e4c7a8c236144562084a62a0cedabd965683f407430b",
+        "kind": "spectrum",
+        "name": "solar_crires_plus_h_rya1232_rest.csv"
+      },
+      {
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
+        "kind": "cited_nlte",
+        "name": "data/reference/solar_nlte_tables.yaml"
+      },
+      {
+        "digest": "5b880f51b65dd67ebec48949c60a9c16cf64de1dd13471e93736c63812f06852",
+        "kind": "cited_nlte",
+        "name": "pipeline/solar_nlte_tables.py"
+      },
+      {
+        "digest": "9a4b93eb1a6d9fba990dbea0f45fa0823dd86d8f6632e683c9a7d288322f7fa0",
+        "kind": "cited_nlte",
+        "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
+      },
+      {
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
+        "kind": "ledger_scoped",
+        "name": "data/linelists/canonical_gf.csv[14997-17504]"
+      },
+      {
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
+        "kind": "synthesis_list",
+        "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
+      },
+      {
+        "digest": "de74782bf863979e6f1ba84e675bd0c1ad690404d5074b6e3ca95cfa082964c6",
+        "kind": "ledger_scoped",
+        "name": "data/catalog/model_registry.csv[emitting]"
+      },
+      {
+        "digest": "4498f11d539efa251eb50be8851ca45de2a96b4e0634f293df55d279c23be13d",
+        "kind": "ledger",
+        "name": "data/catalog/holdings_manifest_registry.csv"
+      },
+      {
+        "digest": "4565881728a27c6a4f9fd12a961e3e749604396fe8b324cbb2b72bb018179e00",
+        "kind": "ledger",
+        "name": "data/catalog/instrument_catalog.csv"
+      },
+      {
+        "digest": "d46fc6e100ef9aae6f7a53ef83b6fd8d8b66a5433b583a19c4a0302507362ef4",
+        "kind": "registry_scoped",
+        "name": "data/registry/problem_children.csv[14997-17504]"
+      }
+    ],
+    "inputs_hash": "11125de77e06f9b5fd70822bc8bdac6fa1264003579606bef838aaaa7260413b",
     "products": [],
-    "recorded_at": "2026-11-30T04:47:45Z"
+    "recorded_at": "2026-12-02T22:42:21Z"
   },
   "solar|P|I|NIR|crires_plus|solar_crires_plus_j_rya1219|ts-lte|SYNTH|SET-P_BERZINSH1997": {
     "artifacts": [
@@ -690346,7 +690593,7 @@
         "sha256": "575ca31929100ac3ba0cbdb92041333551941a4da541c83d11912cd2db38bbca"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "c7fedcc1fcf1cdabe1e9c4d436c0045486c0349af37795a8ca470beed6723fb9",
@@ -690384,7 +690631,7 @@
         "name": "solar_crires_plus_j_rya1219_rest.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -690399,7 +690646,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "49168facc7c248814a3a7b63fbbadb06d27a9a4f6842c1b4dd7b2381a5518a2c",
+        "digest": "9649ac4e27f10b17c5b5fa94ca8224d7e2df952df0ffaf4de0c499f3391033c6",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[11150-13010]"
       },
@@ -690429,9 +690676,12 @@
         "name": "data/registry/problem_children.csv[11150-13010]"
       }
     ],
-    "inputs_hash": "6c66a38babd2cd9640fc0bc27615d3cf3084bb9452fe3b53426497450f9a31e1",
-    "products": [],
-    "recorded_at": "2026-11-30T04:47:15Z"
+    "inputs_hash": "1ecb1b4b5582aad43e8a519a5060b311dd9d6baf76cec91df8c6ff902e7ecaa1",
+    "products": [
+      "P|I|NIR|crires_plus|solar_crires_plus_j_rya1219|ALL|SET-P_BERZINSH1997|SYNTH|1D-LTE|our-all",
+      "P|I|NIR|crires_plus|solar_crires_plus_j_rya1219|ALL|SET-P_BERZINSH1997|SYNTH|ENGINE-A|our-all"
+    ],
+    "recorded_at": "2026-12-02T23:33:43Z"
   },
   "solar|P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|SET-P_AGSS21": {
     "artifacts": [
@@ -690484,7 +690734,7 @@
         "sha256": "709b959c66b80ab59ab85deb76922724e50d0821a9dc9fddf523e6650a8d7753"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "f465f786d85eceb6901548d5c59957d3b92f5e4642af3e4b3a8a2be3d9af289f",
@@ -690522,7 +690772,7 @@
         "name": "vesta_crires_plus_Y_10280_10680_normalized.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -690537,7 +690787,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "a15dc99883b6549403f2905c5dcaf8345b9d214c2a828da2b2e39cf36af49bcd",
+        "digest": "31bfe446c7a28234c2bc787705261f8415e7c5fe218e492b05951ea906b0748b",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[10270-10690]"
       },
@@ -690567,12 +690817,12 @@
         "name": "data/registry/problem_children.csv[10270-10690]"
       }
     ],
-    "inputs_hash": "fcedacb6d35a385d2ab10326c7e1f2d6a463b5deb7b74b722d5c83ada88fad96",
+    "inputs_hash": "dc3004e8c7660ea3f82cc2c7b5e6978be2578d384dcfcf12ea34899bfb91fd2d",
     "products": [
       "P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ALL|SET-P_AGSS21|SYNTH|1D-LTE|our-all",
       "P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ALL|SET-P_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T04:47:23Z"
+    "recorded_at": "2026-12-02T23:33:11Z"
   },
   "solar|P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|SET-P_AK26": {
     "artifacts": [
@@ -690625,7 +690875,7 @@
         "sha256": "709b959c66b80ab59ab85deb76922724e50d0821a9dc9fddf523e6650a8d7753"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "add41cccbd9432f7b35eb8a879516912112c7e8fa525d8ba9c7a311b38286068",
@@ -690663,7 +690913,7 @@
         "name": "vesta_crires_plus_Y_10280_10680_normalized.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -690678,7 +690928,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "a15dc99883b6549403f2905c5dcaf8345b9d214c2a828da2b2e39cf36af49bcd",
+        "digest": "31bfe446c7a28234c2bc787705261f8415e7c5fe218e492b05951ea906b0748b",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[10270-10690]"
       },
@@ -690708,12 +690958,12 @@
         "name": "data/registry/problem_children.csv[10270-10690]"
       }
     ],
-    "inputs_hash": "39e135533d5ce2c482b054e49b9e62d50731e249a0e7bad75d9ecfe8898e5107",
+    "inputs_hash": "7cddbe30c24b8663d49d248be6164f801eaa8db8bab83e15a0c015a76ad143fb",
     "products": [
       "P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ALL|SET-P_AK26|SYNTH|1D-LTE|our-all",
       "P|I|NIR|crires_plus|solar_crires_plus_y_rya794|ALL|SET-P_AK26|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T04:47:28Z"
+    "recorded_at": "2026-12-02T23:33:31Z"
   },
   "solar|P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ts-lte|SYNTH|SET-P_AGSS21": {
     "artifacts": [
@@ -690766,7 +691016,7 @@
         "sha256": "575485f6f67240bd4a314454b17309da7b1916d1326c9b9a6381ccb17a73cabc"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "ba52cbeddaa2a3c85e0bddfa7671e052a73068a53d83e569aab9e4729b88b6e3",
@@ -690804,7 +691054,7 @@
         "name": "vesta_crires_plus_Y_9800_10796_normalized.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -690819,7 +691069,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "2cf00e7573deee9b066d12783d320dcd3a286f6b69e2fd9413e90becb1c1d99c",
+        "digest": "a0e85c401ce89c9beac8ab001772bc573454f2658514418b9f9b584b0db809a5",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9790-10806]"
       },
@@ -690849,12 +691099,12 @@
         "name": "data/registry/problem_children.csv[9790-10806]"
       }
     ],
-    "inputs_hash": "8811000ad74729ba5ef1b424a1d9d4a5b7dd55d9cb63a8a7d647efd4593f0c21",
+    "inputs_hash": "94b3abc27fb25576837e2fd94d59810055dc21d25e28ea3037d6064416053159",
     "products": [
       "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ALL|SET-P_AGSS21|SYNTH|1D-LTE|our-all",
       "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ALL|SET-P_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T04:32:23Z"
+    "recorded_at": "2026-12-02T23:31:01Z"
   },
   "solar|P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ts-lte|SYNTH|SET-P_AK26": {
     "artifacts": [
@@ -690907,7 +691157,7 @@
         "sha256": "2c58e0ef6d80346444c060282e31cae6d154b9cb603058b613677b230927c61d"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "c6530e1e2ee0d648f364375e5d8f3d3372101ec0e9e3ef6707136c9eb6322203",
@@ -690945,7 +691195,7 @@
         "name": "vesta_crires_plus_Y_9800_10796_normalized.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -690960,7 +691210,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "2cf00e7573deee9b066d12783d320dcd3a286f6b69e2fd9413e90becb1c1d99c",
+        "digest": "a0e85c401ce89c9beac8ab001772bc573454f2658514418b9f9b584b0db809a5",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9790-10806]"
       },
@@ -690990,11 +691240,11 @@
         "name": "data/registry/problem_children.csv[9790-10806]"
       }
     ],
-    "inputs_hash": "d3095f323b023b68bc682d34e3a9cf4ae79b4a9bd0f9051faf4334e4ac21182e",
+    "inputs_hash": "e217661e469b265bc17cc65a734eaa1ffe71d4063c0fb78fabcb889ba0581e6a",
     "products": [
       "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ALL|SET-P_AK26|SYNTH|1D-LTE|our-all"
     ],
-    "recorded_at": "2026-11-30T04:35:27Z"
+    "recorded_at": "2026-12-02T23:31:41Z"
   },
   "solar|P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ts-lte|SYNTH|SET-P_BERZINSH1997": {
     "artifacts": [
@@ -691047,7 +691297,7 @@
         "sha256": "e443bf73f1c9cd4b03c64b25287d1b5ccbac0db27549b0f4052f5ddc86b6899a"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "2b1a8cb7658b3743586b3b55456f31057572dd2994dfa50ea269d97083eff1eb",
@@ -691085,7 +691335,7 @@
         "name": "vesta_crires_plus_Y_9800_10796_normalized.csv"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -691100,7 +691350,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "2cf00e7573deee9b066d12783d320dcd3a286f6b69e2fd9413e90becb1c1d99c",
+        "digest": "a0e85c401ce89c9beac8ab001772bc573454f2658514418b9f9b584b0db809a5",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9790-10806]"
       },
@@ -691130,9 +691380,12 @@
         "name": "data/registry/problem_children.csv[9790-10806]"
       }
     ],
-    "inputs_hash": "c9ba6eb716626ae3a25ff56159f1cdbdfa7e296caa5dcb8814275cbf8de1c810",
-    "products": [],
-    "recorded_at": "2026-11-30T04:46:40Z"
+    "inputs_hash": "74b1b6451e2c9475c1d08bcee46eda1654e441002059a0fd5c4822a15a9c58ed",
+    "products": [
+      "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ALL|SET-P_BERZINSH1997|SYNTH|1D-LTE|our-all",
+      "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ALL|SET-P_BERZINSH1997|SYNTH|ENGINE-A|our-all"
+    ],
+    "recorded_at": "2026-12-02T23:32:51Z"
   },
   "solar|P|I|NIR|iag_fts_solar_atlas|solar_iag|ts-lte|SYNTH|SET-P_AGSS21": {
     "artifacts": [
@@ -691185,7 +691438,7 @@
         "sha256": "ced3f3311a4eaccba9ff6520ceeead5591710b9aa87da0c8d22468484621655f"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "8f49f5f34874cf6c748ab9314efd6ad36878116ef4f423abd72ccdc0c74656d5",
@@ -691223,7 +691476,7 @@
         "name": "iag_telfree_solaratlas.fits"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -691238,7 +691491,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "digest": "914909d0d58fd2201b15a39e209777883222762b9ce637b31d3ff1f42d64a1ba",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9189-10010]"
       },
@@ -691268,12 +691521,12 @@
         "name": "data/registry/problem_children.csv[9189-10010]"
       }
     ],
-    "inputs_hash": "5edf4e5357d3446d0ae6e6851d66895888583aa44beb9779391074c779985d00",
+    "inputs_hash": "1929ab2ff3ac47075b49b08c6c2e3bb39289c599524401439076de7af399faaf",
     "products": [
       "P|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-P_AGSS21|SYNTH|1D-LTE|our-all",
       "P|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-P_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T03:46:12Z"
+    "recorded_at": "2026-12-02T23:11:22Z"
   },
   "solar|P|I|NIR|iag_fts_solar_atlas|solar_iag|ts-lte|SYNTH|SET-P_AK26": {
     "artifacts": [
@@ -691326,7 +691579,7 @@
         "sha256": "68c1c1c89d3e7fe0a3ecb7f6e64666507b89331f0902e59144f3acfada174562"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "c772162da0b22719437e17ceb3793b74f8527a6e09dd2e8e9439df6c277c51a3",
@@ -691364,7 +691617,7 @@
         "name": "iag_telfree_solaratlas.fits"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -691379,7 +691632,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "digest": "914909d0d58fd2201b15a39e209777883222762b9ce637b31d3ff1f42d64a1ba",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9189-10010]"
       },
@@ -691409,12 +691662,12 @@
         "name": "data/registry/problem_children.csv[9189-10010]"
       }
     ],
-    "inputs_hash": "1e36bd6809058bc340cbfd6d126a89919d783657e74374cf644bc77e32a249b2",
+    "inputs_hash": "12a86eccd7c4739079802624ce6175427066c7b85faf837074b9f0e6a1ea5d00",
     "products": [
       "P|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-P_AK26|SYNTH|1D-LTE|our-all",
       "P|I|NIR|iag_fts_solar_atlas|solar_iag|ALL|SET-P_AK26|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T03:47:22Z"
+    "recorded_at": "2026-12-02T23:15:59Z"
   },
   "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|SET-P_AGSS21": {
     "artifacts": [
@@ -691467,7 +691720,7 @@
         "sha256": "ea71985b7ebf2306c51774a9ae8a460646420a63fb30fe379f282f69d941a12d"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "59baee600b42a90ab3022f88fbe927a3ce35ae68f2fcb177c7f36e79bed59e18",
@@ -691505,7 +691758,7 @@
         "name": "irradrelwl.dat"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -691520,7 +691773,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "digest": "914909d0d58fd2201b15a39e209777883222762b9ce637b31d3ff1f42d64a1ba",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9189-10020]"
       },
@@ -691550,12 +691803,12 @@
         "name": "data/registry/problem_children.csv[9189-10020]"
       }
     ],
-    "inputs_hash": "f42e43c9fe1706ba8c981b2e5270c3c6d7ed099612019c314cbfa61f54f41f7f",
+    "inputs_hash": "135341217ffbe4de1f9c6e406d6fde6d9d2f6b5e24575aad32ba06d10f50adca",
     "products": [
       "P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-P_AGSS21|SYNTH|1D-LTE|our-all",
       "P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-P_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T03:47:04Z"
+    "recorded_at": "2026-12-02T23:16:26Z"
   },
   "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|SET-P_AK26": {
     "artifacts": [
@@ -691608,7 +691861,7 @@
         "sha256": "05cc20dca02af2e35de68d2084d889afd63aa1e4c17db26e6af5ccae7e3befcf"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "c4f411a34c26efa8dd787c84f7fc06817b967d2685531942197ee3d4699badeb",
@@ -691646,7 +691899,7 @@
         "name": "irradrelwl.dat"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -691661,7 +691914,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "a63e168b77d53f99dfefa1b4c896b5497a6a06d75f9f12ff8c918e3a9545f5f3",
+        "digest": "914909d0d58fd2201b15a39e209777883222762b9ce637b31d3ff1f42d64a1ba",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9189-10020]"
       },
@@ -691691,11 +691944,11 @@
         "name": "data/registry/problem_children.csv[9189-10020]"
       }
     ],
-    "inputs_hash": "6fbb86f2d319f4d287550c10782e814524b8e6860ffc25f5194cd58c0f2808dd",
+    "inputs_hash": "69ad09a97dab65ede1e1fb08e6515ca3f2bd2f4933b4347f3701db2b9c1f52b5",
     "products": [
       "P|I|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-P_AK26|SYNTH|1D-LTE|our-all"
     ],
-    "recorded_at": "2026-11-30T04:06:38Z"
+    "recorded_at": "2026-12-02T23:17:01Z"
   },
   "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-P_AGSS21": {
     "artifacts": [
@@ -691748,7 +692001,7 @@
         "sha256": "b78d606f3bf8991b94059007ce5b9ac5ef3d675a9df9149f9f5e8ace175addb9"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "f0994f2a6aa9115c58a3e9e9de08d6a4ef1c63f40307875d39f468bc7f62ce70",
@@ -693076,7 +693329,7 @@
         "name": "lm1296"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -693091,7 +693344,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "305d4d775b703530eae9f6184cfee56efb1e6945e1f88a63167eec80348d0a85",
+        "digest": "67a0bc9a9883c42581d5b62edd326cf427e2b2d9638afb932fbe8ba789882bad",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9189-13010]"
       },
@@ -693121,12 +693374,12 @@
         "name": "data/registry/problem_children.csv[9189-13010]"
       }
     ],
-    "inputs_hash": "1a101e50739d40a663dd60956535762d25c4e138982b7e96584b0142def296f0",
+    "inputs_hash": "f80bad6801fdd2f8078e516ba7f943ab9758011639b518d970ed29d2e97f867e",
     "products": [
       "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-P_AGSS21|SYNTH|1D-LTE|our-all",
       "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-P_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T04:09:44Z"
+    "recorded_at": "2026-12-02T23:25:21Z"
   },
   "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-P_AK26": {
     "artifacts": [
@@ -693179,7 +693432,7 @@
         "sha256": "9f3c5c110d52007b47603547a39232622ef826044af5a39d14fd6a5cdb6708e9"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "e6233fb942148c1d4ff30f419c0480af7a5b28a3573278592d1c969936311172",
@@ -694507,7 +694760,7 @@
         "name": "lm1296"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -694522,7 +694775,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "305d4d775b703530eae9f6184cfee56efb1e6945e1f88a63167eec80348d0a85",
+        "digest": "67a0bc9a9883c42581d5b62edd326cf427e2b2d9638afb932fbe8ba789882bad",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9189-13010]"
       },
@@ -694552,12 +694805,12 @@
         "name": "data/registry/problem_children.csv[9189-13010]"
       }
     ],
-    "inputs_hash": "eb8ada44622925299325ffce1545484df00829de0f1f5a3153d6ee5267be5804",
+    "inputs_hash": "0a86d498010ff0005066a0f3cb90f28435bc0e36410e4508dbb9376fbc824176",
     "products": [
       "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-P_AK26|SYNTH|1D-LTE|our-all",
       "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-P_AK26|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-11-30T04:11:47Z"
+    "recorded_at": "2026-12-02T23:27:23Z"
   },
   "solar|P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-P_BERZINSH1997": {
     "artifacts": [
@@ -694610,7 +694863,7 @@
         "sha256": "78cf966a621327697bda4a3b6db535748e18b06291e75eb05541b2b78b4bf483"
       }
     ],
-    "code_commit": "6b7c8008464a5babb9efb6dcfd0ba10e436dd88a-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "2d10666e7a2ed70f6a4d25e5f7e4ba0b73ee7c2da715e15a48d54709ad710ce1",
@@ -695938,7 +696191,7 @@
         "name": "lm1296"
       },
       {
-        "digest": "85e8711440940f5854b16973db8414d7a30a1c6acc722eeeed08505b06cea7aa",
+        "digest": "1164f0e90e4428031475f61972bba463c9d910246f467a9de9803314835ed01b",
         "kind": "cited_nlte",
         "name": "data/reference/solar_nlte_tables.yaml"
       },
@@ -695953,7 +696206,7 @@
         "name": "data/reference/p_ak26/p_ak26_nlte_solar.csv"
       },
       {
-        "digest": "305d4d775b703530eae9f6184cfee56efb1e6945e1f88a63167eec80348d0a85",
+        "digest": "67a0bc9a9883c42581d5b62edd326cf427e2b2d9638afb932fbe8ba789882bad",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[9189-13010]"
       },
@@ -695983,9 +696236,12 @@
         "name": "data/registry/problem_children.csv[9189-13010]"
       }
     ],
-    "inputs_hash": "45bdaeb7ad7f5ac0e51b324f4e8f1e538fb626cdaed62cdbfe9fd8cc4eb60295",
-    "products": [],
-    "recorded_at": "2026-11-30T04:27:16Z"
+    "inputs_hash": "b1a7280e3678a0ade76a5a60e16e6b401f525317836bf96203da42883de3314e",
+    "products": [
+      "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-P_BERZINSH1997|SYNTH|1D-LTE|our-all",
+      "P|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-P_BERZINSH1997|SYNTH|ENGINE-A|our-all"
+    ],
+    "recorded_at": "2026-12-02T23:29:42Z"
   },
   "solar|Si|II|H|crires_plus|solar_crires_plus_h_rya1094|ts-lte|SYNTH|GRADED": {
     "artifacts": [
@@ -724708,19 +724964,19 @@
     "artifacts": [
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_1D-LTE_lines.csv",
-        "sha256": "ee7e96e1b1632c2824f95d093ce94d4f558b5b07043549b6d8e1326410198433"
+        "sha256": "2beadfa14f67b69699b993af7a6d317cd88f5c1c1c685c03543f7cb02ec7ae32"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-A_budgets.txt",
-        "sha256": "d311a11b27e36ef83a7938bc0e775623a4071a020247f9eda0bc0f57decb85ae"
+        "sha256": "9ca43307bcc98b9ca873992d2c9f3f686e551dfa73b582084007b29f7baa89e7"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-A_lines.csv",
-        "sha256": "4e9e833e172b045d95c93df3861ac37adfdf5e8bfc8b568fab221af579f23f72"
+        "sha256": "146796c9df874bd5696d300db4c92db3c7d684e4521880f2f89d6341a9aaa5ac"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-A_products.csv",
-        "sha256": "b9aba88d8abe938f966d2f9d6f983260f9035110e53e670fc654f5472c487fb8"
+        "sha256": "de9e7c057d2d02216af3309462705763041dd96a3d3699c7e11a35bcfb16477c"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-A_provenance.txt",
@@ -724728,15 +724984,15 @@
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-B_budgets.txt",
-        "sha256": "63dfd67c2105d70525cdcbddcadf4740ba6d6c7ccf7f78b3d7bb4c46b1ca5544"
+        "sha256": "df3624ed97c33fcd2f5eecc5203cec70f1a5511e14ba38f4087682cb1fa6a5dc"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-B_lines.csv",
-        "sha256": "67d70091fe4fd285a743411fa050629634d672c21fba0d0db98e407cd1c156a6"
+        "sha256": "924fff1eb22e43eb5d6993b96745cb37765d08728aa5ff0220704db958b84e4f"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-B_products.csv",
-        "sha256": "0eed0534ada71768a4383f16b51738e076e64ebdc47b15a3d7f65c52191fc94b"
+        "sha256": "ee7c0015ef61bf7ed042b438541d5cd23bbc242157f8436f9aa0cfe9c37481c2"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-B_provenance.txt",
@@ -724744,18 +725000,18 @@
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_budgets.txt",
-        "sha256": "63dfd67c2105d70525cdcbddcadf4740ba6d6c7ccf7f78b3d7bb4c46b1ca5544"
+        "sha256": "df3624ed97c33fcd2f5eecc5203cec70f1a5511e14ba38f4087682cb1fa6a5dc"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_products.csv",
-        "sha256": "389d4c006663ae546ef7cda23bb997584a3074b5a6506716f8ae8d3879e20574"
+        "sha256": "4bab1941cf142a50f5287f241a24756ce9ab062d2c18f450be195c23cc73d073"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_provenance.txt",
         "sha256": "285f1a9cfaacc36bafa36da40f97534c39648bdb3775d01b0e28b650d33c406c"
       }
     ],
-    "code_commit": "0654f4c4ebe3c6446104a4cef06634a5e59c3606-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "f89d2e3d061ad98d62b1cc100db41209003b80661cde4a58beeaf1031838fa6f",
@@ -724798,12 +725054,12 @@
         "name": "data/reference/s_amarsi2025/s_amarsi2025_solar_abundances.csv"
       },
       {
-        "digest": "e9a6b4a48814cf0975710dec688c8486711b04281ceb60f78fa8e27fa2fec593",
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[14997-17504]"
       },
       {
-        "digest": "0ba0eae716ce6863f7e424aa163b50aa0831e926e8c41129f775599cf8512673",
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
         "kind": "synthesis_list",
         "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
       },
@@ -724833,27 +725089,30 @@
         "name": "data/registry/problem_children.csv[14997-17504]"
       }
     ],
-    "inputs_hash": "6a6a5d0d6ebd41caeb0e2de71a9b158b0ccc70f338404b291ebd3d4a189c9264",
-    "products": [],
-    "recorded_at": "2026-12-01T00:15:47Z"
+    "inputs_hash": "c361b72327f67c6b7bad036766529a68f1c34b5691a1353af868bdfed12df71a",
+    "products": [
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1094|GRADED|GRADED|SYNTH|1D-LTE|our-graded",
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1094|GRADED|GRADED|SYNTH|ENGINE-A|our-graded"
+    ],
+    "recorded_at": "2026-12-02T23:03:00Z"
   },
   "solar|S|I|H|crires_plus|solar_crires_plus_h_rya1094|ts-lte|SYNTH|GRADED-FREECONT": {
     "artifacts": [
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
-        "sha256": "fa20aa4affbbad66108cf69e05fa47e6c8cca3eca86a968526768a1385502ff3"
+        "sha256": "93fc615bd63b422b2d88f8b5a4db63189717f309a52e2e8412f7b00545cf1021"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-A_budgets.txt",
-        "sha256": "3bf63a3f05cda1e0885f3b3e30a6ecf6fc9909f469fc97d6e7fa56c1dbf0a86d"
+        "sha256": "4801a61975f0698ca8e4ffeea5309dd2f8cb7fd86d239a9a890b9fecf18d02a5"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-A_lines.csv",
-        "sha256": "bd9328e76c0b4ed981ac637bda52f35e776b6908ff0252a0dbda934c51f9cc09"
+        "sha256": "050223b1cf5d2a1dea7a297631a8352b3487d55e1ea7546ba017305aac20b776"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-A_products.csv",
-        "sha256": "63a34835739a136c58ff8bde5e373782e8b1d3fb0c4149bc92aae4bb9d127001"
+        "sha256": "11823d8efbaa5cc2bed70a9e11cb44f895c0a5c69ec00a3672831a40666fc5d3"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-A_provenance.txt",
@@ -724861,15 +725120,15 @@
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-B_budgets.txt",
-        "sha256": "4004d692decb4b227dd8c81dabba3ea8ee780acd2d3c0e8da0f538d71ff7a417"
+        "sha256": "209fa7d744246f7caa5d99179b0417afe4ca7651e44a7ba8db9e9178b7ae126f"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
-        "sha256": "104532d569883d7b6aaffc67cb018cb1ee3c29569e5769945a65c0359e54f7c1"
+        "sha256": "8f7b5fcc5a5447b2d367aa3ae5071af2a04788f203087c7bf272a6b83eb64e86"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-B_products.csv",
-        "sha256": "f1d454bf709519e4736c13fadbfb2b131a08adca7ea82194cb8e221e8c126095"
+        "sha256": "e7f1e0d18e9260266f65ea2e6d8433d4b007a6cf1fd36feffdba7481c046da44"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-B_provenance.txt",
@@ -724877,18 +725136,18 @@
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_budgets.txt",
-        "sha256": "4004d692decb4b227dd8c81dabba3ea8ee780acd2d3c0e8da0f538d71ff7a417"
+        "sha256": "209fa7d744246f7caa5d99179b0417afe4ca7651e44a7ba8db9e9178b7ae126f"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_products.csv",
-        "sha256": "970920379eaa756e03aec4459698395b3764b9f40f64cec4638e2eaba09fba66"
+        "sha256": "955c9692bf481a3fe4a3d43ac0b21f5d93f1f03c53b716dd83b6b5025e15f104"
       },
       {
         "path": "data/results/band_products/SI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_provenance.txt",
         "sha256": "6037d1bdbbcc90a44903d3cbcddb29436f4a348f0c8cbd07217cfce6f395ba0a"
       }
     ],
-    "code_commit": "0654f4c4ebe3c6446104a4cef06634a5e59c3606-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "4a27c800a8ec32f2b871eb05092068b4b780daadba0303fdc958588f031c2535",
@@ -724931,12 +725190,12 @@
         "name": "data/reference/s_amarsi2025/s_amarsi2025_solar_abundances.csv"
       },
       {
-        "digest": "e9a6b4a48814cf0975710dec688c8486711b04281ceb60f78fa8e27fa2fec593",
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[14997-17504]"
       },
       {
-        "digest": "0ba0eae716ce6863f7e424aa163b50aa0831e926e8c41129f775599cf8512673",
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
         "kind": "synthesis_list",
         "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
       },
@@ -724966,27 +725225,30 @@
         "name": "data/registry/problem_children.csv[14997-17504]"
       }
     ],
-    "inputs_hash": "e5860b248fa32b032da89a41afa12c2a6d7d3caa25445c8b03d3516045894c3b",
-    "products": [],
-    "recorded_at": "2026-12-01T00:15:55Z"
+    "inputs_hash": "e5de7a55fe073941127f4b9cc4938b9906aa2c45ce93584a712767213f51c758",
+    "products": [
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1094|GRADED|GRADED-FREECONT|SYNTH|1D-LTE|our-graded",
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1094|GRADED|GRADED-FREECONT|SYNTH|ENGINE-A|our-graded"
+    ],
+    "recorded_at": "2026-12-02T23:02:59Z"
   },
   "solar|S|I|H|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|GRADED": {
     "artifacts": [
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_1D-LTE_lines.csv",
-        "sha256": "1949ffe53f5d4ba196f20ba77ae5f4d452e97ec20a3d0ced330951774e32cbf2"
+        "sha256": "75890c461a7d067b198453ce6b9ad270a7db57615efc39d0a042b564f747f1f1"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-A_budgets.txt",
-        "sha256": "d632b8ff05d2d0910af95e9eef7641d3f34e12c1652079e749fce1adcd64baa5"
+        "sha256": "cc0fc6db4edd9d52ed250d7acf7c4e0457ded75c7c3cd77fab47b935fe908258"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-A_lines.csv",
-        "sha256": "7338174850d30f247b0f2ea19322d793511c00b6dfe728c8729a73f84d113204"
+        "sha256": "a2761e098461fc28535752810b85b4b2147fabdbb43c3551fa8d649593f631f5"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-A_products.csv",
-        "sha256": "9e9c15c125cdd8269414db9d14fabef178b847896d800040d4b1aed8588e502a"
+        "sha256": "7ed124f3d9bdf7605a590a741c7bc7e6251b99bd6391f3a5c28baad029e6599e"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-A_provenance.txt",
@@ -724994,15 +725256,15 @@
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-B_budgets.txt",
-        "sha256": "9d749e0a6c22d6abed77a2d6d0b94c8ed3ebd5ee65a4fbf24bdf0a2f53ceadc2"
+        "sha256": "a75af7d9c1d892ed9a904bc423bfca55952eaf4918fe155e0f1b48436c07fedf"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-B_lines.csv",
-        "sha256": "c6f84f0d152309ca98a85d276a0c442f62358665bc9b457763acc7de946725fe"
+        "sha256": "442b10157a4072f49ceec4f747ffd64a7fef56c000684b55d4eb7be576096667"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-B_products.csv",
-        "sha256": "1a611de99bf1539d099a6f1a9747ae792719576d8f9bf61222df7a704bb877f4"
+        "sha256": "2bf1f721b020f657db65b1723f82a688851160558ed920ae4de8f26adf783721"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-B_provenance.txt",
@@ -725010,18 +725272,18 @@
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_budgets.txt",
-        "sha256": "9d749e0a6c22d6abed77a2d6d0b94c8ed3ebd5ee65a4fbf24bdf0a2f53ceadc2"
+        "sha256": "a75af7d9c1d892ed9a904bc423bfca55952eaf4918fe155e0f1b48436c07fedf"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_products.csv",
-        "sha256": "787c4577cbbea5bdfc3ce1861eb49d99a97046bfbd233f014f0713d2235eb604"
+        "sha256": "fc58109bcb46644e2f5ac48ab797a07e672496def4b97e0fd9d5e79be0fbd30b"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_provenance.txt",
         "sha256": "0a086d7f34fe292cdcd9bc948a70c1c88d388b2190d6af5016e4db295671f4b4"
       }
     ],
-    "code_commit": "0654f4c4ebe3c6446104a4cef06634a5e59c3606-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "7182a8086f60527207bb5e8fb85e8556e5f89a2e3774656f737b936be6a0ea56",
@@ -725064,12 +725326,12 @@
         "name": "data/reference/s_amarsi2025/s_amarsi2025_solar_abundances.csv"
       },
       {
-        "digest": "e9a6b4a48814cf0975710dec688c8486711b04281ceb60f78fa8e27fa2fec593",
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[14997-17504]"
       },
       {
-        "digest": "0ba0eae716ce6863f7e424aa163b50aa0831e926e8c41129f775599cf8512673",
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
         "kind": "synthesis_list",
         "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
       },
@@ -725099,27 +725361,30 @@
         "name": "data/registry/problem_children.csv[14997-17504]"
       }
     ],
-    "inputs_hash": "e93e8839aee56fa425a528b9f927c270f3fdac49a051b3e6a8f18a3a08928b5f",
-    "products": [],
-    "recorded_at": "2026-12-01T00:45:30Z"
+    "inputs_hash": "b5614b6ada429b1accaa799f92650291356167102cebeb10a2646877ea1fa2ae",
+    "products": [
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1232|GRADED|GRADED|SYNTH|1D-LTE|our-graded",
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1232|GRADED|GRADED|SYNTH|ENGINE-A|our-graded"
+    ],
+    "recorded_at": "2026-12-02T23:05:52Z"
   },
   "solar|S|I|H|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|GRADED-FREECONT": {
     "artifacts": [
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
-        "sha256": "ec2e725289af2d8a0a413984e621ad9f02bb3bcc75e38a91d9b81bcf7140e108"
+        "sha256": "a3ea5c7f5b3dea99e26f0cf02e3ea6c9db6c4847bab3b49b80732eb4436e1937"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-A_budgets.txt",
-        "sha256": "19b7e003aacc5df931898b798d35cc004efc962900ac055ece8bb5dc56f49595"
+        "sha256": "a1070ae6caa9068ebc6b10eb50efdb3e980ff12330aced124a3060451a610111"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-A_lines.csv",
-        "sha256": "10f0c438929b601540757fdedb9a090a6917063393c577c76e56016334184f1f"
+        "sha256": "5411b03ec5132a2d6ac6eea61f1967ab89d5af465c1ec93a8bb2bf8975965b6f"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-A_products.csv",
-        "sha256": "29353591d0ed5eab149376699cfc03fe790a98161a4e80eb11a4370cd610f625"
+        "sha256": "ca5788deaba885e1c03cf02e91bb992b2d0f9693dd97e90a23f32529abbfc338"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-A_provenance.txt",
@@ -725127,15 +725392,15 @@
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-B_budgets.txt",
-        "sha256": "a88d9662352c3a3e070f58c5e471e6433ec9565f3eed956ca87ee1a1a8c2f060"
+        "sha256": "139e7b414ede082bdacc7bf91cf911b3ac121f7e8ba6f99797276ea5d0aa0cc5"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
-        "sha256": "edd076d5c8f87bfac78772078bf04815765932fcf32eb8a2615928256bf68633"
+        "sha256": "3e2966e70494b3dbfe18ed841528f7d9faeba61d5b54d592c221c4ea2a71f0f4"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-B_products.csv",
-        "sha256": "4397071acd3ea43992da39a0c44751fc679478208ccab398ccb414b953597eb0"
+        "sha256": "13bbd6bdacac73d00f19c9d4ec4361fd4388c3793176c82b8b9753a277cd7f31"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-B_provenance.txt",
@@ -725143,18 +725408,18 @@
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_budgets.txt",
-        "sha256": "a88d9662352c3a3e070f58c5e471e6433ec9565f3eed956ca87ee1a1a8c2f060"
+        "sha256": "139e7b414ede082bdacc7bf91cf911b3ac121f7e8ba6f99797276ea5d0aa0cc5"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_products.csv",
-        "sha256": "a51854edc1681dd9b9f872ec12d8ba8c639df0e4954815f48984e7f11077e9e0"
+        "sha256": "f680a3193851f836016700166573453590dff31be6bb9eb93c26a8c43c657932"
       },
       {
         "path": "data/results/band_products/SI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_provenance.txt",
         "sha256": "0a086d7f34fe292cdcd9bc948a70c1c88d388b2190d6af5016e4db295671f4b4"
       }
     ],
-    "code_commit": "0654f4c4ebe3c6446104a4cef06634a5e59c3606-dirty",
+    "code_commit": "01de4fb33e617fcf1a985a2336f74b92dd7f4c10-dirty",
     "inputs": [
       {
         "digest": "5b0db2bd215df5981108b55619d5fb1e9672514b6042f2895ab2949d74762415",
@@ -725197,12 +725462,12 @@
         "name": "data/reference/s_amarsi2025/s_amarsi2025_solar_abundances.csv"
       },
       {
-        "digest": "e9a6b4a48814cf0975710dec688c8486711b04281ceb60f78fa8e27fa2fec593",
+        "digest": "6c823fe1ed0a85d4aeab6083c4a7e1629c88858c9439ad3aa35517b372a402dd",
         "kind": "ledger_scoped",
         "name": "data/linelists/canonical_gf.csv[14997-17504]"
       },
       {
-        "digest": "0ba0eae716ce6863f7e424aa163b50aa0831e926e8c41129f775599cf8512673",
+        "digest": "6d64f080189d936bf7f59c2db18f1632013cb2fc14cfd89a40813d74a6b3956b",
         "kind": "synthesis_list",
         "name": "data/linelists/ispec_h_15007_17494/atomic_lines.tsv[14997-17504]"
       },
@@ -725232,9 +725497,12 @@
         "name": "data/registry/problem_children.csv[14997-17504]"
       }
     ],
-    "inputs_hash": "b9c0ab19e808e01de2bd0d17f244ddb0806d29a67712415f3f5b2ad8f2206af7",
-    "products": [],
-    "recorded_at": "2026-12-01T00:45:32Z"
+    "inputs_hash": "cfd3b0d9e61509b1d9212f1285e553f0d770f5fca4d84e78b63e743138488040",
+    "products": [
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1232|GRADED|GRADED-FREECONT|SYNTH|1D-LTE|our-graded",
+      "S|I|H|crires_plus|solar_crires_plus_h_rya1232|GRADED|GRADED-FREECONT|SYNTH|ENGINE-A|our-graded"
+    ],
+    "recorded_at": "2026-12-02T23:05:51Z"
   },
   "solar|S|I|K|crires_plus|solar_crires_plus_k_rya1219|ts-lte|SYNTH|GRADED": {
     "artifacts": [
