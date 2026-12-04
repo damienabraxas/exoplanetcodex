@@ -3,6 +3,12 @@
 > **Current as of `main` 7cd8cfc8** (PR #649; #648 landed as 657f2c7f).
 
 - **RYA-724** — `657f2c7f` PR #648: first ORCH publication of solar S (feed v1.88; 88 published, 0 held, 32 Deep dropped; coverage DONE). NIST ASD S I statistical-weight defect (g=2J) repaired in the NIST pull (455 rows; graded S I 2 -> 27). Amarsi+2025 flux 1D/3D NLTE registered as a cited table; PySME S grid extended to 19 graded lines; per-line telluric verification. Triplet 3D NLTE 7.11-7.19 (profile fit, ~+0.1 biased: RYA-1416); by EW 7.04-7.08; H band 1D NLTE 6.98-7.04. Restales P (RYA-1417). Record: docs/audit/rya724/s_campaign.md. Follow-up on this branch: post-run literature sweep; S I 4695.443 quarantined (CONTINUUM_LIMITED).
+## 2026-12-02 — #648 landed; Bride haze scattering and solar 777 centre-to-limb test (this branch)
+
+> **Current as of `main` 7cd8cfc8** (PR #649).
+
+- **RYA-724** — `657f2c7f` PR #648: solar sulphur through the ORCH, first S product (88 published, 0 held, 32 dropped); NIST ASD S I g-weight fix (displayed g = 2J; 455 rows repaired); S_AMARSI2025 set; Amarsi+2025 Table 3 cited S I NLTE. 1045 triplet 3D NLTE (cited) 7.19 KP / 7.11 CRIRES+ Y; H band 1D NLTE 6.98-7.04; AG26 7.06.
+- **RYA-1282** — Full 1D background-scattering operator (`scattering_operator='full'`, Newton + Ng; default unchanged) lets the haze run with MULTI's van Regemorter scattering split: triplet levels move <= 0.01 dex on 8 nodes (Amarsi+2020 <= 0.01), absorption-only kept (Lind & Amarsi 2024). Solar O I 777 centre-to-limb vs Pereira+2009b Table 1 (HM74, xi 1.0): limb-centre A(O) LTE +0.41, Bride +0.07 (mean 8.75); the haze moves the Sun <= 0.003 dex either way; MARCS fails (+0.26) as Pereira found. Residual points at the atom's H collisions / 1D. Experimental; no grid or product changed (v302). `docs/audit/rya1282/haze_scattering_and_solar_clv.md`.
 
 ## 2026-11-30 — Bride O41f grid with UV line haze; main 94119436 integrated
 

@@ -65,7 +65,8 @@ def marcs_column(structure: dict) -> dict:
 def column_context(col: dict, source_atom, *, abundances_dex, logg_cgs: float, vturb_m_s,
                    rays: int, qscale: int = 1, ng: bool = True, lte: bool = False,
                    fixed_populations=None, continuum_only: bool = False, top: str = 'cap',
-                   background: str = 'ts_metals', operator: str = 'mali', line_haze=None):
+                   background: str = 'ts_metals', operator: str = 'mali', line_haze=None,
+                   scattering_operator: str = 'diagonal'):
     """Lightweaver context for one column; O active (or fixed), passive atoms in LTE.
 
     operator: the population-update (preconditioning) operator. 'mali' (default): the
@@ -73,7 +74,10 @@ def column_context(col: dict, source_atom, *, abundances_dex, logg_cgs: float, v
     (stock Lightweaver MALI is unstable on this atom: 52/56 frozen systems, spectral radius
     1194, from overlapping continua). 'lambda': pure Lambda iteration (Psi* = 0), the
     pre-2026-11-20 column path - contracts at ~0.99-0.998 and stalls with Ng on some models.
-    Physical rates are identical either way; only the speed and the reachable tolerance differ."""
+    Physical rates are identical either way; only the speed and the reachable tolerance differ.
+    scattering_operator: the background-scattering J iteration at fixed populations. 'diagonal'
+    (default): diagonal ALI + Ng. 'full': Newton with the full 1D linear operator
+    (scattering_operator_inverse), for albedo ~1 (background lines with scattering)."""
     import lightweaver as lw
     from lightweaver import rh_atoms
     from lightweaver.atomic_table import PeriodicTable
@@ -134,6 +138,9 @@ def column_context(col: dict, source_atom, *, abundances_dex, logg_cgs: float, v
     elif operator != 'lambda':
         raise ValueError(f'Unknown operator {operator!r}')
     ctx._bride_operator = operator
+    if scattering_operator not in ('diagonal', 'full'):
+        raise ValueError(f'Unknown scattering operator {scattering_operator!r}')
+    ctx._bride_scattering_operator = scattering_operator   # J speed only (RYA-1282 12-02)
     return ctx
 
 
@@ -274,6 +281,65 @@ def scattering_lambda_star(ctx):
     return out
 
 
+def scattering_operator_inverse(ctx):
+    """(I - Lambda diag(albedo))^-1 per wavelength, (wave, depth, depth): the FULL linear
+    short-characteristic operator of the background-scattering term, not just its diagonal.
+
+    RYA-1282 (12-02). With background lines split into absorption and scattering (MULTI's
+    van Regemorter eps), the UV albedo is ~1 over many decades of depth and the diagonal ALI
+    (scattering_lambda_star) contracts too slowly (11-20: dJ 1e-4 after 3000 solutions).
+    A 1D column has ~56 depths, so the whole operator is cheap: per ray, the linear
+    short-characteristic recursion I_k = I_(k-1) e^-dt + w_up S_(k-1) + w_loc S_k
+    (w_loc = (dt - 1 + e^-dt)/dt, w_up = 1 - e^-dt - w_loc; Olson & Kunasz 1987) is
+    propagated on unit sources, the downward top point takes the ColumnCap slab
+    (source = the top layer's own, 1 - e^(-chi L/mu)), the bottom is thermalised (no J
+    dependence). J = sum_mu w/2 (I_down + I_up), as scattering_lambda_star.
+    It is used only as the Jacobian of a Newton step on J; convergence is judged on the
+    actual (Besser) formal solution, so the fixed point is unchanged; only the speed
+    changes. Points with nonpositive opacity (NLTE inversions) take no scattering
+    acceleration (albedo 0), as in scattering_lambda_star."""
+    a = ctx.atmos.pyAtmos
+    mu = np.abs(np.asarray(a.muz)); w = np.asarray(a.wmu); z = np.asarray(a.height)
+    chi_all = np.asarray(ctx.depthData.chi)                     # (wave, mu, toObs, depth)
+    if not np.any(chi_all > 0):
+        raise ValueError('depthData not filled: run a formal solution with depthData.fill on')
+    sca = np.asarray(ctx.background.sca)
+    L = getattr(a.zUpperBc, 'length_m', 0.0)
+    dz = -np.diff(z)
+    if np.any(dz <= 0):
+        raise ValueError('Heights must decrease with depth index')
+    nw, _, _, nd = chi_all.shape
+    M = np.broadcast_to(np.eye(nd), (nw, nd, nd)).copy()
+    tiny = np.finfo(float).tiny
+    for j in range(len(mu)):
+        for d in (0, 1):
+            c = chi_all[:, j, d, :]
+            ok = c > 0
+            cpos = np.where(ok, c, tiny)
+            alb = np.where(ok, sca / cpos, 0.0)                 # (wave, depth)
+            dt = 0.5 * (cpos[:, :-1] + cpos[:, 1:]) * dz / mu[j]
+            with np.errstate(invalid='ignore', divide='ignore', over='ignore', under='ignore'):
+                ex = np.exp(-dt)
+                wl = np.where(dt > 1e-6, (dt - 1 + ex) / dt, 0.5 * dt)
+                wu = np.where(dt > 1e-6, 1 - ex - wl, 0.5 * dt)
+            A = np.zeros((nw, nd, nd))                          # I = A S (J-dependent part)
+            if d == 0:                                          # downward, top -> bottom
+                A[:, 0, 0] = -np.expm1(-cpos[:, 0] * L / mu[j])
+                for k in range(1, nd):
+                    A[:, k, :] = A[:, k - 1, :] * ex[:, k - 1, None]
+                    A[:, k, k - 1] += wu[:, k - 1]
+                    A[:, k, k] += wl[:, k - 1]
+            else:                                               # upward, bottom -> top
+                for k in range(nd - 2, -1, -1):
+                    A[:, k, :] = A[:, k + 1, :] * ex[:, k, None]
+                    A[:, k, k + 1] += wu[:, k]
+                    A[:, k, k] += wl[:, k]
+            M -= 0.5 * w[j] * A * alb[:, None, :]
+    if not np.isfinite(M).all():
+        raise ValueError('Invalid scattering operator')
+    return np.linalg.inv(M)
+
+
 def _fixed_population_radiation(ctx, tol, maxiter, *, use_ng=True):
     """Converge J and the top cap at fixed populations; returns (formal solutions, dJ, d_cap).
 
@@ -289,7 +355,14 @@ def _fixed_population_radiation(ctx, tol, maxiter, *, use_ng=True):
     ctx.depthData.fill = True
     if not np.any(np.asarray(ctx.depthData.chi) > 0):
         ctx.formal_sol_gamma_matrices(lambdaIterate=True)
-    le = scattering_lambda_star(ctx)
+    full = getattr(ctx, '_bride_scattering_operator', 'diagonal') == 'full'
+    if full:
+        # Newton on J with the full linear operator. The linear operator differs slightly
+        # from the Besser formal solution, which leaves one slow mode (measured 12-02, MARCS
+        # 5750/3.5/-2: rate 0.85 at the top of the Ly-alpha wing, albedo 0.997); Ng removes it.
+        Minv = scattering_operator_inverse(ctx)
+    else:
+        le = scattering_lambda_star(ctx)
     iterates = []
     dj = db = float('inf')
     for j in range(maxiter):
@@ -302,7 +375,10 @@ def _fixed_population_radiation(ctx, tol, maxiter, *, use_ng=True):
         dj = float(np.max(np.abs(after - before) / np.maximum(np.abs(after), np.finfo(float).tiny)))
         if max(dj, db) < tol:
             return j + 1, dj, db
-        new = before + (after - before) / (1 - le)
+        if full:
+            new = before + np.einsum('wkl,wl->wk', Minv, after - before)
+        else:
+            new = before + (after - before) / (1 - le)
         if not np.all(new > 0):
             new = after                                         # plain step, never a clipped one
         if use_ng:
