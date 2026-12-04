@@ -429,8 +429,12 @@ def main() -> int:
                          "thing this store exists to prevent.")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--quarantine-where", default=None, metavar="FIELD=VALUE",
+                    action="append",
                     help="withdraw every CURRENT product whose FIELD equals VALUE "
-                         "(e.g. holding=solar_kpno). Requires --reason. The rows move to "
+                         "(e.g. holding=solar_kpno). Repeat it to narrow: a row is "
+                         "withdrawn only when EVERY condition holds (RYA-724: one field "
+                         "could not name a band's cells without taking other bands'). "
+                         "Requires --reason. The rows move to "
                          "`quarantine` in full — never deleted — so the appendix can still "
                          "defend why they were withdrawn (RYA-711/844).")
     ap.add_argument("--element", default=None, help="element to act on for --quarantine-where")
@@ -538,14 +542,15 @@ def main() -> int:
         if not a.element:
             print("REFUSING: --quarantine-where needs --element.", file=sys.stderr)
             return 5
-        field = value = None
-        if a.quarantine_where:
-            field, _, value = a.quarantine_where.partition("=")
+        conds = [c.partition("=")[::2] for c in (a.quarantine_where or [])]
+        if any(not f for f, _ in conds):
+            print("REFUSING: --quarantine-where takes FIELD=VALUE.", file=sys.stderr)
+            return 5
         doc = load(a.element, a.star)
         doc.setdefault("archive", []); doc.setdefault("quarantine", [])
         keep, pulled = [], []
         for row in doc["products"]:
-            hit = (field is not None and str(row.get(field)) == value)
+            hit = bool(conds) and all(str(row.get(f)) == v for f, v in conds)
             if a.quarantine_older_than:
                 mt = (row.get("provenance") or {}).get("artifact_mtime") or ""
                 hit = hit or (mt < a.quarantine_older_than)
@@ -557,7 +562,7 @@ def main() -> int:
                 keep.append(row)
         if not pulled:
             print("no current product matches "
-                  + (f"{field}={value} " if field else "")
+                  + "".join(f"{f}={v} " for f, v in conds)
                   + (f"older-than {a.quarantine_older_than}" if a.quarantine_older_than else ""))
             return 0
         doc["products"] = keep

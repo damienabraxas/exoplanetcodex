@@ -1,11 +1,11 @@
 {
  "star": "solar",
  "element": "S",
- "feed_version": "1.88",
+ "feed_version": "1.108",
  "counts": {
-  "PUBLISHED": 88,
+  "PUBLISHED": 76,
   "CODE_DRIFT": 0,
-  "HELD": 614,
+  "HELD": 626,
   "NOT_RUN": 0,
   "STALE": 0
  },
@@ -61,24 +61,24 @@
   },
   {
    "item": "treatment 1D-LTE",
-   "done": 32,
-   "held": 46,
+   "done": 29,
+   "held": 49,
    "owed": 0,
    "unverified": 0,
    "ok": true
   },
   {
    "item": "treatment ENGINE-A",
-   "done": 32,
-   "held": 46,
+   "done": 29,
+   "held": 49,
    "owed": 0,
    "unverified": 0,
    "ok": true
   },
   {
    "item": "treatment ENGINE-A-3DNLTE",
-   "done": 24,
-   "held": 54,
+   "done": 18,
+   "held": 60,
    "owed": 0,
    "unverified": 0,
    "ok": true
@@ -93,16 +93,16 @@
   },
   {
    "item": "instrument HARPS",
-   "done": 6,
-   "held": 39,
+   "done": 2,
+   "held": 43,
    "owed": 0,
    "unverified": 0,
    "ok": true
   },
   {
    "item": "instrument Kitt Peak",
-   "done": 41,
-   "held": 265,
+   "done": 33,
+   "held": 273,
    "owed": 0,
    "unverified": 0,
    "ok": true
@@ -185,150 +185,45 @@
    "ion": "I",
    "band": "VIS",
    "selector": "SET-S_AGSS21",
-   "treatment": "ENGINE-A",
-   "holding": "solar_harps_molecfit_corrected",
-   "A": 7.408,
-   "sigma": 0.0693462058279448,
-   "others_median": 7.057,
-   "limit_dex": 0.142,
-   "others": {
-    "solar_kpno_kurucz2005_corrected": 6.907,
-    "solar_kpno_molecfit_corrected": 7.207
-   }
-  },
-  {
-   "ion": "I",
-   "band": "VIS",
-   "selector": "SET-S_AGSS21",
-   "treatment": "ENGINE-A",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "A": 6.907,
-   "sigma": 0.0913322946811439,
-   "others_median": 7.308,
-   "limit_dex": 0.12,
-   "others": {
-    "solar_harps_molecfit_corrected": 7.408,
-    "solar_kpno_molecfit_corrected": 7.207
-   }
-  },
-  {
-   "ion": "I",
-   "band": "VIS",
-   "selector": "SET-S_AGSS21",
-   "treatment": "ENGINE-A-3DNLTE",
-   "holding": "solar_harps_molecfit_corrected",
-   "A": 7.792,
-   "sigma": 0.1225290404159778,
-   "others_median": 7.054,
-   "limit_dex": 0.25,
-   "others": {
-    "solar_kpno_kurucz2005_corrected": 6.755,
-    "solar_kpno_molecfit_corrected": 7.353
-   }
-  },
-  {
-   "ion": "I",
-   "band": "VIS",
-   "selector": "SET-S_AGSS21",
-   "treatment": "ENGINE-A-3DNLTE",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "A": 6.755,
-   "sigma": 0.1710667526981873,
-   "others_median": 7.572,
-   "limit_dex": 0.201,
-   "others": {
-    "solar_harps_molecfit_corrected": 7.792,
-    "solar_kpno_molecfit_corrected": 7.353
-   }
-  },
-  {
-   "ion": "I",
-   "band": "VIS",
-   "selector": "SET-S_AMARSI2025",
    "treatment": "1D-LTE",
    "holding": "solar_harps_molecfit_corrected",
-   "A": 7.822,
-   "sigma": 0.1187996874796407,
-   "others_median": 7.084,
-   "limit_dex": 0.241,
+   "A": 7.118,
+   "sigma": 0.0343009614041745,
+   "others_median": 7.19,
+   "limit_dex": 0.069,
    "others": {
-    "solar_kpno_kurucz2005_corrected": 6.785,
-    "solar_kpno_molecfit_corrected": 7.383
+    "solar_kpno_kurucz2005_corrected": 7.107,
+    "solar_kpno_molecfit_corrected": 7.272
    }
   },
   {
    "ion": "I",
    "band": "VIS",
-   "selector": "SET-S_AMARSI2025",
+   "selector": "SET-S_AGSS21",
    "treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
-   "A": 6.785,
-   "sigma": 0.1684156580567934,
-   "others_median": 7.603,
-   "limit_dex": 0.192,
+   "A": 7.107,
+   "sigma": 0.0337762104078904,
+   "others_median": 7.195,
+   "limit_dex": 0.069,
    "others": {
-    "solar_harps_molecfit_corrected": 7.822,
-    "solar_kpno_molecfit_corrected": 7.383
+    "solar_harps_molecfit_corrected": 7.118,
+    "solar_kpno_molecfit_corrected": 7.272
    }
   },
   {
    "ion": "I",
    "band": "VIS",
-   "selector": "SET-S_AMARSI2025",
-   "treatment": "ENGINE-A",
-   "holding": "solar_harps_molecfit_corrected",
-   "A": 7.802,
-   "sigma": 0.1225290404159778,
-   "others_median": 7.064,
-   "limit_dex": 0.25,
+   "selector": "SET-S_AGSS21",
+   "treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "A": 7.272,
+   "sigma": 0.0348862847893945,
+   "others_median": 7.113,
+   "limit_dex": 0.068,
    "others": {
-    "solar_kpno_kurucz2005_corrected": 6.765,
-    "solar_kpno_molecfit_corrected": 7.363
-   }
-  },
-  {
-   "ion": "I",
-   "band": "VIS",
-   "selector": "SET-S_AMARSI2025",
-   "treatment": "ENGINE-A",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "A": 6.765,
-   "sigma": 0.1710667526981873,
-   "others_median": 7.582,
-   "limit_dex": 0.201,
-   "others": {
-    "solar_harps_molecfit_corrected": 7.802,
-    "solar_kpno_molecfit_corrected": 7.363
-   }
-  },
-  {
-   "ion": "I",
-   "band": "VIS",
-   "selector": "SET-S_AMARSI2025",
-   "treatment": "ENGINE-A-3DNLTE",
-   "holding": "solar_harps_molecfit_corrected",
-   "A": 7.792,
-   "sigma": 0.1225290404159778,
-   "others_median": 7.054,
-   "limit_dex": 0.25,
-   "others": {
-    "solar_kpno_kurucz2005_corrected": 6.755,
-    "solar_kpno_molecfit_corrected": 7.353
-   }
-  },
-  {
-   "ion": "I",
-   "band": "VIS",
-   "selector": "SET-S_AMARSI2025",
-   "treatment": "ENGINE-A-3DNLTE",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "A": 6.755,
-   "sigma": 0.1710667526981873,
-   "others_median": 7.572,
-   "limit_dex": 0.201,
-   "others": {
-    "solar_harps_molecfit_corrected": 7.792,
-    "solar_kpno_molecfit_corrected": 7.353
+    "solar_harps_molecfit_corrected": 7.118,
+    "solar_kpno_kurucz2005_corrected": 7.107
    }
   }
  ],
@@ -340,27 +235,92 @@
    {
     "treatment": "1D-LTE",
     "n_products": 9,
-    "median_A": 7.341,
-    "offset_dex": 0.221,
-    "reading": "beyond the 0.2 dex flux geometry explains: look at the fit"
+    "median_A": 7.272,
+    "offset_dex": 0.152,
+    "reading": "expected: flux vs Asplund's disk-centre fit (RYA-1311); nothing owed, do not re-measure at mu=1"
    },
    {
     "treatment": "ENGINE-A-3DNLTE",
-    "n_products": 9,
-    "median_A": 7.353,
-    "offset_dex": 0.233,
+    "n_products": 6,
+    "median_A": 7.362,
+    "offset_dex": 0.242,
     "reading": "beyond the 0.2 dex flux geometry explains: look at the fit"
    },
    {
     "treatment": "ENGINE-A",
     "n_products": 9,
-    "median_A": 7.207,
-    "offset_dex": 0.087,
+    "median_A": 7.108,
+    "offset_dex": -0.012,
     "reading": "expected: flux vs Asplund's disk-centre fit (RYA-1311); nothing owed, do not re-measure at mu=1"
    }
   ]
  },
- "asplund_mu1": null,
+ "asplund_mu1": {
+  "element": "S",
+  "geometry": "disk-centre intensity mu=1 (Delbouille/Liege BASS2000)",
+  "treatment": "1D-LTE",
+  "n_lines": 5,
+  "mean_A_mu1": 7.081,
+  "mean_minus_A21_marcs_lte": -0.164,
+  "n_paired": 3,
+  "lines": [
+   {
+    "species": "S I",
+    "wavelength_air_A": 4694.113,
+    "A_mu1": 7.169,
+    "in_aggregate": true,
+    "red_chi2": 31.594,
+    "A21_marcs_lte": 7.17,
+    "A21_3d": 7.169
+   },
+   {
+    "species": "S I",
+    "wavelength_air_A": 4695.443,
+    "A_mu1": 6.812,
+    "in_aggregate": true,
+    "red_chi2": 11.342,
+    "A21_marcs_lte": 7.161,
+    "A21_3d": 7.156
+   },
+   {
+    "species": "S I",
+    "wavelength_air_A": 6757.15,
+    "A_mu1": 7.035,
+    "in_aggregate": true,
+    "red_chi2": 85.205,
+    "A21_marcs_lte": 7.177,
+    "A21_3d": 7.195
+   },
+   {
+    "species": "S I",
+    "wavelength_air_A": 8670.24,
+    "A_mu1": 7.249,
+    "in_aggregate": true,
+    "red_chi2": 47.04,
+    "A21_marcs_lte": null,
+    "A21_3d": null
+   },
+   {
+    "species": "S I",
+    "wavelength_air_A": 8694.71,
+    "A_mu1": 7.139,
+    "in_aggregate": true,
+    "red_chi2": 52.159,
+    "A21_marcs_lte": null,
+    "A21_3d": null
+   }
+  ],
+  "cells": [
+   {
+    "ion": "I",
+    "band": "VIS"
+   },
+   {
+    "ion": "I",
+    "band": "red-optical"
+   }
+  ]
+ },
  "rows": [
   {
    "band": "near-UV",
@@ -1767,9 +1727,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 7.066,
-   "sigma": 0.1113384479863087,
-   "n_lines": 3,
+   "A": 7.107,
+   "sigma": 0.0337762104078904,
+   "n_lines": 2,
    "correction_applied": null
   },
   {
@@ -1782,12 +1742,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 6.907,
-   "sigma": 0.0913322946811439,
-   "n_lines": 2,
+   "A": 7.049,
+   "sigma": 0.0412494645806518,
+   "n_lines": 1,
    "correction_applied": [
-    2,
-    2
+    1,
+    1
    ]
   },
   {
@@ -1798,15 +1758,12 @@
    "pool": "set:S_AGSS21",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.755,
-   "sigma": 0.1710667526981873,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -1816,11 +1773,11 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "1D-LTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.785,
-   "sigma": 0.1684156580567934,
-   "n_lines": 1,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -1831,15 +1788,12 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "ENGINE-A",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.765,
-   "sigma": 0.1710667526981873,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -1849,15 +1803,12 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.755,
-   "sigma": 0.1710667526981873,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -2454,27 +2405,27 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 7.383,
-   "sigma": 0.1249489895917532,
-   "n_lines": 3,
-   "correction_applied": null
-  },
-  {
-   "band": "VIS",
-   "holding": "solar_kpno_molecfit_corrected",
-   "ion": "I",
-   "grade": "Reference Grade",
-   "pool": "set:S_AGSS21",
-   "treatment": "ENGINE-A",
-   "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.207,
-   "sigma": 0.0505978433061201,
+   "A": 7.272,
+   "sigma": 0.0348862847893945,
    "n_lines": 2,
+   "correction_applied": null
+  },
+  {
+   "band": "VIS",
+   "holding": "solar_kpno_molecfit_corrected",
+   "ion": "I",
+   "grade": "Reference Grade",
+   "pool": "set:S_AGSS21",
+   "treatment": "ENGINE-A",
+   "continuum": "standard",
+   "outcome": "PUBLISHED",
+   "reason": "",
+   "A": 7.051,
+   "sigma": 0.0400973829893982,
+   "n_lines": 1,
    "correction_applied": [
-    2,
-    2
+    1,
+    1
    ]
   },
   {
@@ -2485,15 +2436,12 @@
    "pool": "set:S_AGSS21",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.353,
-   "sigma": 0.0789415408154936,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -2503,11 +2451,11 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "1D-LTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.383,
-   "sigma": 0.0730189486799437,
-   "n_lines": 1,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -2518,15 +2466,12 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "ENGINE-A",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.363,
-   "sigma": 0.0789415408154936,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -2536,15 +2481,12 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.353,
-   "sigma": 0.0789415408154936,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -3141,27 +3083,27 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 7.205,
-   "sigma": 0.2406385602239731,
-   "n_lines": 3,
-   "correction_applied": null
-  },
-  {
-   "band": "VIS",
-   "holding": "solar_harps_molecfit_corrected",
-   "ion": "I",
-   "grade": "Reference Grade",
-   "pool": "set:S_AGSS21",
-   "treatment": "ENGINE-A",
-   "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.408,
-   "sigma": 0.0693462058279448,
+   "A": 7.118,
+   "sigma": 0.0343009614041745,
    "n_lines": 2,
+   "correction_applied": null
+  },
+  {
+   "band": "VIS",
+   "holding": "solar_harps_molecfit_corrected",
+   "ion": "I",
+   "grade": "Reference Grade",
+   "pool": "set:S_AGSS21",
+   "treatment": "ENGINE-A",
+   "continuum": "standard",
+   "outcome": "PUBLISHED",
+   "reason": "",
+   "A": 7.014,
+   "sigma": 0.0426757461055627,
+   "n_lines": 1,
    "correction_applied": [
-    2,
-    2
+    1,
+    1
    ]
   },
   {
@@ -3172,15 +3114,12 @@
    "pool": "set:S_AGSS21",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.792,
-   "sigma": 0.1225290404159778,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -3190,11 +3129,11 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "1D-LTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.822,
-   "sigma": 0.1187996874796407,
-   "n_lines": 1,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -3205,15 +3144,12 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "ENGINE-A",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.802,
-   "sigma": 0.1225290404159778,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "VIS",
@@ -3223,15 +3159,12 @@
    "pool": "set:S_AMARSI2025",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 7.792,
-   "sigma": 0.1225290404159778,
-   "n_lines": 1,
-   "correction_applied": [
-    1,
-    1
-   ]
+   "outcome": "HELD",
+   "reason": "quarantined: 3 alone, which is now quarantined (CONTINUUM_LIMITED, problem_children). The 11-30 stage file was not rebuilt because the line no longer exists in this pool; the product is withdrawn, not re-measured.",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "red-optical",
