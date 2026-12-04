@@ -1,3 +1,10 @@
+## 2026-12-02 — #648 landed; Bride haze scattering and solar 777 centre-to-limb test (this branch)
+
+> **Current as of `main` 7cd8cfc8** (PR #649).
+
+- **RYA-724** — `657f2c7f` PR #648: solar sulphur through the ORCH, first S product (88 published, 0 held, 32 dropped); NIST ASD S I g-weight fix (displayed g = 2J; 455 rows repaired); S_AMARSI2025 set; Amarsi+2025 Table 3 cited S I NLTE. 1045 triplet 3D NLTE (cited) 7.19 KP / 7.11 CRIRES+ Y; H band 1D NLTE 6.98-7.04; AG26 7.06.
+- **RYA-1282** — Full 1D background-scattering operator (`scattering_operator='full'`, Newton + Ng; default unchanged) lets the haze run with MULTI's van Regemorter scattering split: triplet levels move <= 0.01 dex on 8 nodes (Amarsi+2020 <= 0.01), absorption-only kept (Lind & Amarsi 2024). Solar O I 777 centre-to-limb vs Pereira+2009b Table 1 (HM74, xi 1.0): limb-centre A(O) LTE +0.41, Bride +0.07 (mean 8.75); the haze moves the Sun <= 0.003 dex either way; MARCS fails (+0.26) as Pereira found. Residual points at the atom's H collisions / 1D. Experimental; no grid or product changed (v302). `docs/audit/rya1282/haze_scattering_and_solar_clv.md`.
+
 ## 2026-11-30 — Bride O41f grid with UV line haze; main 94119436 integrated
 
 - **RYA-1282** — Bride O41f departure grid re-solved with an absorption-only VALD UV line haze (solar + all held per-target lists, 321,050 lines): 43,218/43,219 nodes over 3,929 MARCS models ([Fe/H] -1.5..+1.0), retry presets + warm start; top cap and MALI plugin v2 keep a weak NLTE inversion exactly (as MULTI 2.3/Lightweaver); s7000/1.5/+0.5 A(O) 10.1 dropped (Ryan). Bride vs corrected MULTI 2.3 p90 0.028->0.012 (pp), 0.074->0.035 (sph); vs Amarsi+2020 sph p90 0.435->0.402, dwarfs unchanged. Grid experimental, admission HOLD. Superseded PR #598 closed (content carried via #620) (v301).

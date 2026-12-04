@@ -90,3 +90,36 @@ def test_ali_converges_the_scattering_dominated_metal_poor_column_plain_lambda_d
     assert dj > 1e-6                                              # negative control: plain is far from done
     J_ref = np.array(c.spect.J)
     assert np.max(abs(np.array(plain.spect.J) / J_ref - 1)) > 1e-4
+
+
+def test_full_scattering_operator_matches_the_diagonal_and_keeps_the_fixed_point():
+    """RYA-1282 12-02. scattering_operator_inverse builds the whole linear short-characteristic
+    operator; its diagonal must be scattering_lambda_star (same discretisation), and Newton on J
+    with it must reach the diagonal-ALI fixed point (same formal solution decides), in fewer
+    formal solutions. MARCS 5750/3.5/-2 LTE, the scattering-dominated column above."""
+    pytest.importorskip('lightweaver')
+    from dataclasses import replace
+    import pipeline.bride_columns as BC
+    from config.constants import require_codex_path
+    from pipeline.multi_atom import read_multi_atom
+    from pipeline.bride_parameter_checks import marcs_filename
+    from pipeline.bride_reference import read_marcs_structure
+    try:
+        atom = replace(read_multi_atom(require_codex_path('experiments.bride_oxygen_atom')), abundance=7.1)
+        S = read_marcs_structure(require_codex_path('grids.marcs_standard') / marcs_filename(5750, 3.5, -2.0, 0.4))
+    except Exception as e:                                         # noqa: BLE001
+        pytest.skip(f'O atom / MARCS not held here: {e}')
+    def ctx(op):
+        return BC.column_context(BC.marcs_column(S), atom, lte=True, abundances_dex=S['abundances_dex'],
+                                 logg_cgs=S['logg_cgs'], vturb_m_s=S['vturb_m_s'], rays=3,
+                                 scattering_operator=op)
+    d = ctx('diagonal'); n_diag = BC.converge_radiation(d, tol=1e-10, maxiter=500)
+    f = ctx('full'); n_full = BC.converge_radiation(f, tol=1e-10, maxiter=500)
+    assert n_full < n_diag, (n_full, n_diag)
+    print("formal solutions full+Ng", n_full, "diagonal+Ng", n_diag)
+    assert np.max(abs(np.array(f.spect.J) / np.array(d.spect.J) - 1)) < 1e-8
+    M = np.linalg.inv(BC.scattering_operator_inverse(f))           # I - Lambda diag(albedo)
+    diag = 1 - np.einsum('wkk->wk', M)
+    np.testing.assert_allclose(diag, BC.scattering_lambda_star(f), rtol=1e-7, atol=1e-10)   # inv(inv(M)) round-off
+    with pytest.raises(ValueError):
+        ctx('bogus')
