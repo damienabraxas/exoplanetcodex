@@ -1,0 +1,66 @@
+{
+ "element": "S",
+ "geometry": "disk-centre intensity mu=1 (Delbouille/Liege BASS2000)",
+ "treatment": "1D-LTE",
+ "n_lines": 5,
+ "mean_A_mu1": 7.081,
+ "mean_minus_A21_marcs_lte": -0.164,
+ "n_paired": 3,
+ "lines": [
+  {
+   "species": "S I",
+   "wavelength_air_A": 4694.113,
+   "A_mu1": 7.169,
+   "in_aggregate": true,
+   "red_chi2": 31.594,
+   "A21_marcs_lte": 7.17,
+   "A21_3d": 7.169
+  },
+  {
+   "species": "S I",
+   "wavelength_air_A": 4695.443,
+   "A_mu1": 6.812,
+   "in_aggregate": true,
+   "red_chi2": 11.342,
+   "A21_marcs_lte": 7.161,
+   "A21_3d": 7.156
+  },
+  {
+   "species": "S I",
+   "wavelength_air_A": 6757.15,
+   "A_mu1": 7.035,
+   "in_aggregate": true,
+   "red_chi2": 85.205,
+   "A21_marcs_lte": 7.177,
+   "A21_3d": 7.195
+  },
+  {
+   "species": "S I",
+   "wavelength_air_A": 8670.24,
+   "A_mu1": 7.249,
+   "in_aggregate": true,
+   "red_chi2": 47.04,
+   "A21_marcs_lte": null,
+   "A21_3d": null
+  },
+  {
+   "species": "S I",
+   "wavelength_air_A": 8694.71,
+   "A_mu1": 7.139,
+   "in_aggregate": true,
+   "red_chi2": 52.159,
+   "A21_marcs_lte": null,
+   "A21_3d": null
+  }
+ ],
+ "cells": [
+  {
+   "ion": "I",
+   "band": "VIS"
+  },
+  {
+   "ion": "I",
+   "band": "red-optical"
+  }
+ ]
+}

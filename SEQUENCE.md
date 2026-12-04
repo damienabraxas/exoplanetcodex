@@ -1,3 +1,8 @@
+## 2026-12-02 — RYA-724 solar S landed (#648)
+
+> **Current as of `main` 7cd8cfc8** (PR #649; #648 landed as 657f2c7f).
+
+- **RYA-724** — `657f2c7f` PR #648: first ORCH publication of solar S (feed v1.88; 88 published, 0 held, 32 Deep dropped; coverage DONE). NIST ASD S I statistical-weight defect (g=2J) repaired in the NIST pull (455 rows; graded S I 2 -> 27). Amarsi+2025 flux 1D/3D NLTE registered as a cited table; PySME S grid extended to 19 graded lines; per-line telluric verification. Triplet 3D NLTE 7.11-7.19 (profile fit, ~+0.1 biased: RYA-1416); by EW 7.04-7.08; H band 1D NLTE 6.98-7.04. Restales P (RYA-1417). Record: docs/audit/rya724/s_campaign.md. Follow-up on this branch: post-run literature sweep; S I 4695.443 quarantined (CONTINUUM_LIMITED).
 ## 2026-12-02 — #648 landed; Bride haze scattering and solar 777 centre-to-limb test (this branch)
 
 > **Current as of `main` 7cd8cfc8** (PR #649).
