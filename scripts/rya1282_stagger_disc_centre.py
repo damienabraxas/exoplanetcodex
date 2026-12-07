@@ -11,7 +11,8 @@ before the EW, and inverts Pereira+2009b's mu = 0.999 EWs.
 
 This is disk centre only (1.5D: no horizontal transfer); the limb needs G6.
 
-usage: rya1282_stagger_disc_centre.py OUT_DIR WORKER NWORKERS [--stride 8] [--abundances 8.6 8.7 8.8]
+usage: rya1282_stagger_disc_centre.py OUT_DIR WORKER NWORKERS [--stride 8] [--offset N] [--columns ix,iy ...]
+       [--abundances 8.6 8.7 8.8] [--npts 80 | 0 (native)] [--extension loglin|clamp]
 """
 from __future__ import annotations
 
@@ -50,7 +51,10 @@ def main():
     p.add_argument('nworkers', type=int)
     p.add_argument('--stride', type=int, default=8)
     p.add_argument('--abundances', type=float, nargs='+', default=[8.6, 8.7, 8.8])
-    p.add_argument('--npts', type=int, default=80)
+    p.add_argument('--npts', type=int, default=80, help='0 = the native snapshot layers, no resampling')
+    p.add_argument('--offset', type=int, help='first column index (default stride // 2)')
+    p.add_argument('--columns', nargs='*', default=[], help='explicit ix,iy pairs (replace the stride set)')
+    p.add_argument('--extension', choices=['loglin', 'clamp'], default='loglin')
     a = p.parse_args()
     from multi3d_read import read_atmos_multi3d
     from config.constants import require_codex_path
@@ -66,10 +70,12 @@ def main():
     ab0 = np.array(_load_model(MARCS_SUN)['abundances_dex'], float)
     wave = np.arange(WINDOW_AIR_A[0], WINDOW_AIR_A[1] + STEP_A / 2, STEP_A)
     vac = air_to_vac(wave) * .1
-    grid = np.linspace(-6., 2., a.npts)
+    grid = np.linspace(-6., 2., a.npts) if a.npts else None
     ny, nx = cube['temperature'].shape[1:]
     s = a.stride
-    cols = [(ix, iy) for iy in range(s // 2, ny, s) for ix in range(s // 2, nx, s)]
+    o = s // 2 if a.offset is None else a.offset
+    cols = [tuple(int(v) for v in c.split(',')) for c in a.columns] or \
+        [(ix, iy) for iy in range(o, ny, s) for ix in range(o, nx, s)]
     mine = cols[a.worker::a.nworkers]
     a.out.mkdir(parents=True, exist_ok=True)
     log = a.out / f'worker{a.worker}.jsonl'
@@ -85,8 +91,8 @@ def main():
             rec = dict(ix=ix, iy=iy, A=A)
             try:
                 lt = continuum_logtau(col, atom, abundances_dex=ab, logg_cgs=SNAPSHOT_LOGG)
-                rc = resample_logtau(col, lt, grid)
-                use = extend_collisions(atom, rc['temperature_K'].max() * 1.0001, 'loglin') \
+                rc = resample_logtau(col, lt, grid) if a.npts else col
+                use = extend_collisions(atom, rc['temperature_K'].max() * 1.0001, a.extension) \
                     if rc['temperature_K'].max() > 1e4 else atom
                 r = mu1_spectrum(rc, use, abundances_dex=ab, logg_cgs=SNAPSHOT_LOGG, wave_vac_nm=vac,
                                  maxiter=6000, seconds=3600.)
