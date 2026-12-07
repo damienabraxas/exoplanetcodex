@@ -148,3 +148,23 @@ before the EW; Pereira+2009b mu = 0.999 EWs inverted. 300/300 solves converged (
   sample (stride 4, 400 columns) would halve that.
 * Not yet tested: the 80-point grid against the native 240 layers, `clamp` vs `loglin`, and
   1.5D vs full 3D at mu = 1 (horizontal transfer). The limb needs G6 (RYA-1420).
+
+### 4b. Checks (12-07): 400 columns, native depth grid, collision extension
+
+Same runner (frozen worktree at 5af85711, options `--stride/--offset/--columns/--npts 0/--extension`).
+
+| Check | Columns | A(O) mean (7771.9 / 7774.2 / 7775.4) | Compared with |
+|---|---|---|---|
+| Stride 4 (20 × 20, includes the 100) | 400 | **8.687** (8.683 / 8.688 / 8.689); bootstrap σ 0.011; quarters 8.667–8.698 | 100 columns: 8.676 ± 0.021 |
+| Native 240 layers vs 80-point grid, same columns, `loglin` | 19 | 8.727 vs 8.727; mean EWs equal to ≤ 0.02 mA, per column ≤ 0.2 mA | — |
+| `clamp` vs `loglin` collision extension, same columns, 80 points | 20 | 8.703 vs 8.703 (17 of 20 columns pass 10 kK, max 11.2 kK) | — |
+| LTE, 400 columns | 400 | ≈ 8.79 (7771.9 above the 8.8 grid edge) | NLTE − LTE ≈ −0.10 |
+
+* **Bride 1.5D disk centre: A(O) = 8.687 ± 0.011 (sampling)**, against Amarsi+2018a full 3D NLTE
+  8.685 at disk centre with the same O+H rates. The three lines agree to 0.006 dex.
+* The 80-point log τ grid and the collision-extension rule each move the answer by < 0.001 dex.
+* Native-grid column (52, 28) did not converge at A(O) 8.7 and 8.8 within the 3600 s budget (it
+  converged at 8.6 in 76 iterations, and on the 80-point grid at all three); left out of the paired
+  comparison (19 columns). A native-grid convergence issue for one hot column, not a result change.
+* Still open: horizontal transfer at mu = 1 (1.5D vs full 3D) and the limb, both G6 (RYA-1420).
+  The 20-column subsets differ from the 400-column mean by up to 0.04 dex: use ≥ 100 columns.
