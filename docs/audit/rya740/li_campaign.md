@@ -1,0 +1,170 @@
+# Solar lithium (Li) campaign -- RYA-740
+
+Branch `ryandamienschmitt/rya-740-solar-lithium` (base `main` d4b8cf9e, 2026-12-08). Campaign ticket: **RYA-740**.
+Related: RYA-1199 (Li 6707 gf grade), RYA-563 / RYA-103 / RYA-458 (the upper-limit disposition), RYA-853 (found
+the gf value, never applied), RYA-540 (Li PySME NLTE grid, STOP), RYA-1371 (OpenMULTI3D decks), RYA-1396
+(literature acquisition), RYA-285 (the fitter's bracket).
+
+This file is the campaign record. It separates what was observed, what was measured, and what is concluded.
+
+---
+
+## 1. Starting state (observed, main d4b8cf9e)
+
+- No Li product in the ORCH feed. The tracker row was **0.727, "upper limit", CURATION-OWED**: the legacy phase_c
+  EW channel, labelled "CN-blended UPPER LIMIT ... a clean low value here would be a RED FLAG".
+- That limit sat **below** the published detections (AGSS21/AG26 0.96 +/- 0.06; Wang+2021 0.96 +/- 0.05). A limit
+  below a detection is itself the red flag.
+- Registry `problem_children.csv`: Li I 6707.84 `MOLECULAR_BLEND`, `required_treatment=upper_limit`. The ratified
+  constraint `Li_6707_veto_1_409` (RYA-563) forbids any point value for an element with that disposition.
+- Prepare: NOT READY (literature sweep owed in 6 bands).
+
+## 2. Defects found (classified)
+
+| # | Class | Defect | Status |
+|---|---|---|---|
+| D1 | **Critical** | canonical_gf held the Li 6707 doublet's **multiplet total** (log gf 0.174, Wiese & Fuhr 2009 Table 19) on the D2 row (gf_087097, +0.177) and D1 at -0.123. Through the isotope cluster the synthesis ran D2 at +0.177 and D1 at -0.600: total gf +0.07 dex high, branching 6:1 instead of 2:1. Cause: `migrate_gf_single_source.py` seeded NIST by nearest row within 0.02 A. NIST ASD (AAA, Yan+ TP) components: D2 -0.002, D1 -0.303. RYA-1199 described this as a grade over-claim; the defect was the value. Ghezzi+2009 Table 5's HFS components sum to the same NIST values (D2 -0.002, D1 -0.302). | **Fixed** aab6fa13 (`scripts/rya740_fix_li_6707_gf.py`, protected statuses `nist_rya740` / `isotope_cluster_rya740`); test `tests/test_li_6707_gf_rya740.py`. |
+| D2 | **Critical** (cross-element) | The synthesis fitter's search bracket was `max(a_solar - 3, 1.0)` (RYA-285, no stated reason) at six sites, including the ORCH route `rya759_nearuv_fe_product.fit_one`. For Li (A_sun 1.05) every fit pinned at exactly **1.000** (`edge_pinned`, 12 lines). For any element with A_sun < 1 (Eu, Pr, Ag, Yb, ...) the whole bracket sat above the Sun. Of the 13 ORCH elements only Li and V have A_sun - 3 < 1; V's floor moves 1.0 -> 0.93, three dex below its solar value. **No published product changes.** | **Fixed** 72a17bb5: one named `abundances_derive.synth_abundance_bracket`; guard test refuses the floor anywhere in `pipeline/` or `scripts/`. |
+| D3 | **Major** (disposition) | RYA-563's `upper_limit` for Li rested on "a clean low value is a RED FLAG". The low value was D1. With NIST gf the line is a detection (Sect. 7). The legacy `phase_c_verdict_rya371.py` hardcoded `if el == 'Li'` rather than reading the registry. | **Re-evaluated** 8af4b81c: registry row -> `synthesis` (CSV + generator seed); phase_c reads `is_upper_limit_disposition`. The constraint itself is unchanged; its tests now run on a fixture registry holding the July state. |
+| D4 | Warning | The production synthesis uses iSpec's **terrestrial** isotope mix (6Li 7.59%). The solar photosphere has burned its 6Li far more than its 7Li; Wang+2021 synthesise 7Li only. Using 7.59% implicitly asserts a solar 6Li/7Li = 0.082. Measured effect: -0.020 dex for 7Li only, on every holding. | **Measured, not changed**: the published value is the ORCH's; the 7Li-only alternative is in the note. Decision for Ryan (Sect. 10). |
+| D5 | Warning | GES v6 blend list differs from the solar-adjusted literature lists (Ghezzi+2009 / Melendez+2012): V I 6707.518 -0.80 vs -1.995; GES lacks Si I 6708.023, Sc I 6707.752, Ca I 6707.771, Ce II 6707.740; Sm II, Fe I 6707.431 differ. The iSpec CN list lacks Mandell's CN 6707.371 (-0.522). | Measured as paired legs (Sect. 6). Lines registered for the Atomic Laboratory (Sect. 11). |
+| D6 | Suggestion | `tests/test_rya1222_run_matrix.py::test_a_deck_independent_step_is_built_once_per_run` ("derive_products ran 3 times for 7 decks") and two `test_vis_fe_uncertainty_audit_rya1112.py` tests fail. | **Pre-existing**: fail identically on clean origin/main d4b8cf9e. Not touched. |
+| D7 | Major (pricing) | Li has no Scott+2015 / Asplund Table 3 row, so all 18 products HELD on `model_atmosphere` (3D: also `nlte`). | **Fixed** a7cfa951: last tier of `scott_atmosphere` = half the cited solar 3D effect; Scott species never reach it (test). |
+| D8 | Warning (register) | `element_verdict._append_problem_csv` only upserted: Li's pre-fix `edge_pinned` rows survived the runs that no longer had them. `asplund_mu1.py` read the Liege atlas from a hardcoded Sirius path. | **Fixed** 268d188a: a full element verdict replaces that element's rows; `data.solar_liege_atlas` in the path register. |
+
+## 3. Literature (Phase 1)
+
+Litscan `data/reference/litscan/Li.yaml` (sweep recorded for near-UV, VIS, red-optical, NIR, H, K). Ten papers added
+to the library and `data/refs/bibliography.csv` (Ghezzi 2009, Melendez 2012, Harutyunyan 2018, Mott 2020, Wang 2024,
+Lind 2013, Asplund 2006, Melendez 2010, Carlos 2016, Melendez & Ramirez 2007); Wang 2021 and Asplund 2009 already held.
+
+| Source | A(Li) | Method |
+|---|---|---|
+| Wang+2021 | 0.96 +/- 0.05 (1D LTE 0.98 +/- 0.03) | KPNO/Hamburg flux atlas; 3D NLTE (Balder/Stagger); Ghezzi + Melendez lists |
+| AGSS21 / AG26 | 0.96 +/- 0.06 | adopts Wang+2021 |
+| Lodders 2025 | 1.04 +/- 0.09 | compilation |
+| Asplund 2009 | 1.05 +/- 0.10 | superseded |
+| Ghezzi+2009 | 0.96 | 1D LTE |
+
+**Meteoritic, kept separate:** CI 3.26 +/- 0.02 (AG26). Photospheric Li is depleted by ~2.3 dex relative to it; the two
+are never combined or compared as one scale.
+
+## 4. Line inventory (Phase 2)
+
+Every NIST Li I multiplet (37) was synthesised alone at A = 1.96 (ten times solar) on MARCS:
+`data/audit/rya740/li_line_strengths.csv` (`scripts/rya740_li_line_strengths.py`). Only **6707.81** is measurable
+(EW 2.86 mA at A = 0.96, depth 1.3%). Next: 6103.6 at 0.11 mA (depth 0.06%), 8126.4 at 0.02 mA, 4602.9 at 0.02 mA;
+every IR line < 0.02 mA. Li II has no photospheric line (first excited level ~59 eV). **No band other than VIS has a
+measurable Li line; no abundance is manufactured to populate one.** The red-optical/NIR/H/K cells are HELD with
+the reason named.
+
+## 5. Holdings and telluric verification (Phase 3)
+
+`data/audit/orchestrator_prepare/solar_Li_telluric_verification.csv` (`scripts/telluric_verify_lines.py`):
+6707.76/6707.91/6707.92 **CLEAN** (Kitt Peak molecfit T_min 0.9998 over +/-1 A); 6103 and 4602 CLEAN; 8126 WEAK
+(0.70 within 1 A); 6873.07 in the O2 B band (TELLURIC_BLEND). No infrared Li abundance is reported.
+
+## 6. Synthesis of 6707 (Phase 4): paired sensitivity legs
+
+`scripts/rya740_li_6707_sensitivity.py` reruns the production route (ORCH argv, VIS ts-lte SYNTH GRADED) changing
+ONE thing per leg. `data/audit/rya740/li_6707_sensitivity.csv`. Every fit is a real minimum (frac_rise > 0, edge
+distance ~2.9 dex).
+
+| Leg | KP Kurucz | KP molecfit | HARPS |
+|---|---|---|---|
+| baseline (1D LTE, ATLAS9, molecules on, terrestrial isotopes) | 0.974 | 0.977 | 0.990 |
+| fit half-width 0.40 / 0.90 A (default 0.62) | +0.000 | +0.000 | +0.000 |
+| every molecule removed (CN bracket) | +0.027 | +0.025 | +0.051 |
+| 7Li only (6Li = 0) | -0.020 | -0.020 | -0.020 |
+| V I 6707.518 at Ghezzi -1.995 | +0.001 | +0.001 | +0.002 |
+| Ghezzi's Ce II / Sc I / Ca I on Li D2 added | +0.000 | -0.001 | +0.000 |
+| every non-Li atomic line -> Ghezzi Table 5 | -0.041 | -0.046 | -0.031 |
+
+Observations: the window and the lines sitting ON Li change nothing; the V I gf difference of 1.2 dex changes
+nothing. The CN term is real (the whole molecular opacity is worth +0.03 to +0.05). The literature list moves A
+by -0.03 to -0.05 through the off-Li blends; its gf are partly solar-adjusted, so it is an alternative, not a
+referee. **No 6Li/7Li is claimed**: the isotope leg is a modelling assumption, not a measurement.
+
+## 7. Detection and injection-recovery (Phase 6)
+
+`scripts/rya740_li_6707_detection.py` wraps the route's own fitter on the route's own pixels.
+`data/audit/rya740/detection/<holding>.json`.
+
+| Holding | A (1D LTE) | model Li EW | residual RMS | zero-Li z | noise sigma at 0.96 |
+|---|---|---|---|---|---|
+| KP Kurucz-corrected | 0.974 | 3.05 mA | 0.0030 | 14.2 | 0.029 |
+| KP molecfit-corrected | 0.977 | 3.07 mA | 0.0028 | 14.9 | 0.024 |
+| HARPS molecfit-corrected | 0.990 | 3.16 mA | 0.0050 | 4.1 | 0.051 |
+
+z: delta-chi2 between A = -5 (no Li) and the best fit, rescaled to the measured residual RMS (red chi2 -> 1,
+which absorbs model mismatch) and divided by the pixels per resolution element.
+
+Residual-preserving injection (obs - model(A_best) + model(A_inj), refit), every holding: A_inj 0.0 -> -0.002 to
+-0.005; 0.5 -> 0.498-0.499; 0.8 -> 0.799-0.800; 0.96 -> 0.960-0.961; 1.2 and 1.5 exact. **RYA-563 regression:** an
+undetectable A_inj = -1.0 returns -1.1 with sigma 0.6-1.5 dex: reported as unconstrained, never as a confident
+value or a floor.
+
+## 8. Engines (Phase 5) -- availability matrix
+
+| Treatment | Li I status | Source |
+|---|---|---|
+| 1D LTE (Turbospectrum/iSpec, ATLAS9 on the ORCH route) | produced | production |
+| 3D NLTE, cited (Wang+2021, same EW) | 6707: -0.02 dex | `solar_nlte_tables.yaml` (Li); a published same-EW correction, not an in-transfer Codex 3D calculation |
+| 3D NLTE, reproduced | -0.023 (our MARCS curve of growth), -0.010 (our ATLAS9) | Breidablik 1.5.1, `scripts/rya740_li_breidablik_check.py`, `data/audit/rya740/li_breidablik_validation.json` |
+| 1D NLTE (ENGINE-A, PySME) | none: no Li table | RYA-540 STOP (grid staged on Sirius, derivation not finished) |
+| Gerber 1D / <3D> | none: no Li deck | HELD, reason named |
+| OpenMULTI3D / Bride | none: no Li deck | HELD; RYA-1371 adds one per Keeper atom |
+
+## 9. Results (Phase 7/8)
+
+ORCH run 2026-12-09 (Mac, `run_pipeline.py --star solar --element Li --jobs 3 --publish`), feed **v1.12**
+(`data/products/solar/Li.json`); budgets `data/results/orchestrator/budget/solar_Li/`. Element verdict **PASS**
+(12 products IN_BAND, 0 problem lines). Coverage **DONE**: 12 published, every other cell HELD with its reason
+(no Li line in near-UV / red-optical / NIR / H / K above the detection floor; no Gerber, OpenMULTI3D or ENGINE-A
+Li deck). The GRADED pool and the SET-LI_AGSS21 set are the same single line and give identical values.
+
+| Holding | 1D LTE | 3D NLTE (cited, Wang+2021) | stat (fit) |
+|---|---|---|---|
+| KP Kurucz-2005-corrected (flux) | 0.974 +/- 0.030 | 0.954 +/- 0.043 | 0.029 |
+| KP molecfit-corrected (flux) | 0.977 +/- 0.026 | 0.957 +/- 0.040 | 0.024 |
+| HARPS molecfit-corrected (flux) | 0.990 +/- 0.048 | 0.970 +/- 0.057 | 0.048 |
+
+Sigma is the Asplund+2021 Sect. 2.1 sigma: the fit's curvature sigma (which equals the 20-realisation noise
+scatter, Sect. 7) (+) half the cited 3D effect (0.010) (+) NLTE (floor 0.03; for the 3D product half the cited
+correction, floor 0.03, because the cited value does not separate NLTE from 3D: a7cfa951). Atomic-data and
+blend terms are not in the Asplund sigma; they are on the uncertainty documents and in Sect. 6 / 10.
+
+**Validation (Phase 7), no tuning:** 3D NLTE median 0.957 vs Asplund+2021/AG26 0.96 +/- 0.06 (-0.003) and Wang+2021
+0.96 +/- 0.05; 1D LTE 0.977 vs Wang's 0.98 +/- 0.03 on the same atlas. Lodders 2025 1.04 +/- 0.09 is within 1 sigma.
+The meteoritic 3.26 is NOT compared: photospheric Li is depleted.
+
+**mu = 1 (Liege, `--asplund-mu1`):** 0.798 with sigma_A 0.64 dex and red chi2 41: the 1D intensity synthesis does
+not reproduce the Liege spectrum around 6707 and the fit is effectively unconstrained. A diagnostic, not a value.
+(Asplund+2021 adopted Wang's FLUX fit for Li, so flux is the like-for-like geometry here.)
+
+**Other elements touched by the Li gf edit:** the VIS cells of every element fingerprint canonical_gf over
+3780-6910 A, so they read STALE until next re-run. Only one graded line of another element has a fit window over
+the Li doublet -- V I 6708.094 (Lawler lab gf), one of 174-191 lines in each V median: no measurable change; not
+re-run.
+
+## 10. Decisions for Ryan
+
+1. **Isotope mix for the Sun.** Production uses terrestrial 6Li (7.59%); Wang+2021 use 7Li only. Effect -0.020 dex.
+   Recommendation: 7Li only for the Sun (the photosphere has destroyed its 6Li), as a per-star isotope override
+   wired into the ORCH, not a Li special case.
+2. **Blend list.** GES vs the solar-adjusted Ghezzi list: -0.03 to -0.05. Recommendation: keep GES (independent of
+   the solar answer) and carry the leg as evidence.
+
+## 11. Atomic Laboratory / Theoretical Codex register
+
+Missing from GES near 6707: Si I 6708.023 (6.00 eV, -2.91, Israelian 2003), Sc I 6707.752 (4.05, -2.67, VALD-2),
+Ca I 6707.771 (5.80, -4.02), Ce II 6707.740 (0.50, -3.81); CN 6707.371 (Mandell 2004, -0.522) missing from the iSpec CN
+list. None changes A(Li) by more than 0.001 when added (Sect. 6) except as part of the full Ghezzi list.
+
+## 12. Transfer notes for other stars (Phase 9)
+
+- In a cooler or metal-rich star the CN term grows (amplifies with Teff down / [Fe/H] up); the molecules-off leg is
+  the bracket to repeat.
+- Undepleted stars (A ~ 2-3): the line saturates. Breidablik's grid covers A(Li) -0.5 to 4; the cited solar table
+  must NOT be reused for another star (`solar_nlte_tables` is solar-only by construction).
+- A 6Li claim needs the line profile at R > 100k and S/N > 500 and the convective shift. Nothing here supports one.
