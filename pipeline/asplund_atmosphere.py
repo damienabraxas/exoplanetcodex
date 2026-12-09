@@ -32,7 +32,8 @@ def scott_atmosphere(element: str, ion: str, pool_w) -> dict | None:
     t = pd.read_csv(SCOTT2015)
     t = t[(t.element == element) & (t.ion == ion)]
     if t.empty:
-        return asplund2021_cno_atmosphere(element, ion, pool_w)
+        return (asplund2021_cno_atmosphere(element, ion, pool_w)
+                or cited_3d_atmosphere(element, ion, pool_w))
     wa = t.wavelength_nm.astype(float) * 10.0
     pool = [float(w) for w in pool_w]
     hit = t[[any(abs(w - x) <= 0.05 for x in pool) for w in wa]]
@@ -64,3 +65,29 @@ def asplund2021_cno_atmosphere(element: str, ion: str, pool_w) -> dict | None:
             "basis": "Asplund+2021 Table 3 non-LTE, per indicator (" +
                      ", ".join(sorted({r.indicator for r in rows})) + ")",
             "scott_wavelengths_A": sorted(round(w, 3) for w in pool)}
+
+
+def cited_3d_atmosphere(element: str, ion: str, pool_w, star: str = "solar") -> dict | None:
+    """RYA-740 -- the last tier, for a species neither Scott+2015 nor Asplund+2021 Table 3
+    tabulates (Li): Asplund's "half the 3D effect" from the species' CITED solar 3D table
+    (data/reference/solar_nlte_tables.yaml, leg 3D), averaged over the pool's lines it covers.
+
+    The cited correction is 3D-NLTE minus 1D-LTE: it does not separate <3D> - 1D from
+    3D - <3D> (nor 3D from NLTE). The whole half-effect is carried as ONE term
+    (`temperature_structure_dex`); `inhomogeneity_dex` is 0.0 BY CONSTRUCTION, not by
+    measurement, so the quadrature sum is the half-effect itself. None when no cited 3D
+    table covers a pool line."""
+    from pipeline import solar_nlte_tables
+    pool = [float(w) for w in pool_w]
+    got = solar_nlte_tables.deltas(element, ion, pool, "3D", star=star) if pool else {}
+    if not got:
+        return None
+    mean = float(np.mean(list(got.values())))
+    src = solar_nlte_tables.source(element, ion, "3D", star=star)
+    return {"temperature_structure_dex": abs(mean) / 2.0, "inhomogeneity_dex": 0.0,
+            "mean_3Dmean_minus_HM_dex": None, "mean_3D_minus_3Dmean_dex": None,
+            "cited_3d_nlte_minus_1d_lte_dex": mean,
+            "n_scott_lines": len(got),
+            "basis": ("cited solar 3D-NLTE minus 1D-LTE, half the effect as ONE term (no Scott+2015 "
+                      "or Asplund+2021 Table 3 row; 3D and NLTE not separable in it): " + src[:200]),
+            "scott_wavelengths_A": sorted(round(w, 3) for w in got)}

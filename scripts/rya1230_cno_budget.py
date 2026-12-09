@@ -1114,7 +1114,25 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
         if "ENGINE-A-3DNLTE" in lines_stem:
             sib = nominal_dir / lines_stem.replace("ENGINE-A-3DNLTE", "ENGINE-A")
             d_1d = _deltas(pd.read_csv(sib)) if sib.exists() else None
-        if d_1d is None:
+        _cited_only = False
+        if d_1d is None and "ENGINE-A-3DNLTE" in lines_stem and _ion:
+            from pipeline import solar_nlte_tables as _snt
+            _cited_only = bool(_snt.deltas(element, _ion, sorted(d_here), "3D", star="solar")) and \
+                not _snt.deltas(element, _ion, sorted(d_here), "1D", star="solar")
+        if d_1d is None and _cited_only:
+            #: RYA-740 -- no 1D-NLTE sibling exists (no ENGINE-A table for the species) and the
+            #: departure is a CITED 3D-NLTE minus 1D-LTE correction, which does not separate
+            #: NLTE from 3D. Asplund's NLTE term is charged on the whole correction (half,
+            #: floor 0.03) -- conservative: the same half-effect is also the atmosphere term.
+            corr = float(statistic(list(d_here.values())))
+            comps.append(dict(
+                name="nlte", sigma_dex=max(abs(corr) / 2.0, 0.03), state="MEASURED",
+                source=("Asplund+2021 Sect. 2.1: half the non-LTE correction, minimum 0.03 dex -- "
+                        "charged on the CITED 3D-NLTE minus 1D-LTE correction, which does not "
+                        "separate NLTE from 3D (no 1D-NLTE sibling for this species)"),
+                evidence={"pool_sha256": digest, f"{aggregation}_cited_3d_nlte_minus_1d_lte_dex": corr,
+                          "n_lines": len(d_here), "floor_dex": 0.03}))
+        elif d_1d is None:
             notes.append("nlte: 1D-NLTE sibling missing, cannot split NLTE from 3D")
         else:
             common = sorted(set(d_here) & set(d_1d))
