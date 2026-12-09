@@ -32,6 +32,11 @@ The repair (line surgery, every other byte kept):
   nist_reference.csv  6707.761: 0.177 A+ -> -0.002 AAA;  6707.914: -0.123 A+ -> -0.303 AAA
   nist_crosscheck.csv 6707.760: grade A -> AAA (value already -0.002)
 
+Both rows carry a PROTECTED adjudication_status (`nist_rya740`, `isotope_cluster_rya740`;
+see element_prepare.is_protected): a published-set adoption matches LI_AGSS21's 6707.91
+(-0.303, the 7Li D1 component) to the cluster row within 0.02 A and would otherwise write
+a single transition's gf onto the cluster (shift -0.477).
+
 The invariant this protects is pinned in tests/test_li_6707_gf_rya740.py: after
 `apply_to_synth_array`, the four Li components equal NIST/Yan exactly.
 
@@ -55,12 +60,12 @@ EDITS = {
         ("gf_087097,pk_1eb01ff8488d,3,1.0,Li I,6707.764,0.0,1,0.177,NIST ASD v5.11 grade A+,A+,"
          "NIST,nist,-0.002,-0.036,-0.0359,True,True,True,0.034,,,,False,NIST-C+,False",
          f"gf_087097,pk_1eb01ff8488d,3,1.0,Li I,6707.764,0.0,1,-0.002,{NIST_REF},AAA,"
-         "NIST,adopted_rya740_nist_asd,-0.002,-0.036,-0.0359,True,True,True,0.034,NIST_ASD,0.0013,,"
+         "NIST,nist_rya740,-0.002,-0.036,-0.0359,True,True,True,0.034,NIST_ASD,0.0013,,"
          "False,NIST-C+,False"),
         ("gf_087098,pk_2a550daf36bd,3,1.0,Li I,6707.9193,0.0,2,-0.123,NIST ASD v5.11 grade A+,A+,"
          "NIST,nist,0.1741,,-0.3369,True,False,True,,,,,False,NIST-C+,False",
          f"gf_087098,pk_2a550daf36bd,3,1.0,Li I,6707.9193,0.0,2,0.174,\"{CLUSTER_REF}\",AAA,"
-         "NIST,adopted_rya740_nist_asd,0.1741,,-0.3369,True,False,True,,NIST_ASD,0.0013,,"
+         "NIST,isotope_cluster_rya740,0.1741,,-0.3369,True,False,True,,NIST_ASD,0.0013,,"
          "False,NIST-C+,False"),
     ],
     "data/linelists/nist_reference.csv": [
