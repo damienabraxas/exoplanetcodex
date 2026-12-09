@@ -1135,6 +1135,13 @@ entries:
     rel: solar_reference/iag_reiners2016/spvis.dat.gz
     kind: file
     desc: IAG solar flux atlas, Reiners et al. 2016.
+  data.solar_liege_atlas:
+    root: data
+    rel: solar_reference/delbouille_bass2000/delbouille_bass2000_visible.csv.gz
+    kind: file
+    desc: >-
+      Liege (Delbouille) disk-centre intensity atlas, BASS2000 visible export -- the mu=1
+      spectrum scripts/asplund_mu1.py measures (RYA-740: was a hardcoded Sirius path).
   work.solar_tmp:
     root: work
     rel: _solar_tmp

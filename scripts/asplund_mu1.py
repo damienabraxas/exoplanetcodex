@@ -29,7 +29,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
-LIEGE = "/mnt/codex-data/solar_reference/delbouille_bass2000/delbouille_bass2000_visible.csv.gz"
+from config.constants import codex_path  # noqa: E402
+#: RYA-740: through the path register (was hardcoded to Sirius's /mnt/codex-data, so the Mac
+#: could not run it). On Sirius the data root is /mnt/codex-data: the same file as before.
+LIEGE = str(codex_path("data.solar_liege_atlas"))
 LIEGE_SPAN_A = (3000.0, 10000.0)
 #: pairing window to A21's cited wavelengths, EP required: the largest same-transition
 #: offset is 34 mA (Mg II 7896.4, quoted to 0.1 A); the next same-species line is >= 0.5 A away

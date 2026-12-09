@@ -30,3 +30,16 @@ def test_no_caller_reintroduces_an_absolute_floor():
     hits = [f"{p.relative_to(ROOT)}" for d in ("pipeline", "scripts")
             for p in (ROOT / d).rglob("*.py") if pat.search(p.read_text(errors="ignore"))]
     assert hits == []
+
+
+def test_a_full_element_verdict_replaces_that_elements_problem_rows(tmp_path):
+    """RYA-740: Li's pre-fix edge_pinned rows survived the runs that no longer had them."""
+    import csv
+    from pipeline.element_verdict import _append_problem_csv, _PROBLEM_COLS
+    p = tmp_path / "solar_problem_lines.csv"
+    old = [{"element": "Li", "wavelength_air_A": "6707.764", "reason_code": "FIT_INVALID", "engine": "1D-LTE"},
+           {"element": "Fe", "wavelength_air_A": "5000.0", "reason_code": "FIT_INVALID", "engine": "1D-LTE"}]
+    _append_problem_csv(p, "solar", old)
+    _append_problem_csv(p, "solar", [], element="Li")
+    rows = list(csv.DictReader(p.open()))
+    assert [r["element"] for r in rows] == ["Fe"] and list(rows[0]) == list(_PROBLEM_COLS)

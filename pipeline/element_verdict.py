@@ -283,7 +283,7 @@ def verdict(star: str, element: str, *, report_dir: Path | None = None,
         twin = dest / f"{star}_{safe}_{stamp}.json"
         if twin.exists():
             twin.write_text(text, encoding="utf-8")
-        _append_problem_csv(dest / f"{star}_problem_lines.csv", star, probs)
+        _append_problem_csv(dest / f"{star}_problem_lines.csv", star, probs, element=symbol)
     return {"verdict": v, "problem_lines": probs}
 
 
@@ -291,12 +291,18 @@ _PROBLEM_COLS = ("star", "element", "ion", "wavelength_air_A", "ep_eV", "band",
                  "instrument", "holding", "engine", "reason_code", "reason", "source")
 
 
-def _append_problem_csv(path: Path, star: str, rows: list[dict]) -> None:
-    """Dedupe on (star, element, lambda, EP, band, instrument, engine, reason_code)."""
+def _append_problem_csv(path: Path, star: str, rows: list[dict], element: str | None = None) -> None:
+    """Dedupe on (star, element, lambda, EP, band, instrument, engine, reason_code).
+
+    RYA-740: `element` given = this is the element's FULL verdict (a narrowed run never gets
+    here), so its earlier rows are REPLACED, not kept: an upsert-only register kept Li's
+    pre-fix `edge_pinned` rows after the fit that produced them was gone."""
     have: dict = {}
     if path.exists():
         with path.open(encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
+                if element is not None and r.get("star") == star and r.get("element") == element:
+                    continue
                 have[tuple(r[k] for k in _PROBLEM_COLS[:7]) + (r["engine"], r["reason_code"])] = r
     for r in rows:
         r = {"star": star, **{k: r.get(k, "") for k in _PROBLEM_COLS if k != "star"}}
