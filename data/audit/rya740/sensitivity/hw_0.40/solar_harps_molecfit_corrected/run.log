@@ -1,0 +1,34 @@
+
+  [clip] CLIPPED TO THE SYNTHESIS LIST (RYA-1233): requested 3780.0-6910.0 A, atomic_lines.tsv covers 4200.0-9200.0 A, synthesised 4200.0-6910.0 A.
+
+[synthesis route — VIS]  R=115000
+  [gf] canonical gf single-sourcing (RYA-353) attempted per LINE; coverage is reported by the application itself, not assumed from a wavelength bound (RYA-1045)
+  [synth] Loading GESv6_atom_hfs_iso.420_920nm linelist (first call — cached)...
+  [synth] canonical gf applied to all 126637 physical lines (0 uncovered)
+  [synth] GESv6_atom_hfs_iso.420_920nm linelist: 141233 lines loaded
+  [coverage] harps covers 3782.6-6910.0 A; narrowing 4200.0-6910.0 -> 4200.0-6909.2 A so every fitted window lies wholly inside the data (RYA-1046). The product covers what THIS ARM covers; n and the stem record it.
+  [holding] harps -> solar_harps_molecfit_corrected (pre_normalised=True)
+            RYA-931 telluric-corrected sibling: the same ten exposures through the same normaliser, with the O2 B band divided out per exposure by its own molecfit/GDAS transmission. Listed SECOND ON PURPOSE -- it is reachable by name, but selection order is unchanged, so no existing measurement silently switches product. Choosing it for the affected red-edge windows is RYA-936's decision to make and record, not a side effect of this wiring. 256 saturated-core pixels are NaN (quarantined, not divided), so a window overlapping them loses those pixels rather than being served a fabricated flux.
+  [graded] 4 LAB-tier Li 1 line(s) have NO feature in linelist_solar within 0.10 A and so no known depth — EXCLUDED from both pools, listed rather than dropped silently (RYA-1191):
+        4602.870  no Li 1 row in the stellar catalogue at this wavelength
+        6103.538  no Li 1 row in the stellar catalogue at this wavelength
+        6103.650  no Li 1 row in the stellar catalogue at this wavelength
+        6873.068  no Li 1 row in the stellar catalogue at this wavelength
+  [graded] 6 LAB-tier Li 1 lines in band; using the 2 AT OR BELOW the 0.6 depth gate
+  [feature] 2 components 6707.764, 6707.922 fitted ONCE at 6707.764 (window +0.158 A)
+  1 Li I candidates tier=graded (RYA-946) (half-width +/-0.4 A, min separation 4.0 A)
+  [half-width] 20.51 sigma_D at the 5345 A band centre (0.6216 -> 0.62); contains the full fitted FWHM of all 87 graded VIS Fe I lines on both arms, margin 1.55x on the widest (half-FWHM 0.401 A). RYA-967, from RYA-959's measured profiles.
+[Engine-B] fitting 1 lines as ENGINE-B ...
+  [gf rung] gf rung 2 (gf scale (cited NIST class)): all 1 Li I lines carry a NIST ASD accuracy class (RMS 0.0013 dex over classes AAA). COMPILATION, NOT LABORATORY
+
+  A(Li I; VIS, ENGINE-B) = 0.990  (n=1, excluded 0)
+    delta vs this route's 1D-LTE = +0.0000 dex  ⚠️ ATMOSPHERE + departures COMBINED, NOT the NLTE effect
+
+  ENGINE-A: NOT PRODUCED — no finite NLTE correction supplied; 1 of 1 line(s) unserved. The 1D-LTE product above stands alone and is NOT an NLTE value.
+
+  A(Li I; VIS, 1D-LTE) = 0.990 +/- n/a  (n=1, excluded 0)
+  NOTE sigma here is the line SCATTER (std, ddof=1) that build_product reports for
+  every band; RYA-759 published a MAD. Same lines, different dispersion statistic —
+  the VALUE is the number to compare.
+  wrote /Users/ryanschmitt/codex/rya740/data/audit/rya740/sensitivity/hw_0.40/solar_harps_molecfit_corrected/LiI_4200_6909_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_products.csv
+synth_cache: calls=40 new_syntheses=37 dir=/Users/ryanschmitt/codex/rya740/data/cache/synth

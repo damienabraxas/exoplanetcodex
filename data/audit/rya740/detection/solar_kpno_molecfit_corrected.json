@@ -1,0 +1,112 @@
+{
+ "holding": "solar_kpno_molecfit_corrected",
+ "instrument": "kpno_solar_atlas",
+ "base": {
+  "A": 0.977,
+  "red_chi2_route": 0.078,
+  "n_pix": 191,
+  "resid_rms": 0.0027922264890898013,
+  "pix_per_resel": 1.6769409999443314,
+  "model_li_ew_mA": 3.0690450389032757,
+  "frac_rise_weaker": 1.951148969552416,
+  "edge_distance_dex": 2.930908755014746
+ },
+ "zero_li": {
+  "A_zero": -5.0,
+  "delta_chi2_rescaled": 373.54355650754803,
+  "delta_chi2_eff": 222.7529510698041,
+  "z": 14.92491042083014,
+  "li_depth_max": 0.011007274215989238,
+  "depth_over_rms": 3.942113671293672
+ },
+ "inject": [
+  {
+   "A_inj": -1.0,
+   "A_rec": -1.1,
+   "status": "ok",
+   "frac_rise_weaker": 0.00016267300604926293,
+   "sigma_A": 0.5952270678699764,
+   "edge_distance_dex": 0.8539018119023132
+  },
+  {
+   "A_inj": 0.0,
+   "A_rec": -0.005,
+   "status": "ok",
+   "frac_rise_weaker": 0.02127123618378531,
+   "sigma_A": 0.2113921797804257,
+   "edge_distance_dex": 1.9491590343371026
+  },
+  {
+   "A_inj": 0.5,
+   "A_rec": 0.498,
+   "status": "ok",
+   "frac_rise_weaker": 0.21817256940692073,
+   "sigma_A": 0.07088788813055288,
+   "edge_distance_dex": 2.452388785308187
+  },
+  {
+   "A_inj": 0.8,
+   "A_rec": 0.799,
+   "status": "ok",
+   "frac_rise_weaker": 0.868022283251244,
+   "sigma_A": 0.03603582181959923,
+   "edge_distance_dex": 2.753386276579705
+  },
+  {
+   "A_inj": 0.96,
+   "A_rec": 0.96,
+   "status": "ok",
+   "frac_rise_weaker": 1.8053000983683456,
+   "sigma_A": 0.025174760256964742,
+   "edge_distance_dex": 2.913959895816711
+  },
+  {
+   "A_inj": 1.2,
+   "A_rec": 1.2,
+   "status": "ok",
+   "frac_rise_weaker": 5.377754807636132,
+   "sigma_A": 0.014588649543166674,
+   "edge_distance_dex": 3.15376010506084
+  },
+  {
+   "A_inj": 1.5,
+   "A_rec": 1.5,
+   "status": "ok",
+   "frac_rise_weaker": 20.668823656282864,
+   "sigma_A": 0.007584881353614041,
+   "edge_distance_dex": 3.4540360044366114
+  }
+ ],
+ "noise": {
+  "A_true": 0.96,
+  "n": 20,
+  "n_ok": 20,
+  "mean": 0.9563999999999998,
+  "std": 0.024057825075605242,
+  "values": [
+   0.94,
+   0.982,
+   0.956,
+   0.948,
+   0.975,
+   0.979,
+   0.913,
+   0.959,
+   0.923,
+   0.962,
+   0.932,
+   0.934,
+   0.998,
+   0.97,
+   0.991,
+   0.942,
+   0.967,
+   0.933,
+   0.984,
+   0.94
+  ]
+ },
+ "repeat_calls": [
+  0.977
+ ]
+}
