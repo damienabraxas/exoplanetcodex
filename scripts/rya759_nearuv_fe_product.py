@@ -194,7 +194,7 @@ def fit_one(ctx: dict, segs, wave_A: float, hw_A: float, tmp_dir: str,
     `measure_band_ew.load_kp_window` return bit-identical arrays — so the holding
     dispatch that now supplies `load` is the same data by a different door.)
     """
-    from pipeline.abundances_derive import _fit_synth_flux
+    from pipeline.abundances_derive import _fit_synth_flux, synth_abundance_bracket
 
     lo_A, hi_A = wave_A - hw_A, wave_A + hw_A
     obs_source = "kitt peak atlas segments (default reader)"
@@ -228,7 +228,7 @@ def fit_one(ctx: dict, segs, wave_A: float, hw_A: float, tmp_dir: str,
         ctx['teff'], ctx['logg'], ctx['feh'], ctx['vturb'],
         ctx['linelist'], ctx['isotopes'], ctx['solar_abund'], ctx.get('element', 'Fe'),
         int(ctx['atom_code']), lo_A / 10.0, hi_A / 10.0,
-        max(a_solar - 3.0, 1.0), a_solar + 5.0,
+        *synth_abundance_bracket(a_solar),
         float(ctx['resolving_power']), float(ctx['macroturbulence']),
         # 🔴 RYA-1043/1040: THE DECK WAS NEVER FORWARDED. `_fit_synth_flux` has taken
         # `nlte_deck` all along, but this call omitted it, so every synthesis-route fit

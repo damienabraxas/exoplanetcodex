@@ -1077,8 +1077,7 @@ def _run_synthesis_mode(last_linemasks: np.ndarray,
 
         a_code  = atom_codes[element]
         a_solar = solar_A_ispec[element]
-        a_lo    = max(a_solar - 3.0, 1.0)
-        a_hi    = a_solar + 5.0
+        a_lo, a_hi = synth_abundance_bracket(a_solar)
         # Use the GES line-region window (wave_base / wave_top in nm) —
         # these are designed to capture the line without excessive blending.
         # Step 0.0002 nm (0.002 Å) gives ≥10 pts per thermal FWHM (~0.034 Å).
@@ -1290,6 +1289,22 @@ def _profile_continuum_scale(obs: np.ndarray, synth: np.ndarray) -> float:
         return 1.0
     c = float(np.sum(obs[ok] * synth[ok]) / den)
     return float(np.clip(c, 1.0 - MAX_SHIFT_MODEL, 1.0 + MAX_SHIFT_MODEL))
+
+
+#: RYA-740. The synthesis-fit abundance search runs a_solar - 3 .. a_solar + 5 dex. It used to
+#: clamped below at A = 1.0 (RYA-285, no stated reason): an absolute floor that
+#: put the whole bracket ABOVE the Sun for every element with A_sun < 1 (Eu, Pr, Ag, Yb, ...)
+#: and pinned solar Li (A_sun 1.05, measured ~0.96) to the floor -- 12 Li lines returned
+#: exactly 1.000, `edge_pinned`. A floor the fit cannot leave is not a measurement (RYA-563),
+#: so the bracket is now relative to the element only. One definition; every caller uses it.
+SYNTH_BRACKET_BELOW_DEX = 3.0
+SYNTH_BRACKET_ABOVE_DEX = 5.0
+
+
+def synth_abundance_bracket(a_solar: float) -> tuple[float, float]:
+    """(a_lo, a_hi) for a synthesis-fit search around the element's solar abundance."""
+    a_solar = float(a_solar)
+    return a_solar - SYNTH_BRACKET_BELOW_DEX, a_solar + SYNTH_BRACKET_ABOVE_DEX
 
 
 def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
@@ -1634,8 +1649,7 @@ def _run_synthesis_v2_mode(last_linemasks: np.ndarray,
 
         a_code  = atom_codes[element]
         a_solar = solar_A_ispec[element]
-        a_lo    = max(a_solar - 3.0, 1.0)
-        a_hi    = a_solar + 5.0
+        a_lo, a_hi = synth_abundance_bracket(a_solar)
         wbase, wtop = _wingwide_window_nm(wave_nm, ew_obs)
 
         elapsed = time.time() - t0
