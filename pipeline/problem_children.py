@@ -103,10 +103,9 @@ CURATED_SEED = [
          notes='Saturated (COG) + BAD_FIT (chi2r~103, RYA-454 2.8% continuum strike); EXCLUDED '
                'from the C verdict, other C indicators carry it (RYA-458).'),
     dict(species='Li I', lambda_or_scope='6707.84', problem_class='MOLECULAR_BLEND',
-         required_treatment='upper_limit', observed_in='Sun', amplifies_with='Teff↓/[Fe/H]↑',
-         severity='medium', governing_tickets='103,458', status='active',
-         notes='CN-blended; a clean low value is a RED FLAG. Carried as UPPER_LIMIT, never a '
-               'point value (RYA-103/458).'),
+         required_treatment='synthesis', observed_in='Sun', amplifies_with='Teff↓/[Fe/H]↑',
+         severity='medium', governing_tickets='103,458,563,740', status='active',
+         notes='DETECTED, not an upper limit (RYA-740 re-evaluation of RYA-563, 2026-12-09). The old clean-low 0.727 was the gf defect: canonical Li 6707 gf sat +0.18 dex high (the doublet total on D2; now the NIST AAA components). Synthesis with CN in-window gives 1D LTE 0.974/0.977/0.990 (KP Kurucz/KP molecfit/HARPS); zero-Li rejected at z = 14.2/14.9/4.1; injection-recovery unbiased over A = 0-1.5 (data/audit/rya740/detection). CN measured: removing all molecules moves A +0.025 to +0.051. Treatment: synthesis with molecules ON, never an EW.'),
     dict(species='Eu II', lambda_or_scope='6645.13', problem_class='HFS_SUMMING',
          required_treatment='HFS_sum', observed_in='Sun', amplifies_with='weak-line',
          severity='medium', governing_tickets='102,458', status='active',

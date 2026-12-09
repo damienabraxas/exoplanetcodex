@@ -62,6 +62,28 @@ def test_constraints_are_active_and_lookup_works():
         constraint_by_id('not_a_constraint')
 
 
+@pytest.fixture
+def july_registry(tmp_path, monkeypatch):
+    """The registry as RYA-563 ratified it: Li I 6707.84 at required_treatment=upper_limit.
+
+    RYA-740 re-evaluated Li to a detection in the live registry, so the live file can no
+    longer serve as the example of an upper-limit element. These tests pin the LAW (a
+    registry-sourced veto), so they run against a fixture registry that holds the
+    disposition, never against whichever element happens to carry it today.
+    """
+    import csv
+    from pipeline import engine_selection as es
+    rows = list(csv.reader(es._REGISTRY_CSV.open(encoding="utf-8")))
+    for r in rows[1:]:
+        if r and r[0] == "Li I":
+            r[3] = "upper_limit"
+    p = tmp_path / "problem_children.csv"
+    with p.open("w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(rows)
+    monkeypatch.setattr(es, "_REGISTRY_CSV", p)
+    return p
+
+
 # ── failure case 1: Li 1.409 (RYA-563 / RYA-669) ─────────────────────────────
 
 LI_FLOOR_RECORD = {'element': 'Li', 'ion': 'I', 'reported': 1.409, 'engineA': 0.727,
@@ -69,14 +91,14 @@ LI_FLOOR_RECORD = {'element': 'Li', 'ion': 'I', 'reported': 1.409, 'engineA': 0.
                    'mean_cross_engine_delta': 0.682}
 
 
-def test_li_1_409_as_a_floor_record_is_caught():
+def test_li_1_409_as_a_floor_record_is_caught(july_registry):
     """The exact row in the committed July two-engine artifact."""
     with pytest.raises(RatifiedConstraintViolation, match=r'Li_6707_veto_1_409'):
         assert_ratified_constraints_satisfied(
             [LI_FLOOR_RECORD], 'test: two-engine emitter', RowKind.SPECIES_RECORD)
 
 
-def test_li_1_409_adopted_as_the_reported_element_value_is_caught():
+def test_li_1_409_adopted_as_the_reported_element_value_is_caught(july_registry):
     """The RYA-669 proposed-gold row: `1.409 NEW ... two-engine synthesis floor`."""
     row = {'element': 'Li', 'ion': 'I', 'A_measured': 1.409,
            'source': 'two-engine synthesis floor (I, B_synth)', 'verdict': 'CURATION-OWED'}
@@ -93,7 +115,7 @@ def test_the_ratified_demotion_is_what_makes_the_floor_record_legal():
         [demoted], 'test: two-engine emitter', RowKind.SPECIES_RECORD)
 
 
-def test_the_phase_c_upper_limit_itself_is_NOT_a_violation():
+def test_the_phase_c_upper_limit_itself_is_NOT_a_violation(july_registry):
     """Li 0.727 carried as an upper limit is the ratified treatment, not the leak. A
     guard that forbade it would forbid the correct answer."""
     row = {'element': 'Li', 'ion': 'I', 'A_measured': 0.727, 'verdict': 'CURATION-OWED',
@@ -102,7 +124,7 @@ def test_the_phase_c_upper_limit_itself_is_NOT_a_violation():
     assert_ratified_constraints_satisfied([row], 'test: phase_c')
 
 
-def test_an_upper_limit_element_may_never_be_emitted_as_PASS():
+def test_an_upper_limit_element_may_never_be_emitted_as_PASS(july_registry):
     row = {'element': 'Li', 'ion': 'I', 'A_measured': 0.727, 'verdict': 'PASS',
            'channel': 'EW: Li I 6707'}
     with pytest.raises(RatifiedConstraintViolation, match=r'never a PASS point value'):
@@ -268,7 +290,7 @@ def test_the_committed_disposition_report_satisfies_every_constraint():
 
 
 @pytest.mark.skipif(not TWO_ENGINE.exists(), reason='two-engine artifact absent')
-def test_the_committed_two_engine_artifact_still_carries_both_known_leaks():
+def test_the_committed_two_engine_artifact_still_carries_both_known_leaks(july_registry):
     """The July artifact is the EVIDENCE, not a regression: it predates the guard and is
     read as a review artifact (RYA-663 marks it stale). Pinning both leaks here means
     the day it is regenerated, this test tells us whether the demotion actually ran."""
@@ -281,7 +303,7 @@ def test_the_committed_two_engine_artifact_still_carries_both_known_leaks():
 
 
 @pytest.mark.skipif(not PROPOSED_V3.exists(), reason='RYA-527 re-emit artifact absent')
-def test_the_historical_proposed_gold_v3_table_is_caught_at_element_level():
+def test_the_historical_proposed_gold_v3_table_is_caught_at_element_level(july_registry):
     """THE artifact the ticket was written about. `data/audit/rya527_reemit/
     proposed_gold_v3_diff.json` proposed A(Li) 1.409 "from the two-engine synthesis
     floor" and A(Cr II) 5.676 as element-level gold values. Both are now caught by the
