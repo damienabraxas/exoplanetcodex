@@ -125,11 +125,11 @@ Li deck). The GRADED pool and the SET-LI_AGSS21 set are the same single line and
 
 | Holding | 1D LTE | 3D NLTE (cited, Wang+2021) | stat (fit) |
 |---|---|---|---|
-| KP Kurucz-2005-corrected (flux) | 0.974 +/- 0.030 | 0.954 +/- 0.043 | 0.029 |
-| KP molecfit-corrected (flux) | 0.977 +/- 0.026 | 0.957 +/- 0.040 | 0.024 |
-| HARPS molecfit-corrected (flux) | 0.990 +/- 0.048 | 0.970 +/- 0.057 | 0.048 |
+| KP Kurucz-2005-corrected (flux) | 0.974 +/- 0.043 | 0.954 +/- 0.043 | 0.029 |
+| KP molecfit-corrected (flux) | 0.977 +/- 0.040 | 0.957 +/- 0.040 | 0.024 |
+| HARPS molecfit-corrected (flux) | 0.990 +/- 0.057 | 0.970 +/- 0.057 | 0.048 |
 
-Sigma is the Asplund+2021 Sect. 2.1 sigma: the fit's curvature sigma (which equals the 20-realisation noise
+Sigma is the feed's `sigma_asplund` (the number the site shows; the feed's separate `sigma_reported` for the 1D LTE products, 0.030/0.026/0.048, has no NLTE floor and is not the published bar), the Asplund+2021 Sect. 2.1 sigma: the fit's curvature sigma (which equals the 20-realisation noise
 scatter, Sect. 7) (+) half the cited 3D effect (0.010) (+) NLTE (floor 0.03; for the 3D product half the cited
 correction, floor 0.03, because the cited value does not separate NLTE from 3D: a7cfa951). Atomic-data and
 blend terms are not in the Asplund sigma; they are on the uncertainty documents and in Sect. 6 / 10.
