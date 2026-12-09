@@ -214,6 +214,81 @@
     "inputs_hash": "b56fb5ee6f9e423cfdc2480b3e6098a4684cca6d045c071ae7a9adb92d6f1e9d",
     "why": "derive_products: exit 1: --lines-tier reference selected 1 Cr 1 line(s) in 6910-9199 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
   },
+  "solar|Li|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-09T06:44:44Z",
+    "inputs_hash": "b430d3dd67dc10be43de2c3a0410c720aa80d6427342ac85d27a30ef9af9ceab",
+    "why": "derive_products: exit 1: Li I has no line in 3782.6-6910 A that the profile fitter measured (LiI_3782_6910_harps_solar_harps_molecfit_corrected_PROFILEFIT_ew.csv is empty)"
+  },
+  "solar|Li|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-09T06:45:05Z",
+    "inputs_hash": "4eb430db9038e1b40c94674559d59210d7acab68ed003b04b738b70c804a3f5f",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-09T06:44:04Z",
+    "inputs_hash": "9c45b62eef7e086a4ae8264e984dd7c46bfdfa715ae3178a39939881ffc5c7b6",
+    "why": "derive_products: exit 1: Li I has no line in 3780-6910 A that the profile fitter measured (LiI_3780_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv is empty)"
+  },
+  "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-09T06:44:15Z",
+    "inputs_hash": "51bc651a7f1260a671a90102eee8604efe5f32622dffd761c8b07615dd11f439",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-09T06:44:22Z",
+    "inputs_hash": "7c49909fb7dd90ab8d1f75a1c60ba487fcf7a73683428689dc0c3df9fc38e560",
+    "why": "derive_products: exit 1: Li I has no line in 3780-6910 A that the profile fitter measured (LiI_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv is empty)"
+  },
+  "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-09T06:44:38Z",
+    "inputs_hash": "e00460580fbb537558367140d9ee69c97a582d8b2a79c836d0418589b9275971",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|Li|I|red-optical|iag_fts_solar_atlas|solar_iag|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-09T06:45:15Z",
+    "inputs_hash": "5d3e3cee556c71c8f095a1eb519bf06f7a5ce12d96a3e258b2d4d02fd06b1397",
+    "why": "derive_products: exit 1: Li I has no line in 6910-9199 A that the profile fitter measured (LiI_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv is empty)"
+  },
+  "solar|Li|I|red-optical|iag_fts_solar_atlas|solar_iag|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-09T06:45:42Z",
+    "inputs_hash": "e6b87c166be8a59ad5c047d91932cbffe049d38d75b36aa7b5e08787e2567d82",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|Li|I|red-optical|iag_fts_solar_atlas|solar_iag|ts-lte|SYNTH|GRADED": {
+    "at": "2026-12-09T06:45:40Z",
+    "inputs_hash": "c1f8c578fa18f25f4b282f004d263f2fcd9cdf69ab383c9541389d5b57b595d8",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 2 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Li|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-09T06:45:31Z",
+    "inputs_hash": "4847cfd011a23bef4175e60a0732912deb4d975db94387970f566d659ca906b8",
+    "why": "derive_products: exit 1: Li I has no line in 6910-9199 A that the profile fitter measured (LiI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv is empty)"
+  },
+  "solar|Li|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-09T06:46:08Z",
+    "inputs_hash": "ecde7cf559202da628bb7f40055aa7db9a3a3e09a495ceec21b2c54ba2fe6cfc",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|Li|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|GRADED": {
+    "at": "2026-12-09T06:46:01Z",
+    "inputs_hash": "1b7e9d4b125c58bf4f239df01bb5a99009b1efefa78e458530a538680a108688",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 2 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Li|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-09T06:45:53Z",
+    "inputs_hash": "b6c6e8dd9c1ac00aa9edd7a2034bd928f8465ec264ad1f4d1d7b31d5d5f2ec39",
+    "why": "derive_products: exit 1: Li I has no line in 6910-9199 A that the profile fitter measured (LiI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv is empty)"
+  },
+  "solar|Li|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-09T06:46:27Z",
+    "inputs_hash": "8830d4490f2e1b18120217744c510f055858301071318e18b48f41ca31b20b9e",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|Li|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|GRADED": {
+    "at": "2026-12-09T06:46:20Z",
+    "inputs_hash": "38234a25532a9f3ae3a09c7242d896eb52e2bb91a62cb3cb6ecc8c4ec4834b36",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 2 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
   "solar|Ni|I|red-optical|iag_fts_solar_atlas|solar_iag|openmulti3d-1d-lte|SYNTH|DEEPGRADED": {
     "at": "2026-11-25T09:23:37Z",
     "inputs_hash": "610a8fa37fa949e3e8df7528515231a6c2703692824e40377fb5a5cd03cdb232",
