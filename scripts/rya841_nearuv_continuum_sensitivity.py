@@ -91,7 +91,7 @@ def fit_at_delta(ctx: dict, segs, wave_A: float, hw_A: float, delta: float,
     flux. Everything else -- atmosphere, linelist, window, bounds, broadening -- is held
     fixed, which is what makes the difference attributable to the continuum alone.
     """
-    from pipeline.abundances_derive import _fit_synth_flux
+    from pipeline.abundances_derive import _fit_synth_flux, synth_abundance_bracket
 
     lo_A, hi_A = wave_A - hw_A, wave_A + hw_A
     try:
@@ -108,7 +108,7 @@ def fit_at_delta(ctx: dict, segs, wave_A: float, hw_A: float, delta: float,
         ctx['teff'], ctx['logg'], ctx['feh'], ctx['vturb'],
         ctx['linelist'], ctx['isotopes'], ctx['solar_abund'], 'Fe',
         int(ctx['atom_code']), lo_A / 10.0, hi_A / 10.0,
-        max(a_solar - 3.0, 1.0), a_solar + 5.0,
+        *synth_abundance_bracket(a_solar),
         float(ctx['resolving_power']), float(ctx['macroturbulence']),
         float(ctx['vsini']), tmp_dir=tmp_dir)
 

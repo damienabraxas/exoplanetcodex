@@ -305,14 +305,14 @@ elements:
 
   Li:
     ion: "I"
-    dimensionality: {regime: "3D (Asplund2021)", solar_corr_dex: "see Asplund2021", cite: "Asplund2021"}
-    departure: {regime: "NLTE (strong, Teff-dependent)", solar_corr_dex: "up to +/-0.3 (Teff-dep)", cite: "Lind2009 (A&A 503,541); Amarsi2020"}
-    grid: {status: HAVE-able, source: "Lind2009 / Amarsi2020 GALAH (Li)"}
-    indicators: {lines: "Li I 6707 resonance doublet", in_data: "1 measured line"}
-    hazards: "RYA-103: Li 6707 CN molecular-blend contamination (EW 10.2 vs ~2 expected) — blend-limited, deferred"
-    verdict: HARD-carry-forward
-    routing: "RYA-103 (CN-blend) blocks; grid exists — carry to next star"
-    verified_in_repo: {registry: false, grid_file: false, measured_ew_lines: 1}
+    dimensionality: {regime: "3D-NLTE (Asplund2021 = Wang2021)", solar_corr_dex: "-0.02 (Wang2021 3D NLTE - 1D LTE, same EW)", cite: "Wang2021 (MNRAS 500,2159); Asplund2021"}
+    departure: {regime: "NLTE (small for the solar 6707; sign model-dependent)", solar_corr_dex: "-0.030 (PySME/GALAH), -0.042 (Wang2021 Breidablik 1D), +0.04 (Lind2009)", cite: "Wang2021; Amarsi2020; Lind2009 (A&A 503,541)"}
+    grid: {status: HAVE, source: "Li_Amarsi2020_PySME.csv (RYA-740; unblocks RYA-540); solar 6707 d=-0.030, 6103 +0.035, 8126 +0.018"}
+    indicators: {lines: "Li I 6707 resonance doublet (detected, z 4-15); every other NIST Li I line in LI_NIST_ALL measured for detection or a 3-sigma limit", in_data: "6707 measured (synthesis)"}
+    hazards: "RYA-103 CN blend: a real +0.03..+0.05 term, measured as a paired leg (RYA-740), not a block. Isotope mix assumed (terrestrial), -0.020 for 7Li only."
+    verdict: LOCKED
+    routing: "RYA-740: 6707 published (1D LTE, ENGINE-A 1D NLTE, cited 3D NLTE); RYA-1421 owes a Li model atom for OpenMULTI3D/Gerber"
+    verified_in_repo: {registry: "NLTE_CORRECTION_ELEMENTS[Li]", grid_file: "Li_Amarsi2020_PySME.csv"}
 
   Eu:
     ion: "II"

@@ -1077,8 +1077,7 @@ def _run_synthesis_mode(last_linemasks: np.ndarray,
 
         a_code  = atom_codes[element]
         a_solar = solar_A_ispec[element]
-        a_lo    = max(a_solar - 3.0, 1.0)
-        a_hi    = a_solar + 5.0
+        a_lo, a_hi = synth_abundance_bracket(a_solar)
         # Use the GES line-region window (wave_base / wave_top in nm) —
         # these are designed to capture the line without excessive blending.
         # Step 0.0002 nm (0.002 Å) gives ≥10 pts per thermal FWHM (~0.034 Å).
@@ -1292,6 +1291,22 @@ def _profile_continuum_scale(obs: np.ndarray, synth: np.ndarray) -> float:
     return float(np.clip(c, 1.0 - MAX_SHIFT_MODEL, 1.0 + MAX_SHIFT_MODEL))
 
 
+#: RYA-740. The synthesis-fit abundance search runs a_solar - 3 .. a_solar + 5 dex. It used to
+#: clamped below at A = 1.0 (RYA-285, no stated reason): an absolute floor that
+#: put the whole bracket ABOVE the Sun for every element with A_sun < 1 (Eu, Pr, Ag, Yb, ...)
+#: and pinned solar Li (A_sun 1.05, measured ~0.96) to the floor -- 12 Li lines returned
+#: exactly 1.000, `edge_pinned`. A floor the fit cannot leave is not a measurement (RYA-563),
+#: so the bracket is now relative to the element only. One definition; every caller uses it.
+SYNTH_BRACKET_BELOW_DEX = 3.0
+SYNTH_BRACKET_ABOVE_DEX = 5.0
+
+
+def synth_abundance_bracket(a_solar: float) -> tuple[float, float]:
+    """(a_lo, a_hi) for a synthesis-fit search around the element's solar abundance."""
+    a_solar = float(a_solar)
+    return a_solar - SYNTH_BRACKET_BELOW_DEX, a_solar + SYNTH_BRACKET_ABOVE_DEX
+
+
 def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
                     atmosphere: np.ndarray,
                     teff: float, logg: float, feh: float, vturb: float,
@@ -1498,6 +1513,18 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
     cm = measure_constraint(chi2, a_best=a_best, chi2_min=float(chi2_min),
                             red_chi2=float(red_chi2), a_lo=a_lo, a_hi=a_hi)
     edge_pinned = cm.edge_distance_dex < 1e-2
+    # RYA-740 -- is the line there at all? Measured on the same objective; the decision is
+    # constraint_gate.detection_verdict's. Lowering A never needs a deck node outside the
+    # axis for LTE; a deck with an abundance axis clips, so its probe is skipped (NaN).
+    from pipeline.fit_constraint import measure_detection, pixels_per_resel
+    from pipeline.constraint_gate import DETECTION_Z
+    if edge_pinned or _dep_per_abundance:
+        det = None
+    else:
+        det = measure_detection(
+            chi2, a_best=a_best, chi2_min=float(chi2_min), red_chi2=float(red_chi2),
+            a_hi=a_hi, level=DETECTION_Z,
+            pix_per_resel=pixels_per_resel(ow, 0.5 * (wave_base + wave_top), R))
     return {'status': 'edge_pinned' if edge_pinned else 'ok',
             'A_X': round(a_best, 3), 'red_chi2': round(float(red_chi2), 3),
             'continuum_scale': round(c_best, 5) if free_continuum else None,
@@ -1508,7 +1535,10 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
             # CSV — which is how `red_chi2` came to be thrown away in the first place.
             'sigma_A': cm.sigma_A,
             'frac_rise_weaker': cm.frac_rise_weaker,
-            'edge_distance_dex': cm.edge_distance_dex}
+            'edge_distance_dex': cm.edge_distance_dex,
+            'detection': det.as_dict() if det is not None else None,
+            'detection_z': det.z if det is not None else float('nan'),
+            'a_upper': det.a_upper if det is not None else float('nan')}
 
 
 def _wingwide_window_nm(wave_nm: float, ew_mA: float) -> tuple:
@@ -1634,8 +1664,7 @@ def _run_synthesis_v2_mode(last_linemasks: np.ndarray,
 
         a_code  = atom_codes[element]
         a_solar = solar_A_ispec[element]
-        a_lo    = max(a_solar - 3.0, 1.0)
-        a_hi    = a_solar + 5.0
+        a_lo, a_hi = synth_abundance_bracket(a_solar)
         wbase, wtop = _wingwide_window_nm(wave_nm, ew_obs)
 
         elapsed = time.time() - t0

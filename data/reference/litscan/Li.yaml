@@ -26,6 +26,28 @@ entries:
     sigma: 0.06
     role: corroborating (AGSS21 successor; unchanged)
     method: 3N
+  - source: Wang et al. 2021
+    citation: MNRAS 500, 2159, Sect. 5 and Fig. 12 (doi:10.1093/mnras/staa3381); local Wang_2021_MNRAS_500_2159_Li.pdf
+    value: 0.96
+    sigma: 0.05
+    role: primary source of the anchor
+    method: 1D LTE MARCS fit of the KPNO/Hamburg solar FLUX atlas (Ghezzi+2009 and Melendez+2012 line lists), EW 0.30 +/- 0.02 pm -> 1D LTE 0.98 +/- 0.03 (stat); 3D NLTE (Stagger + Balder, 20-level atom, Barklem+2003 H collisions, full UV background opacity) 0.96 +/- 0.05 incl. indicative systematics. 7Li only.
+    note: 1D LTE value 0.98 +/- 0.03 is the like-for-like comparison for a Codex 1D LTE flux fit.
+  - source: Ghezzi et al. 2009
+    citation: ApJ 698, 451, Sect. 3.3 and Fig. 6 (doi:10.1088/0004-637X/698/1/451)
+    value: 0.96
+    role: corroborating (1D LTE, flux)
+    method: 1D LTE ATLAS9 synthesis of the Kurucz+1984 flux atlas with their Table 5 line list (blend gf adjusted to the same solar spectrum); no sigma stated for the Sun.
+  - source: Asplund, Grevesse, Sauval & Scott 2009
+    citation: ARA&A 47, 481, Table 1 (doi:10.1146/annurev.astro.46.060407.145222)
+    value: 1.05
+    sigma: 0.10
+    role: superseded (pre-Wang 3D NLTE; Muller+1975 EW, Asplund+2003/Barklem+2003 corrections)
+meteoritic_not_photospheric:
+  note: Kept separate by rule; Li depletion is an astrophysical interpretation, never a calibration target.
+  values:
+    - {source: Amarsi & Grevesse 2026, citation: 'arXiv 2608.23155, CI chondrite table', value: 3.26, sigma: 0.02}
+    - {source: Asplund et al. 2009, citation: 'ARA&A 47, 481, Table 1', value: 3.26, sigma: 0.05}
 range:
   central: 0.96
   min: 0.90
@@ -35,5 +57,45 @@ range:
   deviate_beyond: 0.12
   derivation: best-external-plus-sigma
   is_statistical_spread: false
-verification_owed:
-  - Minimum anchor only; the element's literature sweep adds per-band references.
+literature_sweep:
+  # RYA-740 (2026-12-08). Every NIST ASD Li I multiplet 3000-25000 A was synthesised alone at
+  # A(Li)=0.96 on the production 1D model (scripts/rya740_li_line_strengths.py ->
+  # data/audit/rya740/li_line_strengths.csv). Screen for "worth measuring": EW >= 0.1 mA.
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [Wiese & Fuhr 2009 (JPCRD 38, 565, Table 19), NIST ASD (Li I 300-2500 nm, local pull RYA-1268), Wang+2021, Lind+2009, AGSS21, AG26]
+      result: 'No solar Li I diagnostic. The 2s-3p resonance line 3232.66 (AA) is predicted at EW 0.007 mA, the 2p-nd lines 3671-3746 at <= 0.0002 mA. No published solar or stellar analysis uses a near-UV Li I line.'
+      diagnostic: data/audit/rya740/li_line_strengths.csv
+    - ion: I
+      band: VIS
+      searched: [Wang+2021 (MNRAS 500, 2159), Ghezzi+2009 (ApJ 698, 451), Melendez+2012 (A&A 543, A29), Harutyunyan+2018, Mott+2020, Lind+2009, Lind+2013, Asplund+2009, AGSS21, AG26, Lodders+2025, Wiese & Fuhr 2009, NIST ASD]
+      result: 'The 2s-2p resonance doublet 6707.76/6707.91 (NIST AAA, Yan+1998) is the only solar Li diagnostic (predicted EW 2.86 mA at A=0.96, 1D LTE; Wang+2021 measured 3.0 +/- 0.2 mA). It is CN/Fe I-blended (problem child MOLECULAR_BLEND): synthesis only. The 2p-3d line 6103.6 (AAA) is predicted at EW 0.11 mA (central depth 6e-4), at the screen; Wang+2021 call it inaccessible in the solar spectrum, and it sits beside Ca I 6102.72 and Fe II 6104.45: upper limit at best. 2p-nd lines 3795-4972 and 3s-nf 6873: <= 0.017 mA.'
+      diagnostic: data/audit/rya740/li_line_strengths.csv
+    - ion: I
+      band: red-optical
+      searched: [Wang+2021 (812.6 nm grid), Lind+2009, Wiese & Fuhr 2009, NIST ASD]
+      result: 'The 2p-3s line 8126.2/8126.5 (AAA) is predicted at EW 0.024 mA, a quarter of the screen; Wang+2021 compute it for stars, never for the Sun. 3s-np lines 7135/7582/8465: no measurable absorption. No usable solar Li I line.'
+      diagnostic: data/audit/rya740/li_line_strengths.csv
+    - ion: I
+      band: NIR
+      searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 9500-17000 (hfs on): no Li I line (every one under VALD''s solar depth cutoff)', Wang+2021 (Breidablik 610/812 nm only)]
+      result: 'All NIST Li I lines in 9217-19276 A start from n=3 levels (EP >= 3.83 eV); the strongest (3d-4f 18697, log gf +1.01) is predicted at 0.017 mA, 12782/17545 at <= 0.004 mA. No usable solar Li I line; no literature uses one. The CRIRES+ Vesta holding (RYA-794) carries no Li line.'
+      diagnostic: data/audit/rya740/li_line_strengths.csv
+    - ion: I
+      band: H
+      searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 9500-17000 (hfs on): no Li I line']
+      result: 'One NIST multiplet (16110.9, EP 4.34, B): no measurable absorption. No usable solar Li I line.'
+      diagnostic: data/audit/rya740/li_line_strengths.csv
+    - ion: I
+      band: K
+      searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 17000-25000 (hfs on): no Li I line']
+      result: 'NIST multiplets 19494-24463 (EP >= 3.83 eV): <= 0.0003 mA. No usable solar Li I line.'
+      diagnostic: data/audit/rya740/li_line_strengths.csv
+  measured_on_pixels: >-
+    RYA-740 (2026-12-10). The screen above is a prediction; every graded NIST Li I line the
+    ORCH can synthesise (LI_NIST_ALL, 29 lines 4602-24463 A) is now fitted on every holding
+    that covers it, and the detection gate (constraint_gate.DETECTION_Z) reports detection or
+    a 3-sigma upper limit per line. Results: data/audit/rya740/li_all_band_limits.csv.
+  ion_II: 'Li II: the first excited level lies at 59 eV; no photospheric Li II line exists at any wavelength (the GES 8517.37 row, EP 60.76 eV, is not a stellar line). Recorded for completeness, not measured.'
+verification_owed: []

@@ -91,3 +91,16 @@ tables:
     model: amarsi
     bibliography_key: amarsi2025_s
     citation: "Amarsi, Li, Grevesse & Jurewicz 2025, A&A 703 A35, Table 3 disc-integrated FLUX columns (IAG EWs); same EWs, ATMO 1D LTE baseline; 3D = Stagger + Balder 3D NLTE (RYA-724)"
+  - element: Li
+    ions: [I]
+    star: solar
+    source: data/reference/li_wang2021/li_wang2021_solar.csv
+    species_column: species
+    wavelength_column: wavelength_air_A
+    canonical_id_column: canonical_line_id
+    match_tol_A: 0.01
+    baseline: A_1d_lte
+    legs: {3D: A_3d_nlte}
+    model: amarsi
+    bibliography_key: wang2021_li
+    citation: "Wang, Nordlander, Asplund et al. 2021, MNRAS 500, 2159, Fig. 12 / Sect. 5: KPNO/Hamburg flux atlas, EW 0.30 pm, 1D LTE (MARCS) 0.98 -> 3D NLTE 0.96 (Balder on Stagger, 7Li); reproduced -0.023 with Breidablik 1.5.1 on our MARCS curve of growth, -0.010 on the route's ATLAS9 one (scripts/rya740_li_breidablik_check.py)"
