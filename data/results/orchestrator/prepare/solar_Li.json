@@ -1,7 +1,7 @@
 {
  "star": "solar",
  "element": "Li",
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "sets": [
   {
    "set": "LI_AGSS21",
@@ -59,7 +59,7 @@
  "gf_sources": [
   {
    "lab_source_tag": "NIST_ASD",
-   "n_graded_lines": 8,
+   "n_graded_lines": 29,
    "classified": true
   }
  ],
@@ -85,31 +85,91 @@
   },
   {
    "species": "Li I",
-   "wavelength_A": 6103.538
-  },
-  {
-   "species": "Li I",
-   "wavelength_A": 6103.6505
-  },
-  {
-   "species": "Li I",
-   "wavelength_A": 6707.764
-  },
-  {
-   "species": "Li I",
-   "wavelength_A": 6707.9193
-  },
-  {
-   "species": "Li I",
    "wavelength_A": 6873.068
   },
   {
    "species": "Li I",
-   "wavelength_A": 8126.231
+   "wavelength_A": 9217.532
   },
   {
    "species": "Li I",
-   "wavelength_A": 8126.452
+   "wavelength_A": 9376.797
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 9549.829
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 9686.243
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 9954.945
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 10063.435
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 10510.223
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 10792.18
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 10976.674
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 11031.754
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 12237.21
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 12781.951
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 12928.97
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 16110.879
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 19494.561
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 19535.37
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 20928.299
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 21761.713
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 21761.828
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 22224.4
+  },
+  {
+   "species": "Li I",
+   "wavelength_A": 24463.053
   }
  ],
  "holdings": [
@@ -277,11 +337,15 @@
    "band": "NIR",
    "lo_A": 9199.0,
    "hi_A": 10000.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 5,
+   "served": 5,
+   "tested": 5,
    "off_rest": [],
    "not_served": [],
+   "dv_kms": [
+    1.55,
+    -2.78
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 1,
    "frame_ok": true,
@@ -292,11 +356,20 @@
    "band": "NIR",
    "lo_A": 9199.0,
    "hi_A": 10010.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
-   "off_rest": [],
+   "graded_lines": 5,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 9549.829,
+     "dv_kms": -3.4
+    }
+   ],
    "not_served": [],
+   "dv_kms": [
+    1.25,
+    -3.41
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 3,
    "frame_ok": true,
@@ -307,11 +380,21 @@
    "band": "NIR",
    "lo_A": 9199.0,
    "hi_A": 13000.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 13,
+   "served": 4,
+   "tested": 5,
    "off_rest": [],
-   "not_served": [],
+   "not_served": [
+    {
+     "wavelength_A": 9376.797,
+     "why": "LookupError: no 1984 atlas or corrected coverage at 9376.797 A"
+    }
+   ],
+   "dv_kms": [
+    1.58,
+    -1.11,
+    0.95
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 3,
    "frame_ok": true,
@@ -322,11 +405,14 @@
    "band": "NIR",
    "lo_A": 9800.0,
    "hi_A": 10796.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 4,
+   "served": 4,
+   "tested": 4,
    "off_rest": [],
    "not_served": [],
+   "dv_kms": [
+    -0.29
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 1,
    "frame_ok": true,
@@ -337,9 +423,9 @@
    "band": "NIR",
    "lo_A": 10280.0,
    "hi_A": 10680.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 1,
+   "served": 1,
+   "tested": 1,
    "off_rest": [],
    "not_served": [],
    "frame_median_dv_kms": null,
@@ -352,9 +438,9 @@
    "band": "NIR",
    "lo_A": 11159.94,
    "hi_A": 13000.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 3,
+   "served": 3,
+   "tested": 3,
    "off_rest": [],
    "not_served": [],
    "frame_median_dv_kms": null,
@@ -367,9 +453,9 @@
    "band": "H",
    "lo_A": 15007.11,
    "hi_A": 17493.69,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 1,
+   "served": 1,
+   "tested": 1,
    "off_rest": [],
    "not_served": [],
    "frame_median_dv_kms": 0.08,
@@ -382,9 +468,9 @@
    "band": "H",
    "lo_A": 15007.11,
    "hi_A": 17493.69,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 1,
+   "served": 1,
+   "tested": 1,
    "off_rest": [],
    "not_served": [],
    "frame_median_dv_kms": 0.3,
@@ -397,11 +483,19 @@
    "band": "K",
    "lo_A": 19452.42,
    "hi_A": 24845.62,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 7,
+   "served": 4,
+   "tested": 5,
    "off_rest": [],
-   "not_served": [],
+   "not_served": [
+    {
+     "wavelength_A": 19535.37,
+     "why": "LookupError: CRIRES+ Y (telluric-corrected) holds only 0 points near 19535.370 A (spans 19452.4-24845.6"
+    }
+   ],
+   "dv_kms": [
+    -1.65
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 0,
    "frame_ok": true,
@@ -415,7 +509,7 @@
   ],
   "missing_bib_keys": []
  },
- "nlte_table": null,
+ "nlte_table": "data/nlte_grids/Li_Amarsi2020_PySME.csv",
  "gerber_unregistered": [],
  "literature_needs": [],
  "literature_sweep": {
@@ -426,10 +520,10 @@
   {
    "ion": "I",
    "band": "H",
-   "in_list": 0,
+   "in_list": 1,
    "set": 0,
    "reference": 0,
-   "codex": 0,
+   "codex": 1,
    "ungraded": 0,
    "lab_table": 0,
    "lab_unadopted": [],
@@ -442,10 +536,10 @@
   {
    "ion": "I",
    "band": "K",
-   "in_list": 0,
+   "in_list": 7,
    "set": 0,
    "reference": 0,
-   "codex": 0,
+   "codex": 7,
    "ungraded": 0,
    "lab_table": 0,
    "lab_unadopted": [],
@@ -457,10 +551,10 @@
   {
    "ion": "I",
    "band": "NIR",
-   "in_list": 0,
+   "in_list": 13,
    "set": 0,
    "reference": 0,
-   "codex": 0,
+   "codex": 13,
    "ungraded": 0,
    "lab_table": 0,
    "lab_unadopted": [],
