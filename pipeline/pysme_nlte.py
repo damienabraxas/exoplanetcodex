@@ -581,14 +581,19 @@ _ANCHOR = {
     'Cu': (0.01, 0.05, 'Shi et al. 2014 (small positive ~+0.02 for optical Cu I in the Sun; approximate band)'),
     'S':  (-0.04, 0.07, 'Amarsi et al. 2025 (A&A 703 A35, grid source) / Takeda 2005: optical high-excitation S I (6757 mult-8) small negative, 0 to ~-0.1'),
     'K':  (-0.27, 0.10, 'Reggiani et al. 2019 (A&A 627 A177) / Andrievsky et al. 2006: K I 7665/7699 resonance, severe negative NLTE (line stronger in NLTE); solar ~-0.2..-0.3'),
-    # Li I 6707 (RYA-740). The anchor RYA-540 carried here, "Lind 2009 INSPECT small
-    # positive ~0..+0.03", was never read from Lind's table, and it was wrong in sign. The
-    # authors' own published 1D NLTE interpolator (Breidablik 1.5.1, Wang et al. 2021, MNRAS
-    # 500, 2159; Lind 2009 atom with updated collisions and b-f/b-b background), inverted
-    # on our own solar MARCS curve of growth at the measured EW, gives -0.042 (ATLAS9 -0.029;
-    # data/audit/rya740/li_breidablik_validation.json). The tolerance 0.02 is the measured
-    # MARCS/ATLAS9 spread (0.013) rounded up, not a chosen band.
-    'Li': (-0.042, 0.02, 'Wang et al. 2021 (MNRAS 500, 2159) Breidablik 1.5.1 1D NLTE (MARCS), solar Li I 6707 at the measured EW, data/audit/rya740/li_breidablik_validation.json (RYA-740; replaces an unverified Lind 2009 INSPECT label)'),
+    # Li I 6707 (RYA-740). Two published 1D NLTE calculations DISAGREE for the Sun:
+    #   Lind, Asplund & Barklem 2009 (A&A 503, 541) Table 2: +0.07 at 5500/4.5/0.0 and +0.01
+    #     at 6000/4.5/0.0 -> about +0.04 at 5772 K (data/reference/lind2009_li). This is the
+    #     "small positive" RYA-540 anchored on.
+    #   Wang et al. 2021 (MNRAS 500, 2159), the AGSS21 source: Breidablik 1.5.1 1D NLTE on
+    #     our solar MARCS curve of growth at the measured EW gives -0.042 (ATLAS9 -0.029;
+    #     data/audit/rya740/li_breidablik_validation.json).
+    # Wang+2021 Fig. 7 names the cause: Li b-f and b-b background opacity, absent in Lind 2009,
+    # drives the correction negative above ~5000 K. The GALAH grid this deck reads (Amarsi+2020)
+    # is the newer calculation, so the anchor is Wang's, and the 0.08 dex spread between the two
+    # published atoms is carried as the NLTE-model systematic, never hidden. The tolerance 0.02
+    # is the measured MARCS/ATLAS9 spread (0.013) rounded up, not a chosen band.
+    'Li': (-0.042, 0.02, 'Wang et al. 2021 (MNRAS 500, 2159) Breidablik 1.5.1 1D NLTE (MARCS), solar Li I 6707 at the measured EW, data/audit/rya740/li_breidablik_validation.json (RYA-740; Lind 2009 gives +0.04: superseded, Wang+2021 Fig. 7)'),
     'Ti': (0.052, 0.03, 'Mallinson et al. 2024 (A&A 687 A5) ab-initio Grumer-Barklem-2020 H collisions, ionization-balance-validated solar Ti I +0.052 (Mallinson 2022 +0.03 / Sitnova 2020 +0.03); our PySME/MARCS derivation reproduces +0.0506, RYA-544/545)'),
 }
 
