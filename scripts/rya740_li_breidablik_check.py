@@ -71,6 +71,7 @@ def invert() -> None:
     warnings.simplefilter("ignore")
     d = json.loads(COG.read_text())
     r3 = Rew(dim=3)
+    r1 = Rew(dim=1)   # Breidablik's 1D NLTE (MARCS) inversion, 670.8 nm only (Wang+2021 Sect. 6)
     res = {"breidablik_version": getattr(breidablik, "__version__", "1.5.1"), "sun": SUN,
            "cited": {"source": "Wang+2021 Fig. 12", "ew_pm": 0.30, "A_1d_lte_marcs": 0.98,
                      "A_3d_nlte": 0.96, "delta": -0.02}, "rows": {}}
@@ -79,10 +80,13 @@ def invert() -> None:
         for a_s, ew in tab.items():
             rew = float(np.log10(ew * 1e-3 / LI_CENTRE_A))
             a3 = float(np.squeeze(r3.find_abund(*SUN, rew)))
+            a1 = float(np.squeeze(r1.find_abund(*SUN, rew)))
             rows.append({"A_1d_lte": float(a_s), "ew_mA": ew, "rew": rew, "A_3d_nlte": a3,
-                         "delta": round(a3 - float(a_s), 4)})
+                         "delta": round(a3 - float(a_s), 4), "A_1d_nlte": a1,
+                         "delta_1d_nlte": round(a1 - float(a_s), 4)})
         res["rows"][name] = rows
-        print(name, [r["delta"] for r in rows])
+        print(name, "3D NLTE", [r["delta"] for r in rows], "1D NLTE",
+              [r["delta_1d_nlte"] for r in rows])
     OUT.write_text(json.dumps(res, indent=1) + "\n")
 
 

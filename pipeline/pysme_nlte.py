@@ -581,13 +581,19 @@ _ANCHOR = {
     'Cu': (0.01, 0.05, 'Shi et al. 2014 (small positive ~+0.02 for optical Cu I in the Sun; approximate band)'),
     'S':  (-0.04, 0.07, 'Amarsi et al. 2025 (A&A 703 A35, grid source) / Takeda 2005: optical high-excitation S I (6757 mult-8) small negative, 0 to ~-0.1'),
     'K':  (-0.27, 0.10, 'Reggiani et al. 2019 (A&A 627 A177) / Andrievsky et al. 2006: K I 7665/7699 resonance, severe negative NLTE (line stronger in NLTE); solar ~-0.2..-0.3'),
-    # Li I 6707: for the SUN the line is very weak (A(Li)~1.05, EW~2 mA) so NLTE is small
-    # and slightly positive; Lind, Asplund & Barklem 2009 (A&A 503, 541) INSPECT grid
-    # gives ~0 to +0.03 dex at solar params. Loose band — the large Li NLTE lives in warm
-    # metal-poor stars, not the solar weak-line regime.
-    'Li': (0.02, 0.05, 'Lind, Asplund & Barklem 2009 (A&A 503, A541) INSPECT: solar Li I 6707 weak-line NLTE small positive (~0..+0.03)'),
+    # Li I 6707 (RYA-740). The anchor RYA-540 carried here, "Lind 2009 INSPECT small
+    # positive ~0..+0.03", was never read from Lind's table, and it was wrong in sign. The
+    # authors' own published 1D NLTE interpolator (Breidablik 1.5.1, Wang et al. 2021, MNRAS
+    # 500, 2159; Lind 2009 atom with updated collisions and b-f/b-b background), inverted
+    # on our own solar MARCS curve of growth at the measured EW, gives -0.042 (ATLAS9 -0.029;
+    # data/audit/rya740/li_breidablik_validation.json). The tolerance 0.02 is the measured
+    # MARCS/ATLAS9 spread (0.013) rounded up, not a chosen band.
+    'Li': (-0.042, 0.02, 'Wang et al. 2021 (MNRAS 500, 2159) Breidablik 1.5.1 1D NLTE (MARCS), solar Li I 6707 at the measured EW, data/audit/rya740/li_breidablik_validation.json (RYA-740; replaces an unverified Lind 2009 INSPECT label)'),
     'Ti': (0.052, 0.03, 'Mallinson et al. 2024 (A&A 687 A5) ab-initio Grumer-Barklem-2020 H collisions, ionization-balance-validated solar Ti I +0.052 (Mallinson 2022 +0.03 / Sitnova 2020 +0.03); our PySME/MARCS derivation reproduces +0.0506, RYA-544/545)'),
 }
+
+
+_ANCHOR_LINE = {'Li': 6707.81}
 
 
 def validate(element: str = 'Na') -> dict:
@@ -600,7 +606,18 @@ def validate(element: str = 'Na') -> dict:
     anchor, tol, ref = _ANCHOR[element]
     res['anchor'] = anchor
     res['anchor_tol'] = tol
-    res['passed'] = abs(res['delta_median'] - anchor) <= tol
+    # An anchor for ONE line (Li: 6707 only, RYA-740) is compared with that line's delta,
+    # never with a median over every line the deck carries.
+    wl = _ANCHOR_LINE.get(element)
+    if wl is not None:
+        key = min(res['per_line'], key=lambda w: abs(float(w) - wl))
+        if abs(float(key) - wl) > 0.5:
+            raise KeyError(f"{element}: anchor line {wl} not among {list(res['per_line'])}")
+        res['anchor_line_A'] = float(key)
+        res['anchor_delta'] = float(res['per_line'][key])
+    else:
+        res['anchor_delta'] = res['delta_median']
+    res['passed'] = abs(res['anchor_delta'] - anchor) <= tol
     res['ref'] = ref
     return res
 
