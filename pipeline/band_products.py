@@ -273,6 +273,11 @@ class LineMeasurement:
     frac_rise_weaker: float | None = None
     edge_distance_dex: float | None = None
     red_chi2: float | None = None
+    #: RYA-740 -- the detection test (fit_constraint.measure_detection): z of the line over
+    #: its absence, and the one-sided upper limit at constraint_gate.DETECTION_Z sigma. None
+    #: on routes with no chi2 surface (EW inversion) and on decks with an abundance axis.
+    detection_z: float | None = None
+    a_upper: float | None = None
     #: RYA-959 — the OBSERVED core depth and the width the integrated EW implies against
     #: it, as COLUMNS. Both are computed at measurement time to decide the width verdict,
     #: and writing them only into `excluded_reason` would repeat exactly the RYA-911

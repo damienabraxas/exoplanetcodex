@@ -276,7 +276,10 @@ def fit_one(ctx: dict, segs, wave_A: float, hw_A: float, tmp_dir: str,
             # before RYA-843 went looking for it.
             'sigma_A': float(r.get('sigma_A', np.nan)),
             'frac_rise_weaker': float(r.get('frac_rise_weaker', np.nan)),
-            'edge_distance_dex': float(r.get('edge_distance_dex', np.nan))}
+            'edge_distance_dex': float(r.get('edge_distance_dex', np.nan)),
+            # RYA-740: the detection measurement, forwarded for the same reason.
+            'detection_z': float(r.get('detection_z', np.nan)),
+            'a_upper': float(r.get('a_upper', np.nan))}
 
 
 def main() -> None:

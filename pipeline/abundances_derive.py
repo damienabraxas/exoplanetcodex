@@ -1513,6 +1513,18 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
     cm = measure_constraint(chi2, a_best=a_best, chi2_min=float(chi2_min),
                             red_chi2=float(red_chi2), a_lo=a_lo, a_hi=a_hi)
     edge_pinned = cm.edge_distance_dex < 1e-2
+    # RYA-740 -- is the line there at all? Measured on the same objective; the decision is
+    # constraint_gate.detection_verdict's. Lowering A never needs a deck node outside the
+    # axis for LTE; a deck with an abundance axis clips, so its probe is skipped (NaN).
+    from pipeline.fit_constraint import measure_detection, pixels_per_resel
+    from pipeline.constraint_gate import DETECTION_Z
+    if edge_pinned or _dep_per_abundance:
+        det = None
+    else:
+        det = measure_detection(
+            chi2, a_best=a_best, chi2_min=float(chi2_min), red_chi2=float(red_chi2),
+            a_hi=a_hi, level=DETECTION_Z,
+            pix_per_resel=pixels_per_resel(ow, 0.5 * (wave_base + wave_top), R))
     return {'status': 'edge_pinned' if edge_pinned else 'ok',
             'A_X': round(a_best, 3), 'red_chi2': round(float(red_chi2), 3),
             'continuum_scale': round(c_best, 5) if free_continuum else None,
@@ -1523,7 +1535,10 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
             # CSV — which is how `red_chi2` came to be thrown away in the first place.
             'sigma_A': cm.sigma_A,
             'frac_rise_weaker': cm.frac_rise_weaker,
-            'edge_distance_dex': cm.edge_distance_dex}
+            'edge_distance_dex': cm.edge_distance_dex,
+            'detection': det.as_dict() if det is not None else None,
+            'detection_z': det.z if det is not None else float('nan'),
+            'a_upper': det.a_upper if det is not None else float('nan')}
 
 
 def _wingwide_window_nm(wave_nm: float, ew_mA: float) -> tuple:
