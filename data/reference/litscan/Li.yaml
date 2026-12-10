@@ -79,18 +79,23 @@ literature_sweep:
       diagnostic: data/audit/rya740/li_line_strengths.csv
     - ion: I
       band: NIR
-      searched: [Wiese & Fuhr 2009, NIST ASD]
+      searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 9500-17000 (hfs on): no Li I line (every one under VALD''s solar depth cutoff)', Wang+2021 (Breidablik 610/812 nm only)]
       result: 'All NIST Li I lines in 9217-19276 A start from n=3 levels (EP >= 3.83 eV); the strongest (3d-4f 18697, log gf +1.01) is predicted at 0.017 mA, 12782/17545 at <= 0.004 mA. No usable solar Li I line; no literature uses one. The CRIRES+ Vesta holding (RYA-794) carries no Li line.'
       diagnostic: data/audit/rya740/li_line_strengths.csv
     - ion: I
       band: H
-      searched: [Wiese & Fuhr 2009, NIST ASD]
+      searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 9500-17000 (hfs on): no Li I line']
       result: 'One NIST multiplet (16110.9, EP 4.34, B): no measurable absorption. No usable solar Li I line.'
       diagnostic: data/audit/rya740/li_line_strengths.csv
     - ion: I
       band: K
-      searched: [Wiese & Fuhr 2009, NIST ASD]
+      searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 17000-25000 (hfs on): no Li I line']
       result: 'NIST multiplets 19494-24463 (EP >= 3.83 eV): <= 0.0003 mA. No usable solar Li I line.'
       diagnostic: data/audit/rya740/li_line_strengths.csv
+  measured_on_pixels: >-
+    RYA-740 (2026-12-10). The screen above is a prediction; every graded NIST Li I line the
+    ORCH can synthesise (LI_NIST_ALL, 29 lines 4602-24463 A) is now fitted on every holding
+    that covers it, and the detection gate (constraint_gate.DETECTION_Z) reports detection or
+    a 3-sigma upper limit per line. Results: data/audit/rya740/li_all_band_limits.csv.
   ion_II: 'Li II: the first excited level lies at 59 eV; no photospheric Li II line exists at any wavelength (the GES 8517.37 row, EP 60.76 eV, is not a stellar line). Recorded for completeness, not measured.'
 verification_owed: []

@@ -86,9 +86,9 @@ def process(element, derive=False):
     if not res['passed']:
         print(f"  !! {element}: PySME did NOT reproduce the published solar anchor — STOPPING, "
               f"NOT registering (surface for adjudication; do not tune).")
-        return {'element': element, 'passed': False, 'delta': res['delta_median']}
+        return {'element': element, 'passed': False, 'delta': res['anchor_delta']}
     if not derive:
-        return {'element': element, 'passed': True, 'delta': res['delta_median']}
+        return {'element': element, 'passed': True, 'delta': res['anchor_delta']}
     # PASS -> derive the multi-node production grid
     rows = []
     for (te, lg, fe) in _NODES:
@@ -99,9 +99,10 @@ def process(element, derive=False):
     out = _REPO / 'data' / 'nlte_grids' / _CSV_NAME[element]
     pd.DataFrame(rows).to_csv(out, index=False)
     print(f"  wrote {out.name} ({len(rows)} rows, [Fe/H] up to "
-          f"{max(n[2] for n in _NODES):+.1f})  solar delta {res['delta_median']:+.4f}")
-    return {'element': element, 'passed': True, 'delta': res['delta_median'],
-            'grid': out.name, 'solar_delta': res['delta_median']}
+          f"{max(n[2] for n in _NODES):+.1f})  solar anchor-line delta {res['anchor_delta']:+.4f}")
+    return {'element': element, 'passed': True, 'delta': res['anchor_delta'],
+            'grid': out.name, 'solar_delta': res['anchor_delta'],
+            'solar_per_line': res['per_line']}
 
 
 def main(argv=None):
