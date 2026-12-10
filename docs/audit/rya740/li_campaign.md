@@ -111,9 +111,12 @@ value or a floor.
 | 1D LTE (Turbospectrum/iSpec, ATLAS9 on the ORCH route) | produced | production |
 | 3D NLTE, cited (Wang+2021, same EW) | 6707: -0.02 dex | `solar_nlte_tables.yaml` (Li); a published same-EW correction, not an in-transfer Codex 3D calculation |
 | 3D NLTE, reproduced | -0.023 (our MARCS curve of growth), -0.010 (our ATLAS9) | Breidablik 1.5.1, `scripts/rya740_li_breidablik_check.py`, `data/audit/rya740/li_breidablik_validation.json` |
-| 1D NLTE (ENGINE-A, PySME) | none: no Li table | RYA-540 STOP (grid staged on Sirius, derivation not finished) |
-| Gerber 1D / <3D> | none: no Li deck | HELD, reason named |
-| OpenMULTI3D / Bride | none: no Li deck | HELD; RYA-1371 adds one per Keeper atom |
+| 1D NLTE (ENGINE-A, PySME on the Amarsi 2020 GALAH Li grid) | **produced** (2026-12-10): solar 6707 -0.030, 6103 +0.035, 8126 +0.018 | `data/nlte_grids/Li_Amarsi2020_PySME.csv` + `.prov.json`, `NLTE_CORRECTION_ELEMENTS['Li']`; validated (not tuned) against Wang+2021 Breidablik 1D NLTE -0.042 +/- 0.02 (PASS). Closes the RYA-540 STOP, which had used the double-counted 6707 gf (+0.350) |
+| 1D NLTE, reproduced | -0.042 (Breidablik 1.5.1 `Rew(dim=1)`, MARCS, measured EW) | `li_breidablik_validation.json` (`A_1d_nlte`) |
+| 1D NLTE, literature | Lind+2009 Table 2: about **+0.04** at the solar EW | `data/reference/lind2009_li/` (VizieR J/A+A/503/541). Opposite sign to Wang+2021: Wang's Fig. 7 attributes it to the Li b-f/b-b background opacity Lind's atom lacked. The 0.08 dex spread is documented evidence; it is not added to sigma (Asplund rule: NLTE term = half the correction, floor 0.03; Lind is superseded, not a co-equal model) |
+| Gerber 1D / <3D> | none: Gerber 2023 grids carry no Li | HELD, reason named; RYA-1421 |
+| OpenMULTI3D / Bride | none: no Li atom on Keeper | HELD; **RYA-1421** (Li model atom for OpenMULTI3D/Gerber) |
+| Other 1D LTE codes (MOOG, Korg) | not run | not ORCH routes; ENGINE-B (second 1D LTE transfer on the route) is produced on every cell and agrees with 1D LTE |
 
 ## 9. Results (Phase 7/8)
 
@@ -147,6 +150,45 @@ not reproduce the Liege spectrum around 6707 and the fit is effectively unconstr
 the Li doublet -- V I 6708.094 (Lawler lab gf), one of 174-191 lines in each V median: no measurable change; not
 re-run.
 
+## 9b. Every Li I line on every pixel (2026-12-10, "full spectrum")
+
+Line set **LI_NIST_ALL** (`data/reference/line_sets/li_nist_all_LiI*.csv`, built by
+`scripts/rya740_li_nist_line_set.py`): every NIST ASD Li I transition 3000-25000 A inside a served band, Ritz air
+wavelengths, multiplet-total gf (NIST grade), 29 lines. 21 rows added to `canonical_gf` (tag NIST_ASD); IR/H/K synthesis
+lists extended by line edit with element-scoped additions (no other element's cell identity changes). The 6707
+doublet stays in LI_AGSS21. Searched and not usable: the VALD3 solar extract has no further Li I line with any
+predicted depth; near-UV 3232 / 3671-3746 is outside every ORCH synthesis list (adding it would restale every
+element's near-UV cell) and is predicted far below the noise.
+
+Run: `run_pipeline.py --star solar --element Li --pool set` (27 cells, every holding: HARPS, KP Kurucz-2005, KP
+molecfit, IAG, CRIRES+ Y / Y-wide / J / H x2 / K; frozen and free continuum). Per-line table:
+`data/audit/rya740/li_all_band_limits.csv` (`scripts/rya740_li_all_band_limits.py`, 99 rows).
+
+**Detection gate (new, `constraint_gate.detection_verdict`, DETECTION_Z = 3).** z = sqrt of the chi2 gain of the fit
+over the line's absence (A - 6 dex), rescaled to red_chi2 = 1 and divided by pixels per resolution element. Below 3
+a line is NOT-DETECTED and carries a one-sided 3-sigma upper limit; it never enters an aggregate. This closes the
+RYA-563 shape on the synthesis route (a noise dip passes the non-minimum check). It is an ORCH-wide rule: see
+Decision 3.
+
+| Line (A) | Holdings | Outcome | Best 3-sigma limit |
+|---|---|---|---|
+| 6707.76 | HARPS, KP x2 | **DETECTED**, z 4.1 / 14.1 / 14.9 | -- |
+| 6103.65 | HARPS, KP x2 | chi2 flat in A (no information) | A < 2.44 (KP) |
+| 4602.89 | HARPS, KP x2 | chi2 flat in A | A < 3.44 (KP) |
+| 6873.07, 7135.04 | HARPS, KP x2, IAG | NOT-DETECTED, z <= 0.02 | unbounded in the bracket |
+| 8126.45 | IAG, KP x2 | z 7-22 but A = 3.5: **FIT-NOT-PHYSICAL** (telluric WEAK at 8126, T = 0.70); the fit put Li opacity into a residual. Excluded | -- |
+| 8465.35 | IAG, KP x2 | edge-pinned / non-minimum | -- |
+| NIR 9217-12929 (13) | IAG, KP x2, CRIRES Y / Y-wide / J | NOT-DETECTED or excluded; the z >= 3 fits (9686, 10510, 12929 on KP molecfit) all sit at A 5.4-5.9: FIT-NOT-PHYSICAL | A < 4.4 (12782, CRIRES J) |
+| H 16110.88 | CRIRES H x2 | NOT-DETECTED, z 0.02 | unbounded |
+| K 19495-24463 (6) | CRIRES K | NOT-DETECTED, z <= 1.7 | A < 5.2 (24463) |
+
+Conclusion, measured not assumed: only 6707 carries solar Li information. Every other line's best limit is 1.5-4
+dex above the photospheric value, and every "detection" outside 6707 was a residual absorbed at a non-physical
+abundance and caught by the physicality bound. No infrared Li abundance is reported.
+
+**ENGINE-A products (feed v1.18):** HARPS 0.960 +/- 0.057, KP Kurucz-2005 0.944 +/- 0.043, KP molecfit
+0.947 +/- 0.040 (1D NLTE). Headline unchanged: 3D NLTE 0.957 +/- 0.040 (KP molecfit).
+
 ## 10. Decisions for Ryan
 
 1. **Isotope mix for the Sun.** Production uses terrestrial 6Li (7.59%); Wang+2021 use 7Li only. Effect -0.020 dex.
@@ -154,6 +196,10 @@ re-run.
    wired into the ORCH, not a Li special case.
 2. **Blend list.** GES vs the solar-adjusted Ghezzi list: -0.03 to -0.05. Recommendation: keep GES (independent of
    the solar answer) and carry the leg as evidence.
+3. **Detection gate for every element.** `detection_verdict` runs on every synthesis-route line of every element
+   (z < 3 -> excluded with a 3-sigma limit). It is inert for a line that is clearly there, but it can remove weak
+   lines from other elements' medians at their next re-run. Recommendation: keep it ORCH-wide (it is the RYA-563
+   rule applied where it was missing); the first re-run of each element reports which lines it moved.
 
 ## 11. Atomic Laboratory / Theoretical Codex register
 

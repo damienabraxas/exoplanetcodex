@@ -19,8 +19,12 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT))
 OUT = ROOT / "data/audit/rya740/li_all_band_limits.csv"
 STRENGTH = ROOT / "data/audit/rya740/li_line_strengths.csv"
+# longest first: "kpno_solar_atlas" itself contains "solar_"
+INSTRUMENTS = ("iag_fts_solar_atlas", "kpno_solar_atlas", "crires_plus", "harps")
 
 
 def main() -> int:
@@ -29,10 +33,13 @@ def main() -> int:
     rows = []
     for f in sorted(glob.glob(str(ROOT / "data/results/band_products/LiI_*_SYNTH_SET-LI_*_lines.csv"))):
         name = Path(f).name
-        m = re.match(r"LiI_(\d+)_(\d+)_(.+?)_(solar_[a-z0-9_]+?)_SYNTH_SET-(LI_[A-Z0-9_]+?)"
-                     r"(-FREECONT)?_(.+)_lines\.csv$", name)
-        if not m or m.group(7) != "1D-LTE":
+        m = re.match(r"LiI_(\d+)_(\d+)_(.+)_SYNTH_SET-(LI_AGSS21|LI_NIST_ALL)(_FREECONT)?_(.+)_lines\.csv$",
+                     name)
+        if not m or m.group(6) != "1D-LTE":
             continue
+        inst_hold = m.group(3)
+        instrument = next(i for i in INSTRUMENTS if inst_hold.startswith(i + "_"))
+        holding, setname, free = inst_hold[len(instrument) + 1:], m.group(4), m.group(5)
         d = pd.read_csv(f)
         for r in d.itertuples():
             w = float(r.wavelength_air_A)
@@ -42,9 +49,9 @@ def main() -> int:
             reason = str(getattr(r, "excluded_reason", "") or "")
             detected = bool(np.isfinite(z) and z >= DETECTION_Z)
             rows.append({
-                "wavelength_air_A": round(w, 3), "set": m.group(5),
-                "holding": m.group(4), "instrument": m.group(3),
-                "continuum": "free" if m.group(6) else "frozen",
+                "wavelength_air_A": round(w, 3), "set": setname,
+                "holding": holding, "instrument": instrument,
+                "continuum": "free" if free else "frozen",
                 "detection_z": None if not np.isfinite(z) else round(float(z), 2),
                 "outcome": ("DETECTED" if detected and r.in_aggregate else
                             "NOT_DETECTED" if reason.startswith("NOT-DETECTED") else
