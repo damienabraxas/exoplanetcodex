@@ -49,6 +49,45 @@ Lind 2013, Asplund 2006, Melendez 2010, Carlos 2016, Melendez & Ramirez 2007); W
 **Meteoritic, kept separate:** CI 3.26 +/- 0.02 (AG26). Photospheric Li is depleted by ~2.3 dex relative to it; the two
 are never combined or compared as one scale.
 
+### 3a. Every held paper, read (2026-12-11)
+
+Done late: the first pass downloaded and cited these papers without reading them for their solar analysis, and
+ran the abundance cells first. This table is what should have designed the runs.
+
+| Source | Spectrum | Model / code | Blend list and blend treatment | 1D LTE | NLTE / 3D | Final A(Li) |
+|---|---|---|---|---|---|---|
+| Muller+1975 (NOT HELD) | disc centre + limb | classical | lab CN subtracted (Brault & Muller 1975); Si I 6708.02 proposed | -- | -- | basis of AGSS09 1.05 |
+| Ghezzi+2009 | Kurucz 1984 flux | ATLAS9 + MOOG | Mandell+2004 list; **gf adjusted to the solar spectrum**, CN from a lab carbon arc | 0.96 | -- | 0.96 (LTE) |
+| Caffau+2011 | Neckel flux + intensity, Kurucz 2005 | CO5BOLD | Ghezzi list (Reddy+2002 list -> 1.01); Li in 3D NLTE, **blends in 3D LTE** | -- | 3D NLTE | 1.03 +/- 0.03 |
+| Melendez+2012 | (HIP 56948 vs Sun) | Kurucz / MAFAGS / MARCS + MOOG | own list (VALD/Kurucz, gf adjusted to the Sun) + CN (Melendez & Barbuy 1999, Mandell 2004) + C2; full table transcribable | -- | -- | (differential) |
+| Carlos+2016/2019 | HARPS Vesta | ATLAS9 + MOOG | Melendez+2012 list | 1.03 | INSPECT 1D NLTE +0.04 | 1.07 +0.03/-0.02 |
+| Harutyunyan+2018 | Kurucz 2005 flux | ATLAS9 + MOOG; CO5BOLD | G09 / M12 / I14 lists run; **Fe and CNO abundance offsets fitted jointly with Li** (Case B), then **Si and V free** (Case C); line-list spread carried as an error term | 0.99 (A) / 0.98 (B, C) | 3D NLTE - 1D LTE **+0.10** | 1.08 +/- 0.03 |
+| Strassmeier+2018 | PEPSI flux | CO5BOLD + NLTE3D | Ghezzi list **+ a V blend + stronger CN** (best fit); Melendez list also run | -- | 3D NLTE | 1.09 +/- 0.04 |
+| Wang+2021 | Hamburg (Neckel) flux | MARCS 1D LTE; Stagger + Balder 3D NLTE | Ghezzi **and** Melendez lists, same EW from both | 0.98 +/- 0.03 | 3D NLTE - 1D LTE **-0.02**; UV line blocking in the background opacity, missed before | 0.96 +/- 0.05 |
+| AGSS21 / AG26 | -- | adopts Wang+2021 | -- | -- | -- | 0.96 +/- 0.06 |
+| Lodders+2025 | -- | compilation | -- | -- | -- | 1.04 +/- 0.09 |
+| **Codex v1.24** | KP 1984 molecfit / KP Kurucz 2005 / HARPS | ATLAS9 + Turbospectrum | GES list; **blend partners at iSpec's Asplund 2009 mixture**, not fitted, not our own abundances | 0.977 / 0.974 / 0.990 | 1D NLTE -0.030; cited 3D NLTE -0.02 | 0.957 +/- 0.040 |
+
+What this changes:
+
+1. **The 1D LTE answer is not in dispute.** Every 1D LTE fit on a flux atlas gives 0.96-0.99 (Ghezzi, Harutyunyan,
+   Wang); ours is 0.974-0.990. Carlos's HARPS 1.03 uses the Melendez list.
+2. **The 3D correction is, and the record did not say so.** CO5BOLD analyses give +0.10 (Harutyunyan) and final
+   values 1.03-1.09; Stagger/Balder gives -0.02 (Wang). Wang attributes the change to UV line blocking in the
+   NLTE background opacity, which the CO5BOLD work did not include; AGSS21/AG26 adopt Wang. That is a 0.12 dex
+   model systematic on the 3D term, bigger than our sigma, and it must be written into the uncertainty documents
+   and priced the Asplund way (half the correction spread is 0.06; AGSS21's own sigma is 0.06).
+3. **Every analysis treats the blends actively.** Harutyunyan fits Fe and CNO (then Si, V) jointly with Li;
+   Strassmeier adds a V blend and strengthens CN; Ghezzi and Melendez adjust gf to the Sun (we do not tune gf, by
+   rule); Caffau runs the blends in 3D LTE. We fit Li alone with every partner at iSpec's Asplund 2009 values.
+   **Design for the blend work (next, before any re-run is published):**
+   - partner abundances from our own published products (Fe, C, N, V, Si, Ca) instead of Asplund 2009;
+   - a joint fit of Li with Fe and CNO, then Si and V, on our own engine (the Harutyunyan Case B/C protocol;
+     abundances, not gf, are free -- no gf tuning);
+   - a per-partner decomposition of 6707 (remove one partner at a time), the [O I] 6300 + Ni way;
+   - the line-list leg with **both** lists Wang used (Ghezzi and Melendez 2012, transcribed from its table),
+     plus GES; the spread is an error term, as in Harutyunyan.
+
 ## 4. Line inventory (Phase 2)
 
 Every NIST Li I multiplet (37) was synthesised alone at A = 1.96 (ten times solar) on MARCS:

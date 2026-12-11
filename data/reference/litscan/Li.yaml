@@ -38,6 +38,32 @@ entries:
     value: 0.96
     role: corroborating (1D LTE, flux)
     method: 1D LTE ATLAS9 synthesis of the Kurucz+1984 flux atlas with their Table 5 line list (blend gf adjusted to the same solar spectrum); no sigma stated for the Sun.
+  - source: Caffau et al. 2011
+    citation: Sol. Phys. 268, 255, Sect. 5.1 (doi:10.1007/s11207-010-9541-4); local Caffau_2011_SolPhys_268_255_CO5BOLD_solar_abundances_Li.pdf
+    value: 1.03
+    sigma: 0.03
+    role: corroborating (CO5BOLD 3D NLTE; superseded by Wang+2021 per Wang's UV-blocking NLTE effect)
+    method: 3D NLTE (Li) / 3D LTE (blends) profile fit of three atlases (Neckel & Labs flux + intensity, Kurucz 2005); Ghezzi+2009 list (Reddy+2002 list 1.01); Delbouille disc-centre atlas discarded (not reproducible)
+  - source: Harutyunyan et al. 2018
+    citation: A&A 618, A16, Sect. 3.8 (doi:10.1051/0004-6361/201832852); local Harutyunyan_2018_AA_618_A16_Li_3DNLTE_corrections.pdf
+    value: 1.08
+    sigma: 0.03
+    role: corroborating (CO5BOLD 3D NLTE)
+    method: 'Kurucz 2005 flux atlas, ATLAS9 + MOOG 1D LTE 0.99 (Ghezzi list, continuum fixed 0.9975) / 0.98 with Fe + CNO abundance offsets fitted jointly (Case B) / 0.98 with Si + V also free (Case C); 3D NLTE - 1D LTE = +0.10 (CO5BOLD). Blend-list uncertainty from G09 / M12 / I14 lists.'
+    note: 1D LTE 0.98-0.99 on the Kurucz 2005 atlas is the like-for-like comparison for our KP Kurucz-2005 1D LTE 0.974.
+  - source: Strassmeier, Ilyin & Steffen 2018
+    citation: A&A 612, A44, Sect. 5.2 (doi:10.1051/0004-6361/201731631); local Strassmeier_2018_AA_612_A44_PEPSI_Sun_Li_3DNLTE.pdf
+    value: 1.09
+    sigma: 0.04
+    role: corroborating (CO5BOLD 3D NLTE, PEPSI Sun-as-a-star)
+    method: CO5BOLD + NLTE3D/LINFOR3D, 12 Li HFS/isotope components; Ghezzi+2009 list expanded by a V blend and stronger CN (best fit), Melendez+2012 list also run
+  - source: Carlos et al. 2016, 2019
+    citation: A&A 587, A100 Table 1; MNRAS 485, 4052 (doi:10.1093/mnras/stz681); local Carlos_2016/2019 PDFs
+    value: 1.07
+    sigma: 0.03
+    role: corroborating (1D NLTE, HARPS Vesta)
+    method: HARPS asteroid (Vesta) flux, ATLAS9 + MOOG 1D LTE 1.03, INSPECT 1D NLTE 1.07; Melendez+2012 blend list (atomic + CN + C2)
+    note: 1D LTE 1.03 is HARPS-on-HARPS like-for-like with our HARPS 1D LTE 0.990 (different blend list).
   - source: Asplund, Grevesse, Sauval & Scott 2009
     citation: ARA&A 47, 481, Table 1 (doi:10.1146/annurev.astro.46.060407.145222)
     value: 1.05
