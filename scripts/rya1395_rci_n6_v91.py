@@ -64,6 +64,7 @@ BUDGET = {'rci': 432000, 'jj2lsj': 7200}
 V.BUDGET = 259200          # rbiotransform / rtransition inside V.e1
 V.ORDER_MSG['rci'] = 'Normal orbital ordering'
 DISK_MARGIN_GB, DISK_FACTOR = 10, 1.5
+V86_RCI_RES_GB = {}  # v98: v86 rci.res was deleted 12-02 (regenerable); use the sizes v91c measured
 SKIP_HASH = re.compile(r'^(rci\.res|tmp\.\d+|mcp\.\d+)$')
 
 
@@ -128,7 +129,7 @@ def build(a, receipt, parity, sizing):
     if not ref_blocks:
         raise ValueError(f'{parity}: no block sizes in the v86 rci.stdout')
     ratio = sum(n * n for n in inv['blocks'].values()) / sum(n * n for n in ref_blocks)
-    ref_res = (a.v86 / parity / 'rci.res').stat().st_size / 1024 ** 3
+    ref_res = V86_RCI_RES_GB.get(parity) or (a.v86 / parity / 'rci.res').stat().st_size / 1024 ** 3
     need = DISK_FACTOR * ref_res * ratio + DISK_MARGIN_GB
     free = shutil.disk_usage(out).free / 1024 ** 3
     case['disk'] = dict(free_gb=round(free, 1), required_gb=round(need, 1), v86_rci_res_gb=round(ref_res, 2),
