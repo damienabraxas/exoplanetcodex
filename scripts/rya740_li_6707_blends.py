@@ -354,34 +354,74 @@ def leg_partners(b: Bench) -> dict:
             "source": str(SUN_TABLE)}
 
 
-def _quad_min(xs, ys):
-    c = np.polyfit(xs, ys, 2)
-    return (-c[1] / (2 * c[0])) if c[0] > 0 else xs[int(np.argmin(ys))]
-
-
-def leg_caseB(b: Bench, fe=np.arange(-0.10, 0.101, 0.05), cno=np.arange(-0.20, 0.201, 0.05)) -> dict:
-    grid = []
-    for dfe in fe:
-        for dc in cno:
-            r = b.fit(b.mixture(offsets={"Fe": dfe, "C": dc, "N": dc, "O": dc}))
-            grid.append({"dFe": round(float(dfe), 3), "dCNO": round(float(dc), 3),
-                         "A_Li": r["A_X"], "chi2": r["chi2"], "status": r.get("status")})
-            print(f"    caseB dFe={dfe:+.2f} dCNO={dc:+.2f} A={r['A_X']:.3f} chi2={r['chi2']:.2f}", flush=True)
-    X = np.array([[g["dFe"], g["dCNO"]] for g in grid]); Y = np.array([g["chi2"] for g in grid])
-    # quadratic surface chi2 = a + b x + c y + d x^2 + e y^2 + f xy
+def _local_quad_min(grid, kx, ky):
+    """Minimum of a quadratic surface fitted to the 3x3 grid nodes around the lowest chi2
+    (the whole grid would let far, non-quadratic nodes pull the minimum)."""
+    xs = sorted({g[kx] for g in grid}); ys = sorted({g[ky] for g in grid})
+    g0 = min(grid, key=lambda g: g["chi2"])
+    ix, iy = xs.index(g0[kx]), ys.index(g0[ky])
+    near = [g for g in grid if abs(xs.index(g[kx]) - ix) <= 1 and abs(ys.index(g[ky]) - iy) <= 1]
+    X = np.array([[g[kx], g[ky]] for g in near]); Y = np.array([g["chi2"] for g in near])
     M = np.c_[np.ones(len(X)), X[:, 0], X[:, 1], X[:, 0] ** 2, X[:, 1] ** 2, X[:, 0] * X[:, 1]]
+    if len(near) < 6:
+        return np.array([g0[kx], g0[ky]])
     a, bx, cy, d, e, f = np.linalg.lstsq(M, Y, rcond=None)[0]
     H = np.array([[2 * d, f], [f, 2 * e]])
-    xmin = np.linalg.solve(H, [-bx, -cy]) if np.all(np.linalg.eigvalsh(H) > 0) else X[np.argmin(Y)]
-    xmin = np.clip(xmin, [fe.min(), cno.min()], [fe.max(), cno.max()])
+    if not np.all(np.linalg.eigvalsh(H) > 0):
+        return np.array([g0[kx], g0[ky]])
+    xm = np.linalg.solve(H, [-bx, -cy])
+    lo, hi = X.min(axis=0), X.max(axis=0)
+    return np.clip(xm, lo, hi)
+
+
+def leg_caseB(b: Bench, step=0.05, fe0=(-0.10, 0.10), cno0=(-0.20, 0.20), max_edge=0.60) -> dict:
+    """Harutyunyan Case B on our engine. The grid starts at d[Fe] +-0.10, dCNO +-0.20 (their
+    ranges) and EXTENDS one step at a time on any side where the lowest chi2 sits on the edge,
+    so the minimum is bracketed, never clipped. Repeated nodes come from the synthesis cache."""
+    done = {}
+
+    def node(dfe, dc):
+        k = (round(dfe, 3), round(dc, 3))
+        if k not in done:
+            r = b.fit(b.mixture(offsets={"Fe": k[0], "C": k[1], "N": k[1], "O": k[1]}))
+            done[k] = {"dFe": k[0], "dCNO": k[1], "A_Li": r["A_X"], "chi2": r["chi2"],
+                       "status": r.get("status")}
+            print(f"    caseB dFe={k[0]:+.2f} dCNO={k[1]:+.2f} A={r['A_X']:.3f} chi2={r['chi2']:.2f}", flush=True)
+        return done[k]
+
+    fe = list(np.round(np.arange(fe0[0], fe0[1] + 1e-9, step), 3))
+    cno = list(np.round(np.arange(cno0[0], cno0[1] + 1e-9, step), 3))
+    while True:
+        for x in fe:
+            for y in cno:
+                node(x, y)
+        g0 = min(done.values(), key=lambda g: g["chi2"])
+        grew = False
+        if g0["dFe"] == fe[0] and fe[0] > -max_edge:
+            fe.insert(0, round(fe[0] - step, 3)); grew = True
+        if g0["dFe"] == fe[-1] and fe[-1] < max_edge:
+            fe.append(round(fe[-1] + step, 3)); grew = True
+        if g0["dCNO"] == cno[0] and cno[0] > -max_edge:
+            cno.insert(0, round(cno[0] - step, 3)); grew = True
+        if g0["dCNO"] == cno[-1] and cno[-1] < max_edge:
+            cno.append(round(cno[-1] + step, 3)); grew = True
+        if not grew:
+            break
+    grid = sorted(done.values(), key=lambda g: (g["dFe"], g["dCNO"]))
+    xmin = _local_quad_min(grid, "dFe", "dCNO")
     r = b.fit(b.mixture(offsets={"Fe": xmin[0], "C": xmin[1], "N": xmin[1], "O": xmin[1]}))
-    # partial derivatives of A(Li) at the origin, from the grid rows
-    def slope(key, other):
-        rows = [g for g in grid if abs(g[other]) < 1e-9]
+
+    def slope(key, other, at):
+        rows = [g for g in grid if abs(g[other] - at) < 1e-9]
+        rows = sorted(rows, key=lambda g: g[key])
         return float(np.polyfit([g[key] for g in rows], [g["A_Li"] for g in rows], 1)[0])
+    g0 = min(grid, key=lambda g: g["chi2"])
     return {"best_dFe": round(float(xmin[0]), 3), "best_dCNO": round(float(xmin[1]), 3),
             "A_Li": r["A_X"], "red_chi2": r["red_chi2"], "chi2": r["chi2"],
-            "dA_Li_d_Fe": round(slope("dFe", "dCNO"), 3), "dA_Li_d_CNO": round(slope("dCNO", "dFe"), 3),
+            "grid_span": {"dFe": [fe[0], fe[-1]], "dCNO": [cno[0], cno[-1]]},
+            "bracketed": not (g0["dFe"] in (fe[0], fe[-1]) or g0["dCNO"] in (cno[0], cno[-1])),
+            "dA_Li_d_Fe_at_best_CNO_node": round(slope("dFe", "dCNO", g0["dCNO"]), 3),
+            "dA_Li_d_CNO_at_best_Fe_node": round(slope("dCNO", "dFe", g0["dFe"]), 3),
             "best_partners_abs": {"Fe": round(b.base["Fe"] + xmin[0], 3),
                                   "C": round(b.base["C"] + xmin[1], 3),
                                   "N": round(b.base["N"] + xmin[1], 3),
@@ -389,21 +429,49 @@ def leg_caseB(b: Bench, fe=np.arange(-0.10, 0.101, 0.05), cno=np.arange(-0.20, 0
             "grid": grid}
 
 
-def leg_caseC(b: Bench, caseB: dict, steps=np.arange(-0.30, 0.301, 0.10)) -> dict:
+def _local_parabola_min(rows):
+    """Vertex of the parabola through the lowest node and its two neighbours."""
+    rows = sorted(rows, key=lambda r: r["d"])
+    k = int(np.argmin([r["chi2"] for r in rows]))
+    k = min(max(k, 1), len(rows) - 2)
+    xs = [rows[k + o]["d"] for o in (-1, 0, 1)]; ys = [rows[k + o]["chi2"] for o in (-1, 0, 1)]
+    c = np.polyfit(xs, ys, 2)
+    return float(np.clip(-c[1] / (2 * c[0]), xs[0], xs[-1])) if c[0] > 0 else xs[int(np.argmin(ys))]
+
+
+def leg_caseC(b: Bench, caseB: dict, step=0.10, span=0.30, max_edge=1.0) -> dict:
+    """Harutyunyan Case C: at the Case-B minimum, d[Si] and d[V] scanned (extended past any
+    edge minimum), then Li refit with Fe, CNO, Si and V all at their minima."""
     off = {"Fe": caseB["best_dFe"], "C": caseB["best_dCNO"], "N": caseB["best_dCNO"], "O": caseB["best_dCNO"]}
     scans, best = {}, {}
     for el in ("Si", "V"):
-        rows = []
-        for d in steps:
-            r = b.fit(b.mixture(offsets={**off, el: d}))
-            rows.append({"d": round(float(d), 3), "A_Li": r["A_X"], "chi2": r["chi2"]})
-            print(f"    caseC d{el}={d:+.2f} A={r['A_X']:.3f} chi2={r['chi2']:.2f}", flush=True)
-        xs = [x["d"] for x in rows]; ys = [x["chi2"] for x in rows]
-        best[el] = round(float(np.clip(_quad_min(xs, ys), steps.min(), steps.max())), 3)
+        pts = {}
+
+        def node(d):
+            d = round(d, 3)
+            if d not in pts:
+                r = b.fit(b.mixture(offsets={**off, el: d}))
+                pts[d] = {"d": d, "A_Li": r["A_X"], "chi2": r["chi2"]}
+                print(f"    caseC d{el}={d:+.2f} A={r['A_X']:.3f} chi2={r['chi2']:.2f}", flush=True)
+        for d in np.arange(-span, span + 1e-9, step):
+            node(d)
+        while True:
+            lo, hi = min(pts), max(pts)
+            dmin = min(pts.values(), key=lambda r: r["chi2"])["d"]
+            if dmin == lo and lo > -max_edge:
+                node(lo - step)
+            elif dmin == hi and hi < max_edge:
+                node(hi + step)
+            else:
+                break
+        rows = sorted(pts.values(), key=lambda r: r["d"])
+        best[el] = round(_local_parabola_min(rows), 3)
         scans[el] = rows
     r = b.fit(b.mixture(offsets={**off, **best}))
     return {"best_dSi": best["Si"], "best_dV": best["V"], "A_Li": r["A_X"], "red_chi2": r["red_chi2"],
-            "chi2": r["chi2"], "scans": scans}
+            "chi2": r["chi2"],
+            "best_partners_abs": {"Si": round(b.base["Si"] + best["Si"], 3), "V": round(b.base["V"] + best["V"], 3)},
+            "scans": scans}
 
 
 def leg_decompose(b: Bench, a_li: float, sab=None, linelist=None, tag="GES", mol_rows=None, span=None) -> dict:

@@ -124,6 +124,77 @@ nothing. The CN term is real (the whole molecular opacity is worth +0.03 to +0.0
 by -0.03 to -0.05 through the off-Li blends; its gf are partly solar-adjusted, so it is an alternative, not a
 referee. **No 6Li/7Li is claimed**: the isotope leg is a modelling assumption, not a measurement.
 
+## 6b. The 6707 blend with our own engine (2026-12-14, step 2)
+
+Section 3a found that every literature analysis treats the blends actively, while the route holds every
+partner at iSpec's Asplund 2009 mixture. `scripts/rya740_li_6707_blends.py` measures what that costs. It
+**captures the route's own Li 6707 fit** (placed pixels, window 6706.99-6708.54 A, atmosphere, list,
+mixture, broadening), refits it with `_fit_synth_flux` itself (the refit reproduces the route exactly on all three
+holdings), and changes one thing per leg. Results: `data/audit/rya740/blends/<holding>.json`. No gf is changed
+anywhere; abundances are free; the continuum is the route's placement.
+
+| Leg | KP Kurucz | KP molecfit | HARPS |
+|---|---|---|---|
+| route (A09 partners) | 0.974 (chi2 13.6) | 0.977 (14.8) | 0.990 (39.2) |
+| partners at our published Sun table (Fe, C, N, O, Si, V, Cr, Ca, Ti) | 0.947 (11.0) | 0.950 (12.4) | 0.963 (35.7) |
+| **Case B joint fit**: d[Fe] x dCNO grid, Li refit at each node (Harutyunyan+2018) | **0.970** (6.5) | **0.983** (7.6) | **0.960** (24.5) |
+|   best d[Fe] / dCNO | -0.087 / +0.018 | -0.076 / -0.015 | -0.143 / +0.076 |
+| **Case C**: + d[Si], d[V] scanned at the Case-B minimum | **0.974** (4.0) | **0.986** (4.8) | **0.955** (21.9) |
+|   best d[Si] / d[V] | +0.23 / +0.35 | +0.23 / +0.35 | +0.12 / +0.50 |
+| list: Ghezzi+2009 atomic rows | 0.934 | 0.937 | 0.951 |
+| list: Ghezzi+2009 atomic + its CN (Mandell+2004) | 0.934 | 0.937 | 0.951 |
+| list: Melendez+2012 atomic rows | 0.915 | 0.918 | 0.930 |
+| list: Melendez+2012 atomic + its CN and C2 | 0.926 | 0.928 | 0.941 |
+
+What the 6707 feature is made of (GES list, the fitted synthesis, 6707.60-6708.15 A, each partner's LINES removed;
+removing Fe or Si by abundance changes the H- continuum and was rejected): total 4.15-4.28 mA; **Li 3.00-3.10
+(72%)**, CN 0.51-0.53, C2 0.15, V 0.13, Ce 0.10, Fe 0.08-0.10, Cr 0.02.
+
+Findings:
+
+1. **Freeing the partners moves Li by -0.004 / +0.006 / -0.030 (Case B), 0.000 / +0.009 / -0.035 (Case C).**
+   Harutyunyan+2018 found -0.01 for the Sun (Case A 0.99 -> Case C 0.98). Ours agrees: the joint fit barely moves
+   A(Li) on the two Kitt Peak holdings, and the headline cell (KP molecfit) moves +0.006, a quarter of its
+   statistical sigma.
+2. **The window's Fe is a line-strength correction, not an iron abundance.** d[Fe] -0.08 to -0.14 compensates GES's
+   Fe I 6707.431 log gf -2.20, an *astrophysical* (solar-fitted) value held `pending` in canonical_gf; Ghezzi has
+   -2.288, Melendez -2.25. dA(Li)/d[Fe] is only +0.01 to +0.03, so this does not reach Li.
+3. **CNO is the lever.** dA(Li)/dCNO = -0.38 to -0.40. The window's own CNO is within +-0.08 of Asplund 2009.
+   Our published C (8.536, +0.11) alone takes Li to 0.949 **but the window rejects it** (chi2 14.8 -> 16.9). So the
+   published-partner leg's -0.027 is C, the one partner the window disfavours; it is not adopted.
+4. **Fe I blend in NLTE**: no MPIA node at 6707.43; the same-EP neighbour Fe I 6705.10 gives +0.012 at the Sun.
+   Through finding 2, < 0.001 dex on Li.
+5. **The literature lists differ from ours mainly by one line: Si I 6708.023** (Israelian+2003), absent from GES. It
+   carries 0.78 (Ghezzi -2.91) to 1.0 mA (Melendez -2.80) of the Li feature and takes Li down 0.04-0.06.
+   Harutyunyan+2018 flag it as possibly fictitious (no laboratory identification). Our Case C asks for MORE Si
+   absorption (d[Si] +0.1 to +0.2 on the GES Si lines) and much more V (+0.35 to +0.5), so the window carries
+   absorption that GES does not identify. Strassmeier+2018 likewise added a V blend. This is the
+   unidentified-absorption problem the literature describes, and it is not solved by any list.
+6. The capture method is validated against the full route: the Ghezzi atomic leg is -0.040/-0.040/-0.039 here
+   (continuum frozen) vs -0.041/-0.046/-0.031 through the whole route (continuum re-placed, Sect. 6).
+
+**Conclusion.** Treating the blends the way the literature does, on our engine and within our rules, does not move
+the headline: Case C on KP molecfit is 0.986 against the route's 0.977. **The value stays the ORCH's.**
+Adopting a joint partner fit as the route would be a method change for every element, so it is Decision 4,
+not a Li special case. The remaining blend systematic is the unidentified absorption under 6708.0
+(Si I 6708.023 or not): -0.04 to -0.06 dex. That is the same size as the 3D-model term below and comparable to
+the published sigma.
+
+**3D-model systematic, priced the Asplund way (step 5).** `solar_nlte_tables.yaml` now declares Harutyunyan+2018's
+CO5BOLD correction (+0.10) as `competing_3d` beside Wang+2021's (-0.02), and it is never applied.
+`asplund_atmosphere.cited_3d_atmosphere` carries max(half the effect, half the model spread) = **0.06** (was 0.01).
+Republished through the ORCH as Li v1.42 (18 products, coverage DONE, verdict PASS): headline 3D NLTE **0.957 +- 0.071** (was +- 0.040), KP Kurucz 0.954 +- 0.073, HARPS 0.970 +- 0.082. Values unchanged; only the atmosphere term moved.
+
+New ORCH defects found on the way:
+
+- D9: `pipeline.synth_cache` keys on the `use_molecules` flag, not on the molecule files' contents. A molecular
+  list edit would be answered from cache with the old list's spectra. **Logged only**; the harness gives private
+  molecule lists a private cache dir.
+- D10: the cited-NLTE registry and its loader were hashed whole into every element's cells, so adding Li's table
+  would have made Ca, Mg, Na, P, S and Si STALE with no data moved. **Fixed** in 754a721e: the registry is
+  compared per element at the build commit, and the loader reads CODE_DRIFT. Tests:
+  `tests/test_cited_registry_scoped_rya740.py`.
+
 ## 7. Detection and injection-recovery (Phase 6)
 
 `scripts/rya740_li_6707_detection.py` wraps the route's own fitter on the route's own pixels.
@@ -239,6 +310,13 @@ abundance and caught by the physicality bound. No infrared Li abundance is repor
    (z < 3 -> excluded with a 3-sigma limit). It is inert for a line that is clearly there, but it can remove weak
    lines from other elements' medians at their next re-run. Recommendation: keep it ORCH-wide (it is the RYA-563
    rule applied where it was missing); the first re-run of each element reports which lines it moved.
+4. **Blend partners in the route (Sect. 6b).** The route holds every partner at Asplund 2009. A Harutyunyan-style
+   joint partner fit moves Li by +0.006 on the headline holding (-0.03 on HARPS). Recommendation: do not change the
+   route for Li. If joint partner fits are wanted, they go into the ORCH for every element, as a measured lever first.
+5. **Blend-list systematic.** The unidentified absorption at 6708.0 (Si I 6708.023, kept by Ghezzi and Melendez
+   and doubted by Harutyunyan) is worth -0.04 to -0.06. The Asplund budget has no blend term, so it is not in the
+   published sigma; it is stated in the note. Recommendation: keep it out of sigma (Asplund-only rule) and keep it in
+   the note.
 
 ## 11. Atomic Laboratory / Theoretical Codex register
 
