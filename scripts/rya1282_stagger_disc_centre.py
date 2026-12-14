@@ -55,6 +55,9 @@ def main():
     p.add_argument('--offset', type=int, help='first column index (default stride // 2)')
     p.add_argument('--columns', nargs='*', default=[], help='explicit ix,iy pairs (replace the stride set)')
     p.add_argument('--extension', choices=['loglin', 'clamp'], default='loglin')
+    p.add_argument('--warm-start', type=Path, help='RYA-1420: start from b in DIR/xNN_yNN_A<A>.npz (same grid)')
+    p.add_argument('--rate-scale', type=Path,
+                   help='RYA-1420: DIR/xNN_yNN.npz with i, j, r (ntrans, ndepth): J-bar(3D)/J-bar(1.5D) per line')
     a = p.parse_args()
     from multi3d_read import read_atmos_multi3d
     from config.constants import require_codex_path
@@ -94,8 +97,16 @@ def main():
                 rc = resample_logtau(col, lt, grid) if a.npts else col
                 use = extend_collisions(atom, rc['temperature_K'].max() * 1.0001, a.extension) \
                     if rc['temperature_K'].max() > 1e4 else atom
+                extra = {}
+                if a.warm_start is not None:
+                    extra['departures'] = np.load(a.warm_start / name.name)['b']
+                if a.rate_scale is not None:
+                    rs = np.load(a.rate_scale / f'x{ix:02d}_y{iy:02d}.npz')
+                    if rs['r'].shape[1] != rc['temperature_K'].size:
+                        raise ValueError('rate_scale depth grid differs from the column grid')
+                    extra['rate_scale'] = {(int(i), int(j)): r for i, j, r in zip(rs['i'], rs['j'], rs['r'])}
                 r = mu1_spectrum(rc, use, abundances_dex=ab, logg_cgs=SNAPSHOT_LOGG, wave_vac_nm=vac,
-                                 maxiter=6000, seconds=3600.)
+                                 maxiter=6000, seconds=3600., **extra)
                 l_lte, c_lte = lte_spectrum(rc, use, ab, SNAPSHOT_LOGG, vac)
                 np.savez_compressed(name, wavelength_air_A=wave, line=r['line'], continuum=r['continuum'],
                                     line_lte=l_lte, continuum_lte=c_lte, b=r['populations'] / r['nstar'],
