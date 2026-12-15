@@ -1,5 +1,6 @@
 """RYA-1420: the wavelength chunks of rya1420_trace_cube cover the grid once, with the margin."""
 import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,7 @@ def test_chunks_partition_the_grid(n, k, m):
     parts = tc.chunks(n, k, m)
     kept = np.concatenate([np.arange(a, b) for _, _, a, b in parts])
     assert np.array_equal(kept, np.arange(n))                       # every point kept exactly once
+    json.dumps(parts)                                               # plain ints (logged as JSON)
     for lo, hi, a, b in parts:
         assert lo == max(a - m, 0) and hi == min(b + m, n)
 

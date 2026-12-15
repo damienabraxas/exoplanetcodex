@@ -54,7 +54,7 @@ def chunks(nlam, k, margin):
     """k contiguous kept index ranges [keep0, keep1) covering 0..nlam, each loaded as [lo, hi), the
     kept range widened by margin on both sides (clipped at the grid ends)."""
     edges = np.linspace(0, nlam, k + 1).round().astype(int)
-    return [(max(a - margin, 0), min(b + margin, nlam), a, b) for a, b in zip(edges[:-1], edges[1:])]
+    return [(max(a - margin, 0), min(b + margin, nlam), a, b) for a, b in zip(edges[:-1].tolist(), edges[1:].tolist())]
 
 
 def doppler_margin(cube, wave):
@@ -126,7 +126,7 @@ def trace(extract, out, abundances):
         d = load(extract, stride=stride, lam=slice(lo, hi), cube=cube)
         if a == 0:
             meta = {k: d[k] for k in ('dx', 'dy', 'trim_layer', 'trim_depth_km', 'ncol')}
-            meta['chunks'] = [list(map(int, c)) for c in parts]
+            meta['chunks'] = [list(c) for c in parts]
             print(json.dumps(meta), flush=True)
             cont = np.zeros((len(MU), len(PHI), len(d['wc'])))
             for m, mu in enumerate(MU):
