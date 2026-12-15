@@ -7,9 +7,7 @@
 set -e
 REPO=${0:A:h:h}; ROOT=$1; K0=$2; K1=$3
 B=$HOME/codex/bride_mac_checks; POPS0=$B/rya1420-stagger-40x40-pops
-cd $REPO; set -a; source config/hosts/mac.env; set +a
-export PYTHONPATH=$REPO:$HOME/bride_rya1118 OMP_NUM_THREADS=1 CODEX_BRIDE_MALI_CAP_PLUGIN=$HOME/codex/bride_inputs/rya1282/mali-cap-plugin-v2
-PY=$HOME/bride_rya1118/.venv/bin/python; VPY=$HOME/codex/venv/bin/python
+source $REPO/scripts/rya1420_env.sh
 TODO=$ROOT/columns.txt
 [[ -f $ROOT/columns_all.txt ]] || python3 -c "print('\\n'.join(f'{x},{y}' for y in range(0,80,2) for x in range(0,80,2)))" > $ROOT/columns_all.txt
 [[ -f $TODO ]] || python3 -c "print('\n'.join(f'{x},{y}' for y in range(0,80,2) for x in range(0,80,2) if (x,y)!=(78,18)))" > $TODO

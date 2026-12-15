@@ -12,7 +12,12 @@ before the EW, and inverts Pereira+2009b's mu = 0.999 EWs.
 This is disk centre only (1.5D: no horizontal transfer); the limb needs G6.
 
 usage: rya1282_stagger_disc_centre.py OUT_DIR WORKER NWORKERS [--stride 8] [--offset N] [--columns ix,iy ...]
-       [--abundances 8.6 8.7 8.8] [--npts 80 | 0 (native)] [--extension loglin|clamp]
+       [--abundances 8.6 8.7 8.8] [--npts 80 | 0 (native)] [--extension loglin|clamp] [--native-fallback]
+
+--native-fallback (RYA-1420): a column whose base lies above the grid's bottom (log tau500 < +2, e.g.
+(78,18) at 1.842) is solved on its native layers and its b moved to the grid (linear in log b, held
+below the column's base, where b ~ 1); the spectra are the native solve's. Recorded as 'native' in
+the jsonl and as a provenance string in the npz.
 """
 from __future__ import annotations
 
@@ -58,11 +63,14 @@ def main():
     p.add_argument('--warm-start', type=Path, help='RYA-1420: start from b in DIR/xNN_yNN_A<A>.npz (same grid)')
     p.add_argument('--rate-scale', type=Path,
                    help='RYA-1420: DIR/xNN_yNN.npz with i, j, r (ntrans, ndepth): J-bar(3D)/J-bar(1.5D) per line')
+    p.add_argument('--native-fallback', action='store_true',
+                   help='RYA-1420: solve a column that does not reach the grid bottom on its native layers')
     a = p.parse_args()
     from multi3d_read import read_atmos_multi3d
     from config.constants import require_codex_path
     from pipeline.bride_columns import (continuum_logtau, extend_collisions, mu1_spectrum, resample_logtau,
                                         stagger_column)
+    from pipeline.bride_3d_synthesis import interpolate_departures
     from pipeline.o_departure_grid import _atom, _load_model
     from pipeline.wavelength_util import air_to_vac
     sys.path.insert(0, str(ROOT / 'scripts'))
@@ -94,7 +102,8 @@ def main():
             rec = dict(ix=ix, iy=iy, A=A)
             try:
                 lt = continuum_logtau(col, atom, abundances_dex=ab, logg_cgs=SNAPSHOT_LOGG)
-                rc = resample_logtau(col, lt, grid) if a.npts else col
+                native = bool(a.npts) and a.native_fallback and lt[-1] < grid[-1]
+                rc = resample_logtau(col, lt, grid) if a.npts and not native else col
                 use = extend_collisions(atom, rc['temperature_K'].max() * 1.0001, a.extension) \
                     if rc['temperature_K'].max() > 1e4 else atom
                 extra = {}
@@ -108,9 +117,18 @@ def main():
                 r = mu1_spectrum(rc, use, abundances_dex=ab, logg_cgs=SNAPSHOT_LOGG, wave_vac_nm=vac,
                                  maxiter=6000, seconds=3600., **extra)
                 l_lte, c_lte = lte_spectrum(rc, use, ab, SNAPSHOT_LOGG, vac)
+                b = r['populations'] / r['nstar']
+                prov = {}
+                if native:
+                    b = interpolate_departures(b, lt, grid)
+                    prov['provenance'] = (f'RYA-1420 --native-fallback: column bottom log tau500 = {lt[-1]:.3f} '
+                                          f'< {grid[-1]:g}; solved on {lt.size} native layers, b moved to the '
+                                          f'{grid.size}-pt grid linear in log b, held below the bottom; spectra '
+                                          'arrays are the native solve')
+                    rec['native'] = round(float(lt[-1]), 3)
                 np.savez_compressed(name, wavelength_air_A=wave, line=r['line'], continuum=r['continuum'],
-                                    line_lte=l_lte, continuum_lte=c_lte, b=r['populations'] / r['nstar'],
-                                    temperature_K=rc['temperature_K'])
+                                    line_lte=l_lte, continuum_lte=c_lte, b=b,
+                                    temperature_K=rc['temperature_K'], **prov)
                 rec.update(status='CONVERGED', iterations=r['iterations'], final=r['history'][-1])
             except Exception as e:  # keep every failure
                 rec.update(status='FAILED', error=f'{type(e).__name__}: {e}')
