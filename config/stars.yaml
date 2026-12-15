@@ -23,6 +23,11 @@ solar:
   - xi
   solve:
   - feh
+  isotope_fractions:
+    Li:
+      6: 0.0
+      7: 1.0
+  isotope_fractions_source: 'RYA-740 (Ryan 2026-12-15): 7Li only. The solar photosphere has destroyed its 6Li; Wang+2021 (wang2021_li), whose 3D NLTE correction the product applies, synthesise 7Li only. iSpec default is terrestrial 6Li 7.59%.'
 procyon:
   teff: 6554.0
   e_teff: 84.0

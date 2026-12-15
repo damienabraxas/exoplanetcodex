@@ -1020,6 +1020,8 @@ def _run_synthesis_mode(last_linemasks: np.ndarray,
     Path(_synth_tmp).mkdir(exist_ok=True, parents=True)
 
     linelist, isotopes, chem_elements = _load_synth_resources()
+    from pipeline.star_isotopes import apply as _star_isotopes   # RYA-740
+    isotopes = _star_isotopes(isotopes, chem_elements, star_id)
     solar_abund = ispec.read_solar_abundances(_ISPEC_SOLAR_ABUND_FILE)
 
     teff   = float(converged_params['teff_K'])
@@ -1577,6 +1579,8 @@ def _run_synthesis_v2_mode(last_linemasks: np.ndarray,
 
     obs_wave_nm, obs_flux = _load_observed_spectrum(star_id)
     linelist, isotopes, chem_elements = _load_synth_resources()
+    from pipeline.star_isotopes import apply as _star_isotopes   # RYA-740
+    isotopes = _star_isotopes(isotopes, chem_elements, star_id)
     solar_abund = ispec.read_solar_abundances(_ISPEC_SOLAR_ABUND_FILE)
 
     teff   = float(converged_params['teff_K'])
