@@ -203,6 +203,27 @@ def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, s
     return culls(old) != culls(new)
 
 
+_CITED_REGISTRY = "data/reference/solar_nlte_tables.yaml"
+
+
+def _cited_declarations_moved(symbol: str, commit: str | None, digest: str | None) -> bool | None:
+    """Whether `symbol`'s own entries in the cited-NLTE registry changed since the build.
+    None (-> STALE) unless the build commit's registry re-hashes to the RECORDED digest, the
+    same proof `_built_table` demands before it trusts a recovered file."""
+    import hashlib
+    import yaml
+    if not commit or not digest:
+        return None
+    text = _git_text(commit.removesuffix("-dirty"), _CITED_REGISTRY)
+    now = _git_text(None, _CITED_REGISTRY)
+    if text is None or now is None or hashlib.sha256(text.encode("utf-8")).hexdigest() != digest:
+        return None
+
+    def mine(t):
+        return [d for d in (yaml.safe_load(t) or {}).get("tables", []) if d.get("element") == symbol]
+    return mine(text) != mine(now)
+
+
 def _staleness(rec: dict, now: list[dict], symbol: str, window: tuple[float, float],
                waves: list[float] = (), tokens: tuple[str, ...] = ()) -> tuple[str, str]:
     """('', '') current | ('STALE', what moved) | ('CODE_DRIFT', which code)."""
@@ -217,6 +238,17 @@ def _staleness(rec: dict, now: list[dict], symbol: str, window: tuple[float, flo
         kind, name = key
         if kind == "stage_script":
             code.append(name)
+        elif kind == "cited_nlte" and name.endswith(".py"):
+            # RYA-740: the table loader is CODE. Hashed as a cited_nlte input it made every
+            # element with a cited table STALE when the loader gained a function -- data
+            # that never moved. A code change reads CODE_DRIFT, as for any stage script.
+            code.append(name)
+        elif kind == "cited_nlte" and name == _CITED_REGISTRY and key in old and key in cur:
+            # RYA-740: the registry holds EVERY element's declaration, so a new Li table (or
+            # a Li competing-model row) moved the digest of Mg, Ca, Na, P, S and Si cells too.
+            # Only this element's own declarations are its input.
+            if _cited_declarations_moved(symbol, rec.get("code_commit"), old[key]) is not False:
+                data.append(name)
         elif kind == "ledger_scoped" and name.endswith("[emitting]") \
                 and key in old and key in cur:
             if _registry_moved(name.rsplit("[", 1)[0], rec.get("code_commit"), old[key],

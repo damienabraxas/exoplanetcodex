@@ -91,3 +91,27 @@ tables:
     model: amarsi
     bibliography_key: amarsi2025_s
     citation: "Amarsi, Li, Grevesse & Jurewicz 2025, A&A 703 A35, Table 3 disc-integrated FLUX columns (IAG EWs); same EWs, ATMO 1D LTE baseline; 3D = Stagger + Balder 3D NLTE (RYA-724)"
+  - element: Li
+    ions: [I]
+    star: solar
+    source: data/reference/li_wang2021/li_wang2021_solar.csv
+    species_column: species
+    wavelength_column: wavelength_air_A
+    canonical_id_column: canonical_line_id
+    match_tol_A: 0.01
+    baseline: A_1d_lte
+    legs: {3D: A_3d_nlte}
+    model: amarsi
+    bibliography_key: wang2021_li
+    citation: "Wang, Nordlander, Asplund et al. 2021, MNRAS 500, 2159, Fig. 12 / Sect. 5: KPNO/Hamburg flux atlas, EW 0.30 pm, 1D LTE (MARCS) 0.98 -> 3D NLTE 0.96 (Balder on Stagger, 7Li); reproduced -0.023 with Breidablik 1.5.1 on our MARCS curve of growth, -0.010 on the route's ATLAS9 one (scripts/rya740_li_breidablik_check.py)"
+    # RYA-740 (literature, li_campaign.md section 3a): a SECOND published solar 3D-NLTE minus
+    # 1D-LTE correction from a different 3D model family disagrees with the adopted one by
+    # 0.12 dex. It is NOT applied (the adopted correction stays Wang+2021, as AGSS21 adopts it);
+    # it widens the Asplund atmosphere term to half the spread between the cited models
+    # (pipeline.asplund_atmosphere.cited_3d_atmosphere).
+    competing_3d:
+      - wavelength_air_A: 6707.764
+        delta_3d_nlte_minus_1d_lte: 0.10
+        model: "CO5BOLD 3D + Linfor3D/NLTE (Steffen)"
+        bibliography_key: harutyunyan2018_li
+        citation: "Harutyunyan, Steffen, Mott et al. 2018, A&A 618, A16, Sect. 3.8: solar Delta A(3DNLTE-1DLTE) ~ +0.1 dex by grid (slight extrapolation) and by direct 3D NLTE / 1D LHD profile fits; 1D LTE 0.98 -> 3D NLTE 1.08 on the Kurucz 2005 flux atlas"

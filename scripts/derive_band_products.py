@@ -76,6 +76,7 @@ from pipeline import harness_residual  # noqa: E402  RYA-869
 from pipeline.fit_constraint import as_float_or_none as _f  # noqa: E402  RYA-847
 from pipeline.constraint_gate import verdict as constraint_verdict  # noqa: E402
 from pipeline.constraint_gate import describe as constraint_describe  # noqa: E402
+from pipeline.constraint_gate import detection_verdict  # noqa: E402
 from pipeline.prenormalised_guard import assert_not_renormalising  # noqa: E402  RYA-1026
 
 EW_DIR = ROOT / "data" / "measured" / "band_ew"
@@ -1846,7 +1847,10 @@ def synthesis_route(a, pol) -> None:
                 sigma_A=_f(res.get("sigma_A")),
                 frac_rise_weaker=_f(res.get("frac_rise_weaker")),
                 edge_distance_dex=_f(res.get("edge_distance_dex")),
-                red_chi2=_f(res.get("red_chi2")))
+                red_chi2=_f(res.get("red_chi2")),
+                # RYA-740: detection z and the upper limit, gated below.
+                detection_z=_f(res.get("detection_z")),
+                a_upper=_f(res.get("a_upper")))
             # 🔴 A NON-'ok' FIT IS NOT A MEASUREMENT — RYA-837.
             # RYA-759's own harness aggregates `status == 'ok'` only, and this route dropped
             # that filter when it lifted the functions. The near-UV happened not to notice;
@@ -1881,6 +1885,13 @@ def synthesis_route(a, pol) -> None:
                 if not _cv.ok:
                     lm.in_aggregate = False
                     lm.excluded_reason = _cv.reason
+                # RYA-740 -- AND A LINE THE WINDOW DOES NOT HOLD IS NOT A MEASUREMENT. A noise
+                # dip gives chi2 a genuine minimum, so the non-minimum check above passes it;
+                # the detection test asks whether the line is there at all (RYA-563).
+                _dv = detection_verdict(res)
+                if lm.in_aggregate and not _dv.ok:
+                    lm.in_aggregate = False
+                    lm.excluded_reason = _dv.reason
             # 🔴 RYA-1191 — AND A FIT THAT RETURNED AN IMPOSSIBLE ABUNDANCE IS NOT ONE
             # EITHER. The two guards above ask whether the OPTIMISER reported success and
             # whether the window CONSTRAINED the abundance. Neither asks whether the answer
@@ -2913,6 +2924,8 @@ def asdict_line(l: LineMeasurement) -> dict:
                 # and a consumer must read None as "not applicable", not "unconstrained".
                 sigma_A=l.sigma_A, frac_rise_weaker=l.frac_rise_weaker,
                 edge_distance_dex=l.edge_distance_dex, red_chi2=l.red_chi2,
+                # RYA-740: and the detection test, for the same reason.
+                detection_z=l.detection_z, a_upper=l.a_upper,
                 # RYA-880 — and it must be added HERE too: this hand-written
                 # projection is the lossy one of the object's two serialisers, and
                 # RYA-847 already lost `red_chi2` to exactly this omission.

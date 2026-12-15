@@ -181,3 +181,49 @@ def verdict(metrics) -> GateVerdict:
             f"and retained; excluded from the aggregate only (RYA-711).",
             ratified=True)
     return GateVerdict(True, "", ratified=True)
+
+
+# ── RYA-740: THE DETECTION TEST ───────────────────────────────────────────────────────
+#
+# A line the window does not hold is not a measurement, however sharp its chi2 minimum is.
+# RYA-563 is the case: a fit on a line below the noise returns a number, and a number reads
+# as a detection. `fit_constraint.measure_detection` measures z, the chi2 gain of the best
+# fit over the line's ABSENCE on the same pixels (rescaled to red_chi2 == 1, per resolution
+# element). Below DETECTION_Z the line is NOT DETECTED: it is excluded from every aggregate
+# and carries its one-sided upper limit at the same level, so the cell reports a limit,
+# never a point value.
+#
+# DETECTION_Z is a STATISTICAL DEFINITION, not a cut tuned on any product: 3 sigma is the
+# conventional detection level for one parameter, and the same number sets the confidence
+# of the published upper limit, so "detected" and "the limit" cannot disagree. It was not
+# swept against any element's lines, and it moves no measured 6707 value (KP z = 14-15,
+# HARPS z = 4.1; data/audit/rya740/detection/).
+DETECTION_Z = 3.0
+
+
+def detection_verdict(res) -> GateVerdict:
+    """NOT DETECTED when the measured z is finite and below DETECTION_Z. A line with no
+    detection measurement (EW route, a failed probe) is not judged here."""
+    get = (res.get if hasattr(res, "get") else lambda k, d=None: getattr(res, k, d))
+    z = get("detection_z", None)
+    try:
+        z = float(z)
+    except (TypeError, ValueError):
+        return GateVerdict(True, "", ratified=True)
+    if not np.isfinite(z) or z >= DETECTION_Z:
+        return GateVerdict(True, "", ratified=True)
+    up = get("a_upper", None)
+    try:
+        up = float(up)
+    except (TypeError, ValueError):
+        up = float("nan")
+    lim = (f"{DETECTION_Z:.0f}-sigma upper limit A < {up:.2f}" if np.isfinite(up) else
+           f"no {DETECTION_Z:.0f}-sigma upper limit inside the fit bracket (the window "
+           f"cannot bound the abundance from above)")
+    return GateVerdict(
+        False,
+        f"NOT-DETECTED: z = {z:.2f} < {DETECTION_Z:.0f} (chi2 gain of the fit over the "
+        f"line's absence, residual-rescaled, per resolution element); {lim}. A limit, "
+        f"never a point value (RYA-563/RYA-740). Measured and retained; excluded from the "
+        f"aggregate only (RYA-711).",
+        ratified=True)

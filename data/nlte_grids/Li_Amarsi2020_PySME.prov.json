@@ -1,0 +1,54 @@
+{
+  "ticket": "RYA-740",
+  "element": "Li",
+  "ion": 1,
+  "what": "Li I 1D non-LTE abundance corrections (delta_nlte = A_NLTE - A_LTE) for 6707 (resonance doublet), 6103 (2p-3d) and 8126 (2p-3s), derived by synthesising NLTE vs LTE in PySME from the Amarsi et al. 2020 GALAH Li departure grid. Each multiplet is one NLTE feature (fine-structure components share their upper term); the delta is written on every canonical component wavelength so the registry's 0.01 A match finds them.",
+  "model_atom": "The Li model atom packaged in the Amarsi et al. 2020 (A&A 642, A62) GALAH departure grid nlte_Li_scatt_pysme.grd (Zenodo 3982506): the Lind et al. 2009 atom lineage with the updates used by Wang et al. 2021.",
+  "derivation": "scripts/wire_li_cu_rya540.py --elements Li --derive (Sirius, /mnt/codex-data/venv_pysme, PySME 1.0.2), 11 nodes (_NODES). NIST multiplet totals: 6707 +0.174 (RYA-540 had used +0.350, the double-counted RYA-740 D1 defect), 6103 +0.583, 8126 -0.178.",
+  "validation": {
+    "method": "validate-don't-tune: the solar 6707 delta must reproduce the published anchor (pysme_nlte._ANCHOR['Li'], compared on 6707 alone, pysme_nlte._ANCHOR_LINE).",
+    "result": "solar 6707: PySME-GALAH -0.0297 vs Wang+2021 Breidablik 1D NLTE (MARCS, measured EW) -0.042 +/- 0.02 -> PASS. Lind+2009 Table 2 gives about +0.04 (data/reference/lind2009_li); Wang+2021 Fig. 7 attributes the difference to Li b-f/b-b background opacity. The 0.08 dex spread between the published atoms is the NLTE-model systematic."
+  },
+  "grid": {
+    "file": "Li_Amarsi2020_PySME.csv",
+    "schema": "element, ion, wave_A, teff_K, logg, feh, delta_nlte",
+    "nodes": "11 (Teff 5100-6200, logg 4.0-4.7, [Fe/H] -0.3..+0.6)",
+    "delta_range": {
+      "6103.538": [
+        0.0108,
+        0.0705
+      ],
+      "6103.6505": [
+        0.0108,
+        0.0705
+      ],
+      "6707.764": [
+        -0.0378,
+        -0.0253
+      ],
+      "6707.9193": [
+        -0.0378,
+        -0.0253
+      ],
+      "8126.231": [
+        -0.0068,
+        0.0564
+      ],
+      "8126.452": [
+        -0.0068,
+        0.0564
+      ]
+    }
+  },
+  "registered": "config.constants.NLTE_CORRECTION_ELEMENTS['Li'] (flag NLTE_Amarsi2020_PySME_1D)",
+  "derived": "2026-12-10",
+  "solar_anchor": {
+    "teff_K": 5772,
+    "logg": 4.44,
+    "feh": 0.0,
+    "delta_nlte_6707": -0.0297,
+    "delta_nlte_6103": 0.0345,
+    "delta_nlte_8126": 0.0183
+  },
+  "supersedes": "RYA-540 STOP (2026-07): the derivation then used the double-counted gf and an anchor read as Lind 2009 'small positive' without weighing Wang+2021."
+}

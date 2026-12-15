@@ -184,7 +184,8 @@ def step_curves() -> pd.DataFrame:
     ctx = _ctx()
     segs = _kp_segments()
     a_solar = float(ctx["solar_A"])
-    a_lo, a_hi = max(a_solar - 3.0, 1.0), a_solar + 5.0
+    from pipeline.abundances_derive import synth_abundance_bracket
+    a_lo, a_hi = synth_abundance_bracket(a_solar)
     print(f"[bounds] solar_A={a_solar:.4f}  a_lo={a_lo:.4f}  a_hi={a_hi:.4f}", flush=True)
 
     tmp = "/tmp/ispec_synth_rya843"

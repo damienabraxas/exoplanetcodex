@@ -1,3 +1,9 @@
+## 2026-12-09 — RYA-740 solar Li (this branch)
+
+> Base `main` d4b8cf9e.
+
+- **RYA-740** (this branch) — first ORCH publication of solar Li (v1.12; 12 products: 1D LTE + cited Wang+2021 3D NLTE; verdict PASS). Headline 0.957 ± 0.040 (AGSS21 0.96). Li 6707 gf repaired to NIST components; fitter bracket floor (pinned every Li fit at 1.000) replaced; RYA-563 upper-limit disposition re-evaluated to synthesis on a measured detection. Site PR carries the Li page, appendix, Sun table and sitemap. Record: docs/audit/rya740/li_campaign.md.
+
 ## 2026-12-02 — RYA-724 solar S landed (#648)
 
 > **Current as of `main` 7cd8cfc8** (PR #649; #648 landed as 657f2c7f).

@@ -784,6 +784,13 @@ NLTE_CORRECTION_ELEMENTS = {
                   'atom Lind et al. 2011 (A&A 528, A103); RYA-410 PySME-derived deltas '
                   '(5682/5688; reproduces the INSPECT Lind-2011 solar -0.107)',
            'flag': 'NLTE_Amarsi2020_PySME_1D'},
+    # Li I -- RYA-740 (unblocks RYA-540). Solar 6707 -0.030 reproduces Wang+2021 (Breidablik
+    # 1D NLTE -0.042 +/- 0.02); Lind+2009 gives ~+0.04 (no Li background opacity, Wang Fig. 7).
+    'Li': {'ion': 1, 'grid': 'Li_Amarsi2020_PySME.csv',
+           'ref': 'Amarsi et al. 2020 (A&A 642, A62) GALAH Li departure grid via PySME; '
+                  'RYA-740 PySME-derived deltas (6707 -0.030, 6103 +0.035, 8126 +0.018 solar; '
+                  'reproduces Wang+2021 Breidablik 1D NLTE -0.042)',
+           'flag': 'NLTE_Amarsi2020_PySME_1D'},
     'Mg': {'ion': 1, 'grid': 'Mg_Amarsi2020_PySME.csv',
            'ref': 'Amarsi et al. 2020 (A&A 642, A62) departure grid via PySME; RYA-410 '
                   'PySME-derived deltas (5711/4730; Mg NLTE ~0 in FGK, solar -0.022)',

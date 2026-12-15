@@ -62,6 +62,23 @@ def deltas(element, ion, waves, leg, *, star):
     return out
 
 
+def competing_3d(element, ion, waves, *, star):
+    """RYA-740 -- cited 3D-NLTE minus 1D-LTE corrections from OTHER 3D model families that are
+    declared beside a table but never applied: {wavelength: [(delta, model, citation), ...]}
+    for the requested lines. They price the model-to-model disagreement, nothing else."""
+    out = {}
+    for spec in declarations(element, ion, star):
+        for c in spec.get('competing_3d', []) or []:
+            w = float(c['wavelength_air_A'])
+            for requested in waves:
+                if abs(float(requested) - w) <= spec['match_tol_A']:
+                    d = float(c['delta_3d_nlte_minus_1d_lte'])
+                    if not math.isfinite(d):
+                        raise ValueError(f'Non-finite competing 3D correction for {element} {ion} {w}')
+                    out.setdefault(float(requested), []).append((d, c['model'], c['citation']))
+    return out
+
+
 def source(element, ion, leg, *, star):
     return '; '.join(f"{s['citation']}; CITED solar {leg}-NLTE minus 1D-LTE per-line "
                      "additive correction; our atmosphere may differ; not in-transfer 3D"
