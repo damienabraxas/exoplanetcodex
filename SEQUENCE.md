@@ -1,3 +1,10 @@
+## 2026-12-15 — #655-#656 landed on main (not yet merged into the RYA-1395 branch)
+
+> **Current as of `main` 932cad9b** (PR #656).
+
+- **RYA-740** — `07a82ddf` PR #655: solar Li (ORCH publication; Li v1.42, 0.957 ± 0.071 with the 3D-model spread priced; blend harness on our engine; cited-NLTE registry scoped per element). Record: docs/audit/rya740/li_campaign.md.
+- **RYA-1420** — `932cad9b` PR #656: G6 3D synthesis of the O I 777 triplet on STAGGER from 1.5D Bride NLTE departures (1,600-column trace, A(O) 8.693, limb-centre +0.011 dex).
+
 ## 2026-12-02 — #648-#649 landed (merged into the RYA-1395 branch)
 
 > **Current as of `main` 7cd8cfc8** (PR #649).
