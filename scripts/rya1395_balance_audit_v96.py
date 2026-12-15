@@ -36,6 +36,7 @@ STAGES = [  # (stage, even path, odd path) relative to runs/
     ('n4 MCDHF joint core (v97)', 'layers_joint_core_v97/n4_even', 'layers_joint_core_v97/n4_odd'),
     ('n5 MCDHF joint core (v97)', 'layers_joint_core_v97/n5_even', 'layers_joint_core_v97/n5_odd'),
     ('n6 MCDHF joint core (v97)', 'layers_joint_core_v97/n6_even', 'layers_joint_core_v97/n6_odd'),
+    ('n6 RCI B+QED joint (v98)', 'rci_n6_v98/even', 'rci_n6_v98/odd'),
 ]
 
 
