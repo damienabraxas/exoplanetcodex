@@ -1,3 +1,10 @@
+## 2026-12-15 — RYA-740 Li 7Li only (this branch); #655 and #656 landed
+
+> **Current as of `main` 932cad9b** (PR #656; #655 landed as 07a82ddf).
+
+- **RYA-740** — `07a82ddf` PR #655 landed (Li blend work, v1.42). This branch: per-star `isotope_fractions` (`config/stars.yaml`, `pipeline/star_isotopes.py`, element-scoped `isotope_mix` ledger input); the Sun's Li is 7Li only (Ryan); Li republished v1.60, headline 0.937 ± 0.072 (every product -0.020), coverage DONE.
+- **RYA-1420** — `932cad9b` PR #656 landed (G6 3D synthesis); not this branch's work, recorded for the ledger only.
+
 ## 2026-12-09 — RYA-740 solar Li (this branch)
 
 > Base `main` d4b8cf9e.

@@ -83,6 +83,10 @@
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
+   "product": "red-optical solar_iag SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
    "product": "NIR solar_iag SET-LI_NIST_ALL ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
@@ -156,24 +160,24 @@
   }
  ],
  "published": [
-  "VIS solar_kpno_kurucz2005_corrected GRADED 1D-LTE A=0.974",
-  "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-A-3DNLTE A=0.954",
-  "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-A A=0.944",
-  "VIS solar_kpno_kurucz2005_corrected SET-LI_AGSS21 1D-LTE A=0.974",
-  "VIS solar_kpno_kurucz2005_corrected SET-LI_AGSS21 ENGINE-A-3DNLTE A=0.954",
-  "VIS solar_kpno_kurucz2005_corrected SET-LI_AGSS21 ENGINE-A A=0.944",
-  "VIS solar_kpno_molecfit_corrected GRADED 1D-LTE A=0.977",
-  "VIS solar_kpno_molecfit_corrected GRADED ENGINE-A-3DNLTE A=0.957",
-  "VIS solar_kpno_molecfit_corrected GRADED ENGINE-A A=0.947",
-  "VIS solar_kpno_molecfit_corrected SET-LI_AGSS21 1D-LTE A=0.977",
-  "VIS solar_kpno_molecfit_corrected SET-LI_AGSS21 ENGINE-A-3DNLTE A=0.957",
-  "VIS solar_kpno_molecfit_corrected SET-LI_AGSS21 ENGINE-A A=0.947",
-  "VIS solar_harps_molecfit_corrected GRADED 1D-LTE A=0.99",
-  "VIS solar_harps_molecfit_corrected GRADED ENGINE-A-3DNLTE A=0.97",
-  "VIS solar_harps_molecfit_corrected GRADED ENGINE-A A=0.96",
-  "VIS solar_harps_molecfit_corrected SET-LI_AGSS21 1D-LTE A=0.99",
-  "VIS solar_harps_molecfit_corrected SET-LI_AGSS21 ENGINE-A-3DNLTE A=0.97",
-  "VIS solar_harps_molecfit_corrected SET-LI_AGSS21 ENGINE-A A=0.96"
+  "VIS solar_kpno_kurucz2005_corrected GRADED 1D-LTE A=0.954",
+  "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-A-3DNLTE A=0.934",
+  "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-A A=0.924",
+  "VIS solar_kpno_kurucz2005_corrected SET-LI_AGSS21 1D-LTE A=0.954",
+  "VIS solar_kpno_kurucz2005_corrected SET-LI_AGSS21 ENGINE-A-3DNLTE A=0.934",
+  "VIS solar_kpno_kurucz2005_corrected SET-LI_AGSS21 ENGINE-A A=0.924",
+  "VIS solar_kpno_molecfit_corrected GRADED 1D-LTE A=0.957",
+  "VIS solar_kpno_molecfit_corrected GRADED ENGINE-A-3DNLTE A=0.937",
+  "VIS solar_kpno_molecfit_corrected GRADED ENGINE-A A=0.927",
+  "VIS solar_kpno_molecfit_corrected SET-LI_AGSS21 1D-LTE A=0.957",
+  "VIS solar_kpno_molecfit_corrected SET-LI_AGSS21 ENGINE-A-3DNLTE A=0.937",
+  "VIS solar_kpno_molecfit_corrected SET-LI_AGSS21 ENGINE-A A=0.927",
+  "VIS solar_harps_molecfit_corrected GRADED 1D-LTE A=0.97",
+  "VIS solar_harps_molecfit_corrected GRADED ENGINE-A-3DNLTE A=0.95",
+  "VIS solar_harps_molecfit_corrected GRADED ENGINE-A A=0.94",
+  "VIS solar_harps_molecfit_corrected SET-LI_AGSS21 1D-LTE A=0.97",
+  "VIS solar_harps_molecfit_corrected SET-LI_AGSS21 ENGINE-A-3DNLTE A=0.95",
+  "VIS solar_harps_molecfit_corrected SET-LI_AGSS21 ENGINE-A A=0.94"
  ],
  "held": [
   {
@@ -198,6 +202,10 @@
   },
   {
    "product": "red-optical solar_kpno_molecfit_corrected SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "red-optical solar_iag SET-LI_NIST_ALL 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {

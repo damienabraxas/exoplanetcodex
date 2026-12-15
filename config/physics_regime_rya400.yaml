@@ -309,7 +309,7 @@ elements:
     departure: {regime: "NLTE (small for the solar 6707; sign model-dependent)", solar_corr_dex: "-0.030 (PySME/GALAH), -0.042 (Wang2021 Breidablik 1D), +0.04 (Lind2009)", cite: "Wang2021; Amarsi2020; Lind2009 (A&A 503,541)"}
     grid: {status: HAVE, source: "Li_Amarsi2020_PySME.csv (RYA-740; unblocks RYA-540); solar 6707 d=-0.030, 6103 +0.035, 8126 +0.018"}
     indicators: {lines: "Li I 6707 resonance doublet (detected, z 4-15); every other NIST Li I line in LI_NIST_ALL measured for detection or a 3-sigma limit", in_data: "6707 measured (synthesis)"}
-    hazards: "RYA-103 CN blend: a real +0.03..+0.05 term, measured as a paired leg (RYA-740), not a block. Isotope mix assumed (terrestrial), -0.020 for 7Li only."
+    hazards: "RYA-103 CN blend: a real +0.03..+0.05 term, measured as a paired leg (RYA-740), not a block. Isotope mix: 7Li only for the Sun (config/stars.yaml isotope_fractions; terrestrial would be +0.020)."
     verdict: LOCKED
     routing: "RYA-740: 6707 published (1D LTE, ENGINE-A 1D NLTE, cited 3D NLTE); RYA-1421 owes a Li model atom for OpenMULTI3D/Gerber"
     verified_in_repo: {registry: "NLTE_CORRECTION_ELEMENTS[Li]", grid_file: "Li_Amarsi2020_PySME.csv"}

@@ -1083,6 +1083,13 @@ def input_fingerprints(descriptor: RunDescriptor, resolved, *,
     for path in solar_nlte_tables.input_paths(descriptor.element, descriptor.ion, descriptor.star):
         rows.append({'kind': 'cited_nlte', 'name': str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
                      'digest': _file_fingerprint(path)})
+    # RYA-740: a star's declared isotope mix for THIS element (config/stars.yaml). Scoped to
+    # the element, so setting the Sun's Li mix re-runs Li cells and no other element's.
+    from pipeline import star_isotopes
+    _iso = star_isotopes.fingerprint(descriptor.star, descriptor.element)
+    if _iso is not None:
+        rows.append({"kind": "isotope_mix", "name": f"config/stars.yaml[{descriptor.star}:"
+                     f"isotope_fractions.{descriptor.element}]", "digest": _iso})
     # RYA-1233: canonical_gf and the synthesis list, SCOPED to the cell's wavelength range.
     # Hashed whole, one element's gf adoption (Al's six lines) re-ran every cell of every
     # element; not hashed at all, an added line's opacity (Al I 10768) left the NIR cells it

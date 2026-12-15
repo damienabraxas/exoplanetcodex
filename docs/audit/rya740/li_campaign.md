@@ -26,7 +26,7 @@ This file is the campaign record. It separates what was observed, what was measu
 | D1 | **Critical** | canonical_gf held the Li 6707 doublet's **multiplet total** (log gf 0.174, Wiese & Fuhr 2009 Table 19) on the D2 row (gf_087097, +0.177) and D1 at -0.123. Through the isotope cluster the synthesis ran D2 at +0.177 and D1 at -0.600: total gf +0.07 dex high, branching 6:1 instead of 2:1. Cause: `migrate_gf_single_source.py` seeded NIST by nearest row within 0.02 A. NIST ASD (AAA, Yan+ TP) components: D2 -0.002, D1 -0.303. RYA-1199 described this as a grade over-claim; the defect was the value. Ghezzi+2009 Table 5's HFS components sum to the same NIST values (D2 -0.002, D1 -0.302). | **Fixed** aab6fa13 (`scripts/rya740_fix_li_6707_gf.py`, protected statuses `nist_rya740` / `isotope_cluster_rya740`); test `tests/test_li_6707_gf_rya740.py`. |
 | D2 | **Critical** (cross-element) | The synthesis fitter's search bracket was `max(a_solar - 3, 1.0)` (RYA-285, no stated reason) at six sites, including the ORCH route `rya759_nearuv_fe_product.fit_one`. For Li (A_sun 1.05) every fit pinned at exactly **1.000** (`edge_pinned`, 12 lines). For any element with A_sun < 1 (Eu, Pr, Ag, Yb, ...) the whole bracket sat above the Sun. Of the 13 ORCH elements only Li and V have A_sun - 3 < 1; V's floor moves 1.0 -> 0.93, three dex below its solar value. **No published product changes.** | **Fixed** 72a17bb5: one named `abundances_derive.synth_abundance_bracket`; guard test refuses the floor anywhere in `pipeline/` or `scripts/`. |
 | D3 | **Major** (disposition) | RYA-563's `upper_limit` for Li rested on "a clean low value is a RED FLAG". The low value was D1. With NIST gf the line is a detection (Sect. 7). The legacy `phase_c_verdict_rya371.py` hardcoded `if el == 'Li'` rather than reading the registry. | **Re-evaluated** 8af4b81c: registry row -> `synthesis` (CSV + generator seed); phase_c reads `is_upper_limit_disposition`. The constraint itself is unchanged; its tests now run on a fixture registry holding the July state. |
-| D4 | Warning | The production synthesis uses iSpec's **terrestrial** isotope mix (6Li 7.59%). The solar photosphere has burned its 6Li far more than its 7Li; Wang+2021 synthesise 7Li only. Using 7.59% implicitly asserts a solar 6Li/7Li = 0.082. Measured effect: -0.020 dex for 7Li only, on every holding. | **Measured, not changed**: the published value is the ORCH's; the 7Li-only alternative is in the note. Decision for Ryan (Sect. 10). |
+| D4 | Warning | The production synthesis uses iSpec's **terrestrial** isotope mix (6Li 7.59%). The solar photosphere has burned its 6Li far more than its 7Li; Wang+2021 synthesise 7Li only. Using 7.59% implicitly asserts a solar 6Li/7Li = 0.082. Measured effect: -0.020 dex for 7Li only, on every holding. | **Fixed** (Ryan 2026-12-15): per-star `isotope_fractions` in `config/stars.yaml` (Sun: Li 7Li only), applied by `pipeline/star_isotopes.py`, recorded as an `isotope_mix` ledger input scoped to the element. |
 | D5 | Warning | GES v6 blend list differs from the solar-adjusted literature lists (Ghezzi+2009 / Melendez+2012): V I 6707.518 -0.80 vs -1.995; GES lacks Si I 6708.023, Sc I 6707.752, Ca I 6707.771, Ce II 6707.740; Sm II, Fe I 6707.431 differ. The iSpec CN list lacks Mandell's CN 6707.371 (-0.522). | Measured as paired legs (Sect. 6). Lines registered for the Atomic Laboratory (Sect. 11). |
 | D6 | Suggestion | `tests/test_rya1222_run_matrix.py::test_a_deck_independent_step_is_built_once_per_run` ("derive_products ran 3 times for 7 decks") and two `test_vis_fe_uncertainty_audit_rya1112.py` tests fail. | **Pre-existing**: fail identically on clean origin/main d4b8cf9e. Not touched. |
 | D7 | Major (pricing) | Li has no Scott+2015 / Asplund Table 3 row, so all 18 products HELD on `model_atmosphere` (3D: also `nlte`). | **Fixed** a7cfa951: last tier of `scott_atmosphere` = half the cited solar 3D effect; Scott species never reach it (test). |
@@ -247,6 +247,19 @@ scatter, Sect. 7) (+) half the cited 3D effect (0.010) (+) NLTE (floor 0.03; for
 correction, floor 0.03, because the cited value does not separate NLTE from 3D: a7cfa951). Atomic-data and
 blend terms are not in the Asplund sigma; they are on the uncertainty documents and in Sect. 6 / 10.
 
+**Republish 2026-12-15, 7Li only (Decision 1): feed v1.60**, 18 products, coverage DONE, verdict PASS. Every
+product moved by exactly -0.020 (the Sect. 6 leg); sigma moved by < 0.002 (fit curvature only).
+
+| Holding | 1D LTE | 3D NLTE (cited) | sigma (3D NLTE) |
+|---|---|---|---|
+| KP Kurucz-2005-corrected | 0.954 | 0.934 | 0.073 |
+| KP molecfit-corrected (headline) | 0.957 | **0.937** | **0.072** |
+| HARPS molecfit-corrected | 0.97 | 0.95 | 0.083 |
+
+Against the literature on the same isotope assumption: Wang+2021 synthesise 7Li only and get 0.96 +/- 0.05 (3D
+NLTE) and 0.98 +/- 0.03 (1D LTE); ours are 0.937 and 0.957, -0.02 in both, inside their bars. The rows below
+were written for the terrestrial mix and are kept as the record of that run.
+
 **Validation (Phase 7), no tuning:** 3D NLTE median 0.957 vs Asplund+2021/AG26 0.96 +/- 0.06 (-0.003) and Wang+2021
 0.96 +/- 0.05; 1D LTE 0.977 vs Wang's 0.98 +/- 0.03 on the same atlas. Lodders 2025 1.04 +/- 0.09 is within 1 sigma.
 The meteoritic 3.26 is NOT compared: photospheric Li is depleted.
@@ -299,24 +312,16 @@ abundance and caught by the physicality bound. No infrared Li abundance is repor
 **ENGINE-A products (feed v1.18):** HARPS 0.960 +/- 0.057, KP Kurucz-2005 0.944 +/- 0.043, KP molecfit
 0.947 +/- 0.040 (1D NLTE). Headline unchanged: 3D NLTE 0.957 +/- 0.040 (KP molecfit).
 
-## 10. Decisions for Ryan
+## 10. Decisions (Ryan, 2026-12-15)
 
-1. **Isotope mix for the Sun.** Production uses terrestrial 6Li (7.59%); Wang+2021 use 7Li only. Effect -0.020 dex.
-   Recommendation: 7Li only for the Sun (the photosphere has destroyed its 6Li), as a per-star isotope override
-   wired into the ORCH, not a Li special case.
-2. **Blend list.** GES vs the solar-adjusted Ghezzi list: -0.03 to -0.05. Recommendation: keep GES (independent of
-   the solar answer) and carry the leg as evidence.
-3. **Detection gate for every element.** `detection_verdict` runs on every synthesis-route line of every element
-   (z < 3 -> excluded with a 3-sigma limit). It is inert for a line that is clearly there, but it can remove weak
-   lines from other elements' medians at their next re-run. Recommendation: keep it ORCH-wide (it is the RYA-563
-   rule applied where it was missing); the first re-run of each element reports which lines it moved.
-4. **Blend partners in the route (Sect. 6b).** The route holds every partner at Asplund 2009. A Harutyunyan-style
-   joint partner fit moves Li by +0.006 on the headline holding (-0.03 on HARPS). Recommendation: do not change the
-   route for Li. If joint partner fits are wanted, they go into the ORCH for every element, as a measured lever first.
-5. **Blend-list systematic.** The unidentified absorption at 6708.0 (Si I 6708.023, kept by Ghezzi and Melendez
-   and doubted by Harutyunyan) is worth -0.04 to -0.06. The Asplund budget has no blend term, so it is not in the
-   published sigma; it is stated in the note. Recommendation: keep it out of sigma (Asplund-only rule) and keep it in
-   the note.
+1. **Isotope mix: 7Li only for the Sun.** Wired as a per-star setting (`config/stars.yaml` `isotope_fractions`,
+   `pipeline/star_isotopes.py`), not a Li special case; republished through the ORCH (Sect. 9).
+2. **Blend list: GES stays.** The Ghezzi/Melendez legs remain evidence in Sect. 6 and 6b.
+3. **Detection gate stays ORCH-wide.** No re-runs of finished elements for it; it applies to elements as they
+   are run from now on.
+4. **Joint partner fits: no route change.**
+5. **Blend-list systematic: not in sigma and not in the page note** ("not for something like this"). It stays
+   in this document only.
 
 ## 11. Atomic Laboratory / Theoretical Codex register
 
