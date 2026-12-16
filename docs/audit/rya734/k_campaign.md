@@ -119,9 +119,10 @@ Feed `data/products/solar/K.json` **v1.57: 51 products** (3 quarantined), covera
 PySME on the Amarsi+2020 grid, extended to 67 K I lines, `K_Amarsi2020_PySME.csv`), ENGINE-A-3DNLTE
 (cited AGSS21 3D NLTE, `solar_nlte_tables.yaml`). No Gerber / OpenMULTI3D deck exists for K (held).
 
-**Headline (site rule `cno_selection.headline`)**: CRIRES+ J, SET-K_AGSS21 (11769 + 12522),
-3D NLTE **5.216 +/- 0.047** (Asplund budget: stat 0.011, gf 0.003, atmosphere 0.022, NLTE 0.040).
-AGSS21: 5.07 +/- 0.03.
+**Headline (site rule `cno_selection.asplund_line_set`, K added to LINE_SET_SELECTORS)**: the full
+K_AGSS21 set (6938.8 + 11769.6 + 12522.1) on the one spectrum that covers all three, Kitt Peak 1984
+molecfit, 3D NLTE: red-optical 5.096 +/- 0.071 and NIR 5.271 +/- 0.048, weighted **5.217 +/- 0.048**.
+AGSS21: 5.07 +/- 0.03 (+0.147). Site PR #120.
 
 | Set / band | Holding | 1D LTE | 1D NLTE | 3D NLTE |
 |---|---|---|---|---|
