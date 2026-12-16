@@ -21,5 +21,5 @@ PREPARE solar K  -> READY to measure
       K I 3446.372: rew -3.889 depth 0.804
       K I 3447.375: rew -4.093 depth 0.375
       K I 11690.22: rew -4.65 depth 0.434
-  D NLTE: 67 graded line(s) not in data/nlte_grids/K_Amarsi2020_PySME.csv -> on Sirius: scripts/extend_nlte_grid.py --element K --write
+  D NLTE: 0 graded line(s) not in data/nlte_grids/K_Amarsi2020_PySME.csv
   E holdings: 17 windows; 0 not serving / frame off rest
