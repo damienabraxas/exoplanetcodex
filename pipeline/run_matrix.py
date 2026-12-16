@@ -710,6 +710,16 @@ def cell_process_hold(d: RunDescriptor) -> str:
     if not inwin.any():
         return (f"PROCESS step 6 (lines secured): canonical_gf.csv holds no "
                 f"{d.element} {d.ion} line in {d.lo_A:g}-{d.hi_A:g} A")
+    # RYA-734: a NIST-adopted gf must be the TOTAL of the NIST components it stands for
+    # (RYA-1268 kept the first J component of an unresolved pair). Fix canonical_gf, then run.
+    from pipeline.nist_jcomponents import defects_in_window
+    _jd = defects_in_window(d.element, d.ion, d.lo_A, d.hi_A)
+    if _jd:
+        return (f"PROCESS step 6 (lines secured): {len(_jd)} NIST-adopted {d.element} {d.ion} "
+                f"canonical gf in {d.lo_A:g}-{d.hi_A:g} A hold one J component, not the NIST "
+                f"total (" + ", ".join(f"{x['wave_A']:.3f}: {x['canonical']:+.3f} -> "
+                                       f"{x['nist_total']:+.3f}" for x in _jd[:4])
+                + "); correct canonical_gf.csv (RYA-734)")
     if not (inwin & graded).any():
         return (f"PROCESS step 7 (graded lines): none of the {int(inwin.sum())} "
                 f"{d.element} {d.ion} lines in {d.lo_A:g}-{d.hi_A:g} A carries a "

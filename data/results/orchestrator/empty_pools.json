@@ -214,6 +214,126 @@
     "inputs_hash": "b56fb5ee6f9e423cfdc2480b3e6098a4684cca6d045c071ae7a9adb92d6f1e9d",
     "why": "derive_products: exit 1: --lines-tier reference selected 1 Cr 1 line(s) in 6910-9199 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
   },
+  "solar|K|I|H|crires_plus|solar_crires_plus_h_rya1094|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:56:36Z",
+    "inputs_hash": "502e4d511d699015af7c15a52275ae3453ef2f11cab309088022c670e3601955",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|H|crires_plus|solar_crires_plus_h_rya1094|ts-lte|SYNTH|DEEPGRADED-FREECONT": {
+    "at": "2026-12-16T20:56:37Z",
+    "inputs_hash": "b09dab294abe765ab9c1abe9a860178a3f9f89f46beb707fe2a878e58e752a5a",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|H|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:56:47Z",
+    "inputs_hash": "4bf40b152fd514fd432c6d056e2a3fe4454397d9f3bec85e12488807e8905e94",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|H|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|DEEPGRADED-FREECONT": {
+    "at": "2026-12-16T20:56:49Z",
+    "inputs_hash": "0bc1f820b96fd549744778de55f78f2f64e2010d9b5ce9e96afd80f0f6ea9597",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|K|crires_plus|solar_crires_plus_k_rya1219|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:57:00Z",
+    "inputs_hash": "a4da13beb955792d3d8ac568b2e077d1c66c82082daf4b64550a140a0c827add",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|K|crires_plus|solar_crires_plus_k_rya1219|ts-lte|SYNTH|DEEPGRADED-FREECONT": {
+    "at": "2026-12-16T20:57:03Z",
+    "inputs_hash": "24f855fdcb09407f027afb8070f6e8dd39770bb704b97daabbcf6d749dee437c",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|NIR|crires_plus|solar_crires_plus_j_rya1219|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:56:24Z",
+    "inputs_hash": "ca599566a191625183788893f2c273803389a939125335b1cdeb4f0c98a2bcb1",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|NIR|crires_plus|solar_crires_plus_j_rya1219|ts-lte|SYNTH|DEEPGRADED-FREECONT": {
+    "at": "2026-12-16T20:56:24Z",
+    "inputs_hash": "7638ab55605017db64424c7e250f981a72f1b53c1d133761144fea77826a6a82",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:56:06Z",
+    "inputs_hash": "cf258a25cd300c4d02a991e2985f9e5106f72bee5e0cd05907ac2f719a50a912",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED-FREECONT": {
+    "at": "2026-12-16T20:56:10Z",
+    "inputs_hash": "b470068f41ef57db9db48b9c101d286a45baedcfa4fa644f0749c7b9231c62f8",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-16T20:53:11Z",
+    "inputs_hash": "74c55ca8e3e4481095e8f456eedcc853cc6ed2750224ab40788f9881ccaa02a4",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in KI_3782_6910_harps_solar_harps_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different"
+  },
+  "solar|K|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:53:31Z",
+    "inputs_hash": "5a52061125c662521ceb56c4f04d68ab077fdf88b21fc0a50e0ceb45e24e8944",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-16T20:51:38Z",
+    "inputs_hash": "9d663c39200e7b5d10a4ccaa048b08324d710ea7045e21ec190ad47111bca98d",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in KI_3780_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|K|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:51:46Z",
+    "inputs_hash": "5093f3f336f89974bf178b08a088e50bd34d356349842b3580822548096e17eb",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-16T20:51:50Z",
+    "inputs_hash": "61ce875e0f58569b86247718f117e51227651b4fcbd1443bc6c38f9e92a02d17",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in KI_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a"
+  },
+  "solar|K|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:53:07Z",
+    "inputs_hash": "4782285502c9a8b345c9cbe62d69e1b64b7237c5ef8c409a8792d4eba67859e7",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:51:35Z",
+    "inputs_hash": "f66a0a32496e076c771421fb3c83c72f023bef7e55e934f25b16f81fe19cc115",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:51:34Z",
+    "inputs_hash": "a11a1aad9fceecfcf0f224f97b8eeadff6a2f3a0c0faecae5f92b1e6fd247d46",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|red-optical|iag_fts_solar_atlas|solar_iag|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-16T20:53:34Z",
+    "inputs_hash": "9069fcfc491e942369eea128fc1c9930833ff6d475cb46473d8ebdc9b5aa0544",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in KI_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different measur"
+  },
+  "solar|K|I|red-optical|iag_fts_solar_atlas|solar_iag|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:54:24Z",
+    "inputs_hash": "2fccd9bf72168704ef866be046831cf4a84645f63f983d8c30fe1dfbeb02dead",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-16T20:54:41Z",
+    "inputs_hash": "a73e6ab0022e8063a11dc32c56a43b7ca71625e1d66c79ede02b45557ddf42e4",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|K|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:54:51Z",
+    "inputs_hash": "165e953bec50b229eddb943a90f057a15d82c0b4d109de443e95332b09167a9f",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
+  "solar|K|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-16T20:55:11Z",
+    "inputs_hash": "9b26a4ecb2e163f7b7feb1dfdb04614eccd2524e8ace886115c6cd8147e549f1",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a"
+  },
+  "solar|K|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|DEEPGRADED": {
+    "at": "2026-12-16T20:55:36Z",
+    "inputs_hash": "15b084f9cf952fed4823c1fae2c47f91989c3b36c68d679b07b1370b076c885f",
+    "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
+  },
   "solar|Li|I|H|crires_plus|solar_crires_plus_h_rya1094|ts-lte|SYNTH|DEEPGRADED": {
     "at": "2026-12-15T16:53:09Z",
     "inputs_hash": "08c5273cebe97a29408840e22e291c3ea8ce00e99542b66de689e298336a146f",
