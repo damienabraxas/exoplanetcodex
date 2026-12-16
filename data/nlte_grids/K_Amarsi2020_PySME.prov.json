@@ -30,7 +30,7 @@
   "derived": "2026-06-21",
   "extensions": [
     {
-      "ticket": "RYA-1233",
+      "ticket": "RYA-734",
       "date": "2026-12-16",
       "ion": 1,
       "added_waves": [
@@ -94,11 +94,6 @@
         12522.134,
         15163.067,
         15168.376,
-        15982.222,
-        15984.956,
-        16960.843,
-        16963.923,
-        20685.294,
         21942.641,
         21947.795
       ],
@@ -107,5 +102,14 @@
       "existing_rows": "untouched",
       "script": "scripts/extend_nlte_grid.py"
     }
-  ]
+  ],
+  "not_derivable_by_ion": {
+    "1": {
+      "15982.222": "identically 0 (|delta| < 5e-5) at every node: written as 0.0000 by the pre-RYA-734 extension script, which tested the unrounded value. Dropped under the no-placeholder-zero admission policy (RYA-413); 4d-8f/9f/8p transitions, upper levels probably outside the model atom; cause unestablished",
+      "15984.956": "identically 0 (|delta| < 5e-5) at every node: written as 0.0000 by the pre-RYA-734 extension script, which tested the unrounded value. Dropped under the no-placeholder-zero admission policy (RYA-413); 4d-8f/9f/8p transitions, upper levels probably outside the model atom; cause unestablished",
+      "16960.843": "identically 0 (|delta| < 5e-5) at every node: written as 0.0000 by the pre-RYA-734 extension script, which tested the unrounded value. Dropped under the no-placeholder-zero admission policy (RYA-413); 4d-8f/9f/8p transitions, upper levels probably outside the model atom; cause unestablished",
+      "16963.923": "identically 0 (|delta| < 5e-5) at every node: written as 0.0000 by the pre-RYA-734 extension script, which tested the unrounded value. Dropped under the no-placeholder-zero admission policy (RYA-413); 4d-8f/9f/8p transitions, upper levels probably outside the model atom; cause unestablished",
+      "20685.294": "identically 0 (|delta| < 5e-5) at every node: written as 0.0000 by the pre-RYA-734 extension script, which tested the unrounded value. Dropped under the no-placeholder-zero admission policy (RYA-413); 4d-8f/9f/8p transitions, upper levels probably outside the model atom; cause unestablished"
+    }
+  }
 }

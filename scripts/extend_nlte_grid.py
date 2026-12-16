@@ -197,8 +197,12 @@ def main(argv=None) -> int:
     # The synthesis now confirms departure application explicitly. An exactly zero
     # delta is not evidence that the levels are absent. Preserve the existing no-zero
     # admission policy (RYA-413), recording the observed result without inventing a cause.
+    # RYA-734: judge the zero on the STORED value. K I 15982/16961/20685 came back ~1e-6 at every
+    # node, passed `== 0.0`, were written as round(.., 4) = 0.0 and tripped RYA-413's
+    # PLACEHOLDER_ZERO guard at measurement time on every ENGINE-A cell.
     zero = sorted(w for w in results[0]
-                  if all(np.isfinite(dd.get(w, np.nan)) and dd[w] == 0.0 for dd in results))
+                  if all(np.isfinite(dd.get(w, np.nan)) and round(float(dd[w]), 4) == 0.0
+                         for dd in results))
     rows = [dict(element=ELEMENT, ion=ION, wave_A=round(w, 3), teff_K=te, logg=lg, feh=fe,
                  delta_nlte=round(float(d[w]), 4))
             for (te, lg, fe), d in zip(NODES, results) for w in sorted(d)
