@@ -111,3 +111,58 @@ Every K I line in every band's synthesis list was read through the PRODUCTION gf
 5. Not changed: 6936.278 (-3.268 vs NIST -3.26) and 8251.735 (-1.252 vs -1.260) differ only by NIST's
    2-decimal print of an A-derived value.
 
+
+## 5. ORCH publication (2026-12-16)
+
+Feed `data/products/solar/K.json` **v1.57: 51 products** (3 quarantined), coverage **DONE**
+(PUBLISHED 51, HELD 606 with reasons, NOT_RUN 0, STALE 0). Treatments: 1D LTE, ENGINE-A (1D NLTE,
+PySME on the Amarsi+2020 grid, extended to 67 K I lines, `K_Amarsi2020_PySME.csv`), ENGINE-A-3DNLTE
+(cited AGSS21 3D NLTE, `solar_nlte_tables.yaml`). No Gerber / OpenMULTI3D deck exists for K (held).
+
+**Headline (site rule `cno_selection.headline`)**: CRIRES+ J, SET-K_AGSS21 (11769 + 12522),
+3D NLTE **5.216 +/- 0.047** (Asplund budget: stat 0.011, gf 0.003, atmosphere 0.022, NLTE 0.040).
+AGSS21: 5.07 +/- 0.03.
+
+| Set / band | Holding | 1D LTE | 1D NLTE | 3D NLTE |
+|---|---|---|---|---|
+| AGSS21 6938.8 (red-opt) | IAG | 5.126 | 5.090 | 5.125 |
+| | KP Kurucz-2005 | 5.116 | 5.080 | 5.115 |
+| | KP molecfit | 5.097 | 5.061 | 5.096 |
+| AGSS21 11769+12522 (NIR) | CRIRES+ J | 5.234 | 5.155 | 5.216 |
+| | KP molecfit | 5.290 | 5.211 | 5.271 |
+| Graded, NIR (5 lines) | CRIRES+ J | 5.254 | 5.141 | -- |
+| Graded, H (15163/15168) | CRIRES+ H rya1232 | 5.005 | 5.012 | -- |
+| | CRIRES+ H rya1094 | 5.441 | 5.449 | -- |
+| Graded, red-opt (5-6 lines) | IAG / KP | 5.41-5.45 | 5.10-5.30 | -- |
+| Graded, VIS (5801 only) | KP x2 | 4.94 | 4.91 | -- |
+
+Not published, with the measured reason:
+* **near-UV** (KP x2): 5 K I lines measured, every one non-physical (2.8-7.4): no product.
+* **K band** (CRIRES+ K): built, not in aggregate (no graded line survives).
+* **7699 resonance**: 1D LTE 5.41 on every holding; with its own NLTE correction (-0.317) ~5.10,
+  matching Reggiani+2019 (5.12) and Zhang+2006. In the red-optical graded pool.
+
+### 5a. Line decisions (problem_children, 2026-12-16)
+* **7664.899 EXCLUDE (TELLURIC_ADJACENT)**: same line, three corrected atlases, 4.097 / 4.826 / 5.193.
+  Every literature study drops it.
+* **8503.437 / 8505.107 FLAG**: +1 dex on all holdings; the observed features are 0.028-0.044 deep vs
+  predicted <= 0.010 and the synthesis list holds nothing else there. Ca II 8498 wing tested and
+  REFUTED (local continuum 0.98-1.01). Unidentified blend, cause unproven -> kept, flagged.
+* **11690.220 / 11772.838 FLAG**: 5.4-5.9 vs 5.2-5.3 for the multiplet's other lines; the two strongest
+  (saturated, VALD vdW only). Cause unproven -> kept, flagged.
+
+### 5b. Open (measured, not acted on)
+* **NIR runs +0.10-0.15 above AGSS21's MARCS LTE.** The catalogue holds CN 11769.94 (log gf -0.92,
+  0.3 A redward) and CN 12523.33; Zhang+2006 name CN/C2 blends. NIR synthesis runs with molecules on.
+  The CRIRES+ J 1D LTE (5.234) and AGSS21 1D LTE (5.09 mean of the two) differ by 0.14: flux vs
+  intensity is the expected carrier (5c).
+* **H band 15163/15168**: the two CRIRES+ H holdings disagree by 0.44 (rya1232 5.00, rya1094 5.44,
+  stat 0.46 on rya1094 = the two lines disagree there). Holding-level, logged.
+* The red-optical graded pool is pulled up by the flagged 8503/8505 pair (median of 5-6 lines).
+
+### 5c. Asplund geometry (`--asplund-mu1`, Sirius, 2026-12-16)
+The Liege mu=1 atlas stops at 10000 A, so only 6938.763 of the K_AGSS21 set can be measured at disk
+centre. It fits A = 4.86 (A21 MARCS LTE 5.087) but is NOT DETECTED (z = 0.80 < 3, red chi2 59): the
+line is ~3% deep and Liege noise carries it. Flux is published as measured (RYA-1350 rule); the
+flux-vs-intensity offset for K cannot be priced from Liege. Record:
+`data/results/orchestrator/budget/solar_K/asplund_mu1.json`.

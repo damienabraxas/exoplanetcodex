@@ -1,0 +1,26 @@
+{
+ "element": "K",
+ "geometry": "disk-centre intensity mu=1 (Delbouille/Liege BASS2000)",
+ "treatment": "1D-LTE",
+ "n_lines": 0,
+ "mean_A_mu1": null,
+ "mean_minus_A21_marcs_lte": null,
+ "n_paired": 0,
+ "lines": [
+  {
+   "species": "K I",
+   "wavelength_air_A": 6938.763,
+   "A_mu1": 4.86,
+   "in_aggregate": false,
+   "red_chi2": 59.412,
+   "A21_marcs_lte": 5.087,
+   "A21_3d": 5.08
+  }
+ ],
+ "cells": [
+  {
+   "ion": "I",
+   "band": "red-optical"
+  }
+ ]
+}

@@ -1,3 +1,7 @@
+## 2026-12-16 — RYA-734 solar K (this branch)
+
+- **RYA-734** — first ORCH publication of solar K (v1.57; 51 products: 1D LTE, ENGINE-A 1D NLTE, cited AGSS21 3D NLTE; coverage DONE). Headline CRIRES+ J K_AGSS21 3D NLTE 5.216 ± 0.047 (AGSS21 5.07). NIST J-component defect fixed in 12 K I gf rows and wired as a PROCESS step 6 hold (`pipeline/nist_jcomponents.py`); K ENGINE-A grid extended to 67 lines (5 placeholder-zero lines dropped, generator fixed); 7664 excluded (telluric), 8503/8505 and 11690/11772 flagged. Record: `docs/audit/rya734/k_campaign.md`.
+
 ## 2026-12-15 — RYA-740 Li 7Li only (this branch); #655 and #656 landed
 
 > **Current as of `main` 932cad9b** (PR #656; #655 landed as 07a82ddf).
