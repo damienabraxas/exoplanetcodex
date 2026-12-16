@@ -7,7 +7,7 @@ PREPARE solar K  -> READY to measure
       K I   NIR              5 /   2 /    0 /    5 /     0 /    0
       K I   VIS             41 /   0 /    0 /   29 /    12 /    0
       K I   near-UV          7 /   0 /    0 /    6 /     1 /    0
-      K I   red-optical     68 /   1 /    0 /   20 /    48 /    0
+      K I   red-optical     68 /   1 /    0 /   19 /    49 /    0
   A published sets: 3 lines; adopt authors' gf on 0; sigma only 0; prior-adjudication conflicts 0; missing from canonical_gf: 0
   B gf source NIST_ASD: 75 graded lines, classified
   C saturated, not a solar-literature line (measured, reported, NOT culled): 10
