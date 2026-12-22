@@ -84,12 +84,14 @@ literature_sweep:
       diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: II
       band: H
-      searched: [NIST ASD, VALD gf references]
-      result: No Mn II lines in the list.
+      searched: [Kurucz gf2501, Kramida & Sansonetti 2013 levels (NIST ASD), Chojnowski+2020 (APOGEE HgMn stars), VALD gf references, web search 2026-12-22]
+      result: '7 lines on Kurucz calculated gf, added 2026-12-22. No lab gf found. Chojnowski+2020 see the group near 10 eV (15408 A and neighbours) in hot HgMn stars, also with Kurucz gf. Test fit on CRIRES+: none detected in the Sun.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: II
       band: K
-      searched: [NIST ASD, VALD gf references]
-      result: No Mn II lines in the list.
+      searched: [Kurucz gf2501, Kramida & Sansonetti 2013 levels (NIST ASD), Chojnowski+2020 (APOGEE HgMn stars), VALD gf references, web search 2026-12-22]
+      result: '3 lines on Kurucz calculated gf (20860.773, 20889.931, 20996.724), added 2026-12-22. No lab gf found. Test fit on CRIRES+: none gives a usable abundance.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: I
       band: violet
       searched: [Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007, Blackwell-Whitehead+2011, Scott+2015, Bergemann & Gehren 2007 and 2008, Bergemann+2019, NIST ASD, VALD gf references]
@@ -122,8 +124,9 @@ literature_sweep:
       result: '17494-17585 A. One line with a lab gf, 17496.09 (Blackwell-Whitehead & Bergemann 2007, -0.88), a 2.1 A wide hyperfine pattern.'
     - ion: II
       band: H-red
-      searched: [NIST ASD, VALD gf references]
-      result: 'No Mn II lines in the list.'
+      searched: [Kurucz gf2501, Kramida & Sansonetti 2013 levels (NIST ASD), Chojnowski+2020 (APOGEE HgMn stars), VALD gf references, web search 2026-12-22]
+      result: '1 line on Kurucz calculated gf (17582.712), added 2026-12-22. No lab gf found. Test fit on CRIRES+: not detected in the Sun.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: III
       band: VIS
       searched: [NIST ASD, VALD gf references, web search 2026-12-22]
