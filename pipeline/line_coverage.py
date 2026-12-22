@@ -59,13 +59,13 @@ POPULATION_MATCH_A = 0.5
 CHECKED, HELD, OWED = "CHECKED", "HELD", "OWED"
 
 
-def _bands() -> list[tuple[str, float, float]]:
-    from config.synth_bands import SYNTH_BANDS
-    return [(n, float(b.lo_A), float(b.hi_A)) for n, b in SYNTH_BANDS.items()]
+def _bands(symbol: str | None = None) -> list[tuple[str, float, float]]:
+    from config.synth_bands import bands_for_element
+    return [(n, float(b.lo_A), float(b.hi_A)) for n, b in bands_for_element(symbol).items()]
 
 
-def band_of(w: float) -> str | None:
-    for n, lo, hi in _bands():
+def band_of(w: float, symbol: str | None = None) -> str | None:
+    for n, lo, hi in _bands(symbol):
         if lo <= w < hi:
             return n
     return None
@@ -87,7 +87,7 @@ def expected_lines(symbol: str) -> list[dict]:
                     "wavelength_air_A": float(r.wavelength_air_A),
                     "log_gf": float(r.log_gf), "gf_tier": tier,
                     "grade_class": ("graded" if bool(graded.loc[i]) else "theoretical"),
-                    "band": band_of(float(r.wavelength_air_A))})
+                    "band": band_of(float(r.wavelength_air_A), symbol)})
     out += _nist_not_ingested(symbol, sel)
     return out
 
@@ -120,8 +120,31 @@ def _nist_not_ingested(symbol: str, canon_sel) -> list[dict]:
                 continue
             out.append({"species": sp, "ion": ion, "wavelength_air_A": round(w, 3),
                         "log_gf": float(r.log_gf), "gf_tier": f"NIST {r.nist_grade}",
-                        "grade_class": "not-in-canonical", "band": band_of(w)})
+                        "grade_class": "not-in-canonical", "band": band_of(w, symbol)})
     return out
+
+
+def _no_spectrum(star: str, w: float) -> str:
+    """RYA-730: the reason when NO wired holding holds flux at `w` (asked of the reader the
+    fits use, holding by holding), else "". Only the reader's own "not covered" (LookupError)
+    counts: a missing file or any other failure leaves the line OWED."""
+    import sys
+    if str(ROOT / "scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT / "scripts"))
+    from measure_band_ew import load_window_ex
+    unwired, n = set(rm.unwired_holdings(star)), 0
+    for h in rm.holdings_for(star):
+        if rm.is_raw(h) or h["holding_id"] in unwired:
+            continue
+        try:
+            load_window_ex(h["instrument_id"], float(w), 0.5, holding=h["holding_id"])
+        except LookupError:
+            n += 1
+        except Exception:                                      # noqa: BLE001
+            return ""
+        else:
+            return ""
+    return f"no spectrum we hold covers this wavelength ({n} holdings asked)" if n else ""
 
 
 def _ledger(star: str, symbol: str) -> dict:
@@ -228,6 +251,11 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                                          f"canonical_gf: ingest it, then measure it"})
             continue
         if band is None:
+            _why = _no_spectrum(star, w)
+            if _why:
+                out_rows.append({**base, "band": "", "treatment": "", "status": HELD,
+                                 "evidence": _why})
+                continue
             out_rows.append({**base, "band": "", "treatment": "", "status": OWED,
                              "evidence": "no ORCH band covers this wavelength (band gap)"})
             continue

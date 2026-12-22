@@ -546,7 +546,9 @@ def _nlte_label_hold(d: RunDescriptor) -> str:
         from config import synth_bands as sb
         from pipeline.species import parse_ion
         mid = 0.5 * (d.lo_A + d.hi_A)
-        band = next((b for b in sb.SYNTH_BANDS.values() if b.lo_A <= mid <= b.hi_A), None)
+        _gap = sb.gap_band_for(d.element, d.lo_A, d.hi_A)
+        band = sb.GAP_BANDS[_gap] if _gap else next(
+            (b for b in sb.SYNTH_BANDS.values() if b.lo_A <= mid <= b.hi_A), None)
         if band is None or band.linelist_spec == sb.ISPEC_GES_V6:
             return ""
         path = band.linelist
@@ -807,6 +809,16 @@ def _bands_for(instrument: str) -> list[tuple[str, float, float]]:
     return p.bands_for(instrument)
 
 
+def _gap_bands_for(instrument: str, symbol: str) -> list[tuple[str, float, float]]:
+    """RYA-730: the element's gap bands this instrument reaches, as `bands_for` does for the
+    global ones. Empty for every element config/synth_bands.yaml does not name."""
+    from config.synth_bands import GAP_BANDS, bands_for_element
+    p = preflight()
+    lo_i, hi_i = p._instrument_span_A(instrument)
+    return [(n, max(b.lo_A, lo_i), min(b.hi_A, hi_i)) for n, b in bands_for_element(symbol).items()
+            if n in GAP_BANDS and min(b.hi_A, hi_i) > max(b.lo_A, lo_i)]
+
+
 def _clip_to_holding(spec, lo: float, hi: float) -> tuple[float, float]:
     """Narrow the band window to what this HOLDING can serve. Empty means no cell.
 
@@ -889,7 +901,7 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
         if instruments and inst not in instruments and hid not in instruments:
             continue
         spec = p.holding_spec(hid) if p is not None else None
-        for band, lo, hi in _bands_for(inst):
+        for band, lo, hi in _bands_for(inst) + _gap_bands_for(inst, symbol):
             if bands and band not in bands:
                 continue
             if (inst, band) in EXCLUDED_HOLDING_BANDS:
@@ -901,7 +913,7 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
             # product: `route` PROFILEFIT vs SYNTH). A band with no dispatchable method
             # still gets ONE cell, with the policy's choice left to the resolver, so it
             # is BLOCKED with the reason rather than dropped.
-            permitted = permitted_methods(lo, hi)
+            permitted = permitted_methods(lo, hi, symbol)
             want_m = [m for m in permitted if not methods or m in methods]
             if permitted and not want_m:
                 continue                      # filtered out by the caller's --route
@@ -926,7 +938,7 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
                         from pipeline import band_policy, free_continuum as _fc
                         conts = [None]
                         if m == "synthesis" and _fc.applies(
-                                symbol, ion, band_policy.resolve(0.5 * (lo + hi)).name, lo, hi):
+                                symbol, ion, band_policy.resolve_window(symbol, lo, hi).name, lo, hi):
                             conts.append(_fc.FREE)
                         for pool in [p for p in set_pools + lab_pools
                                      if not pools or p in pools
@@ -975,9 +987,13 @@ def _file_fingerprint(path: Path) -> str:
 GF_SCOPE_PAD_A = 10.0
 
 
-def synthesis_lists_for(lo: float, hi: float) -> list[Path]:
+def synthesis_lists_for(lo: float, hi: float, element: str | None = None) -> list[Path]:
     """The repo's own band synthesis lists overlapping [lo, hi] (the GES list below 9200 A is
     iSpec's, outside the repo, and is fingerprinted by the engine install)."""
+    from config.synth_bands import GAP_BANDS, gap_band_for
+    gap = gap_band_for(element, lo, hi)
+    if gap is not None:                      # RYA-730: a gap cell reads its own list only
+        return [GAP_BANDS[gap].linelist]
     out = []
     for f in sorted((ROOT / "data" / "linelists").glob("ispec_*/atomic_lines.tsv")):
         m = re.search(r"_(\d+)_(\d+)$", f.parent.name)
@@ -1114,7 +1130,7 @@ def input_fingerprints(descriptor: RunDescriptor, resolved, *,
         rows.append({"kind": "hfs_overlay",
                      "name": f"{hfs_overlay.OVERLAY.relative_to(ROOT)}[{descriptor.element} "
                              f"{lo:.0f}-{hi:.0f}]", "digest": _hfs})
-    for _lst in synthesis_lists_for(lo, hi):
+    for _lst in synthesis_lists_for(lo, hi, descriptor.element):
         rows.append({"kind": "synthesis_list", "name": f"{_lst.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                      "digest": _rows_fingerprint(_lst, "wave_A", lo, hi, sep="\t",
                                                  for_element=descriptor.element)})
@@ -1730,6 +1746,7 @@ def _run_step(step: dict, star: str, *, timeout: int | None) -> tuple[bool, str]
 #: them itself before dispatch.
 GENERATED_LINELISTS = {
     "ispec_nearuv_3000_3780": ["scripts/rya759_nearuv_synth.py", "--step", "linelist"],
+    "gap_bands/violet_3780_4200": ["scripts/rya730_build_gap_lists.py", "--band", "violet"],
 }
 
 
@@ -1780,6 +1797,10 @@ def ensure_nlte_labels(element: str, *, dry_run: bool, echo: bool = True) -> dic
         lst = ROOT / "data" / "linelists" / name / "atomic_lines.tsv"
         if (name, element) in gen.SKIP or not lst.exists():
             continue
+        if name.startswith("gap_bands/") and element not in next(
+                (g.get("elements") or [] for g in gen._GAPS.values()
+                 if g["linelist"].startswith(f"data/linelists/{name}/")), []):
+            continue                          # RYA-730: another element's gap band
         side = nls.sidecar_path(lst)
         if side.exists() and (pd.read_csv(side, sep="\t", usecols=["element"]).element
                               .str.split().str[0] == element).any():
@@ -2346,6 +2367,9 @@ def _band_of(d: RunDescriptor, star: str) -> _Band:
     # By CONTAINMENT, not equality: the window was clipped to the holding's span,
     # so it is a sub-interval of the band it belongs to rather than the band itself.
     from config import synth_bands
+    gap = synth_bands.gap_band_for(d.element, d.lo_A, d.hi_A)
+    if gap is not None:
+        return _Band(gap)                    # RYA-730: its policy carries the same name
     declared = ""
     for name, b in sorted(synth_bands.SYNTH_BANDS.items(), key=lambda kv: kv[1].lo_A):
         if b.lo_A <= d.lo_A and d.hi_A <= b.hi_A:

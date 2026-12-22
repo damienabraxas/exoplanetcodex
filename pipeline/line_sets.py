@@ -93,14 +93,14 @@ def _auto_rows(spec: dict) -> list[dict]:
         rows.append({"species": r.species, "line_id": str(r.line_id),
                      "wavelength_air_A": f"{w:.4f}".rstrip("0").rstrip("."),
                      "ep_eV": f"{float(r.excitation_potential_eV):.4f}",
-                     "loggf": f"{float(r.log_gf):.3f}", "band": _band_name(w),
+                     "loggf": f"{float(r.log_gf):.3f}", "band": _band_name(w, spec["element"]),
                      "gf_source": str(r.get("gf_tier") or "")})
     return rows
 
 
-def _band_name(w: float) -> str:
-    from config.synth_bands import SYNTH_BANDS
-    return next((n for n, b in SYNTH_BANDS.items() if b.lo_A <= w < b.hi_A), "none")
+def _band_name(w: float, element: str | None = None) -> str:
+    from config.synth_bands import bands_for_element
+    return next((n for n, b in bands_for_element(element).items() if b.lo_A <= w < b.hi_A), "none")
 
 
 THEORETICAL_CODEX = "THEORETICAL_CODEX"

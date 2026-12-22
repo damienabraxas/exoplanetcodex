@@ -32,6 +32,10 @@ LISTS = {"ispec_nearuv_3000_3780": ["vald_solar_nearuv_2000_3780_hfson_raw.txt"]
 #: Labelled IN the list by RYA-1094 and feeding published Fe products. The routes here
 #: reproduce those labels (IR 191/191, H 498/502, 0 disagreements) and would add 12 IR and
 #: 296 H lines -- a change to finished Fe work, so not made here (Ryan's call).
+#: RYA-730 gap bands: list path under data/linelists -> (extract, elements that use it)
+from config.synth_bands import GAP_SPECS as _GAPS  # noqa: E402
+LISTS.update({str(Path(s["linelist"]).parent.relative_to("data/linelists")): [s["raw"]]
+              for s in _GAPS.values()})
 SKIP = {("ispec_ir_9200_13000", "Fe"), ("ispec_h_15007_17494", "Fe")}
 
 

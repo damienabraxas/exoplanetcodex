@@ -166,6 +166,10 @@ def _in_synthesis_list(species: str, w: float) -> str | None:
     for lo, f in SYNTH_LISTS:
         if w >= lo:
             path = f
+    from config.synth_bands import GAP_BANDS, gap_band_for
+    _gap = gap_band_for(species.split()[0], w, w)
+    if _gap is not None:
+        path = GAP_BANDS[_gap].linelist
     if path is None:
         from config.constants import ISPEC_DIR
         path = ISPEC_DIR / \

@@ -1166,7 +1166,8 @@ def synthesis_route(a, pol) -> None:
             f"{pol.permitted_methods}) — refusing to derive a product by a method the "
             f"band policy forbids")
 
-    cfg = SYNTH_BANDS.get(pol.name)
+    from config.synth_bands import GAP_BANDS as _GAPS
+    cfg = _GAPS.get(pol.name) or SYNTH_BANDS.get(pol.name)
     if cfg is None:
         raise SystemExit(
             f"no synthesis configuration for band {pol.name!r} — refusing to invent a "
@@ -3200,7 +3201,8 @@ def main() -> None:
               f"{_sc.CHUNK_STEP_A} dex, search limited to solar +/- {VALIDITY_HALF_WIDTH_DEX} dex "
               f"(the range every accepted fit must lie in)")
 
-    pol_early = resolve_band(0.5 * (a.lo + a.hi))
+    from pipeline.band_policy import resolve_window
+    pol_early = resolve_window(a.element, a.lo, a.hi)
     # 🔴 RYA-1006 — the conditioning flags are honoured ONLY by `synthesis_route`. On the
     # EW route they were parsed and silently ignored, so `--local-renorm` there produced
     # an UNCONDITIONED product from a command line that says it is conditioned. The stem

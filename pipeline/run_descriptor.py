@@ -102,7 +102,7 @@ class RunDescriptor:
 
     @property
     def band(self) -> str:
-        return band_policy.resolve(0.5 * (self.lo_A + self.hi_A)).name
+        return band_policy.resolve_window(self.element, self.lo_A, self.hi_A).name
 
     @property
     def species(self) -> str:
@@ -281,9 +281,9 @@ def line_set(name: str, element: str, ion: str) -> dict | None:
 ROUTE_TOKEN = {"profile-fit": "PROFILEFIT", "synthesis": "SYNTH"}
 
 
-def permitted_methods(lo_A: float, hi_A: float) -> list[str]:
+def permitted_methods(lo_A: float, hi_A: float, element: str = "") -> list[str]:
     """Every method this layer can dispatch that the band's policy permits, in policy order."""
-    policy = band_policy.resolve(0.5 * (lo_A + hi_A))
+    policy = band_policy.resolve_window(element, lo_A, hi_A)
     return [m for m in ("profile-fit", "synthesis") if m in policy.permitted_methods]
 
 
@@ -293,9 +293,10 @@ def method_for(descriptor: RunDescriptor) -> Method:
     near-UV permits synthesis only; asking for a profile fit there is not a
     preference the caller gets to express.
     """
-    policy = band_policy.resolve(0.5 * (descriptor.lo_A + descriptor.hi_A))
+    policy = band_policy.resolve_window(descriptor.element, descriptor.lo_A, descriptor.hi_A)
     if descriptor.method is not None:
-        if descriptor.method in permitted_methods(descriptor.lo_A, descriptor.hi_A):
+        if descriptor.method in permitted_methods(descriptor.lo_A, descriptor.hi_A,
+                                                  descriptor.element):
             return descriptor.method
         raise RunNotPossible(
             f"band {policy.name} does not permit method {descriptor.method!r} "
@@ -487,7 +488,7 @@ def resolve(descriptor: RunDescriptor, *, interpreter: str | None = None,
         "args": common + ["--engine-b-deck", descriptor.engine_deck, "--out", out_dir]
                 + pool_args
                 + (["--force-synthesis"] if method == "synthesis"
-                   and "profile-fit" in permitted_methods(descriptor.lo_A, descriptor.hi_A)
+                   and "profile-fit" in permitted_methods(descriptor.lo_A, descriptor.hi_A, descriptor.element)
                    else [])
                 # A band's synthesis list can start inside the band (VIS: the GES v6 list
                 # starts at 4200 A, the band at 3780). Narrow to it, named in the stem and

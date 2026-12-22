@@ -1,0 +1,71 @@
+"""RYA-730: gap bands (config/synth_bands.yaml) and chunk-mode synthesis sharing."""
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from config import synth_bands as sb  # noqa: E402
+from pipeline import band_policy, line_coverage as lc, run_matrix as rm, synth_cache as sc  # noqa: E402
+
+
+def test_an_element_not_named_sees_exactly_the_global_bands():
+    assert sb.bands_for_element("Ni") == sb.SYNTH_BANDS
+    assert not any(d.band in sb.GAP_BANDS for d in rm.expand("solar", "Ni"))
+    assert band_policy.resolve_window("Ni", 3780.0, 4200.0).name == "VIS"
+
+
+def test_gap_bands_do_not_overlap_the_wavelengths_another_list_serves():
+    # violet sits inside the VIS EDGES, below the start of the VIS list (GES, 4200 A).
+    for n, g in sb.GAP_BANDS.items():
+        for m, b in sb.SYNTH_BANDS.items():
+            lo = 4200.0 if m == "VIS" else b.lo_A
+            assert g.hi_A <= lo + 1e-6 or g.lo_A >= b.hi_A - 1e-6, (n, m)
+
+
+def test_half_widths_follow_the_invariant():
+    for n, g in sb.GAP_BANDS.items():
+        assert abs(g.half_width_A - sb.derive_half_width_A(g.anchor_A)) < 0.01, n
+
+
+def test_a_gap_cell_is_synthesis_only_and_named_by_its_band():
+    cells = [d for d in rm.expand("solar", "Mn") if d.band in sb.GAP_BANDS]
+    assert {d.band for d in cells} == set(sb.GAP_BANDS)
+    assert {d.method for d in cells} == {"synthesis"}
+    vis = [d for d in rm.expand("solar", "Mn") if d.band == "VIS"]
+    assert vis and all(rm._band_of(d, "solar") == "VIS" or d.band == "VIS" for d in vis)
+
+
+def test_finished_elements_never_fingerprint_a_gap_list():
+    assert not any("gap_bands" in str(p) for p in rm.synthesis_lists_for(3780, 6910, "Fe"))
+    assert not any("gap_bands" in str(p) for p in rm.synthesis_lists_for(4200, 6910, "Mn"))
+    assert [p.parent.name for p in rm.synthesis_lists_for(3782.6, 4200, "Mn")] == ["violet_3780_4200"]
+
+
+def test_every_mn_line_lies_in_a_band_or_where_we_hold_no_spectrum():
+    assert lc.band_of(4082.945, "Mn") == "violet" and lc.band_of(4082.945, "K") == "VIS"
+    assert lc.band_of(13281.49, "Mn") == "J" and lc.band_of(13281.49) is None
+
+
+def test_chunk_nodes_bracket_the_trial_and_stay_on_a_deck_axis():
+    n = sc.chunk_nodes(5.33)
+    assert n == [5.0, 5.2, 5.4, 5.6]
+    n = sc.chunk_nodes(4.31, 4.3, 6.1)
+    assert n[0] == 4.3 and all(4.3 <= x <= 6.1 for x in n) and len(n) == 4
+    assert sc.chunk_nodes(6.1, 4.3, 6.1)[-1] == 6.1
+
+
+def test_chunk_interpolation_reproduces_a_curve_of_growth_to_a_milli_unit():
+    # A line of centre opacity 10**(A - A0): flux = exp(-tau) at both weak and saturated A.
+    f = lambda a: np.array([np.exp(-10 ** (a - a0)) for a0 in (4.0, 5.0, 6.0, 7.0)])  # noqa: E731
+    for a in np.arange(4.03, 6.9, 0.07):
+        nodes = sc.chunk_nodes(a)
+        assert np.max(np.abs(sc._lagrange(a, nodes, [f(x) for x in nodes]) - f(a))) < 2e-3
+
+
+def test_a_window_is_served_by_one_block_only_when_it_fits():
+    lo, hi = sc.chunk_bounds(500.40, 500.55)
+    assert lo < 500.38 and hi > 500.57
+    assert sc.chunk_bounds(500.0, 510.0) is None

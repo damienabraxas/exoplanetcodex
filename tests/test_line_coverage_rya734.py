@@ -124,6 +124,7 @@ def test_engine_a_line_the_grid_records_as_not_derivable_is_held(tmp_path, monke
 
 def test_a_line_in_a_band_gap_is_owed(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch, [_line(14190.105, None)], [])
+    monkeypatch.setattr(lc, "_no_spectrum", lambda star, w: "")   # a holding reaches it
     cov = lc.line_coverage("solar", "K", coverage_rows=[])
     assert cov["rows"][0]["status"] == lc.OWED and "band gap" in cov["rows"][0]["evidence"]
     assert not cov["done"]
