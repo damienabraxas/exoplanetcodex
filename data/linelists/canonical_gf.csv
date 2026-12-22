@@ -79825,7 +79825,7 @@ gf_088101,pk_a29806a59b9f,25,1.0,Mn I,3808.3422,4.7944,1,-1.904,VALD3,,linelist(
 gf_088102,pk_576d9b6178d9,25,1.0,Mn I,3808.5,3.1344,1,-1.9999,VALD3,,linelist(VALD3),single_source,,,-1.9999,False,False,True,,,,,False,VALD3,False
 gf_088103,pk_7a28019574f0,25,1.0,Mn I,3809.1388,3.135,1,-1.8979,VALD3,,linelist(VALD3),single_source,,,-1.8979,False,False,True,,,,,False,VALD3,False
 gf_088104,pk_0fba048cbfdf,25,1.0,Mn I,3809.4725,3.1353,1,-0.9339,VALD3,,linelist(VALD3),single_source,,,-0.9339,False,False,True,,,,,False,VALD3,False
-gf_088105,pk_f39909b06a44,25,1.0,Mn I,3809.5907,2.1427,1,-0.604,NIST ASD (accuracy B; TP ref T4649),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-0.6029,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
+gf_088105,pk_f39909b06a44,25,1.0,Mn I,3809.5907,2.1427,1,-0.6,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,linelist(VALD3),adopted_rya730_bw07,,,-0.6029,False,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088106,pk_38ac8c80db6f,25,1.0,Mn I,3810.6802,3.1344,1,-1.16,VALD3,,linelist(VALD3),single_source,,,-1.16,False,False,True,,,,,False,VALD3,False
 gf_088107,pk_620d10ee194b,25,1.0,Mn I,3811.6539,3.1353,1,-2.2999,VALD3,,linelist(VALD3),single_source,,,-2.2999,False,False,True,,,,,False,VALD3,False
 gf_088108,pk_e4dccae409d7,25,1.0,Mn I,3813.0376,4.7944,1,-1.371,VALD3,,linelist(VALD3),single_source,,,-1.371,False,False,True,,,,,False,VALD3,False
@@ -79839,7 +79839,7 @@ gf_088115,pk_2e9fcfd9ed86,25,1.0,Mn I,3827.9009,3.0733,1,-2.157,VALD3,,linelist(
 gf_088116,pk_75b26e73eee1,25,1.0,Mn I,3829.6743,2.1782,1,-1.345,NIST ASD (accuracy B; TP ref T4649),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-1.343,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_088117,pk_1895a7b24a85,25,1.0,Mn I,3829.9872,3.0751,1,-1.9429,VALD3,,linelist(VALD3),single_source,,,-1.9429,False,False,True,,,,,False,VALD3,False
 gf_088118,pk_a740a58a42b9,25,1.0,Mn I,3833.8589,2.1782,1,-0.558,NIST ASD (accuracy B; TP ref T4649),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-0.558,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
-gf_088119,pk_8c6fa0d0f644,25,1.0,Mn I,3834.3599,2.1637,1,-0.121,NIST ASD (accuracy B; TP ref T4649),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-0.1209,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
+gf_088119,pk_8c6fa0d0f644,25,1.0,Mn I,3834.3599,2.1637,1,-0.15,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,linelist(VALD3),adopted_rya730_bw07,,,-0.1209,False,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088120,pk_32fb8ee77bf9,25,1.0,Mn I,3836.2341,3.3725,1,-3.306,VALD3,,linelist(VALD3),single_source,,,-3.306,False,False,True,,,,,False,VALD3,False
 gf_088121,pk_57d901d66676,25,1.0,Mn I,3836.8884,4.6854,1,-1.318,VALD3,,linelist(VALD3),single_source,,,-1.318,False,False,True,,,,,False,VALD3,False
 gf_088122,pk_69b10a37ffda,25,1.0,Mn I,3837.1997,4.8273,1,-1.764,VALD3,,linelist(VALD3),single_source,,,-1.764,False,False,True,,,,,False,VALD3,False
@@ -80355,7 +80355,7 @@ gf_088631,pk_aaf4186ccd62,25,1.0,Mn I,4408.783,3.772,1,-2.935,K07,,synth(GES),si
 gf_088632,pk_155335f2a6cf,25,1.0,Mn I,4410.502,4.32,1,-1.9,MFW,,synth(GES),single_source,-1.9,,-1.9,True,False,True,,,,,False,OTHER,False
 gf_088633,pk_e46093ead8ff,25,1.0,Mn I,4411.1,4.608,1,-2.353,K07,,synth(GES),single_source,-2.353,,-2.353,True,False,True,,,,,False,KURUCZ,False
 gf_088634,pk_5c2ebc94d6c3,25,1.0,Mn I,4411.872,4.713,1,-0.12,MFW,,synth(GES),single_source,-0.12,,-0.1198,True,False,True,,,,,False,OTHER,False
-gf_088635,pk_e5ee2c3c79f5,25,1.0,Mn I,4414.876,2.888,15,-0.419,"Booth et al. 1984 via NIST ASD (accuracy B; TP ref T4649), lowered 0.13 dex to the Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)",B,synth(GES),adopted_rya730_booth_rescaled,-0.29,,-0.2899,True,False,True,,MN_BOOTH84_3EV_RESCALED,0.0542,,False,NIST-C+,False
+gf_088635,pk_e5ee2c3c79f5,25,1.0,Mn I,4414.876,2.888,15,-0.41,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-0.29,,-0.2899,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088636,pk_20ddb19f33a4,25,1.0,Mn I,4416.087,3.133,1,-3.435,K07,,synth(GES),single_source,-3.435,,-3.4348,True,False,True,,,,,False,KURUCZ,False
 gf_088637,pk_d3bdc858d348,25,1.0,Mn I,4419.75,4.726,1,-0.3,MFW,,synth(GES),single_source,-0.3,,-0.3,True,False,True,,,,,False,OTHER,False
 gf_088638,pk_3b43fd107ea8,25,1.0,Mn I,4419.931,3.135,1,-3.476,K07,,synth(GES),single_source,-3.476,,-3.4759,True,False,True,,,,,False,KURUCZ,False
@@ -80365,7 +80365,7 @@ gf_088641,pk_36cf3360729b,25,1.0,Mn I,4433.685,4.726,1,-1.67,MFW,,synth(GES),sin
 gf_088642,pk_d09ca202d440,25,1.0,Mn I,4434.1713,4.827,2,-1.1136,K07,,synth(GES),single_source,-1.1136,,-1.1136,True,False,True,,,,,False,KURUCZ,False
 gf_088643,pk_9bab8231f393,25,1.0,Mn I,4434.958,4.794,1,-1.412,K07,,synth(GES),single_source,-1.412,,-1.4119,True,False,True,,,,,False,KURUCZ,False
 gf_088644,pk_68cf6dd4d7b1,25,1.0,Mn I,4436.343,4.827,1,-0.254,K07,,synth(GES),single_source,-0.254,,-0.254,True,False,True,,,,,False,KURUCZ,False
-gf_088645,pk_709c99c5892c,25,1.0,Mn I,4436.347,2.92,12,-0.417,"Booth et al. 1984 via NIST ASD (accuracy B; TP ref T4649), lowered 0.13 dex to the Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)",B,synth(GES),adopted_rya730_booth_rescaled,-0.288,,-0.288,True,False,True,,MN_BOOTH84_3EV_RESCALED,0.0542,,False,NIST-C+,False
+gf_088645,pk_709c99c5892c,25,1.0,Mn I,4436.347,2.92,12,-0.43,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-0.288,,-0.288,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088646,pk_e8b414aad576,25,1.0,Mn I,4439.841,5.087,1,-1.205,K07,,synth(GES),single_source,-1.205,,-1.205,True,False,True,,,,,False,KURUCZ,False
 gf_088647,pk_368c067841bf,25,1.0,Mn I,4440.131,4.66,1,-0.962,K07,,synth(GES),single_source,-0.962,,-0.962,True,False,True,,,,,False,KURUCZ,False
 gf_088648,pk_f89caa73d628,25,1.0,Mn I,4440.145,4.32,1,-2.295,K07,,synth(GES),single_source,-2.295,,-2.295,True,False,True,,,,,False,KURUCZ,False
@@ -80379,12 +80379,12 @@ gf_088655,pk_c18d766d52b5,25,1.0,Mn I,4449.446,4.606,1,-1.475,K07,,synth(GES),si
 gf_088656,pk_3c0bdeeb9d18,25,1.0,Mn I,4449.873,3.135,1,-4.822,K07,,synth(GES),single_source,-4.822,,,True,False,False,,,,,False,KURUCZ,False
 gf_088657,pk_fef3dea6642b,25,1.0,Mn I,4450.281,3.772,1,-4.174,K07,,synth(GES),single_source,-4.174,,,True,False,False,,,,,False,KURUCZ,False
 gf_088658,pk_4fba771e1bfa,25,1.0,Mn I,4451.49,3.772,2,-3.4881,K07,,synth(GES),single_source,-3.4881,,,True,False,False,,,,,False,KURUCZ,False
-gf_088659,pk_36b7e0699639,25,1.0,Mn I,4451.581,2.888,16,0.148,"Booth et al. 1984 via NIST ASD (accuracy B; TP ref T4649), lowered 0.13 dex to the Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)",B,synth(GES),adopted_rya730_booth_rescaled,0.278,,0.2781,True,False,True,,MN_BOOTH84_3EV_RESCALED,0.0542,,False,NIST-C+,False
+gf_088659,pk_36b7e0699639,25,1.0,Mn I,4451.581,2.888,16,0.13,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,0.278,,0.2781,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088660,pk_dd713a834d35,25,1.0,Mn I,4451.627,3.772,1,-3.975,K07,,synth(GES),single_source,-3.975,,,True,False,False,,,,,False,KURUCZ,False
 gf_088661,pk_85d62c1e70f8,25,1.0,Mn I,4452.522,4.608,1,-0.61,MFW,,synth(GES),single_source,-0.61,,-0.61,True,False,True,,,,,False,OTHER,False
 gf_088662,pk_3c595f9f8446,25,1.0,Mn I,4452.769,2.92,1,-4.827,K07,,synth(GES),single_source,-4.827,,,True,False,False,,,,,False,KURUCZ,False
 gf_088663,pk_7d9387634304,25,1.0,Mn I,4452.998,3.772,1,-3.389,K07,,synth(GES),single_source,-3.389,,,True,False,False,,,,,False,KURUCZ,False
-gf_088664,pk_73049aaa015c,25,1.0,Mn I,4452.999,2.941,6,-0.62,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.49,,-0.4898,True,False,True,,MN_AGSS21,0.043,10.1051/0004-6361/201424110,False,PUBLISHED-SET,False
+gf_088664,pk_73049aaa015c,25,1.0,Mn I,4452.999,2.941,6,-0.62,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.49,,-0.4898,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361/201424110,False,LAB,False
 gf_088665,pk_bd3168ea49fc,25,1.0,Mn I,4455.004,3.072,1,-0.426,K07,,synth(GES),single_source,-0.426,,-0.4258,True,False,True,,,,,False,KURUCZ,False
 gf_088666,pk_a8516d241494,25,1.0,Mn I,4455.306,3.072,1,-0.279,K07,,synth(GES),single_source,-0.279,,-0.279,True,False,True,,,,,False,KURUCZ,False
 gf_088667,pk_6fbce3de8caa,25,1.0,Mn I,4455.81,3.072,1,-0.51,MFW,,synth(GES),single_source,-0.51,,-0.51,True,False,True,,,,,False,OTHER,False
@@ -80401,24 +80401,24 @@ gf_088677,pk_18553273494d,25,1.0,Mn I,4461.492,4.64,1,-2.432,K07,,synth(GES),sin
 gf_088678,pk_6f4c4c8234ef,25,1.0,Mn I,4462.015,3.075,15,0.19,"Booth et al. 1984 via NIST ASD (accuracy C+; TP ref T4649), lowered 0.13 dex to the Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)",C+,synth(GES),adopted_rya730_booth_rescaled,0.32,,0.3201,True,False,True,,MN_BOOTH84_3EV_RESCALED,0.08,,False,NIST-C+,False
 gf_088679,pk_2350540b7114,25,1.0,Mn I,4462.254,3.763,1,-2.938,K07,,synth(GES),single_source,-2.938,,-2.938,True,False,True,,,,,False,KURUCZ,False
 gf_088680,pk_b5982b20ecf0,25,1.0,Mn I,4462.304,4.66,1,-1.486,K07,,synth(GES),single_source,-1.486,,-1.486,True,False,True,,,,,False,KURUCZ,False
-gf_088681,pk_6c4113c8f780,25,1.0,Mn I,4464.672,2.92,15,-0.235,"Booth et al. 1984 via NIST ASD (accuracy B; TP ref T4649), lowered 0.13 dex to the Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)",B,synth(GES),adopted_rya730_booth_rescaled,-0.104,,-0.104,True,False,True,,MN_BOOTH84_3EV_RESCALED,0.0542,,False,NIST-C+,False
+gf_088681,pk_6c4113c8f780,25,1.0,Mn I,4464.672,2.92,15,-0.24,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-0.104,,-0.104,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088682,pk_5749282dea73,25,1.0,Mn I,4470.113,4.679,1,-2.227,K07,,synth(GES),single_source,-2.227,,-2.227,True,False,True,,,,,False,KURUCZ,False
-gf_088683,pk_8e618225a5da,25,1.0,Mn I,4470.132,2.941,10,-0.56,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.444,,-0.444,True,False,True,,MN_AGSS21,0.043,10.1051/0004-6361/201424110,False,PUBLISHED-SET,False
-gf_088684,pk_1eda817a5e32,25,1.0,Mn I,4472.788,2.953,4,-0.712,"Booth et al. 1984 via NIST ASD (accuracy B; TP ref T4649), lowered 0.13 dex to the Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)",B,synth(GES),adopted_rya730_booth_rescaled,-0.583,,-0.5827,True,False,True,,MN_BOOTH84_3EV_RESCALED,0.0542,,False,NIST-C+,False
+gf_088683,pk_8e618225a5da,25,1.0,Mn I,4470.132,2.941,10,-0.56,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.444,,-0.444,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361/201424110,False,LAB,False
+gf_088684,pk_1eda817a5e32,25,1.0,Mn I,4472.788,2.953,4,-0.69,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-0.583,,-0.5827,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088685,pk_c8e29769d5ba,25,1.0,Mn I,4479.393,5.112,1,0.01,MFW,,synth(GES),single_source,0.01,,0.01,True,False,True,,,,,False,OTHER,False
 gf_088686,pk_df6f9477c50a,25,1.0,Mn I,4480.696,4.64,1,-2.232,K07,,synth(GES),single_source,-2.232,,-2.232,True,False,True,,,,,False,KURUCZ,False
 gf_088687,pk_d07bfe27d527,25,1.0,Mn I,4485.547,4.794,1,-1.204,K07,,synth(GES),single_source,-1.204,,-1.204,True,False,True,,,,,False,KURUCZ,False
 gf_088688,pk_8cf0e6953d76,25,1.0,Mn I,4485.815,4.794,1,-1.902,K07,,synth(GES),single_source,-1.902,,-1.902,True,False,True,,,,,False,KURUCZ,False
 gf_088689,pk_697616be3aca,25,1.0,Mn I,4489.213,4.794,1,-1.908,K07,,synth(GES),single_source,-1.908,,-1.908,True,False,True,,,,,False,KURUCZ,False
-gf_088690,pk_bdda55b2012b,25,1.0,Mn I,4490.073,2.953,6,-0.65,"Booth et al. 1984 via NIST ASD (accuracy B; TP ref T4649), lowered 0.13 dex to the Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)",B,synth(GES),adopted_rya730_booth_rescaled,-0.522,,-0.5218,True,False,True,,MN_BOOTH84_3EV_RESCALED,0.0542,,False,NIST-C+,False
+gf_088690,pk_bdda55b2012b,25,1.0,Mn I,4490.073,2.953,6,-0.63,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-0.522,,-0.5218,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_088691,pk_77acfca59371,25,1.0,Mn I,4490.685,2.941,1,-4.25,K07,,synth(GES),single_source,-4.25,,,True,False,False,,,,,False,KURUCZ,False
 gf_088692,pk_bde1055b48a4,25,1.0,Mn I,4491.648,5.087,1,0.29,K07,,synth(GES),single_source,0.29,,0.29,True,False,True,,,,,False,KURUCZ,False
 gf_088693,pk_d640058e7b47,25,1.0,Mn I,4496.517,4.794,1,-2.332,K07,,synth(GES),single_source,-2.332,,,True,False,False,,,,,False,KURUCZ,False
 gf_088694,pk_1d4b13169ea2,25,1.0,Mn I,4496.625,4.64,1,-0.88,MFW,,synth(GES),single_source,-0.88,,-0.88,True,False,True,,,,,False,OTHER,False
 gf_088695,pk_9ba5013f6a7b,25,1.0,Mn I,4496.852,4.66,1,-2.186,K07,,synth(GES),single_source,-2.186,,-2.186,True,False,True,,,,,False,KURUCZ,False
-gf_088696,pk_9f04e866e336,25,1.0,Mn I,4498.891,2.941,12,-0.46,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.343,,-0.343,True,False,True,,MN_AGSS21,0.043,10.1051/0004-6361/201424110,False,PUBLISHED-SET,False
+gf_088696,pk_9f04e866e336,25,1.0,Mn I,4498.891,2.941,12,-0.46,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.343,,-0.343,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361/201424110,False,LAB,False
 gf_088697,pk_1297c3793e06,25,1.0,Mn I,4500.317,5.112,1,-2.145,K07,,synth(GES),single_source,-2.145,,,True,False,False,,,,,False,KURUCZ,False
-gf_088698,pk_a2c8158ad0c4,25,1.0,Mn I,4502.213,2.92,15,-0.43,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.345,,-0.3449,True,False,True,,MN_AGSS21,0.043,10.1051/0004-6361/201424110,False,PUBLISHED-SET,False
+gf_088698,pk_a2c8158ad0c4,25,1.0,Mn I,4502.213,2.92,15,-0.43,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",B,synth(GES),adopted_rya1233_mn_agss21,-0.345,,-0.3449,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361/201424110,False,LAB,False
 gf_088699,pk_a203b529c966,25,1.0,Mn I,4503.273,4.685,1,-2.786,K07,,synth(GES),single_source,-2.786,,,True,False,False,,,,,False,KURUCZ,False
 gf_088700,pk_a4d2f5ea3c68,25,1.0,Mn I,4503.824,4.666,1,-0.765,K07,,synth(GES),single_source,-0.765,,-0.765,True,False,True,,,,,False,KURUCZ,False
 gf_088701,pk_c0b9512c0e81,25,1.0,Mn I,4503.87,4.64,1,-0.45,MFW,,synth(GES),single_source,-0.45,,-0.45,True,False,True,,,,,False,OTHER,False
@@ -80497,7 +80497,7 @@ gf_088773,pk_54aa4b75726a,25,1.0,Mn I,4662.809,2.953,1,-3.731,K07,,synth(GES),si
 gf_088774,pk_741ce2de14b4,25,1.0,Mn I,4663.623,2.941,1,-2.85,K07,,synth(GES),single_source,-2.85,,-2.85,True,False,True,,,,,False,KURUCZ,False
 gf_088775,pk_6a6cfca0cbf5,25,1.0,Mn I,4664.603,4.794,1,-2.369,K07,,synth(GES),single_source,-2.369,,,True,False,False,,,,,False,KURUCZ,False
 gf_088776,pk_764e67390cb2,25,1.0,Mn I,4666.539,4.64,1,-1.985,K07,,synth(GES),single_source,-1.985,,-1.985,True,False,True,,,,,False,KURUCZ,False
-gf_088777,pk_d769d4ff9a62,25,1.0,Mn I,4671.67,2.888,15,-1.66,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",,synth(GES),adopted_rya1233_mn_agss21,-1.675,,-1.6749,True,False,True,,MN_AGSS21,0.0195,10.1051/0004-6361/201424110,False,PUBLISHED-SET,False
+gf_088777,pk_d769d4ff9a62,25,1.0,Mn I,4671.67,2.888,15,-1.66,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",,synth(GES),adopted_rya1233_mn_agss21,-1.675,,-1.6749,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361/201424110,False,LAB,False
 gf_088778,pk_dc56e81d1b0c,25,1.0,Mn I,4672.394,4.425,1,-3.182,K07,,synth(GES),single_source,-3.182,,,True,False,False,,,,,False,KURUCZ,False
 gf_088779,pk_00c9da154bdc,25,1.0,Mn I,4680.044,5.087,1,-3.026,K07,,synth(GES),single_source,-3.026,,,True,False,False,,,,,False,KURUCZ,False
 gf_088780,pk_91c4010f83d6,25,1.0,Mn I,4680.179,4.194,1,-3.319,K07,,synth(GES),single_source,-3.319,,,True,False,False,,,,,False,KURUCZ,False
@@ -80508,7 +80508,7 @@ gf_088784,pk_d13e4bce94ef,25,1.0,Mn I,4689.927,4.435,1,-4.458,K07,,synth(GES),si
 gf_088785,pk_d8e3ac80651b,25,1.0,Mn I,4690.198,4.345,1,-9.065,K07,,synth(GES),single_source,-9.065,,,True,False,False,,,,,False,KURUCZ,False
 gf_088786,pk_79029e79425e,25,1.0,Mn I,4697.478,4.194,1,-3.305,K07,,synth(GES),single_source,-3.305,,,True,False,False,,,,,False,KURUCZ,False
 gf_088787,pk_c123fd4ba688,25,1.0,Mn I,4698.239,4.606,1,-3.085,K07,,synth(GES),single_source,-3.085,,,True,False,False,,,,,False,KURUCZ,False
-gf_088788,pk_589995a7885a,25,1.0,Mn I,4701.148,2.92,12,-1.642,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-1.65,,-1.65,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_088788,pk_589995a7885a,25,1.0,Mn I,4701.148,2.92,12,-1.6,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.65,,-1.65,True,False,True,,bwb2007_mn,0.03,10.1051/0004-6361:20078165,False,LAB,False
 gf_088789,pk_f5c183ea53c2,25,1.0,Mn I,4709.71,2.888,16,-0.487,"Den Hartog et al. 2011 (ApJS 194, 35), machine-readable table J/ApJS/194/35 (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.488,,-0.4879,True,False,True,,denhartog2011,0.014,10.1088/0067-0049/194/2/35,False,LAB,False
 gf_088790,pk_a938d0e3e544,25,1.0,Mn I,4710.334,3.075,1,-9.389,K07,,synth(GES),single_source,-9.389,,,True,False,False,,,,,False,KURUCZ,False
 gf_088791,pk_83db957d3016,25,1.0,Mn I,4711.092,4.666,1,-2.295,K07,,synth(GES),single_source,-2.295,,-2.2948,True,False,True,,,,,False,KURUCZ,False
@@ -80705,7 +80705,7 @@ gf_088981,pk_ddd5f91b640c,25,1.0,Mn I,4939.479,5.112,1,-0.518,K07,,synth(GES),si
 gf_088982,pk_32b5de498e38,25,1.0,Mn I,4939.769,4.435,1,-6.71,K07,,synth(GES),single_source,-6.71,,,True,False,False,,,,,False,KURUCZ,False
 gf_088983,pk_87302b58bd95,25,1.0,Mn I,4940.436,5.338,1,-0.914,K07,,synth(GES),single_source,-0.914,,-0.914,True,False,True,,,,,False,KURUCZ,False
 gf_088984,pk_1361189be81f,25,1.0,Mn I,4940.49,5.349,1,-5.498,K07,,synth(GES),single_source,-5.498,,,True,False,False,,,,,False,KURUCZ,False
-gf_088985,pk_89c9b26e7a64,25,1.0,Mn I,4942.403,2.888,16,-2.796,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-2.79,,-2.7899,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_088985,pk_89c9b26e7a64,25,1.0,Mn I,4942.403,2.888,16,-2.46,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.79,,-2.7899,True,False,True,,bwb2007_mn,0.05,10.1051/0004-6361:20078165,False,LAB,False
 gf_088986,pk_5a57dd547f9c,25,1.0,Mn I,4944.507,3.378,1,-4.401,K07,,synth(GES),single_source,-4.401,,,True,False,False,,,,,False,KURUCZ,False
 gf_088987,pk_5bde5c93fb4f,25,1.0,Mn I,4948.059,3.378,1,-4.298,K07,,synth(GES),single_source,-4.298,,,True,False,False,,,,,False,KURUCZ,False
 gf_088988,pk_a77c909061bf,25,1.0,Mn I,4948.219,4.36,1,-3.615,K07,,synth(GES),single_source,-3.615,,,True,False,False,,,,,False,KURUCZ,False
@@ -80870,7 +80870,7 @@ gf_089146,pk_46ac5c935df3,25,1.0,Mn I,5148.203,5.854,1,-6.814,K07,,synth(GES),si
 gf_089147,pk_f1d172ee708e,25,1.0,Mn I,5148.553,4.425,1,-9.589,K07,,synth(GES),single_source,-9.589,,,True,False,False,,,,,False,KURUCZ,False
 gf_089148,pk_832b4b9e5bfa,25,1.0,Mn I,5148.867,5.133,1,-7.739,K07,,synth(GES),single_source,-7.739,,,True,False,False,,,,,False,KURUCZ,False
 gf_089149,pk_811922982db5,25,1.0,Mn I,5148.905,4.435,1,-9.995,K07,,synth(GES),single_source,-9.995,,,True,False,False,,,,,False,KURUCZ,False
-gf_089150,pk_b223e107b140,25,1.0,Mn I,5149.148,3.134,15,-1.9,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-1.9,,-1.9,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_089150,pk_b223e107b140,25,1.0,Mn I,5149.148,3.134,15,-1.95,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.9,,-1.9,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_089151,pk_3ce1bafe624f,25,1.0,Mn I,5150.475,5.415,1,-3.258,K07,,synth(GES),single_source,-3.258,,,True,False,False,,,,,False,KURUCZ,False
 gf_089152,pk_54a2e8b38437,25,1.0,Mn I,5150.93,3.135,15,-1.075,"Den Hartog et al. 2011 (ApJS 194, 35), machine-readable table J/ApJS/194/35 (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.081,,-1.0809,True,False,True,,denhartog2011,0.0181,10.1088/0067-0049/194/2/35,False,LAB,False
 gf_089153,pk_d0c79a0df8cf,25,1.0,Mn I,5157.991,5.396,1,-4.689,K07,,synth(GES),single_source,-4.689,,,True,False,False,,,,,False,KURUCZ,False
@@ -80894,7 +80894,7 @@ gf_089170,pk_418aaeb85c08,25,1.0,Mn I,5190.735,5.491,1,-9.544,K07,,synth(GES),si
 gf_089171,pk_f1d563ffff14,25,1.0,Mn I,5190.772,4.425,1,-3.046,K07,,synth(GES),single_source,-3.046,,,True,False,False,,,,,False,KURUCZ,False
 gf_089172,pk_067761c2f317,25,1.0,Mn I,5195.385,3.134,1,-3.331,K07,,synth(GES),single_source,-3.331,,-3.3309,True,False,True,,,,,False,KURUCZ,False
 gf_089173,pk_4c700c380701,25,1.0,Mn I,5196.59,3.135,15,-0.971,"Den Hartog et al. 2011 (ApJS 194, 35), machine-readable table J/ApJS/194/35 (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-0.97,-0.97,-0.9699,True,True,True,0.0,denhartog2011,0.018,10.1088/0067-0049/194/2/35,False,LAB,False
-gf_089174,pk_358d10b597d8,25,1.0,Mn I,5197.195,3.135,16,-1.818,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-1.81,,-1.8099,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_089174,pk_358d10b597d8,25,1.0,Mn I,5197.195,3.135,16,-1.85,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.81,,-1.8099,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_089175,pk_4d68a9eb6d13,25,1.0,Mn I,5198.957,5.396,1,-3.581,K07,,synth(GES),single_source,-3.581,,,True,False,False,,,,,False,KURUCZ,False
 gf_089176,pk_bf355e625f48,25,1.0,Mn I,5199.471,4.429,1,-3.483,K07,,synth(GES),single_source,-3.483,,,True,False,False,,,,,False,KURUCZ,False
 gf_089177,pk_9eb53bd37cd5,25,1.0,Mn I,5200.114,4.429,1,-2.964,K07,,synth(GES),single_source,-2.964,,,True,False,False,,,,,False,KURUCZ,False
@@ -80939,7 +80939,7 @@ gf_089215,pk_3762cd924931,25,1.0,Mn I,5255.33,3.133,6,-0.858,"Den Hartog et al. 
 gf_089216,pk_a116c41bef32,25,1.0,Mn I,5259.206,5.923,1,-9.692,K07,,synth(GES),single_source,-9.692,,,True,False,False,,,,,False,KURUCZ,False
 gf_089217,pk_431485654bd4,25,1.0,Mn I,5259.214,4.755,1,-5.061,K07,,synth(GES),single_source,-5.061,,,True,False,False,,,,,False,KURUCZ,False
 gf_089218,pk_1c6bcb72dab1,25,1.0,Mn I,5259.949,5.199,1,-8.928,K07,,synth(GES),single_source,-8.928,,,True,False,False,,,,,False,KURUCZ,False
-gf_089219,pk_2602a4ba7cc2,25,1.0,Mn I,5260.759,3.135,16,-1.959,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-1.97,,-1.9699,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_089219,pk_2602a4ba7cc2,25,1.0,Mn I,5260.759,3.135,16,-1.98,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.97,,-1.9699,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_089220,pk_8771f0a683df,25,1.0,Mn I,5261.395,3.135,1,-3.453,K07,,synth(GES),single_source,-3.453,,-3.4529,True,False,True,,,,,False,KURUCZ,False
 gf_089221,pk_7ac4e32ac037,25,1.0,Mn I,5262.276,5.385,1,-2.173,K07,,synth(GES),single_source,-2.173,,,True,False,False,,,,,False,KURUCZ,False
 gf_089222,pk_a4e26c0852d5,25,1.0,Mn I,5264.331,5.396,1,-1.825,K07,,synth(GES),single_source,-1.825,,,True,False,False,,,,,False,KURUCZ,False
@@ -80963,7 +80963,7 @@ gf_089239,pk_21c6b999b305,25,1.0,Mn I,5288.87,5.396,1,-0.58,K07,,synth(GES),sing
 gf_089240,pk_77603359b38a,25,1.0,Mn I,5289.387,5.52,1,-0.282,K07,,synth(GES),single_source,-0.282,,-0.282,True,False,True,,,,,False,KURUCZ,False
 gf_089241,pk_d8d0bc60b53b,25,1.0,Mn I,5289.49,5.415,1,-0.101,K07,,synth(GES),single_source,-0.101,,-0.101,True,False,True,,,,,False,KURUCZ,False
 gf_089242,pk_cb404c967519,25,1.0,Mn I,5290.964,5.673,1,-8.572,K07,,synth(GES),single_source,-8.572,,,True,False,False,,,,,False,KURUCZ,False
-gf_089243,pk_4a5073bf7444,25,1.0,Mn I,5292.85,3.383,4,-2.9,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-2.9,,-2.8997,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_089243,pk_4a5073bf7444,25,1.0,Mn I,5292.85,3.383,4,-2.94,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.9,,-2.8997,True,False,True,,bwb2007_mn,0.06,10.1051/0004-6361:20078165,False,LAB,False
 gf_089244,pk_d947a3ceda57,25,1.0,Mn I,5294.425,3.373,1,-3.649,K07,,synth(GES),single_source,-3.649,,,True,False,False,,,,,False,KURUCZ,False
 gf_089245,pk_39eb331467b9,25,1.0,Mn I,5297.368,5.385,1,-0.85,K07,,synth(GES),single_source,-0.85,,-0.85,True,False,True,,,,,False,KURUCZ,False
 gf_089246,pk_ec2fa1c247c3,25,1.0,Mn I,5297.907,5.411,1,0.117,K07,,synth(GES),single_source,0.117,,0.117,True,False,True,,,,,False,KURUCZ,False
@@ -80989,7 +80989,7 @@ gf_089265,pk_ff29a1f9a41e,25,1.0,Mn I,5310.122,5.542,1,-8.213,K07,,synth(GES),si
 gf_089266,pk_55df26b47d24,25,1.0,Mn I,5310.586,4.679,1,-9.009,K07,,synth(GES),single_source,-9.009,,,True,False,False,,,,,False,KURUCZ,False
 gf_089267,pk_44624a7f7bd3,25,1.0,Mn I,5310.767,5.52,1,-9.143,K07,,synth(GES),single_source,-9.143,,,True,False,False,,,,,False,KURUCZ,False
 gf_089268,pk_39fe9394c5d6,25,1.0,Mn I,5311.979,5.37,1,-1.079,K07,,synth(GES),single_source,-1.079,,-1.079,True,False,True,,,,,False,KURUCZ,False
-gf_089269,pk_031957473fa8,25,1.0,Mn I,5317.072,3.383,6,-2.222,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-2.23,,-2.2298,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_089269,pk_031957473fa8,25,1.0,Mn I,5317.072,3.383,6,-2.2,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.23,,-2.2298,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_089270,pk_cf3fd5b2a149,25,1.0,Mn I,5317.829,3.373,1,-5.788,K07,,synth(GES),single_source,-5.788,,,True,False,False,,,,,False,KURUCZ,False
 gf_089271,pk_054dffa0a4bb,25,1.0,Mn I,5318.429,5.405,1,-8.99,K07,,synth(GES),single_source,-8.99,,,True,False,False,,,,,False,KURUCZ,False
 gf_089272,pk_22af4d04441e,25,1.0,Mn I,5318.684,5.087,1,-2.93,K07,,synth(GES),single_source,-2.93,,,True,False,False,,,,,False,KURUCZ,False
@@ -81008,7 +81008,7 @@ gf_089284,pk_0bbf400a072c,25,1.0,Mn I,5329.225,5.225,1,-9.865,K07,,synth(GES),si
 gf_089285,pk_f830827507be,25,1.0,Mn I,5329.845,2.888,1,-4.502,K07,,synth(GES),single_source,-4.502,,,True,False,False,,,,,False,KURUCZ,False
 gf_089286,pk_c66b2a2caa4a,25,1.0,Mn I,5330.742,4.679,1,-9.984,K07,,synth(GES),single_source,-9.984,,,True,False,False,,,,,False,KURUCZ,False
 gf_089287,pk_f027839c4c4d,25,1.0,Mn I,5331.059,5.087,1,-3.284,K07,,synth(GES),single_source,-3.284,,,True,False,False,,,,,False,KURUCZ,False
-gf_089288,pk_9e368491607d,25,1.0,Mn I,5334.87,3.373,15,-2.86,NIST ASD (accuracy C; TP ref T3623n),C,synth(GES),adopted_rya1268_nist_asd,-2.86,,-2.86,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_089288,pk_9e368491607d,25,1.0,Mn I,5334.87,3.373,15,-2.78,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.86,,-2.86,True,False,True,,bwb2007_mn,0.03,10.1051/0004-6361:20078165,False,LAB,False
 gf_089289,pk_db3bea1129d9,25,1.0,Mn I,5336.182,4.429,1,-2.187,K07,,synth(GES),single_source,-2.187,,-2.187,True,False,True,,,,,False,KURUCZ,False
 gf_089290,pk_67e4a3bd9d77,25,1.0,Mn I,5337.997,5.854,1,-4.99,K07,,synth(GES),single_source,-4.99,,,True,False,False,,,,,False,KURUCZ,False
 gf_089291,pk_478f5cb6667e,25,1.0,Mn I,5338.188,5.542,1,-0.71,K07,,synth(GES),single_source,-0.71,,-0.71,True,False,True,,,,,False,KURUCZ,False
@@ -81022,7 +81022,7 @@ gf_089298,pk_1123ef64bda2,25,1.0,Mn I,5341.181,5.415,1,-7.628,K07,,synth(GES),si
 gf_089299,pk_d26974a0ef4a,25,1.0,Mn I,5341.556,5.37,1,-1.901,K07,,synth(GES),single_source,-1.901,,,True,False,False,,,,,False,KURUCZ,False
 gf_089300,pk_392e782069b2,25,1.0,Mn I,5343.834,5.52,1,-0.73,K07,,synth(GES),single_source,-0.73,,-0.73,True,False,True,,,,,False,KURUCZ,False
 gf_089301,pk_e9e92c3e4932,25,1.0,Mn I,5344.455,5.385,1,0.399,K07,,synth(GES),single_source,0.399,,0.3992,True,False,True,,,,,False,KURUCZ,False
-gf_089302,pk_c659e9ae40a3,25,1.0,Mn I,5348.054,3.378,1,-1.78,MFW,,synth(GES),single_source,-1.78,,-1.78,True,False,True,,,,,False,OTHER,False
+gf_089302,pk_c659e9ae40a3,25,1.0,Mn I,5348.054,3.378,12,-1.75,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.78,,-1.78,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_089303,pk_aaaa3ffbebe0,25,1.0,Mn I,5348.755,5.338,1,-6.686,K07,,synth(GES),single_source,-6.686,,,True,False,False,,,,,False,KURUCZ,False
 gf_089304,pk_858dc7f97506,25,1.0,Mn I,5348.777,4.435,1,-2.064,K07,,synth(GES),single_source,-2.064,,-2.064,True,False,True,,,,,False,KURUCZ,False
 gf_089305,pk_65256492cd59,25,1.0,Mn I,5349.819,4.827,1,-9.449,K07,,synth(GES),single_source,-9.449,,,True,False,False,,,,,False,KURUCZ,False
@@ -81061,7 +81061,7 @@ gf_089337,pk_3dbe193eac99,25,1.0,Mn I,5381.47,4.827,1,-4.173,K07,,synth(GES),sin
 gf_089338,pk_d1862664499d,25,1.0,Mn I,5387.971,5.714,1,-8.502,K07,,synth(GES),single_source,-8.502,,,True,False,False,,,,,False,KURUCZ,False
 gf_089339,pk_a1244b6cf831,25,1.0,Mn I,5388.0095,4.268,3,-7.1521,K07,,synth(GES),single_source,-7.1521,,,True,False,False,,,,,False,KURUCZ,False
 gf_089340,pk_ede0add9916a,25,1.0,Mn I,5388.186,5.112,1,-4.046,K07,,synth(GES),single_source,-4.046,,,True,False,False,,,,,False,KURUCZ,False
-gf_089341,pk_59142b368640,25,1.0,Mn I,5388.503,3.373,15,-1.62,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",,synth(GES),adopted_rya1233_mn_agss21,-1.69,,-1.6899,True,False,True,,MN_AGSS21,0.043,10.1051/0004-6361/201424110,False,PUBLISHED-SET,False
+gf_089341,pk_59142b368640,25,1.0,Mn I,5388.503,3.373,15,-1.62,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 14 Mn I (gf: BW07)",,synth(GES),adopted_rya1233_mn_agss21,-1.69,,-1.6899,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361/201424110,False,LAB,False
 gf_089342,pk_3e143bcd2e41,25,1.0,Mn I,5388.707,5.954,1,-8.72,K07,,synth(GES),single_source,-8.72,,,True,False,False,,,,,False,KURUCZ,False
 gf_089343,pk_c3622446f203,25,1.0,Mn I,5388.741,4.827,1,-5.792,K07,,synth(GES),single_source,-5.792,,,True,False,False,,,,,False,KURUCZ,False
 gf_089344,pk_3114a1bbcfce,25,1.0,Mn I,5388.919,5.396,1,-8.698,K07,,synth(GES),single_source,-8.698,,,True,False,False,,,,,False,KURUCZ,False
@@ -81144,7 +81144,7 @@ gf_089420,pk_900b491a09d6,25,1.0,Mn I,5481.123,6.212,1,-9.737,K07,,synth(GES),si
 gf_089421,pk_79d48241e2bb,25,1.0,Mn I,5481.316,3.135,1,-2.745,K07,,synth(GES),single_source,-2.745,,-2.7449,True,False,True,,,,,False,KURUCZ,False
 gf_089422,pk_bd37e698ea80,25,1.0,Mn I,5481.392,2.164,1,-2.276,K07,,synth(GES),single_source,-2.276,,-2.276,True,False,True,,,,,False,KURUCZ,False
 gf_089423,pk_2b941517014e,25,1.0,Mn I,5481.685,5.579,1,-1.5,K07,,synth(GES),single_source,-1.5,,,True,False,False,,,,,False,KURUCZ,False
-gf_089424,pk_7bb76aef9914,25,1.0,Mn I,5482.007,3.135,1,-3.407,K07,,synth(GES),single_source,-3.407,,-3.4069,True,False,True,,,,,False,KURUCZ,False
+gf_089424,pk_7bb76aef9914,25,1.0,Mn I,5482.007,3.135,16,-2.92,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-3.407,,-3.4069,True,False,True,,bwb2007_mn,0.1,10.1051/0004-6361:20078165,False,LAB,False
 gf_089425,pk_9ed5b94a26c0,25,1.0,Mn I,5483.967,5.52,1,-1.802,K07,,synth(GES),single_source,-1.802,,,True,False,False,,,,,False,KURUCZ,False
 gf_089426,pk_4073c3ff0855,25,1.0,Mn I,5487.467,4.685,1,-9.236,K07,,synth(GES),single_source,-9.236,,,True,False,False,,,,,False,KURUCZ,False
 gf_089427,pk_8ee627299ff7,25,1.0,Mn I,5488.04,5.491,1,-7.68,K07,,synth(GES),single_source,-7.68,,,True,False,False,,,,,False,KURUCZ,False
@@ -81953,10 +81953,10 @@ gf_090229,pk_40bd3167d99d,25,1.0,Mn I,6341.355,5.405,2,-9.5584,K07,,synth(GES),s
 gf_090230,pk_1ac0df7ff8a7,25,1.0,Mn I,6341.587,5.909,1,-4.697,K07,,synth(GES),single_source,-4.697,,,True,False,False,,,,,False,KURUCZ,False
 gf_090231,pk_7af9f974adfb,25,1.0,Mn I,6341.6,5.199,2,-8.6565,K07,,synth(GES),single_source,-8.6565,,,True,False,False,,,,,False,KURUCZ,False
 gf_090232,pk_96ae272a5c72,25,1.0,Mn I,6341.836,5.924,1,-9.893,K07,,synth(GES),single_source,-9.893,,,True,False,False,,,,,False,KURUCZ,False
-gf_090233,pk_703f47862a70,25,1.0,Mn I,6344.089,3.771,1,-1.8,MFW,,synth(GES),single_source,-1.8,,-1.7997,True,False,True,,,,,False,OTHER,False
+gf_090233,pk_703f47862a70,25,1.0,Mn I,6344.089,3.771,4,-1.69,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.8,,-1.7997,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090234,pk_50c04235f9f9,25,1.0,Mn I,6348.204,4.354,1,-3.534,K07,,synth(GES),single_source,-3.534,,,True,False,False,,,,,False,KURUCZ,False
 gf_090235,pk_a5d623cce3f1,25,1.0,Mn I,6349.025,3.135,2,-12.3287,K07,,synth(GES),single_source,-12.3287,,,True,False,False,,,,,False,KURUCZ,False
-gf_090236,pk_c3e1a63720e0,25,1.0,Mn I,6349.742,3.772,1,-1.84,MFW,,synth(GES),single_source,-1.84,,-1.8398,True,False,True,,,,,False,OTHER,False
+gf_090236,pk_c3e1a63720e0,25,1.0,Mn I,6349.742,3.772,6,-1.76,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.84,,-1.8398,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090237,pk_ec11e6907590,25,1.0,Mn I,6349.952,3.135,2,-12.0207,K07,,synth(GES),single_source,-12.0207,,,True,False,False,,,,,False,KURUCZ,False
 gf_090238,pk_e052451ef328,25,1.0,Mn I,6350.79,6.568,1,-9.801,K07,,synth(GES),single_source,-9.801,,,True,False,False,,,,,False,KURUCZ,False
 gf_090239,pk_d20a0c8e215c,25,1.0,Mn I,6352.1241,6.568,3,-7.2203,K07,,synth(GES),single_source,-7.2203,,,True,False,False,,,,,False,KURUCZ,False
@@ -81979,14 +81979,14 @@ gf_090255,pk_5b126da9249a,25,1.0,Mn I,6372.715,5.707,1,-6.253,K07,,synth(GES),si
 gf_090256,pk_fd7c83e1c391,25,1.0,Mn I,6372.74,6.209,2,-8.2436,K07,,synth(GES),single_source,-8.2436,,,True,False,False,,,,,False,KURUCZ,False
 gf_090257,pk_8778fd812352,25,1.0,Mn I,6373.423,6.344,1,-9.379,K07,,synth(GES),single_source,-9.379,,,True,False,False,,,,,False,KURUCZ,False
 gf_090258,pk_5817d6ab713f,25,1.0,Mn I,6378.136,6.211,1,-8.387,K07,,synth(GES),single_source,-8.387,,,True,False,False,,,,,False,KURUCZ,False
-gf_090259,pk_1939d8b3ccfa,25,1.0,Mn I,6378.92,3.771,1,-1.83,MFW,,synth(GES),single_source,-1.83,,-1.8298,True,False,True,,,,,False,OTHER,False
+gf_090259,pk_1939d8b3ccfa,25,1.0,Mn I,6378.92,3.771,6,-1.72,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.83,,-1.8298,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090260,pk_15d0c0fb5185,25,1.0,Mn I,6379.03,3.763,1,-8.113,K07,,synth(GES),single_source,-8.113,,,True,False,False,,,,,False,KURUCZ,False
 gf_090261,pk_50e05bf78c6b,25,1.0,Mn I,6379.081,5.815,1,-1.357,K07,,synth(GES),single_source,-1.357,,,True,False,False,,,,,False,KURUCZ,False
 gf_090262,pk_b2d945d4502e,25,1.0,Mn I,6379.828,5.921,1,-4.848,K07,,synth(GES),single_source,-4.848,,,True,False,False,,,,,False,KURUCZ,False
 gf_090263,pk_dbc74906b0d5,25,1.0,Mn I,6380.548,5.214,1,-8.516,K07,,synth(GES),single_source,-8.516,,,True,False,False,,,,,False,KURUCZ,False
 gf_090264,pk_956bdaabf7b1,25,1.0,Mn I,6381.501,5.214,1,-8.356,K07,,synth(GES),single_source,-8.356,,,True,False,False,,,,,False,KURUCZ,False
-gf_090265,pk_cc71694bfc2b,25,1.0,Mn I,6382.149,3.772,1,-1.8,MFW,,synth(GES),single_source,-1.8,,-1.8,True,False,True,,,,,False,OTHER,False
-gf_090266,pk_649b8b092519,25,1.0,Mn I,6384.636,3.772,1,-1.53,MFW,,synth(GES),single_source,-1.53,,-1.53,True,False,True,,,,,False,OTHER,False
+gf_090265,pk_cc71694bfc2b,25,1.0,Mn I,6382.149,3.772,12,-1.67,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.8,,-1.8,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
+gf_090266,pk_649b8b092519,25,1.0,Mn I,6384.636,3.772,10,-1.46,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.53,,-1.53,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090267,pk_72749db0cf8c,25,1.0,Mn I,6388.22,5.923,1,-3.909,K07,,synth(GES),single_source,-3.909,,,True,False,False,,,,,False,KURUCZ,False
 gf_090268,pk_34b58531fd91,25,1.0,Mn I,6388.296,4.268,1,-2.641,K07,,synth(GES),single_source,-2.641,,,True,False,False,,,,,False,KURUCZ,False
 gf_090269,pk_cf2a57448e43,25,1.0,Mn I,6388.548,5.791,1,-9.497,K07,,synth(GES),single_source,-9.497,,,True,False,False,,,,,False,KURUCZ,False
@@ -82012,7 +82012,7 @@ gf_090288,pk_61ae3f396c82,25,1.0,Mn I,6409.69,5.923,1,-9.453,K07,,synth(GES),sin
 gf_090289,pk_910b27bdc52a,25,1.0,Mn I,6409.879,5.972,1,-9.922,K07,,synth(GES),single_source,-9.922,,,True,False,False,,,,,False,KURUCZ,False
 gf_090290,pk_0979ec9235a3,25,1.0,Mn I,6411.565,5.396,1,-9.356,K07,,synth(GES),single_source,-9.356,,,True,False,False,,,,,False,KURUCZ,False
 gf_090291,pk_5344558db9fd,25,1.0,Mn I,6411.724,6.587,1,-4.008,K07,,synth(GES),single_source,-4.008,,,True,False,False,,,,,False,KURUCZ,False
-gf_090292,pk_0e8669eca5ae,25,1.0,Mn I,6413.909,3.763,1,-1.91,MFW,,synth(GES),single_source,-1.91,,-1.9099,True,False,True,,,,,False,OTHER,False
+gf_090292,pk_0e8669eca5ae,25,1.0,Mn I,6413.909,3.763,15,-1.67,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.91,,-1.9099,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090293,pk_bada403c9ebe,25,1.0,Mn I,6418.304,5.225,1,-8.551,K07,,synth(GES),single_source,-8.551,,,True,False,False,,,,,False,KURUCZ,False
 gf_090294,pk_71e722a492eb,25,1.0,Mn I,6419.669,6.127,1,-9.96,K07,,synth(GES),single_source,-9.96,,,True,False,False,,,,,False,KURUCZ,False
 gf_090295,pk_daa8b3dabc94,25,1.0,Mn I,6420.228,5.854,1,-3.561,K07,,synth(GES),single_source,-3.561,,,True,False,False,,,,,False,KURUCZ,False
@@ -82043,7 +82043,7 @@ gf_090319,pk_1b693cd6511d,25,1.0,Mn I,6439.498,5.954,1,-9.349,K07,,synth(GES),si
 gf_090320,pk_3aaca84cb458,25,1.0,Mn I,6439.797,4.679,1,-7.967,K07,,synth(GES),single_source,-7.967,,,True,False,False,,,,,False,KURUCZ,False
 gf_090321,pk_3a039426d0e6,25,1.0,Mn I,6440.225,4.66,1,-4.646,K07,,synth(GES),single_source,-4.646,,,True,False,False,,,,,False,KURUCZ,False
 gf_090322,pk_3086383fbf08,25,1.0,Mn I,6440.56,5.133,1,-1.278,K07,,synth(GES),single_source,-1.278,,-1.278,True,False,True,,,,,False,KURUCZ,False
-gf_090323,pk_ff8252d59532,25,1.0,Mn I,6440.9326,3.772,5,-1.1602,2007A&A...,,synth(GES),pending,-1.1602,,-1.386,True,False,True,,,,,False,OTHER,False
+gf_090323,pk_ff8252d59532,25,1.0,Mn I,6440.9326,3.772,5,-1.16,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.1602,,-1.386,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090324,pk_9f3ea06b16cc,25,1.0,Mn I,6440.951,4.685,1,-8.901,K07,,synth(GES),single_source,-8.901,,,True,False,False,,,,,False,KURUCZ,False
 gf_090325,pk_bcf17fcef7e0,25,1.0,Mn I,6441.058,5.232,1,-8.95,K07,,synth(GES),single_source,-8.95,,,True,False,False,,,,,False,KURUCZ,False
 gf_090326,pk_9615702ab3ec,25,1.0,Mn I,6441.445,5.939,1,-4.474,K07,,synth(GES),single_source,-4.474,,,True,False,False,,,,,False,KURUCZ,False
@@ -82051,7 +82051,7 @@ gf_090327,pk_c1a4591dea2a,25,1.0,Mn I,6442.117,5.875,1,-5.454,K07,,synth(GES),si
 gf_090328,pk_377481055d12,25,1.0,Mn I,6442.722,6.244,1,-8.538,K07,,synth(GES),single_source,-8.538,,,True,False,False,,,,,False,KURUCZ,False
 gf_090329,pk_b980104caaeb,25,1.0,Mn I,6442.731,4.66,1,-4.532,K07,,synth(GES),single_source,-4.532,,,True,False,False,,,,,False,KURUCZ,False
 gf_090330,pk_22b512833748,25,1.0,Mn I,6443.092,5.181,1,-3.05,K07,,synth(GES),single_source,-3.05,,,True,False,False,,,,,False,KURUCZ,False
-gf_090331,pk_de37c3a85c8e,25,1.0,Mn I,6443.467,3.772,1,-1.76,MFW,,synth(GES),single_source,-1.76,,-1.76,True,False,True,,,,,False,OTHER,False
+gf_090331,pk_de37c3a85c8e,25,1.0,Mn I,6443.467,3.772,12,-1.61,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.76,,-1.76,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090332,pk_72be21c93877,25,1.0,Mn I,6443.502,4.66,1,-4.625,K07,,synth(GES),single_source,-4.625,,,True,False,False,,,,,False,KURUCZ,False
 gf_090333,pk_c29a8f80bc81,25,1.0,Mn I,6448.529,6.246,1,-8.592,K07,,synth(GES),single_source,-8.592,,,True,False,False,,,,,False,KURUCZ,False
 gf_090334,pk_7cc94ceb3e5a,25,1.0,Mn I,6449.185,4.685,1,-8.034,K07,,synth(GES),single_source,-8.034,,,True,False,False,,,,,False,KURUCZ,False
@@ -82085,7 +82085,7 @@ gf_090361,pk_7333326639a5,25,1.0,Mn I,6488.459,6.127,1,-8.153,K07,,synth(GES),si
 gf_090362,pk_19ffe83c4cda,25,1.0,Mn I,6489.441,5.542,2,-7.3839,K07,,synth(GES),single_source,-7.3839,,,True,False,False,,,,,False,KURUCZ,False
 gf_090363,pk_8eb796c52580,25,1.0,Mn I,6489.85,6.344,1,-9.664,K07,,synth(GES),single_source,-9.664,,,True,False,False,,,,,False,KURUCZ,False
 gf_090364,pk_72ac9f56faca,25,1.0,Mn I,6490.602,4.332,1,-1.395,K07,,synth(GES),single_source,-1.395,,-1.3949,True,False,True,,,,,False,KURUCZ,False
-gf_090365,pk_8e5467d97f59,25,1.0,Mn I,6491.669,3.763,1,-1.04,MFW,,synth(GES),single_source,-1.04,,-1.0399,True,False,True,,,,,False,OTHER,False
+gf_090365,pk_8e5467d97f59,25,1.0,Mn I,6491.669,3.763,16,-0.87,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.04,,-1.0399,True,False,True,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_090366,pk_546a1570e33e,25,1.0,Mn I,6492.814,5.133,2,-9.6691,K07,,synth(GES),single_source,-9.6691,,,True,False,False,,,,,False,KURUCZ,False
 gf_090367,pk_597f423718c8,25,1.0,Mn I,6493.136,5.714,1,-9.28,K07,,synth(GES),single_source,-9.28,,,True,False,False,,,,,False,KURUCZ,False
 gf_090368,pk_efda74aaa767,25,1.0,Mn I,6493.568,6.246,1,-9.415,K07,,synth(GES),single_source,-9.415,,,True,False,False,,,,,False,KURUCZ,False
@@ -82609,7 +82609,7 @@ gf_090885,pk_95b17d330a08,25,1.0,Mn I,7053.679,5.396,1,-9.935,K07,,synth(GES),si
 gf_090886,pk_103c21b30073,25,1.0,Mn I,7053.711,6.149,1,-8.424,K07,,synth(GES),single_source,-8.424,,,True,False,False,,,,,False,KURUCZ,False
 gf_090887,pk_28f319398503,25,1.0,Mn I,7054.734,6.379,1,-9.454,K07,,synth(GES),single_source,-9.454,,,True,False,False,,,,,False,KURUCZ,False
 gf_090888,pk_d8402f23ed42,25,1.0,Mn I,7055.055,5.864,1,-9.429,K07,,synth(GES),single_source,-9.429,,,True,False,False,,,,,False,KURUCZ,False
-gf_090889,pk_c5088bcf408b,25,1.0,Mn I,7055.581,3.763,1,-2.96,K07,,synth(GES),single_source,-2.96,,,True,False,False,,,,,False,KURUCZ,False
+gf_090889,pk_c5088bcf408b,25,1.0,Mn I,7055.581,3.763,16,-2.52,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.96,,,True,False,False,,bwb2007_mn,0.03,10.1051/0004-6361:20078165,False,LAB,False
 gf_090890,pk_1bcbf9cb2f5c,25,1.0,Mn I,7059.882,5.696,1,-8.426,K07,,synth(GES),single_source,-8.426,,,True,False,False,,,,,False,KURUCZ,False
 gf_090891,pk_9cee3b19c603,25,1.0,Mn I,7062.39,3.072,1,-8.243,K07,,synth(GES),single_source,-8.243,,,True,False,False,,,,,False,KURUCZ,False
 gf_090892,pk_cbb486e77678,25,1.0,Mn I,7062.41,5.985,1,-0.439,K07,,synth(GES),single_source,-0.439,,,True,False,False,,,,,False,KURUCZ,False
@@ -83501,7 +83501,7 @@ gf_091777,pk_57ad0a5e0333,25,1.0,Mn I,8243.522,5.854,1,-6.073,K07,,synth(GES),si
 gf_091778,pk_d1a42ce5ca25,25,1.0,Mn I,8243.735,6.412,1,-3.537,K07,,synth(GES),single_source,-3.537,,,True,False,False,,,,,False,KURUCZ,False
 gf_091779,pk_eee170ef0546,25,1.0,Mn I,8244.151,6.402,1,-3.496,K07,,synth(GES),single_source,-3.496,,,True,False,False,,,,,False,KURUCZ,False
 gf_091780,pk_d826c2399108,25,1.0,Mn I,8245.947,5.854,1,-7.438,K07,,synth(GES),single_source,-7.438,,,True,False,False,,,,,False,KURUCZ,False
-gf_091781,pk_64ef9aa5b980,25,1.0,Mn I,8251.59,4.194,1,-2.452,K07,,synth(GES),single_source,-2.452,,,True,False,False,,,,,False,KURUCZ,False
+gf_091781,pk_64ef9aa5b980,25,1.0,Mn I,8251.59,4.194,1,-2.28,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.452,,,True,False,False,,bwb2007_mn,0.15,10.1051/0004-6361:20078165,False,LAB,False
 gf_091782,pk_069f006389bd,25,1.0,Mn I,8263.384,4.685,1,-7.811,K07,,synth(GES),single_source,-7.811,,,True,False,False,,,,,False,KURUCZ,False
 gf_091783,pk_b1e996e66b8d,25,1.0,Mn I,8264.318,6.967,1,-6.103,K07,,synth(GES),single_source,-6.103,,,True,False,False,,,,,False,KURUCZ,False
 gf_091784,pk_d7605bd44344,25,1.0,Mn I,8264.622,5.405,1,-3.519,K07,,synth(GES),single_source,-3.519,,,True,False,False,,,,,False,KURUCZ,False
@@ -83598,7 +83598,7 @@ gf_091874,pk_75fcb30eff53,25,1.0,Mn I,8374.866,5.579,1,-7.024,K07,,synth(GES),si
 gf_091875,pk_fc3bbcb05e69,25,1.0,Mn I,8376.048,6.244,1,-5.117,K07,,synth(GES),single_source,-5.117,,,True,False,False,,,,,False,KURUCZ,False
 gf_091876,pk_097ade584f37,25,1.0,Mn I,8377.432,4.429,1,-7.664,K07,,synth(GES),single_source,-7.664,,,True,False,False,,,,,False,KURUCZ,False
 gf_091877,pk_96d9277b6345,25,1.0,Mn I,8378.249,5.579,1,-7.299,K07,,synth(GES),single_source,-7.299,,,True,False,False,,,,,False,KURUCZ,False
-gf_091878,pk_7b2272afa7b0,25,1.0,Mn I,8380.74,4.194,1,-1.692,K07,,synth(GES),single_source,-1.692,,,True,False,False,,,,,False,KURUCZ,False
+gf_091878,pk_7b2272afa7b0,25,1.0,Mn I,8380.74,4.194,1,-1.6,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.692,,,True,False,False,,bwb2007_mn,0.03,10.1051/0004-6361:20078165,False,LAB,False
 gf_091879,pk_418877f2d838,25,1.0,Mn I,8385.167,6.537,1,-6.887,K07,,synth(GES),single_source,-6.887,,,True,False,False,,,,,False,KURUCZ,False
 gf_091880,pk_445ebe946712,25,1.0,Mn I,8387.107,6.209,1,-5.169,K07,,synth(GES),single_source,-5.169,,,True,False,False,,,,,False,KURUCZ,False
 gf_091881,pk_f20c3a1a8275,25,1.0,Mn I,8388.063,6.538,1,-8.978,K07,,synth(GES),single_source,-8.978,,,True,False,False,,,,,False,KURUCZ,False
@@ -83764,7 +83764,7 @@ gf_092040,pk_83959e969252,25,1.0,Mn I,8597.526,6.212,1,-9.084,K07,,synth(GES),si
 gf_092041,pk_2078b3ec3644,25,1.0,Mn I,8597.546,3.772,1,-5.217,K07,,synth(GES),single_source,-5.217,,,True,False,False,,,,,False,KURUCZ,False
 gf_092042,pk_91d54b1bcda0,25,1.0,Mn I,8599.988,5.37,1,-1.074,K07,,synth(GES),single_source,-1.074,,,True,False,False,,,,,False,KURUCZ,False
 gf_092043,pk_7a37d4fa2e57,25,1.0,Mn I,8601.787,5.714,1,-1.204,K07,,synth(GES),single_source,-1.204,,,True,False,False,,,,,False,KURUCZ,False
-gf_092044,pk_d0bf44bf2908,25,1.0,Mn I,8603.006,4.273,1,-2.333,K07,,synth(GES),single_source,-2.333,,,True,False,False,,,,,False,KURUCZ,False
+gf_092044,pk_d0bf44bf2908,25,1.0,Mn I,8603.006,4.273,1,-2.29,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.333,,,True,False,False,,bwb2007_mn,0.07,10.1051/0004-6361:20078165,False,LAB,False
 gf_092045,pk_24cc73167560,25,1.0,Mn I,8605.038,6.325,1,-4.152,K07,,synth(GES),single_source,-4.152,,,True,False,False,,,,,False,KURUCZ,False
 gf_092046,pk_9c7b65f8e097,25,1.0,Mn I,8605.304,4.435,1,-7.729,K07,,synth(GES),single_source,-7.729,,,True,False,False,,,,,False,KURUCZ,False
 gf_092047,pk_f0a6bf6d8982,25,1.0,Mn I,8606.636,2.92,2,-9.7462,K07,,synth(GES),single_source,-9.7462,,,True,False,False,,,,,False,KURUCZ,False
@@ -83823,7 +83823,7 @@ gf_092099,pk_c398fac0fe4a,25,1.0,Mn I,8708.577,5.133,2,-3.7737,K07,,synth(GES),s
 gf_092100,pk_a8839d83456d,25,1.0,Mn I,8708.714,6.812,1,-7.013,K07,,synth(GES),single_source,-7.013,,,True,False,False,,,,,False,KURUCZ,False
 gf_092101,pk_b4ce6c4da4d6,25,1.0,Mn I,8709.042,6.866,1,-8.539,K07,,synth(GES),single_source,-8.539,,,True,False,False,,,,,False,KURUCZ,False
 gf_092102,pk_a12cb89d1ebf,25,1.0,Mn I,8710.058,6.242,1,-9.41,K07,,synth(GES),single_source,-9.41,,,True,False,False,,,,,False,KURUCZ,False
-gf_092103,pk_ce0c372d60d7,25,1.0,Mn I,8710.164,4.273,1,-1.983,K07,,synth(GES),single_source,-1.983,,,True,False,False,,,,,False,KURUCZ,False
+gf_092103,pk_ce0c372d60d7,25,1.0,Mn I,8710.164,4.273,1,-1.97,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.983,,,True,False,False,,bwb2007_mn,0.04,10.1051/0004-6361:20078165,False,LAB,False
 gf_092104,pk_8915bb9e6b1f,25,1.0,Mn I,8714.642,5.181,1,-8.683,K07,,synth(GES),single_source,-8.683,,,True,False,False,,,,,False,KURUCZ,False
 gf_092105,pk_8aa88d0da0fa,25,1.0,Mn I,8717.297,5.579,1,-1.474,K07,,synth(GES),single_source,-1.474,,,True,False,False,,,,,False,KURUCZ,False
 gf_092106,pk_146165584e95,25,1.0,Mn I,8717.398,3.373,2,-11.9049,K07,,synth(GES),single_source,-11.9049,,,True,False,False,,,,,False,KURUCZ,False
@@ -83904,7 +83904,7 @@ gf_092180,pk_a57b95296aea,25,1.0,Mn I,8826.226,5.133,1,-5.676,K07,,synth(GES),si
 gf_092181,pk_cd17f0fcc361,25,1.0,Mn I,8826.704,6.421,1,-2.691,K07,,synth(GES),single_source,-2.691,,,True,False,False,,,,,False,KURUCZ,False
 gf_092182,pk_b3961cb58e69,25,1.0,Mn I,8826.831,6.336,1,-3.939,K07,,synth(GES),single_source,-3.939,,,True,False,False,,,,,False,KURUCZ,False
 gf_092183,pk_ba0f17a078b7,25,1.0,Mn I,8827.4,6.537,1,-8.519,K07,,synth(GES),single_source,-8.519,,,True,False,False,,,,,False,KURUCZ,False
-gf_092184,pk_67732f38a9f1,25,1.0,Mn I,8827.791,4.32,1,-2.429,K07,,synth(GES),single_source,-2.429,,,True,False,False,,,,,False,KURUCZ,False
+gf_092184,pk_67732f38a9f1,25,1.0,Mn I,8827.791,4.32,1,-2.24,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.429,,,True,False,False,,bwb2007_mn,0.08,10.1051/0004-6361:20078165,False,LAB,False
 gf_092185,pk_e0a67e9c8f72,25,1.0,Mn I,8827.911,6.538,1,-4.968,K07,,synth(GES),single_source,-4.968,,,True,False,False,,,,,False,KURUCZ,False
 gf_092186,pk_80f2fe476284,25,1.0,Mn I,8828.291,6.127,1,-8.247,K07,,synth(GES),single_source,-8.247,,,True,False,False,,,,,False,KURUCZ,False
 gf_092187,pk_c4e74f7b2e16,25,1.0,Mn I,8828.321,5.701,1,-5.008,K07,,synth(GES),single_source,-5.008,,,True,False,False,,,,,False,KURUCZ,False
@@ -83931,7 +83931,7 @@ gf_092207,pk_20c4a14b9122,25,1.0,Mn I,8868.01,5.854,1,-8.358,K07,,synth(GES),sin
 gf_092208,pk_2aa7111e0650,25,1.0,Mn I,8870.828,6.479,2,-9.5667,K07,,synth(GES),single_source,-9.5667,,,True,False,False,,,,,False,KURUCZ,False
 gf_092209,pk_6a0945c54cfe,25,1.0,Mn I,8880.484,5.214,1,-9.205,K07,,synth(GES),single_source,-9.205,,,True,False,False,,,,,False,KURUCZ,False
 gf_092210,pk_b15e297429e8,25,1.0,Mn I,8887.126,6.869,1,-9.107,K07,,synth(GES),single_source,-9.107,,,True,False,False,,,,,False,KURUCZ,False
-gf_092211,pk_a94da16238ea,25,1.0,Mn I,8895.378,4.32,1,-2.396,K07,,synth(GES),single_source,-2.396,,,True,False,False,,,,,False,KURUCZ,False
+gf_092211,pk_a94da16238ea,25,1.0,Mn I,8895.378,4.32,1,-2.39,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-2.396,,,True,False,False,,bwb2007_mn,0.05,10.1051/0004-6361:20078165,False,LAB,False
 gf_092212,pk_9f8a029170df,25,1.0,Mn I,8896.084,6.387,1,-4.936,K07,,synth(GES),single_source,-4.936,,,True,False,False,,,,,False,KURUCZ,False
 gf_092213,pk_e7b63317526d,25,1.0,Mn I,8896.145,5.214,1,-9.322,K07,,synth(GES),single_source,-9.322,,,True,False,False,,,,,False,KURUCZ,False
 gf_092214,pk_df2fe133c13f,25,1.0,Mn I,8896.342,7.251,1,-9.838,K07,,synth(GES),single_source,-9.838,,,True,False,False,,,,,False,KURUCZ,False
@@ -84052,7 +84052,7 @@ gf_092328,pk_31a167fcccf8,25,1.0,Mn I,9079.316,6.813,1,-3.863,K07,,synth(GES),si
 gf_092329,pk_20339e31b1a1,25,1.0,Mn I,9080.379,5.791,1,-7.949,K07,,synth(GES),single_source,-7.949,,,True,False,False,,,,,False,KURUCZ,False
 gf_092330,pk_1e8277d21461,25,1.0,Mn I,9081.278,6.813,1,-3.688,K07,,synth(GES),single_source,-3.688,,,True,False,False,,,,,False,KURUCZ,False
 gf_092331,pk_1eb4c14d148a,25,1.0,Mn I,9081.47,5.791,1,-5.941,K07,,synth(GES),single_source,-5.941,,,True,False,False,,,,,False,KURUCZ,False
-gf_092332,pk_e33cdd2f4db0,25,1.0,Mn I,9084.257,4.36,1,-1.562,K07,,synth(GES),single_source,-1.562,,,True,False,False,,,,,False,KURUCZ,False
+gf_092332,pk_e33cdd2f4db0,25,1.0,Mn I,9084.257,4.36,6,-1.78,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.562,,,True,False,False,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_092333,pk_2d5e0cf37794,25,1.0,Mn I,9085.962,5.579,1,-8.294,K07,,synth(GES),single_source,-8.294,,,True,False,False,,,,,False,KURUCZ,False
 gf_092334,pk_e86bf277acf3,25,1.0,Mn I,9086.476,5.714,1,-6.355,K07,,synth(GES),single_source,-6.355,,,True,False,False,,,,,False,KURUCZ,False
 gf_092335,pk_be44eb025e03,25,1.0,Mn I,9088.374,6.813,1,-3.377,K07,,synth(GES),single_source,-3.377,,,True,False,False,,,,,False,KURUCZ,False
@@ -84073,7 +84073,7 @@ gf_092349,pk_40f96f19b983,25,1.0,Mn I,9101.651,6.389,1,-6.711,K07,,synth(GES),si
 gf_092350,pk_b2db28577f58,25,1.0,Mn I,9106.412,6.479,1,-3.581,K07,,synth(GES),single_source,-3.581,,,True,False,False,,,,,False,KURUCZ,False
 gf_092351,pk_cc7f3d889207,25,1.0,Mn I,9106.75,7.112,1,-9.358,K07,,synth(GES),single_source,-9.358,,,True,False,False,,,,,False,KURUCZ,False
 gf_092352,pk_9f1aa284bc37,25,1.0,Mn I,9109.488,6.389,1,-9.865,K07,,synth(GES),single_source,-9.865,,,True,False,False,,,,,False,KURUCZ,False
-gf_092353,pk_660461dd5961,25,1.0,Mn I,9114.044,4.354,1,-1.359,K07,,synth(GES),single_source,-1.359,,,True,False,False,,,,,False,KURUCZ,False
+gf_092353,pk_660461dd5961,25,1.0,Mn I,9114.044,4.354,12,-1.57,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.359,,,True,False,False,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_092354,pk_e1b7ee8ed677,25,1.0,Mn I,9116.578,6.905,1,-6.174,K07,,synth(GES),single_source,-6.174,,,True,False,False,,,,,False,KURUCZ,False
 gf_092355,pk_6fc168dfb149,25,1.0,Mn I,9116.734,6.865,1,-9.541,K07,,synth(GES),single_source,-9.541,,,True,False,False,,,,,False,KURUCZ,False
 gf_092356,pk_865ab2fb6c48,25,1.0,Mn I,9117.074,6.421,1,-9.883,K07,,synth(GES),single_source,-9.883,,,True,False,False,,,,,False,KURUCZ,False
@@ -84120,7 +84120,7 @@ gf_092396,pk_b8addce154bb,25,1.0,Mn I,9150.433,5.703,1,-9.938,K07,,synth(GES),si
 gf_092397,pk_983edc2ec6a1,25,1.0,Mn I,9151.175,5.854,1,-9.033,K07,,synth(GES),single_source,-9.033,,,True,False,False,,,,,False,KURUCZ,False
 gf_092398,pk_9d6a87fc4610,25,1.0,Mn I,9151.399,5.214,1,-9.885,K07,,synth(GES),single_source,-9.885,,,True,False,False,,,,,False,KURUCZ,False
 gf_092399,pk_4aeb6011ce5d,25,1.0,Mn I,9151.575,5.214,1,-9.852,K07,,synth(GES),single_source,-9.852,,,True,False,False,,,,,False,KURUCZ,False
-gf_092400,pk_d583f4f60574,25,1.0,Mn I,9155.844,4.36,1,-1.986,K07,,synth(GES),single_source,-1.986,,,True,False,False,,,,,False,KURUCZ,False
+gf_092400,pk_d583f4f60574,25,1.0,Mn I,9155.844,4.36,10,-2.16,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.986,,,True,False,False,,bwb2007_mn,0.03,10.1051/0004-6361:20078165,False,LAB,False
 gf_092401,pk_88f91e61e5fd,25,1.0,Mn I,9156.078,3.373,1,-10.645,K07,,synth(GES),single_source,-10.645,,,True,False,False,,,,,False,KURUCZ,False
 gf_092402,pk_d431888c1df6,25,1.0,Mn I,9156.528,6.904,1,-6.725,K07,,synth(GES),single_source,-6.725,,,True,False,False,,,,,False,KURUCZ,False
 gf_092403,pk_f8077194f625,25,1.0,Mn I,9156.573,6.393,1,-4.119,K07,,synth(GES),single_source,-4.119,,,True,False,False,,,,,False,KURUCZ,False
@@ -84142,7 +84142,7 @@ gf_092418,pk_1bd62f31802c,25,1.0,Mn I,9169.429,5.853,1,-8.451,K07,,synth(GES),si
 gf_092419,pk_58213661e2c4,25,1.0,Mn I,9169.834,6.944,1,-9.554,K07,,synth(GES),single_source,-9.554,,,True,False,False,,,,,False,KURUCZ,False
 gf_092420,pk_3761e3f12937,25,1.0,Mn I,9170.134,3.073,2,-9.2671,K07,,synth(GES),single_source,-9.2671,,,True,False,False,,,,,False,KURUCZ,False
 gf_092421,pk_d488165b4655,25,1.0,Mn I,9170.507,6.936,1,-8.103,K07,,synth(GES),single_source,-8.103,,,True,False,False,,,,,False,KURUCZ,False
-gf_092422,pk_cbc05b21d866,25,1.0,Mn I,9172.064,4.345,1,-1.175,K07,,synth(GES),single_source,-1.175,,,True,False,False,,,,,False,KURUCZ,False
+gf_092422,pk_cbc05b21d866,25,1.0,Mn I,9172.064,4.345,15,-1.4,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,synth(GES),adopted_rya730_bw07,-1.175,,,True,False,False,,bwb2007_mn,0.02,10.1051/0004-6361:20078165,False,LAB,False
 gf_092423,pk_5c1950a057ca,25,1.0,Mn I,9176.379,6.555,2,-8.8202,K07,,synth(GES),single_source,-8.8202,,,True,False,False,,,,,False,KURUCZ,False
 gf_092424,pk_be011c84fa21,25,1.0,Mn I,9177.815,7.058,1,-8.851,K07,,synth(GES),single_source,-8.851,,,True,False,False,,,,,False,KURUCZ,False
 gf_092425,pk_3198d97e3d5d,25,1.0,Mn I,9178.866,6.904,1,-5.695,K07,,synth(GES),single_source,-5.695,,,True,False,False,,,,,False,KURUCZ,False
@@ -155480,7 +155480,7 @@ gf_164454,pk_726e86869038,25,1.0,Mn I,3669.191,2.1782,10,-3.097,NIST ASD (accura
 gf_164455,pk_07d7cc52ea03,27,1.0,Co I,3669.238,1.7104,18,-4.223887850748391,VALD3,,nearuv_vald(RYA-759),single_source,,,-4.223887850748391,False,False,True,,,,,False,VALD3,False
 gf_164456,pk_0ff75d22e6d2,28,1.0,Ni I,3669.238,0.1652,5,-2.692,"Blackwell, Booth, Petford & Laming 1989 (MNRAS 236, 235), table parsed from the paper's PDF (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-2.6768899147631267,False,False,True,,blackwell1989_ni1,0.03,10.1093/mnras/236.2.235,False,LAB,False
 gf_164457,pk_c4e17b73ce01,42,1.0,Mo I,3669.345,2.6227,1,-0.516,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.516,False,False,True,,,,,False,VALD3,False
-gf_164458,pk_93d43296c175,25,1.0,Mn I,3669.39,2.1637,15,-2.70595269561452,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.70595269561452,False,False,True,,,,,False,VALD3,False
+gf_164458,pk_93d43296c175,25,1.0,Mn I,3669.39,2.1637,15,-2.53,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya730_bw07,,,-2.70595269561452,False,False,True,,bwb2007_mn,0.05,10.1051/0004-6361:20078165,False,LAB,False
 gf_164459,pk_39213f127dba,23,2.0,V II,3669.412,2.5247,1,-0.306,NIST ASD (accuracy B; TP ref T9770),B,nearuv_vald(RYA-759),adopted_rya1268_nist_asd,,,-0.46,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_164460,pk_9026b774d979,21,2.0,Sc II,3669.485,1.5004,1,-2.101,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.101,False,False,True,,,,,False,VALD3,False
 gf_164461,pk_24ed870cd631,22,1.0,Ti I,3669.521,2.3054,1,-1.865,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.865,False,False,True,,,,,False,VALD3,False
@@ -155489,7 +155489,7 @@ gf_164463,pk_3ecc59887a4b,44,1.0,Ru I,3669.54,1.5135,1,-0.11,VALD3,,nearuv_vald(
 gf_164464,pk_a7908630a7cf,26,1.0,Fe I,3669.68,2.9904,1,-1.597,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.597,False,False,True,,,,,False,VALD3,False
 gf_164465,pk_e135adcfb2f5,70,2.0,Yb II,3669.693,3.3552,1,-0.44,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.44,False,False,True,,,,,False,VALD3,False
 gf_164466,pk_b46656093c01,24,2.0,Cr II,3669.701,2.4546,1,-5.48,VALD3,,nearuv_vald(RYA-759),single_source,,,-5.48,False,False,True,,,,,False,VALD3,False
-gf_164467,pk_a240d56ac178,25,1.0,Mn I,3669.831,2.1427,16,-1.983,NIST ASD (accuracy C; TP ref T3623n),C,nearuv_vald(RYA-759),adopted_rya1268_nist_asd,,,-1.9899471996196991,False,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_164467,pk_a240d56ac178,25,1.0,Mn I,3669.831,2.1427,16,-2.2,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya730_bw07,,,-1.9899471996196991,False,False,True,,bwb2007_mn,0.04,10.1051/0004-6361:20078165,False,LAB,False
 gf_164468,pk_ed2af1420982,62,2.0,Sm II,3669.89,0.1846,1,-2.07,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.07,False,False,True,,,,,False,VALD3,False
 gf_164469,pk_45f23c1df4c5,23,1.0,V I,3670.009,1.8695,1,-1.87,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.87,False,False,True,,,,,False,VALD3,False
 gf_164470,pk_0c9c5acd1e41,26,1.0,Fe I,3670.024,2.845,1,-1.060480747381381,NIST ASD (astroquery) T5720,B,nearuv_vald(RYA-759),nist_rya822,,,-1.061,False,False,True,,NIST-C+,0.0414,https://physics.nist.gov/asd,True,NIST-C+,False
@@ -155506,7 +155506,7 @@ gf_164480,pk_da173fcffc98,25,1.0,Mn I,3670.118,4.7944,1,-1.378,VALD3,,nearuv_val
 gf_164481,pk_3db0eab01787,26,1.0,Fe I,3670.302,3.3683,1,-4.447,VALD3,,nearuv_vald(RYA-759),single_source,,,-4.447,False,False,True,,,,,False,VALD3,False
 gf_164482,pk_04bff0a95649,28,1.0,Ni I,3670.427,0.1652,5,-2.39,"Wood et al. 2014 (ApJS 211, 20), machine-readable table J/ApJS/211/20 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-2.3898899147631267,False,False,True,,wood2014,0.024,10.1088/0067-0049/211/2/20,False,LAB,False
 gf_164483,pk_1696bbb31cd8,58,2.0,Ce II,3670.456,0.435,1,-1.39,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.39,False,False,True,,,,,False,VALD3,False
-gf_164484,pk_a58a65e414af,25,1.0,Mn I,3670.504,2.1142,16,-1.921,NIST ASD (accuracy C; TP ref T3623n),C,nearuv_vald(RYA-759),adopted_rya1268_nist_asd,,,-1.919935397803796,False,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_164484,pk_a58a65e414af,25,1.0,Mn I,3670.504,2.1142,16,-2.0,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya730_bw07,,,-1.919935397803796,False,False,True,,bwb2007_mn,0.09,10.1051/0004-6361:20078165,False,LAB,False
 gf_164485,pk_79b3e7708a29,58,2.0,Ce II,3670.515,0.8752,1,-0.6,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.6,False,False,True,,,,,False,VALD3,False
 gf_164486,pk_74c2b8cdc53b,62,2.0,Sm II,3670.52,0.1846,1,-1.62,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.62,False,False,True,,,,,False,VALD3,False
 gf_164487,pk_40203f9ff492,58,2.0,Ce II,3670.577,0.5359,1,-1.98,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.98,False,False,True,,,,,False,VALD3,False
@@ -155867,7 +155867,7 @@ gf_164841,pk_a6e5a3dd1fe7,22,2.0,Ti II,3685.181,0.5739,1,-0.1,VALD3,,nearuv_vald
 gf_164842,pk_d3c7d0c3abac,22,1.0,Ti I,3685.191,2.3054,1,-2.748,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.748,False,False,True,,,,,False,VALD3,False
 gf_164843,pk_ea79dc57a343,22,2.0,Ti II,3685.196,0.6072,1,0.072,VALD3,,nearuv_vald(RYA-759),single_source,,,0.072,False,False,True,,,,,False,VALD3,False
 gf_164844,pk_da5a3f52434b,58,2.0,Ce II,3685.202,0.6213,1,-1.55,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.55,False,False,True,,,,,False,VALD3,False
-gf_164845,pk_23b044a51e2b,25,1.0,Mn I,3685.209,2.1782,12,-2.592,NIST ASD (accuracy C; TP ref T3623n),C,nearuv_vald(RYA-759),adopted_rya1268_nist_asd,,,-2.589979304661504,False,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_164845,pk_23b044a51e2b,25,1.0,Mn I,3685.209,2.1782,12,-2.67,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya730_bw07,,,-2.589979304661504,False,False,True,,bwb2007_mn,0.05,10.1051/0004-6361:20078165,False,LAB,False
 gf_164846,pk_fef65c94b45e,25,1.0,Mn I,3685.338,4.6601,1,-2.161,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.161,False,False,True,,,,,False,VALD3,False
 gf_164847,pk_a80980b66dc2,58,2.0,Ce II,3685.396,0.7037,1,-1.06,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.06,False,False,True,,,,,False,VALD3,False
 gf_164848,pk_d65d3e04766e,22,1.0,Ti I,3685.463,1.9969,1,-2.096,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.096,False,False,True,,,,,False,VALD3,False
@@ -156038,7 +156038,7 @@ gf_165012,pk_4990a0bc62f9,26,1.0,Fe I,3692.648,3.3009,1,-2.246,VALD3,,nearuv_val
 gf_165013,pk_e6c47f5d51a3,68,2.0,Er II,3692.649,0.0546,1,0.2799999999999999,VALD3,,nearuv_vald(RYA-759),single_source,,,0.2799999999999999,False,False,True,,,,,False,VALD3,False
 gf_165014,pk_f777d466888d,24,1.0,Cr I,3692.742,3.4096,1,-2.854,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.854,False,False,True,,,,,False,VALD3,False
 gf_165015,pk_efa3ba802ca7,62,2.0,Sm II,3692.78,0.2775,1,-1.49,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.49,False,False,True,,,,,False,VALD3,False
-gf_165016,pk_9cad27cea4f0,25,1.0,Mn I,3692.811,2.1637,15,-2.108,NIST ASD (accuracy C; TP ref T3623n),C,nearuv_vald(RYA-759),adopted_rya1268_nist_asd,,,-2.1198722586694365,False,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_165016,pk_9cad27cea4f0,25,1.0,Mn I,3692.811,2.1637,15,-2.2,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya730_bw07,,,-2.1198722586694365,False,False,True,,bwb2007_mn,0.03,10.1051/0004-6361:20078165,False,LAB,False
 gf_165017,pk_396c9b973535,62,2.0,Sm II,3692.91,0.3785,1,-1.74,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.74,False,False,True,,,,,False,VALD3,False
 gf_165018,pk_b1248c95f24f,26,1.0,Fe I,3693.022,3.3683,1,-4.305,VALD3,,nearuv_vald(RYA-759),single_source,,,-4.305,False,False,True,,,,,False,VALD3,False
 gf_165019,pk_07f2f8b0f7ba,26,1.0,Fe I,3693.026,3.0176,1,-1.4249276742861876,NIST ASD (astroquery) T2578n,D,nearuv_vald(RYA-759),nist_rya822,,,-1.121,False,False,True,,,,,False,OTHER,False
@@ -156270,7 +156270,7 @@ gf_165244,pk_e39f80e61cbe,68,2.0,Er II,3701.568,0.8921,1,-0.5659999999999998,VAL
 gf_165245,pk_673bda186b4e,28,1.0,Ni I,3701.603,3.5421,1,-2.147,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.147,False,False,True,,,,,False,VALD3,False
 gf_165246,pk_f0938dd9ad25,66,2.0,Dy II,3701.62,1.4128,1,-0.08,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.08,False,False,True,,,,,False,VALD3,False
 gf_165247,pk_e69aeae0b75f,58,2.0,Ce II,3701.724,0.6007,1,-1.59,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.59,False,False,True,,,,,False,VALD3,False
-gf_165248,pk_9be57a8b6d94,25,1.0,Mn I,3701.726,2.1427,15,-1.754,NIST ASD (accuracy C; TP ref T3623n),C,nearuv_vald(RYA-759),adopted_rya1268_nist_asd,,,-1.7498925385520787,False,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_165248,pk_9be57a8b6d94,25,1.0,Mn I,3701.726,2.1427,15,-1.85,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya730_bw07,,,-1.7498925385520787,False,False,True,,bwb2007_mn,0.05,10.1051/0004-6361:20078165,False,LAB,False
 gf_165249,pk_2628a21ca244,57,2.0,La II,3701.814,3.5106,20,0.4900197857638081,VALD3,,nearuv_vald(RYA-759),single_source,,,0.4900197857638081,False,False,True,,,,,False,VALD3,False
 gf_165250,pk_fcfbfbb8515d,58,2.0,Ce II,3701.844,1.3389,1,-1.18,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.18,False,False,True,,,,,False,VALD3,False
 gf_165251,pk_a0e3af767f5a,24,2.0,Cr II,3701.892,5.3187,1,-2.41,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.41,False,False,True,,,,,False,VALD3,False
@@ -158108,7 +158108,7 @@ gf_167082,pk_fdcb6b17fe07,65,2.0,Tb II,3776.49,0.4266,10,0.250196678663074,VALD3
 gf_167083,pk_0f90c3c1e65e,58,2.0,Ce II,3776.516,1.4949,1,-2.03,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.03,False,False,True,,,,,False,VALD3,False
 gf_167084,pk_acdcfc9bd133,20,1.0,Ca I,3776.52,4.441,1,-0.621,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.621,False,False,True,,,,,False,VALD3,False
 gf_167085,pk_0609628ddd39,24,1.0,Cr I,3776.53,4.5745,1,-2.035,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.035,False,False,True,,,,,False,VALD3,False
-gf_167086,pk_234e3454f2c0,25,1.0,Mn I,3776.531,2.1142,15,-2.481,NIST ASD (accuracy C; TP ref T3623n),C,nearuv_vald(RYA-759),adopted_rya1268_nist_asd,,,-2.4898925385520787,False,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
+gf_167086,pk_234e3454f2c0,25,1.0,Mn I,3776.531,2.1142,15,-2.41,"Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya730_bw07,,,-2.4898925385520787,False,False,True,,bwb2007_mn,0.12,10.1051/0004-6361:20078165,False,LAB,False
 gf_167087,pk_81f471d73075,39,2.0,Y II,3776.557,0.1296,3,-0.8100442282222895,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.8100442282222895,False,False,True,,,,,False,VALD3,False
 gf_167088,pk_9570f5a2241b,22,1.0,Ti I,3776.559,2.408,1,-2.333,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.333,False,False,True,,,,,False,VALD3,False
 gf_167089,pk_71f0170b6d71,58,2.0,Ce II,3776.592,1.5456,1,-1.5,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.5,False,False,True,,,,,False,VALD3,False

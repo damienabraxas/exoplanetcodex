@@ -82,3 +82,17 @@ def test_the_booth_correction_is_applied_once():
     log = pd.read_csv(m.LOG)
     g = log[log.why.str.startswith("B") & (log.column == "log_gf")]
     assert len(g) == 13 and np.allclose(g.new.astype(float) - g.old.astype(float), -0.13)
+
+
+def test_bw07_table_is_self_consistent_and_lab_outranks_nist():
+    """Every transcribed BW07 gf equals the one its own A implies; the z6D 7/2 rows are absent."""
+    d = pd.read_csv(ROOT / "data/reference/lab_gf_tables/transcribed/bwb2007_mn.csv")
+    assert len(d) == 89 and not (d.wavelength_air_A - 4055.54).abs().lt(0.1).any()
+    g_up = {4.8889: 8, 5.1334: 6, 5.2319: 2, 5.3963: 8, 5.4911: 10, 5.5202: 8, 5.5416: 6, 5.5563: 4,
+            5.6728: 8, 5.6959: 6, 5.7137: 4, 5.7243: 2}
+    g = d.ep_upper_eV.map(lambda e: next(v for k, v in g_up.items() if abs(k - e) < 0.0006))
+    calc = np.log10(1.4992e-16 * d.wavelength_air_A ** 2 * g * d.A_1e6_s * 1e6)
+    assert (calc - d.loggf).abs().max() < 0.06
+    c = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False).set_index("line_id")
+    assert c.log_gf["gf_088659"] == 0.13 and c.gf_tier["gf_088659"] == "LAB"     # was Booth, lowered
+    assert c.log_gf["gf_089037"] == -1.636                                       # Scott's 5004.89 stays

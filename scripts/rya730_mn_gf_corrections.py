@@ -15,6 +15,11 @@ B  SCALE    Booth+1984's 3 eV lines, as NIST carries them. Den Hartog+2011 and B
             it; the rest get Scott's -0.13, the treatment Scott gives 4265.9 and 4457.0.
 C  IR       12975.99: a 6-component fragment of the 12975.91 line (the other extract cut the
             pattern) that the resolver matched instead of the measured total.
+E  BW07     Blackwell-Whitehead & Bergemann 2007 Table 1 (94 lines; PDF supplied 2026-12-22). Lab
+            outranks NIST and the list value; Den Hartog's lab values stay. The five lines from
+            z6D 7/2 are not transcribed: their printed gf contradict the paper's own branching
+            fractions and lifetime by up to 0.6 dex. A move over 0.5 dex is held (Ryan 2026-10-23).
+            Set lines keep Scott's gf; the ones he took from BW07 get its error and lab tier.
 D  COUNT    hfs_n_components = what the cell now synthesises (pipeline.hfs_overlay).
 """
 from __future__ import annotations
@@ -33,6 +38,9 @@ CANON = ROOT / "data/linelists/canonical_gf.csv"
 LOG = ROOT / "data/audit/rya730/mn_gf_corrections.csv"
 DH = "Den Hartog et al. 2011 (ApJS 194, 35), machine-readable table J/ApJS/194/35 (stated uncertainty)"
 DH_DOI = "10.1088/0067-0049/194/2/35"
+BW = "Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43), Table 1 (stated uncertainty)"
+HOLD = 0.5
+HELD: list = []
 LAB = {"gf_089918": 6013.51, "gf_089920": 6016.67, "gf_089927": 6021.82}
 SCALE_DEX, SCALE_SIGMA = -0.13, 0.035
 SCALE_TAG = "MN_BOOTH84_3EV_RESCALED"
@@ -68,11 +76,38 @@ def plan() -> dict:
                                          "Blackwell-Whitehead & Bergemann 2007 scale (Scott et al. 2015 Sect. 6.5.1)"),
                         lab_source_tag=SCALE_TAG, adjudication_status="adopted_rya730_booth_rescaled",
                         _why="B Booth 3 eV scale")
+    bw = pd.read_csv(ROOT / "data/reference/lab_gf_tables/lab_gf_lines.csv")
+    bw = bw[bw.paper == "bwb2007_mn"]
+    one = mn[mn.species == "Mn I"]
+    for r in bw.itertuples():
+        hit = one[((one.wavelength_air_A - r.wavelength_air_A).abs() < 0.06)
+                  & ((one.excitation_potential_eV - r.ep_eV).abs() < 0.01)]
+        if not len(hit):
+            HELD.append((r.wavelength_air_A, None, r.loggf, "no canonical row"))
+            continue
+        # two rows = a GES fragment beside the synthesised row, which has the more components
+        lid = hit.hfs_n_components.astype(int).idxmax()
+        row = hit.loc[lid]
+        if row.lab_source_tag in ("denhartog2011", "bw2011_mn1") or lid in LAB:
+            continue
+        if str(row.adjudication_status).startswith("adopted_rya1233") or lid == "gf_089037":
+            if abs(row.log_gf - r.loggf) > 0.011:
+                HELD.append((r.wavelength_air_A, row.log_gf, r.loggf, "set line keeps Scott+2015's gf"))
+                continue
+            out.setdefault(lid, {}).update(gf_sigma_dex=r.loggf_sigma_dex, lab_source_tag="bwb2007_mn", gf_tier="LAB",
+                                           _why="E set line, BW07 gf and printed error")
+            continue
+        if row.adjudication_status != "adopted_rya730_bw07" and abs(row.log_gf - r.loggf) > HOLD:
+            HELD.append((r.wavelength_air_A, row.log_gf, r.loggf, "moves the line by more than 0.5 dex"))
+            continue
+        out[lid] = dict(log_gf=r.loggf, gf_sigma_dex=r.loggf_sigma_dex, loggf_reference=BW, nist_grade="",
+                        lab_source_tag="bwb2007_mn", gf_source_doi=r.doi, gf_tier="LAB",
+                        adjudication_status="adopted_rya730_bw07", _why="E BW07 lab value")
     out["gf_171110"] = dict(log_gf=mn.log_gf["gf_168309"], hfs_n_components=int(mn.hfs_n_components["gf_168309"]),
                             loggf_reference=mn.loggf_reference["gf_168309"],
                             gf_source_doi=mn.gf_source_doi["gf_168309"],
                             adjudication_status="duplicate_of_gf_168309_rya730", _why="C fragment of 12975.91")
-    for lid, r in mn[mn.gf_sigma_dex.notna() | mn.index.isin(["gf_089341"])].iterrows():
+    for lid, r in mn[mn.gf_sigma_dex.notna() | mn.index.isin({"gf_089341", *out})].iterrows():
         if r.wavelength_air_A < 4200 or r.wavelength_air_A > 9200:
             continue
         n = n_components(r.species, r.wavelength_air_A, r.excitation_potential_eV)
@@ -104,6 +139,8 @@ def main() -> int:
     for x in log:
         if x["column"] in ("log_gf", "gf_sigma_dex"):
             print(f"{x['line_id']} {x['species']} {x['wavelength_air_A']:>10} {x['column']:13s} {x['old']:>9} -> {x['new']:>7}  {x['why']}")
+    for h in HELD:
+        print("HELD  %.3f canonical %s, BW07 %s: %s" % h)
     print(f"{len(p)} rows, {len(log)} fields")
     if "--apply" in sys.argv and log:
         CANON.write_text("".join(lines), encoding="utf-8")

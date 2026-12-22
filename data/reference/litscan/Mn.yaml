@@ -36,30 +36,29 @@ range:
   derivation: best-external-plus-sigma
   is_statistical_spread: false
 verification_owed:
-  - Blackwell-Whitehead & Bergemann 2007 Table 1 (94 Mn I lines with per-line errors) is NOT HELD; the publisher refuses automated download. Seven of its values are used as printed by Scott+2015.
   - Booth+1984a (MNRAS 208, 147) and Greenlee & Whaling 1979 are NOT HELD; their values reach us through NIST ASD and Bergemann & Gehren 2007 Table 1.
 literature_sweep:
   bands:
     - ion: I
       band: near-UV
-      searched: [Den Hartog+2011, Blackwell-Whitehead+2005 (via Den Hartog+2011), Booth+1984 (via NIST), Bergemann & Gehren 2007, NIST ASD, VALD gf references]
+      searched: [Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007, Blackwell-Whitehead+2005 (via Den Hartog+2011), Booth+1984 (via NIST), Bergemann & Gehren 2007, NIST ASD, VALD gf references]
       result: 9 Den Hartog lab lines (3531-3570 A) and 20 NIST lines. 3696.55 and 3728.89 are on the Booth 3 eV scale and lowered 0.13 dex. No published solar abundance uses a line here.
     - ion: I
       band: VIS
-      searched: [Scott+2015, AGSS21, AG26, Lodders+2025, Bergemann+2019, Bergemann & Gehren 2007 and 2008, Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007 (via Scott+2015), Booth+1984 (via NIST), Barbuy+2013, Cunha+2010, Sneden+2016, NIST ASD, VALD gf references, web search 2026-12-22]
-      result: 14 Scott set lines (13 above 4200 A) and 14 more Den Hartog lab lines. Booth's 3 eV system is 0.13 dex too high (Scott+2015 Sect. 6.5.1; +0.115 +/- 0.035 over the 12 lines held on both scales) and is lowered. GES carries 9 of the set lines without hyperfine structure; repaired. 3780-4200 A, with 4082.94 and the 4030 resonance triplet, has no synthesis list.
+      searched: [Scott+2015, AGSS21, AG26, Lodders+2025, Bergemann+2019, Bergemann & Gehren 2007 and 2008, Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007, Booth+1984 (via NIST), Barbuy+2013, Cunha+2010, Sneden+2016, NIST ASD, VALD gf references, web search 2026-12-22]
+      result: 14 Scott set lines (13 above 4200 A) and 14 more Den Hartog lab lines. Booth's 3 eV system is 0.13 dex too high (Scott+2015 Sect. 6.5.1; +0.115 +/- 0.035 over the 12 lines held on both scales) and is lowered. GES carries 9 of the set lines without hyperfine structure; repaired. Blackwell-Whitehead & Bergemann 2007 (read 2026-12-22) adds lab gf to 23 more lines and agrees with the lowered Booth values to 0.01 dex on average. 3780-4200 A, with 4082.94 and the 4030 resonance triplet, has no synthesis list.
     - ion: I
       band: red-optical
-      searched: [Bergemann & Gehren 2007, NIST ASD, VALD gf references, web search 2026-12-22]
-      result: No lab gf. Bergemann & Gehren use 8700.88, 8703.56 and 8740.71 on Kurucz 1988 gf. Every line in the list is Kurucz theory.
+      searched: [Blackwell-Whitehead & Bergemann 2007, Bergemann & Gehren 2007, NIST ASD, VALD gf references, web search 2026-12-22]
+      result: Blackwell-Whitehead & Bergemann 2007 measured 16 lines here; 12 adopted, 4 (7002.51, 7005.50, 7088.30, 7174.41) held because they would move the list gf by more than 0.5 dex. Bergemann & Gehren use 8700.88, 8703.56 and 8740.71 on Kurucz 1988 gf.
     - ion: I
       band: NIR
-      searched: [Blackwell-Whitehead+2011, Melendez 1999, Melendez & Barbuy 1999, NIST ASD, VALD gf references]
-      result: 18 Blackwell-Whitehead lab lines; only 12899.76 and 12975.91 lie in the synthesis list. The rest (13281-13998 A) fall in the telluric gap between our NIR and H bands.
+      searched: [Blackwell-Whitehead+2011, Blackwell-Whitehead & Bergemann 2007, Melendez 1999, Melendez & Barbuy 1999, NIST ASD, VALD gf references]
+      result: 18 Blackwell-Whitehead lab lines; only 12899.76 and 12975.91 lie in the synthesis list. The rest (13281-13998 A) fall in the telluric gap between our NIR and H bands. Blackwell-Whitehead & Bergemann 2007 add 9234.40, 9243.28, 9331.90, 10434.21, 10488.50 and 10691.82, which the list lacked.
     - ion: I
       band: H
       searched: [Andersson+2015 (theory hfs gf), Melendez 1999 (hfs), Melendez & Barbuy 1999 (astrophysical gf), Smith+2021, NIST ASD, VALD gf references, web search 2026-12-22]
-      result: No lab gf. Andersson+2015 is a relativistic calculation of the 17325-17362 A hyperfine blends (theoretical-grade candidate). Melendez & Barbuy fitted gf to the Sun, so they cannot be used to measure it.
+      result: No lab gf inside the list (Blackwell-Whitehead & Bergemann 2007 measured 17496.09, 17606.63 and 17744.48, just past its 17494 A end). Andersson+2015 is a relativistic calculation of the 17325-17362 A hyperfine blends (theoretical-grade candidate). Melendez & Barbuy fitted gf to the Sun, so they cannot be used to measure it.
     - ion: I
       band: K
       searched: [Blackwell-Whitehead+2011, NIST ASD, VALD gf references]
