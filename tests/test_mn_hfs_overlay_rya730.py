@@ -96,3 +96,11 @@ def test_bw07_table_is_self_consistent_and_lab_outranks_nist():
     c = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False).set_index("line_id")
     assert c.log_gf["gf_088659"] == 0.13 and c.gf_tier["gf_088659"] == "LAB"     # was Booth, lowered
     assert c.log_gf["gf_089037"] == -1.636                                       # Scott's 5004.89 stays
+
+
+def test_mn_litscan_parses_and_covers_every_ion_and_band():
+    import yaml
+    bands = yaml.safe_load((ROOT / "data/reference/litscan/Mn.yaml").read_text())["literature_sweep"]["bands"]
+    assert {(b["ion"], b["band"]) for b in bands} == {
+        (i, b) for i in ("I", "II") for b in ("near-UV", "VIS", "red-optical", "NIR", "H", "K")}
+    assert all((ROOT / b["diagnostic"]).exists() for b in bands if "diagnostic" in b)

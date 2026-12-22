@@ -54,7 +54,7 @@ literature_sweep:
     - ion: I
       band: NIR
       searched: [Blackwell-Whitehead+2011, Blackwell-Whitehead & Bergemann 2007, Melendez 1999, Melendez & Barbuy 1999, NIST ASD, VALD gf references]
-      result: 18 Blackwell-Whitehead lab lines; only 12899.76 and 12975.91 lie in the synthesis list. The rest (13281-13998 A) fall in the telluric gap between our NIR and H bands. Blackwell-Whitehead & Bergemann 2007 add 9234.40, 9243.28, 9331.90, 10434.21, 10488.50 and 10691.82, which the list lacked and still lacks: VALD's strongest component is 0.001-0.004 deep in the Sun for five of them, and 9243.28 (0.028) lies in strong telluric water vapour.
+      result: 18 Blackwell-Whitehead lab lines; only 12899.76 and 12975.91 lie in the synthesis list. The rest (13281-13998 A) fall in the telluric gap between our NIR and H bands. Blackwell-Whitehead & Bergemann 2007 add 9234.40, 9243.28, 9331.90, 10434.21, 10488.50 and 10691.82, which the list lacked and still lacks, because VALD's strongest component is 0.001-0.004 deep in the Sun for five of them, and 9243.28 (0.028) lies in strong telluric water vapour.
     - ion: I
       band: H
       searched: [Andersson+2015 (theory hfs gf), Melendez 1999 (hfs), Melendez & Barbuy 1999 (astrophysical gf), Smith+2021, NIST ASD, VALD gf references, web search 2026-12-22]
