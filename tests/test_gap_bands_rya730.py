@@ -115,3 +115,21 @@ def test_every_dispatched_cell_gets_one_blas_thread(monkeypatch):
     monkeypatch.setattr(rm.subprocess, "run", fake)
     rm._run_step({"name": "x", "script": "scripts/derive_band_products.py", "args": []}, "solar", timeout=5)
     assert seen["OMP_NUM_THREADS"] == seen["OPENBLAS_NUM_THREADS"] == "1"
+
+
+def test_the_mn_sets_hold_every_expected_line():
+    """Graded + theoretical sets = the coverage gate's inventory: no line is selected by nothing."""
+    import pandas as pd
+    from pipeline import line_sets as ls
+    canon = pd.read_csv(ls.CANONICAL, low_memory=False)
+    mn = canon.species.astype(str).str.match(r"^Mn [IVX]+$")
+    g, u = (ls._auto_mask(canon, k) & mn for k in (ls.AUTO_GRADED, ls.AUTO_UNGRADED))
+    assert not (g & u).any()
+    live = mn & canon.wavelength_air_A.between(*ls.AUTO_WINDOW_A) & ~canon.adjudication_status.astype(
+        str).str.contains("hfs_fragment_of_|duplicate_of_")
+    assert ((g | u) == live).all()
+    reg = pd.read_csv(ls.REGISTRY)
+    n = reg[reg.set_name.isin(["MN_GRADED_ALL", "MN_THEORETICAL"])].n_lines.sum()
+    assert n == live.sum()
+    # only the named element gains the graded set
+    assert {s["element"] for s in ls.load_sources() if s.get("_auto") == ls.AUTO_GRADED} == {"Mn"}
