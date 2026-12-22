@@ -182,6 +182,8 @@ def _fit_outcome(row: dict, treatment: str) -> tuple[str, str]:
         return CHECKED, f"aggregated, A={row.get('abundance')}"
     if reason.startswith("NOT-DETECTED"):
         return CHECKED, "not detected: " + reason[:90]
+    if reason.startswith("NO-NLTE-LABEL"):      # recorded, never fitted (RYA-730)
+        return HELD, "the model atom has no level pair for this line, so no NLTE fit exists"
     return CHECKED, "fitted, excluded: " + (reason[:110] or "not aggregated")
 
 
@@ -298,14 +300,19 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
     fit_rows = [(pool, _nearest(rows, w, tol)) for pool, rows in fits]
     fit_rows = [(pool, h) for pool, h in fit_rows if h]
     best: tuple[str, str] | None = None
+    unlabelled = None
     for pool, row in fit_rows:
         st, ev = _fit_outcome(row, t)
+        if st == HELD:
+            unlabelled = (st, ev)
         if st == CHECKED:
             # prefer an aggregated outcome over an exclusion, for the evidence shown
             if best is None or ev.startswith("aggregated"):
                 best = (CHECKED, f"{pool}: {ev}")
     if best:
         return best
+    if unlabelled:
+        return unlabelled
     fitted_1d = any(h.get("fate") == "fitted" for _, h in sel_hits)
     if t.startswith("ENGINE-A") and fitted_1d:
         if t == "ENGINE-A-3DNLTE" and not any(abs(c - w) <= MATCH_A for c in cited_3d):

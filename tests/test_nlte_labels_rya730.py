@@ -45,3 +45,15 @@ def test_a_list_with_no_vald_record_in_range_does_not_crash(tmp_path):
                            "energy_cm": [0.0], "energy_eV": [0.0], "kind": ["unparsed"]})
     rows, stats = nls.label_list(p, "Mn", levels, [raw])
     assert rows.empty and stats["Mn 1"]["labelled"] == 0
+
+
+def test_a_line_without_a_level_label_is_held_not_checked():
+    from pipeline import line_coverage as lc
+    w = 5000.0
+    hit = [("P", {"wavelength_air_A": w, "fate": "fitted"})]
+    none = dict(wavelength_air_A=w, in_aggregate="False", excluded_reason="NO-NLTE-LABEL: ...")
+    ok = dict(wavelength_air_A=w, in_aggregate="True", abundance="5.4", excluded_reason="")
+    def f(rows):
+        return lc._line_in_treatment("Mn", "I", "VIS", "GERBER-NLTE", w, hit, rows, None, {}, [])[0]
+    assert f([("P", [none])]) == lc.HELD
+    assert f([("P", [none]), ("Q", [ok])]) == lc.CHECKED      # a real fit elsewhere wins
