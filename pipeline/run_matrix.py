@@ -1746,6 +1746,11 @@ def _run_step(step: dict, star: str, *, timeout: int | None) -> tuple[bool, str]
         cmd += ["--star", star]
     cmd += list(step["args"])
     env = dict(os.environ)
+    # One BLAS thread per cell. `pipeline._runtime` pins this too (RYA-514), but a stage script
+    # that imports numpy first has already started its thread pool. On Sirius the pools of three
+    # processes fought over 4 cores: 11.5 min of setup instead of under 1 (RYA-730).
+    from pipeline._runtime import _BLAS_ENV
+    env.update({v: "1" for v in _BLAS_ENV})
     env.update({k: v for k, v in (step.get("env") or {}).items() if v})
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT),

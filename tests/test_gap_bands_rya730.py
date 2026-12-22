@@ -100,3 +100,18 @@ def test_overlay_labels_reach_only_their_own_element(tmp_path):
 def test_a_wide_hyperfine_pattern_is_one_line():
     w = [x["wavelength_air_A"] for x in lc.expected_lines("Mn") if 17495 < x["wavelength_air_A"] < 17498]
     assert len(w) == 1                                   # 17496.09, eight catalogue rows
+
+
+def test_every_dispatched_cell_gets_one_blas_thread(monkeypatch):
+    """Set by the dispatcher, because a stage script imports numpy before `_runtime` can pin it."""
+    import subprocess
+    from pipeline import run_matrix as rm
+    seen = {}
+
+    def fake(cmd, **kw):
+        seen.update(kw["env"])
+        return subprocess.CompletedProcess(cmd, 0, "", "")
+    monkeypatch.setenv("OMP_NUM_THREADS", "8")
+    monkeypatch.setattr(rm.subprocess, "run", fake)
+    rm._run_step({"name": "x", "script": "scripts/derive_band_products.py", "args": []}, "solar", timeout=5)
+    assert seen["OMP_NUM_THREADS"] == seen["OPENBLAS_NUM_THREADS"] == "1"
