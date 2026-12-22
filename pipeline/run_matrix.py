@@ -767,6 +767,8 @@ def raw_holdings(star: str) -> list[str]:
 EXCLUDED_HOLDING_BANDS = {
     ("iag_fts_solar_atlas", "VIS"): "IAG is the near-IR arm; VIS is HARPS + Kitt Peak "
                                     "(Ryan 2026-10-28, RYA-1310)",
+    ("iag_fts_solar_atlas", "violet"): "3780-4200 A lies inside VIS, where IAG is not used "
+                                       "(Ryan 2026-10-28, RYA-1310)",
 }
 
 

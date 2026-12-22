@@ -167,3 +167,15 @@ def test_a_call_without_departures_stays_lte_during_an_nlte_fit(monkeypatch, tmp
     seen.clear()
     sc._chunk_flux(orig, w, 5.4, {"element": "Mn", "nlte_departures": {"Mn": ("dep", 5.4)}}, {})
     assert seen and all(x is not None for x in seen)
+
+
+def test_every_gap_cell_has_a_readiness_answer():
+    """A gap band without a readiness row is NOT_READY for ever: never fitted, and never an error."""
+    from pipeline import run_matrix as rm
+    ix, why = rm._readiness_index("solar", "Mn", "I")
+    assert ix is not None, why
+    bands = {b for _, b in ix}
+    assert {"violet", "J", "H-blue", "H-red"} <= bands
+    assert ix[("solar_crires_plus_j_rya1219", "J")].reader_wired
+    assert ix[("solar_crires_plus_h_rya1232", "H-red")].reader_wired
+    assert not {"violet", "J", "H-blue", "H-red"} & {b for b, _, _ in rm.preflight().bands_for("crires_plus", "Ni")}
