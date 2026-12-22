@@ -4,7 +4,7 @@
 # Band = anchor +/- sigma, DEVIATE at 2 sigma (Si/Al rule). Anchor: AG26 changed this element (AGSS21 5.42 +/- 0.06 -> AG26 5.47 +/- 0.08) (RYA-1251).
 element: Mn
 ion: I
-ions: [I]
+ions: [I, II]
 source_of_truth: RYA-1268
 scale: as adopted by AG26 (3N, mean of two studies)
 entries:
@@ -36,4 +36,55 @@ range:
   derivation: best-external-plus-sigma
   is_statistical_spread: false
 verification_owed:
-  - Minimum anchor only; the element's literature sweep adds per-band references.
+  - Blackwell-Whitehead & Bergemann 2007 Table 1 (94 Mn I lines with per-line errors) is NOT HELD; the publisher refuses automated download. Seven of its values are used as printed by Scott+2015.
+  - Booth+1984a (MNRAS 208, 147) and Greenlee & Whaling 1979 are NOT HELD; their values reach us through NIST ASD and Bergemann & Gehren 2007 Table 1.
+literature_sweep:
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [Den Hartog+2011, Blackwell-Whitehead+2005 (via Den Hartog+2011), Booth+1984 (via NIST), Bergemann & Gehren 2007, NIST ASD, VALD gf references]
+      result: 9 Den Hartog lab lines (3531-3570 A) and 20 NIST lines. 3696.55 and 3728.89 are on the Booth 3 eV scale and lowered 0.13 dex. No published solar abundance uses a line here.
+    - ion: I
+      band: VIS
+      searched: [Scott+2015, AGSS21, AG26, Lodders+2025, Bergemann+2019, Bergemann & Gehren 2007 and 2008, Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007 (via Scott+2015), Booth+1984 (via NIST), Barbuy+2013, Cunha+2010, Sneden+2016, NIST ASD, VALD gf references, web search 2026-12-22]
+      result: 14 Scott set lines (13 above 4200 A) and 14 more Den Hartog lab lines. Booth's 3 eV system is 0.13 dex too high (Scott+2015 Sect. 6.5.1; +0.115 +/- 0.035 over the 12 lines held on both scales) and is lowered. GES carries 9 of the set lines without hyperfine structure; repaired. 3780-4200 A, with 4082.94 and the 4030 resonance triplet, has no synthesis list.
+    - ion: I
+      band: red-optical
+      searched: [Bergemann & Gehren 2007, NIST ASD, VALD gf references, web search 2026-12-22]
+      result: No lab gf. Bergemann & Gehren use 8700.88, 8703.56 and 8740.71 on Kurucz 1988 gf. Every line in the list is Kurucz theory.
+    - ion: I
+      band: NIR
+      searched: [Blackwell-Whitehead+2011, Melendez 1999, Melendez & Barbuy 1999, NIST ASD, VALD gf references]
+      result: 18 Blackwell-Whitehead lab lines; only 12899.76 and 12975.91 lie in the synthesis list. The rest (13281-13998 A) fall in the telluric gap between our NIR and H bands.
+    - ion: I
+      band: H
+      searched: [Andersson+2015 (theory hfs gf), Melendez 1999 (hfs), Melendez & Barbuy 1999 (astrophysical gf), Smith+2021, NIST ASD, VALD gf references, web search 2026-12-22]
+      result: No lab gf. Andersson+2015 is a relativistic calculation of the 17325-17362 A hyperfine blends (theoretical-grade candidate). Melendez & Barbuy fitted gf to the Sun, so they cannot be used to measure it.
+    - ion: I
+      band: K
+      searched: [Blackwell-Whitehead+2011, NIST ASD, VALD gf references]
+      result: No lab gf. Kurucz theory only.
+    - ion: II
+      band: near-UV
+      searched: [Den Hartog+2011, Kling & Griesmann 2000 (via Den Hartog+2011), Sneden+2016, NIST ASD, VALD gf references]
+      result: 9 Den Hartog lab lines (3441-3498 A) with full hyperfine patterns, all strong. Scott+2015 found no Mn II line good enough for a solar abundance.
+    - ion: II
+      band: VIS
+      searched: [Scott+2015, Den Hartog+2011, NIST ASD, VALD gf references]
+      result: No lab gf; NIST C+ theory-based values on lines at 5.4 eV (under 0.07 deep) and above 9.8 eV.
+    - ion: II
+      band: red-optical
+      searched: [Den Hartog+2011, NIST ASD, VALD gf references]
+      result: No lab gf; 18 NIST-graded lines, all high excitation and too weak to see.
+    - ion: II
+      band: NIR
+      searched: [NIST ASD, VALD gf references]
+      result: One line, no lab gf.
+    - ion: II
+      band: H
+      searched: [NIST ASD, VALD gf references]
+      result: No Mn II lines in the list.
+    - ion: II
+      band: K
+      searched: [NIST ASD, VALD gf references]
+      result: No Mn II lines in the list.
