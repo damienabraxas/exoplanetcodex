@@ -113,6 +113,10 @@ literature_sweep:
       result: 'All NIST Li I lines in 9217-19276 A start from n=3 levels (EP >= 3.83 eV); the strongest (3d-4f 18697, log gf +1.01) is predicted at 0.017 mA, 12782/17545 at <= 0.004 mA. No usable solar Li I line; no literature uses one. The CRIRES+ Vesta holding (RYA-794) carries no Li line.'
       diagnostic: data/audit/rya740/li_line_strengths.csv
     - ion: I
+      band: J-edge
+      searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 9500-17000 (hfs on)', canonical_gf]
+      result: 'No Li I transition in 13012.6-13494.8 A: NIST ASD Li I (data/linelists/primary_gf/nist_asd_Li_I_3000_25000.tsv) and canonical_gf hold none there (checked RYA-734, 2026-12-22). No usable solar Li I line.'
+    - ion: I
       band: H
       searched: [Wiese & Fuhr 2009, NIST ASD, 'VALD3 solar Extract Stellar 9500-17000 (hfs on): no Li I line']
       result: 'One NIST multiplet (16110.9, EP 4.34, B): no measurable absorption. No usable solar Li I line.'
