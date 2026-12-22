@@ -4,7 +4,7 @@
 # Band = anchor +/- sigma, DEVIATE at 2 sigma (Si/Al rule). Anchor: AG26 changed this element (AGSS21 5.42 +/- 0.06 -> AG26 5.47 +/- 0.08) (RYA-1251).
 element: Mn
 ion: I
-ions: [I, II]
+ions: [I, II, III, IV]
 source_of_truth: RYA-1268
 scale: as adopted by AG26 (3N, mean of two studies)
 entries:
@@ -54,7 +54,7 @@ literature_sweep:
     - ion: I
       band: NIR
       searched: [Blackwell-Whitehead+2011, Blackwell-Whitehead & Bergemann 2007, Melendez 1999, Melendez & Barbuy 1999, NIST ASD, VALD gf references]
-      result: 18 Blackwell-Whitehead lab lines; only 12899.76 and 12975.91 lie in the synthesis list. The rest (13281-13998 A) fall in the telluric gap between our NIR and H bands. Blackwell-Whitehead & Bergemann 2007 add 9234.40, 9243.28, 9331.90, 10434.21, 10488.50 and 10691.82, which the list lacked and still lacks, because VALD's strongest component is 0.001-0.004 deep in the Sun for five of them, and 9243.28 (0.028) lies in strong telluric water vapour.
+      result: 18 Blackwell-Whitehead lab lines; only 12899.76 and 12975.91 lie in the synthesis list. 13281-13416 A are measured in the J band; 13600-13998 A lie where no solar spectrum of ours reaches. Blackwell-Whitehead & Bergemann 2007 add 9234.40, 9243.28, 9331.90, 10434.21, 10488.50 and 10691.82, which our list lacked until 2026-12-22 (now added with the other 76 Mn I transitions VALD holds here). They are weak or blended, since VALD's strongest component is 0.001-0.004 deep in the Sun for five of them, and 9243.28 (0.028) lies in strong telluric water vapour.
     - ion: I
       band: H
       searched: [Andersson+2015 (theory hfs gf), Melendez 1999 (hfs), Melendez & Barbuy 1999 (astrophysical gf), Smith+2021, NIST ASD, VALD gf references, web search 2026-12-22]
@@ -80,7 +80,7 @@ literature_sweep:
     - ion: II
       band: NIR
       searched: [NIST ASD, VALD gf references]
-      result: One line, no lab gf.
+      result: No lab gf. 8 NIST-graded lines (C) from 9.5 and 12.2 eV and 16 on theoretical gf, added 2026-12-22.
       diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: II
       band: H
@@ -90,3 +90,52 @@ literature_sweep:
       band: K
       searched: [NIST ASD, VALD gf references]
       result: No Mn II lines in the list.
+    - ion: I
+      band: violet
+      searched: [Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007, Blackwell-Whitehead+2011, Scott+2015, Bergemann & Gehren 2007 and 2008, Bergemann+2019, NIST ASD, VALD gf references]
+      result: '3780-4200 A. 15 Den Hartog lab lines (4018-4084 A), including the 4030.75 / 4033.06 / 4034.48 resonance triplet. Bergemann+2019 find the resonance triplet needs the largest 3D NLTE correction (+0.22 dex from 1D LTE); all of these lines are strong and sit in the blue line forest.'
+    - ion: II
+      band: violet
+      searched: [Den Hartog+2011, NIST ASD, VALD gf references]
+      result: 'No lab gf; 49 lines on theoretical gf (strongest log gf -1.14).'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
+    - ion: I
+      band: J
+      searched: [Blackwell-Whitehead+2011, Blackwell-Whitehead & Bergemann 2007, Melendez 1999 (hfs constants, solar 13281.65 feature), NIST ASD, VALD gf references, web search 2026-12-22]
+      result: '13000-13489.5 A. 4 Blackwell-Whitehead+2011 lab lines (13281.49, 13293.80, 13318.94, 13415.64), hyperfine structure measured. Melendez 1999 fitted hfs constants to these solar lines. No published solar abundance from them with a lab gf was found.'
+    - ion: II
+      band: J
+      searched: [NIST ASD, VALD gf references]
+      result: 'No Mn II lines in the list.'
+    - ion: I
+      band: H-blue
+      searched: [Andersson+2015, Melendez 1999, NIST ASD, VALD gf references]
+      result: '14943-15007 A. No lab gf; Kurucz theory only.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
+    - ion: II
+      band: H-blue
+      searched: [NIST ASD, VALD gf references]
+      result: 'No Mn II lines in the list.'
+    - ion: I
+      band: H-red
+      searched: [Blackwell-Whitehead & Bergemann 2007, Andersson+2015, NIST ASD, VALD gf references]
+      result: '17494-17585 A. One line with a lab gf, 17496.09 (Blackwell-Whitehead & Bergemann 2007, -0.88), a 2.1 A wide hyperfine pattern.'
+    - ion: II
+      band: H-red
+      searched: [NIST ASD, VALD gf references]
+      result: 'No Mn II lines in the list.'
+    - ion: III
+      band: VIS
+      searched: [NIST ASD, VALD gf references, web search 2026-12-22]
+      result: 'No lab gf and no NIST transition probability for any Mn III line; 476 lines on calculated gf, lower levels from 3.3 eV above the ion ground state. No solar study uses one. Manganese in the photosphere is almost all Mn II with some Mn I, so these lines are far too weak to see.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
+    - ion: III
+      band: red-optical
+      searched: [NIST ASD, VALD gf references, web search 2026-12-22]
+      result: 'No lab gf and no NIST transition probability for any Mn III line; 278 lines on calculated gf, lower levels from 3.3 eV above the ion ground state. No solar study uses one. Manganese in the photosphere is almost all Mn II with some Mn I, so these lines are far too weak to see.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
+    - ion: IV
+      band: VIS
+      searched: [NIST ASD, VALD gf references, web search 2026-12-22]
+      result: 'No lab gf and no NIST transition probability for any Mn IV line; 10 lines on calculated gf, lower levels from 18.9 eV above the ion ground state. No solar study uses one. Manganese in the photosphere is almost all Mn II with some Mn I, so these lines are far too weak to see.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv

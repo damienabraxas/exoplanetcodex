@@ -138,8 +138,26 @@ def _read_csv(path: Path) -> list[dict] | None:
         return list(csv.DictReader(fh))
 
 
-def _nearest(rows: list[dict], w: float) -> dict | None:
-    best, hit = MATCH_A, None
+def _match_tolerances(lines: list[dict]) -> list[float]:
+    """MATCH_A, but never past half way to the next line of the same species (RYA-730). Mn has
+    thousands of theoretical lines closer than 0.05 A to a neighbour, and a line that was never
+    fitted must not be credited with its neighbour's result."""
+    out = []
+    by: dict = {}
+    for ln in lines:
+        by.setdefault(ln["species"], set()).add(float(ln["wavelength_air_A"]))
+    srt = {k: sorted(v) for k, v in by.items()}
+    from bisect import bisect_left
+    for ln in lines:
+        ws, w = srt[ln["species"]], float(ln["wavelength_air_A"])
+        i = bisect_left(ws, w)
+        near = min([abs(ws[j] - w) for j in (i - 1, i + 1) if 0 <= j < len(ws)], default=9.9)
+        out.append(max(1.1e-3, min(MATCH_A, 0.5 * near)))   # floor: line sets carry 0.001 A
+    return out
+
+
+def _nearest(rows: list[dict], w: float, tol: float = MATCH_A) -> dict | None:
+    best, hit = tol, None
     for r in rows:
         try:
             d = abs(float(r["wavelength_air_A"]) - w)
@@ -220,7 +238,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                 for ion in {l["ion"] for l in lines}}
 
     out_rows, sections = [], {}
-    for ln in lines:
+    for ln, tol in zip(lines, _match_tolerances(lines)):
         w, ion, band = ln["wavelength_air_A"], ln["ion"], ln["band"]
         base = {k: ln[k] for k in ("species", "wavelength_air_A", "log_gf", "gf_tier",
                                    "grade_class")}
@@ -244,7 +262,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                                          f"(ion not dispatched, or no holding serves the band)"})
             continue
         sels = sel_by.get((ion, band), [])
-        sel_hits = [(pool, _nearest(rows, w)) for pool, rows in sels]
+        sel_hits = [(pool, _nearest(rows, w, tol)) for pool, rows in sels]
         sel_hits = [(pool, h) for pool, h in sel_hits if h]
         for t, reasons in ts.items():
             # Evidence first: a held PRODUCT (quarantined, unpublished, empty aggregate) does
@@ -252,7 +270,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
             st, ev = _line_in_treatment(symbol, ion, band, t, w, sel_hits,
                                         fit_by.get((ion, band, t), []),
                                         missing_art.get((ion, band)),
-                                        nd_cache, cited_3d.get(ion, []))
+                                        nd_cache, cited_3d.get(ion, []), tol)
             if st == OWED and reasons and all(reasons) and not fit_by.get((ion, band, t)):
                 # no cell of this treatment produced anything, and every one is held with
                 # a reason (no deck / no model atom for the element, a process hold)
@@ -275,8 +293,9 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
             "artifacts_digest": _digest(ledger)}
 
 
-def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cache, cited_3d):
-    fit_rows = [(pool, _nearest(rows, w)) for pool, rows in fits]
+def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cache, cited_3d,
+                       tol: float = MATCH_A):
+    fit_rows = [(pool, _nearest(rows, w, tol)) for pool, rows in fits]
     fit_rows = [(pool, h) for pool, h in fit_rows if h]
     best: tuple[str, str] | None = None
     for pool, row in fit_rows:

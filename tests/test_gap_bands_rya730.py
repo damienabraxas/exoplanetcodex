@@ -69,3 +69,34 @@ def test_a_window_is_served_by_one_block_only_when_it_fits():
     lo, hi = sc.chunk_bounds(500.40, 500.55)
     assert lo < 500.38 and hi > 500.57
     assert sc.chunk_bounds(500.0, 510.0) is None
+
+
+def test_a_line_is_never_credited_with_its_neighbours_result():
+    lines = [{"species": "Mn I", "wavelength_air_A": w} for w in (5000.000, 5000.030, 5010.0)]
+    tol = lc._match_tolerances(lines)
+    assert tol[2] == lc.MATCH_A
+    fitted = [{"wavelength_air_A": 5000.030}]          # only the second line was fitted
+    assert lc._nearest(fitted, 5000.000, tol[0]) is None
+    assert lc._nearest(fitted, 5000.030, tol[1]) is not None
+
+
+def test_no_mn_line_is_absent_from_the_catalogue():
+    assert [x for x in lc.expected_lines("Mn") if x["grade_class"] == "not-in-canonical"] == []
+
+
+def test_overlay_labels_reach_only_their_own_element(tmp_path):
+    import pandas as pd
+    from pipeline import nlte_label_sidecar as nls
+    d = tmp_path / "element_overlays" / "ispec_ir_9200_13000"
+    d.mkdir(parents=True)
+    pd.DataFrame([{**dict(zip(nls.KEY, ["Mn 1", 9243.214, 4.3318, 4.5, 3.5])), **{f: "1" for f in nls.FIELDS},
+                   "route": "energy"}]).to_csv(d / "nlte_labels.tsv", sep="\t", index=False)
+    ll = np.zeros(1, dtype=[("element", "U4"), ("wave_A", float)])
+    ll["element"], ll["wave_A"] = "Fe 1", 9500.0
+    # another element's list: the Mn row matches nothing there and must not raise
+    assert nls.apply_sidecar(ll, d / "atomic_lines.tsv", element="Fe")[1] == 0
+
+
+def test_a_wide_hyperfine_pattern_is_one_line():
+    w = [x["wavelength_air_A"] for x in lc.expected_lines("Mn") if 17495 < x["wavelength_air_A"] < 17498]
+    assert len(w) == 1                                   # 17496.09, eight catalogue rows

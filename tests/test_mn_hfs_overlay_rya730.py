@@ -101,6 +101,8 @@ def test_bw07_table_is_self_consistent_and_lab_outranks_nist():
 def test_mn_litscan_parses_and_covers_every_ion_and_band():
     import yaml
     bands = yaml.safe_load((ROOT / "data/reference/litscan/Mn.yaml").read_text())["literature_sweep"]["bands"]
-    assert {(b["ion"], b["band"]) for b in bands} == {
-        (i, b) for i in ("I", "II") for b in ("near-UV", "VIS", "red-optical", "NIR", "H", "K")}
+    from pipeline import run_matrix as rm
+    cells = {(c.ion, c.band) for c in rm.expand("solar", "Mn")}
+    rows = {(b["ion"], b["band"]) for b in bands}
+    assert cells and cells <= rows, sorted(cells - rows)
     assert all((ROOT / b["diagnostic"]).exists() for b in bands if "diagnostic" in b)
