@@ -14,9 +14,11 @@ This is disk centre only (1.5D: no horizontal transfer); the limb needs G6.
 usage: rya1282_stagger_disc_centre.py OUT_DIR WORKER NWORKERS [--stride 8] [--offset N] [--columns ix,iy ...]
        [--abundances 8.6 8.7 8.8] [--npts 80 | 0 (native)] [--extension loglin|clamp] [--native-fallback]
 
---native-fallback (RYA-1420): a column whose base lies above the grid's bottom (log tau500 < +2, e.g.
-(78,18) at 1.842) is solved on its native layers and its b moved to the grid (linear in log b, held
-below the column's base, where b ~ 1); the spectra are the native solve's. Recorded as 'native' in
+--native-fallback (RYA-1420): a column that does not span the grid, its base above the grid's bottom
+(log tau500 < +2, e.g. (78,18) at 1.842) or its top below the grid's top (> -6, e.g. (21,8) at -5.85),
+is solved on its native layers and its b moved to the grid (linear in log b, held beyond the column's
+ends: b ~ 1 at the base; the top 0.15 dex lies far above where the 777 lines form); the spectra are
+the native solve's. Recorded as 'native' in
 the jsonl and as a provenance string in the npz.
 """
 from __future__ import annotations
@@ -102,7 +104,7 @@ def main():
             rec = dict(ix=ix, iy=iy, A=A)
             try:
                 lt = continuum_logtau(col, atom, abundances_dex=ab, logg_cgs=SNAPSHOT_LOGG)
-                native = bool(a.npts) and a.native_fallback and lt[-1] < grid[-1]
+                native = bool(a.npts) and a.native_fallback and (lt[-1] < grid[-1] or lt[0] > grid[0])
                 rc = resample_logtau(col, lt, grid) if a.npts and not native else col
                 use = extend_collisions(atom, rc['temperature_K'].max() * 1.0001, a.extension) \
                     if rc['temperature_K'].max() > 1e4 else atom
@@ -121,11 +123,11 @@ def main():
                 prov = {}
                 if native:
                     b = interpolate_departures(b, lt, grid)
-                    prov['provenance'] = (f'RYA-1420 --native-fallback: column bottom log tau500 = {lt[-1]:.3f} '
-                                          f'< {grid[-1]:g}; solved on {lt.size} native layers, b moved to the '
-                                          f'{grid.size}-pt grid linear in log b, held below the bottom; spectra '
-                                          'arrays are the native solve')
-                    rec['native'] = round(float(lt[-1]), 3)
+                    prov['provenance'] = (f'RYA-1420 --native-fallback: column log tau500 {lt[0]:.3f}..{lt[-1]:.3f} '
+                                          f'does not span the grid {grid[0]:g}..{grid[-1]:g}; solved on {lt.size} '
+                                          f'native layers, b moved to the {grid.size}-pt grid linear in log b, held '
+                                          'beyond the column ends; spectra arrays are the native solve')
+                    rec['native'] = [round(float(lt[0]), 3), round(float(lt[-1]), 3)]
                 np.savez_compressed(name, wavelength_air_A=wave, line=r['line'], continuum=r['continuum'],
                                     line_lte=l_lte, continuum_lte=c_lte, b=b,
                                     temperature_K=rc['temperature_K'], **prov)
