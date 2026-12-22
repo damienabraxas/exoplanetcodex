@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline.species import parse_ion, _INT2ROMAN
 from pipeline import pysme_nlte as pn                     # noqa: E402
+from pipeline.element_overlay import overlay_for           # noqa: E402
 from pipeline.element_prepare import (SYNTH_LISTS, OUT, engine_a_table,  # noqa: E402
                                       engine_a_provenance)
 
@@ -50,15 +51,26 @@ ELEMENT = ""
 ION = 1
 
 
+def _gap_list(wl: float):
+    """The list of the element's gap band holding this line (RYA-730), else None."""
+    from config.synth_bands import GAP_BANDS, gap_band_for
+    g = gap_band_for(ELEMENT, wl, wl)
+    return GAP_BANDS[g].linelist if g else None
+
+
 def _synth_rows(wl: float) -> pd.DataFrame:
     path = NEARUV[2] if NEARUV[0] <= wl < NEARUV[1] else GES
     for lo, f in SYNTH_LISTS:
         if wl >= lo:
             path = f
+    path = _gap_list(wl) or path
     key = (path, ELEMENT, ION)
     if key not in _LL:
-        d = pd.read_csv(path, sep="\t", low_memory=False,
-                        usecols=["element", "wave_A", "lower_state_eV", "waals", "rad", "stark", "upper_state_eV", "lower_j", "upper_j"])
+        cols = ["element", "wave_A", "lower_state_eV", "waals", "rad", "stark", "upper_state_eV", "lower_j", "upper_j", "loggf"]
+        d = pd.read_csv(path, sep="\t", low_memory=False, usecols=cols)
+        ov = overlay_for(path)                   # RYA-734: the element's own added lines
+        if ov.exists():
+            d = pd.concat([d, pd.read_csv(ov, sep="\t", low_memory=False, usecols=cols)], ignore_index=True)
         _LL[key] = d[d.element == f"{ELEMENT} {ION}"]
     return _LL[key]
 
@@ -66,14 +78,20 @@ def _synth_rows(wl: float) -> pd.DataFrame:
 def atomic(wl: float):
     """(log gf, EP, E_up, vdW) -- gf/EP from canonical_gf, vdW from the synthesis list."""
     cg = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False,
-                     usecols=["species", "wavelength_air_A", "excitation_potential_eV", "log_gf"])
+                     usecols=["species", "wavelength_air_A", "excitation_potential_eV", "log_gf", "gf_sigma_dex"])
     m = cg[(cg.species == f"{ELEMENT} {_INT2ROMAN[ION]}") & ((cg.wavelength_air_A - wl).abs() < 0.01)]
+    if len(m) > 1 and m.gf_sigma_dex.notna().sum() == 1:
+        m = m[m.gf_sigma_dex.notna()]            # the graded line; prepare only asks for those
     if len(m) != 1:
         raise ValueError(f"{ELEMENT} {_INT2ROMAN[ION]} {wl}: {len(m)} canonical rows within 0.01 A")
     loggf, ep = float(m.log_gf.iloc[0]), float(m.excitation_potential_eV.iloc[0])
     ll = _synth_rows(wl)
     s = ll[((ll.wave_A - wl).abs() < 0.05) & ((ll.lower_state_eV - ep).abs() < 0.03)]
     if ION != 1:
+        # RYA-730: the hyperfine components of ONE transition are one identified line
+        if len(s) > 1 and len(s[["lower_j", "upper_j"]].drop_duplicates()) == 1 \
+                and s.upper_state_eV.max() - s.upper_state_eV.min() < 0.0015:
+            s = s.sort_values("loggf", ascending=False).head(1)
         if len(s) != 1:
             raise ValueError(f"{ELEMENT} {ION} {wl}: need one identified synthesis component, got {len(s)}")
         row = s.iloc[0]
@@ -103,9 +121,8 @@ def hfs_components(wl: float, ep: float, loggf: float, jl: float, ju: float):
         for lo, f_ in SYNTH_LISTS:
             if wl >= lo:
                 path = f_
-        ll = pd.read_csv(path, sep="\t", low_memory=False,
-                         usecols=["element", "wave_A", "lower_state_eV", "loggf", "lower_j", "upper_j"])
-        s = ll[(ll.element == f"{ELEMENT} {ION}") & ((ll.wave_A - wl).abs() < 0.5)
+        ll = _synth_rows(wl)
+        s = ll[(ll.element == f"{ELEMENT} {ION}") & ((ll.wave_A - wl).abs() < (0.5 if wl < 9200 else 2.6))
                & ((ll.lower_state_eV - ep).abs() <= 0.005) & (ll.lower_j == jl) & (ll.upper_j == ju)]
         if len(s) < 2:
             return None
@@ -136,8 +153,8 @@ def build_lines(waves):
             continue
         line = (wl, loggf, ep, jl, eup, ju, tl, tu, vw)
         # RYA-730: a hyperfine-split line is derived component by component, as it is measured.
-        comps = hfs_components(wl, ep, loggf, jl, ju) if ION == 1 else None
-        out.append(line + (None, data[4]) if ION != 1 else line + (comps,) if comps else line)
+        comps = hfs_components(wl, ep, loggf, jl, ju)
+        out.append(line + (comps, data[4]) if ION != 1 else line + (comps,) if comps else line)
         if comps:
             print(f"  {'':10s} {len(comps)} hyperfine components", flush=True)
         print(f"  {wl:10.3f} loggf={loggf:+.3f} EP={ep:.3f} {tl} -> {tu} "
