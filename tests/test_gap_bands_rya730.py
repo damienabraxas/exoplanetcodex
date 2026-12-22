@@ -133,3 +133,37 @@ def test_the_mn_sets_hold_every_expected_line():
     assert n == live.sum()
     # only the named element gains the graded set
     assert {s["element"] for s in ls.load_sources() if s.get("_auto") == ls.AUTO_GRADED} == {"Mn"}
+
+
+def test_line_gf_is_the_sum_of_the_whole_hyperfine_cluster():
+    """Components beyond 0.02 A count, for an element in the hyperfine overlay only."""
+    import numpy as np
+    import pandas as pd
+    from pipeline import gf_rung
+    w = np.array([6013.45, 6013.48, 6013.51, 6013.53, 6014.30])
+    ll = pd.DataFrame({"element": ["Mn 1"] * 5, "wave_A": w, "lower_state_eV": [3.072] * 5,
+                       "loggf": np.log10([0.1, 0.1, 0.2, 0.04, 9.0])})
+    got = gf_rung.resolve_lines("Mn", "I", [6013.51], ll, [3.072]).iloc[0]
+    assert got.resolved and abs(10 ** got.log_gf - 0.44) < 1e-9
+    ll["element"] = "V 1"
+    assert abs(10 ** gf_rung.resolve_lines("V", "I", [6013.51], ll, [3.072]).iloc[0].log_gf - 0.24) < 1e-9
+
+
+def test_a_call_without_departures_stays_lte_during_an_nlte_fit(monkeypatch, tmp_path):
+    import numpy as np
+    from pipeline import synth_cache as sc
+    seen = []
+
+    def orig(grid, trial_A, R, nlte_departures=None, **k):
+        seen.append(nlte_departures)
+        return np.ones(grid.size)
+    monkeypatch.setattr(sc, "cache_dir", lambda: tmp_path)
+    monkeypatch.setattr(sc, "_CHUNKS", {"a_floor": -2.0})
+    monkeypatch.setattr(sc, "_MEM", {})
+    monkeypatch.setattr(sc, "_DEPARTURES", {"Mn": ("deck", lambda a: ("dep", a), 4.3, 6.1)})
+    w = np.linspace(475.0, 475.1, 20)
+    sc._chunk_flux(orig, w, 5.4, {"element": "Mn", "nlte_departures": None}, {})
+    assert seen and all(x is None for x in seen)
+    seen.clear()
+    sc._chunk_flux(orig, w, 5.4, {"element": "Mn", "nlte_departures": {"Mn": ("dep", 5.4)}}, {})
+    assert seen and all(x is not None for x in seen)
