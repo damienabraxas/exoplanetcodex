@@ -86,6 +86,12 @@ cubic interpolation. The interpolation error on a curve of growth is under 0.002
 | ENGINE-A-3DNLTE | Scott+2015 Table 1, 3D NLTE minus MARCS LTE, +0.063 to +0.151 | 14 set lines | no |
 | Bride | no Mn model; OpenMULTI3D serves Mn, so there is no gap to fill | no | no |
 
+**The supplier's index for the mean-3D file is wrong at the solar temperature.** It labels all seven
+Teff 5777 models (metallicity -4 to +0.5) as solar: 150 of 4,769 rows. The reader refused them, so the first
+run's mean-3D cells failed instead of using a metal-poor Sun. The records in the file name themselves, and each
+of the 25 abundances has exactly one solar record, so the reader now uses the record's own name. The Al, Ca, Ti,
+Cr and Ni indexes have no wrong rows.
+
 **All three NLTE routes use one model atom.** The Amarsi grid's level and transition counts (198 / 1645
 Mn I, 82 / 44 Mn II) are those of `mn281kbc`. Agreement between them tests the codes and the solvers. It
 says nothing about errors in the atom.

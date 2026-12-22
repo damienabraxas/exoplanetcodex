@@ -773,6 +773,32 @@ _NODE_TOL_LOGG = 0.05
 _NODE_TOL_FEH = 0.01
 
 
+def _row_whose_record_is_the_node(element: str, rows: list[dict], tol_teff: float,
+                                  tol_feh: float) -> dict:
+    """The ONE of several aux rows claiming the same node and A(X) whose binary record
+    names that node (RYA-730). None, or more than one, is refused: a choice between them
+    would be a guess about which star the departures belong to."""
+    binf = f"{GT}/{DECKS[element]['grid']}"
+    if not os.path.exists(binf):
+        raise GerberDeckError(f"missing Gerber deck binary (Sirius-only): {binf}")
+    good, names = [], []
+    with open(binf, "rb") as fh:
+        for r in rows:
+            fh.seek(r["pointer"] - 1)
+            name = fh.read(_DECK_ID_BYTES).decode("ascii", "replace").strip()
+            names.append(name)
+            n = _node_from_model_name(name)
+            if (n is not None and abs(n[0] - r["teff"]) <= tol_teff
+                    and abs(n[1] - r["logg"]) <= 0.06 and abs(n[2] - r["feh"]) <= tol_feh):
+                good.append(r)
+    if len(good) != 1:
+        raise GerberDeckError(
+            f"{element}: {len(rows)} aux rows claim the same node and A(X)="
+            f"{rows[0]['abundance']:.2f}, and {len(good)} of their records name it "
+            f"(records: {names}). Refusing to choose between them.")
+    return good[0]
+
+
 def read_deck_node(element: str, teff: float, logg: float, feh: float,
                    abundance: float, *, tol_teff: float = _NODE_TOL_TEFF,
                    tol_logg: float = _NODE_TOL_LOGG,
@@ -803,6 +829,12 @@ def read_deck_node(element: str, teff: float, logg: float, feh: float,
             f"for a different star.")
 
     hit = min(node_rows, key=lambda r: abs(r["abundance"] - abundance))
+    # RYA-730. The Mn <3D> aux calls all seven of its Teff 5777 models solar ([Fe/H] 0.0 in
+    # the column AND in the alias), so seven rows claim this node at every A(X). The records
+    # name themselves; the row whose record IS this node is the one to read.
+    same = [r for r in node_rows if abs(r["abundance"] - hit["abundance"]) <= 1e-6]
+    if len(same) > 1:
+        hit = _row_whose_record_is_the_node(element, same, tol_teff, tol_feh)
     if hit["feh_from_name"]:
         # RYA-1035. Reached only if a caller asks for one of the rows whose metallicity
         # column disagreed with its own model name -- which means the row was written
