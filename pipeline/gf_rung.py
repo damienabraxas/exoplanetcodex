@@ -278,9 +278,30 @@ def resolve_lines(element: str, ion: str, wavelengths, linelist,
             f"{len(ws)} wavelengths but {len(eps)} excitation potentials — these are "
             f"per-line parallel arrays and a length mismatch would silently key a line "
             f"on its neighbour's EP (RYA-871)")
+    # RYA-730: an element in the hyperfine overlay has patterns wider than the EP-keyed window
+    # (Mn I 4709.71 spans 0.05 A), so a windowed sum loses components and reads as a gf mismatch.
+    # Its line gf is the sum over every component of the overlay's own pattern.
+    from pipeline import hfs_overlay
+    ov = hfs_overlay.read(element)
+    ov = ov[ov.element == _species_label(element, ion)] if len(ov) else ov
     rows = []
     for i, w in enumerate(ws):
         ep = eps[i]
+        if ep is not None and len(ov):
+            _k = ["parent_wave_A", "lower_state_eV", "lower_j", "upper_j"]
+            near = ov[((ov.lower_state_eV - ep).abs() <= EP_MATCH_TOL_EV)]
+            pat = near[(near.wave_A - w).abs() <= LINELIST_MATCH_TOL_EPKEY_A][_k].drop_duplicates()
+            if len(pat) == 1:
+                near = near.merge(pat, on=_k)
+                cw = np.sort(near.wave_A.to_numpy(float))
+                at = np.clip(np.searchsorted(cw, lw), 1, max(len(cw) - 1, 1))
+                d_ = np.minimum(np.abs(lw - cw[at - 1]), np.abs(lw - cw[np.minimum(at, len(cw) - 1)]))
+                mm = (d_ < 2e-3) & (np.abs(lep - ep) <= EP_MATCH_TOL_EV)
+                if mm.sum() == len(cw):
+                    rows.append({"wavelength_air_A": w, "ep_eV": float(lep[mm].mean()),
+                                 "log_gf": float(np.log10(np.sum(10.0 ** ll.log_gf.to_numpy()[mm]))),
+                                 "resolved": True, "unresolved_why": ""})
+                    continue
         tol = LINELIST_MATCH_TOL_A if ep is None else LINELIST_MATCH_TOL_EPKEY_A
         m = np.abs(lw - w) <= tol
         if ep is not None:

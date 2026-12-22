@@ -175,9 +175,12 @@ def _chunk_flux(orig, w, trial, kw, extra):
     lo, hi = b
     grid = np.arange(lo, hi + FINE_NM / 2, FINE_NM)
     kw = dict(kw)
-    kw.pop("nlte_departures", None)
+    # A call that passes no departures is an LTE call even while an NLTE fit is in progress: the
+    # continuum reference is synthesised in LTE on its own atmosphere, whose layers the deck's
+    # departures do not match (bsyn: ndepth 56, ntau 72).
+    nd_passed = kw.pop("nlte_departures", None)
     el = kw["element"]
-    dep = _DEPARTURES.get(el)
+    dep = _DEPARTURES.get(el) if nd_passed else None
     absent = trial < _CHUNKS["a_floor"]
     label = None if (dep is None or absent) else dep[0]
     key = _kw_digest(dict(kw, _block=[lo, hi, FINE_NM], _departures=label, _mode="chunk-1"))
