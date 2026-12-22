@@ -789,6 +789,7 @@ EXCLUDED_HOLDING_BANDS = {
 
 def excluded_holding_bands(star: str) -> list[dict]:
     """The star's (holding, band) cells excluded by EXCLUDED_HOLDING_BANDS, named in the report."""
+    from config.synth_bands import GAP_BANDS
     return [{"holding": h["holding_id"], "band": band, "reason": why}
             for h in holdings_for(star)
             for (inst, band), why in sorted(EXCLUDED_HOLDING_BANDS.items())
