@@ -674,6 +674,21 @@ def preparation_hold_for_cell(report: dict, d: RunDescriptor) -> str:
 _RULE_PLAN_ASSUMED: set = set()
 
 
+#: Ryan 2026-11-02/03: no NEW Deep product; an existing one is corrected, never created.
+DEEP_POLICY = "Deep dropped (Ryan 2026-11-03): no new Deep product; existing ones are only corrected"
+
+
+def deep_policy_hold(d: RunDescriptor) -> str:
+    """DEEP_POLICY for a Deep cell of an element with no live Deep product, else ''. The planner
+    ran these cells for every new element and left them UNPUBLISHED (Ni: 35) (RYA-730)."""
+    if d.pool != "deep":
+        return ""
+    live = ROOT / "data" / "products" / d.star / f"{d.element}.json"
+    if live.exists() and "DEEPGRADED" in live.read_text(encoding="utf-8"):
+        return ""
+    return DEEP_POLICY
+
+
 def cell_process_hold(d: RunDescriptor) -> str:
     """'' when steps 4 (continuum), 6 (lines secured) and 7 (graded lines) are complete
     for this cell's holding and window; otherwise the reason, naming the step."""
@@ -2182,7 +2197,7 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         if _eh:
             cell.status, cell.reason = HELD, _eh
             continue
-        _hold = cell_process_hold(d)
+        _hold = cell_process_hold(d) or deep_policy_hold(d)
         if _hold:
             cell.status, cell.reason = HELD, _hold
             continue

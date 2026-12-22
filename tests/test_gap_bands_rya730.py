@@ -179,3 +179,12 @@ def test_every_gap_cell_has_a_readiness_answer():
     assert ix[("solar_crires_plus_j_rya1219", "J")].reader_wired
     assert ix[("solar_crires_plus_h_rya1232", "H-red")].reader_wired
     assert not {"violet", "J", "H-blue", "H-red"} & {b for b, _, _ in rm.preflight().bands_for("crires_plus", "Ni")}
+
+
+def test_no_new_deep_product_is_planned():
+    """Mn has no live Deep product, so its Deep cells are held; Fe's are still corrected."""
+    from types import SimpleNamespace as N
+    from pipeline import coverage_report as cr, run_matrix as rm
+    assert rm.deep_policy_hold(N(pool="deep", star="solar", element="Mn")) == cr.DEEP_POLICY
+    assert rm.deep_policy_hold(N(pool="deep", star="solar", element="Fe")) == ""
+    assert rm.deep_policy_hold(N(pool="codex", star="solar", element="Mn")) == ""
