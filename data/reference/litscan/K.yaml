@@ -4,7 +4,7 @@
 # Band = anchor +/- sigma, DEVIATE at 2 sigma (Si/Al rule). Anchor: AG26 unchanged from AGSS21; AGSS21 kept (RYA-1251).
 element: K
 ion: I
-ions: [I]
+ions: [I, II, III]   # II/III: RYA-734 every-line pass (theoretical-gf lines only; no solar literature uses them)
 source_of_truth: RYA-1268
 scale: as adopted by AGSS21 (AGSS21 3D-NLTE, Table A.1 (3 K I))
 entries:
@@ -42,6 +42,22 @@ literature_sweep:
   # Caffau+2011 (Table 1), Zhang+2006 (Tables 1-2), Takeda+1996, Canocchi+2024, Lodders+2025, Sansonetti 2008,
   # NIST ASD K I 3000-25000 A (fetched 2026-12-16). Full record: docs/audit/rya734/k_campaign.md Sects. 2-4.
   bands:
+    - ion: II
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015b, Lodders+2025, Zhang+2006, NIST ASD]
+      result: 'No solar study measures K II. Scott+2015b (arXiv 1405.0279): photospheric K is essentially all K II, yet only K I lines are usable -- the K II lines lie 20.1-29.4 eV above the ground state. Every K II line in canonical_gf (Kurucz gf, no uncertainty) is measured by the K_THEORETICAL set with the detection gate (RYA-734).'
+    - ion: II
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015b, Lodders+2025, Zhang+2006, NIST ASD]
+      result: 'No solar study measures K II. Scott+2015b (arXiv 1405.0279): photospheric K is essentially all K II, yet only K I lines are usable -- the K II lines lie 20.1-29.4 eV above the ground state. Every K II line in canonical_gf (Kurucz gf, no uncertainty) is measured by the K_THEORETICAL set with the detection gate (RYA-734).'
+    - ion: III
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015b, Lodders+2025, Zhang+2006, NIST ASD]
+      result: 'No solar study measures K III. Scott+2015b (arXiv 1405.0279): photospheric K is essentially all K II, yet only K I lines are usable -- the K III lines lie 27.9-30.6 eV above the ground state. Every K III line in canonical_gf (Kurucz gf, no uncertainty) is measured by the K_THEORETICAL set with the detection gate (RYA-734).'
+    - ion: III
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015b, Lodders+2025, Zhang+2006, NIST ASD]
+      result: 'No solar study measures K III. Scott+2015b (arXiv 1405.0279): photospheric K is essentially all K II, yet only K I lines are usable -- the K III lines lie 27.9-30.6 eV above the ground state. Every K III line in canonical_gf (Kurucz gf, no uncertainty) is measured by the K_THEORETICAL set with the detection gate (RYA-734).'
     - ion: I
       band: near-UV
       searched: [AGSS21, AG26, Scott+2015b, Reggiani+2019, Caffau+2011, Zhang+2006, Lodders+2025, Sansonetti 2008, NIST ASD]

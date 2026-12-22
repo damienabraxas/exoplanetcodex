@@ -414,6 +414,8 @@ def main() -> None:
     if args.element and args.coverage:
         from pipeline import coverage_report
         cov = coverage_report.coverage(star_id, args.element)
+        from pipeline import line_coverage
+        line_coverage.persist(cov["line_coverage"], star_id, args.element.split()[0])
         print(coverage_report.render(cov))
         sys.exit(0 if cov["done"] else 3)
 
