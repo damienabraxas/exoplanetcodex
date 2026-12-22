@@ -97,6 +97,7 @@ def atomic(wl: float):
     if ION != 1:
         # RYA-730: the hyperfine components of ONE transition are one identified line
         if len(s) > 1 and len(s[["lower_j", "upper_j"]].drop_duplicates()) == 1 \
+                and not s.duplicated().any() \
                 and s.upper_state_eV.max() - s.upper_state_eV.min() < 0.0015:
             s = s.sort_values("loggf", ascending=False).head(1)
         if len(s) != 1:

@@ -84,7 +84,9 @@ def test_extension_reads_the_selected_ion_and_preserves_stark(monkeypatch, tmp_p
     folder = tmp_path / 'data/linelists'
     folder.mkdir(parents=True)
     pd.DataFrame({'species': ['Mg I', 'Mg II'], 'wavelength_air_A': [5000., 5000.],
-                  'excitation_potential_eV': [1., 2.], 'log_gf': [-1., -.2]}).to_csv(
+                  'excitation_potential_eV': [1., 2.], 'log_gf': [-1., -.2],
+                  'gf_sigma_dex': [.1, .1], 'line_id': ['gf_1', 'gf_2'],
+                  'adjudication_status': ['', '']}).to_csv(
                       folder / 'canonical_gf.csv', index=False)
     synth = pd.DataFrame({'wave_A': [5000.], 'lower_state_eV': [2.],
                           'upper_state_eV': [4.], 'waals': [-7.], 'rad': [8.],
