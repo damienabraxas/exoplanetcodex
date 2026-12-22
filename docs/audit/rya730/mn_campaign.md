@@ -57,13 +57,20 @@ Ryan, 2026-12-22: every line, theoretical ones included, for every engine. What 
 | Pixels beyond the band edges in the CRIRES+ J and H products | Gap bands `J` (13000-13489.5), `H-blue`, `H-red` |
 | The near-IR list held 3 of the 83 Mn transitions VALD has there, and the catalogue was no better, so no check could see it | The rest added with full hyperfine patterns |
 | 63 NIST lines and 2 lab-measured lines in no list | Added |
+| VALD's extracts leave out lines below a depth limit, so matching them proves little. Kurucz's full Mn I and Mn II files hold 32,205 transitions from 3000 to 25000 A between known levels; 822 that the Sun could show were in no list of ours | Added (152 of them in the infrared bands). The other 24,650 are listed with a predicted solar depth in `mn_kurucz_not_added.csv.gz`: 22,180 below 0.03%, 2,467 where no spectrum of ours has data, 4 inside a line we already carry |
+| 119 graded lines were in no pool: too deep for GRADED, or of unknown depth, and not laboratory lines | `MN_GRADED_ALL`, every graded line at any depth |
+| The readiness check had no row for the gap bands, so their cells would never have run | It reads the element's own bands |
 | No molecular opacity from 378 to 400 nm or in the other gaps | CH, CN, NH and OH lists built from our VALD extracts |
 
 Gap bands and added lines are scoped to Mn (`config/synth_bands.yaml`, `data/linelists/element_overlays/`).
 Other elements keep the same bands, lists and cell identities. Other elements very likely have the same
 near-IR and 3780-4200 A gaps.
 
-Lines no spectrum of ours reaches (13489.5-14943, 17585-19452 A) are listed as held, with that reason.
+Where the spectra really have data, probed on 2026-12-22: CRIRES+ J to 13478 A, H from 14954 to 17584 A, K
+to 24844 A; Kitt Peak to about 13000 A. The gap bands cover all of it. Lines in the water-vapour gaps between
+those limits are listed as held, with that reason.
+
+The inventory is 10,174 lines: 289 with a published gf error and 9,885 without.
 
 **Shared synthesis for large sets.** One synthesis per line per trial abundance would take days for 9,000
 lines. A set of 100 lines or more shares synthesis blocks 6 nm wide, on abundance nodes 0.2 dex apart with
