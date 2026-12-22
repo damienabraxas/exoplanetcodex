@@ -250,7 +250,8 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
             st, ev = _line_in_treatment(symbol, ion, band, t, w, sel_hits,
                                         fit_by.get((ion, band, t), []),
                                         missing_art.get((ion, band)),
-                                        nd_cache, cited_3d.get(ion, []))
+                                        nd_cache, cited_3d.get(ion, []),
+                                        fit_by.get((ion, band, "1D-LTE"), []))
             if st == OWED and reasons and all(reasons) and not fit_by.get((ion, band, t)):
                 # no cell of this treatment produced anything, and every one is held with
                 # a reason (no deck / no model atom for the element, a process hold)
@@ -273,7 +274,8 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
             "artifacts_digest": _digest(ledger)}
 
 
-def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cache, cited_3d):
+def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cache, cited_3d,
+                       fits_1d=()):
     fit_rows = [(pool, _nearest(rows, w)) for pool, rows in fits]
     fit_rows = [(pool, h) for pool, h in fit_rows if h]
     best: tuple[str, str] | None = None
@@ -287,6 +289,16 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
         return best
     fitted_1d = any(h.get("fate") == "fitted" for _, h in sel_hits)
     if t.startswith("ENGINE-A") and fitted_1d:
+        # ENGINE-A is a departure term on the SAME 1D-LTE inversion (RYA-871) and is emitted
+        # only for aggregated lines (derive_band_products._emit_departure). A line the 1D-LTE
+        # fit excluded with a stated reason was checked; it can never carry a delta.
+        rows_1d = [(pool, h) for pool, h in ((p, _nearest(r, w)) for p, r in fits_1d) if h]
+        if rows_1d and not any(str(h.get("in_aggregate")).strip().lower() == "true"
+                               for _, h in rows_1d):
+            pool, h = rows_1d[0]
+            st, ev = _fit_outcome(h, "1D-LTE")
+            if st == CHECKED:
+                return CHECKED, f"{pool}: 1D-LTE {ev} (ENGINE-A rides that inversion, RYA-871)"
         if t == "ENGINE-A-3DNLTE" and not any(abs(c - w) <= MATCH_A for c in cited_3d):
             return HELD, "no cited 3D NLTE correction exists for this line"
         if t == "ENGINE-A":

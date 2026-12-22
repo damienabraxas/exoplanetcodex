@@ -111,6 +111,21 @@ def test_engine_with_no_deck_is_held_but_a_missing_engine_a_value_is_owed(tmp_pa
     assert st["ENGINE-A"] == lc.OWED            # grid lacks the line and says nothing why
 
 
+def test_engine_a_inherits_the_1d_exclusion_but_an_aggregated_line_still_owes(tmp_path, monkeypatch):
+    """ENGINE-A is emitted only for aggregated 1D lines (RYA-871): a 1D-excluded line was
+    checked and can never carry a delta; an aggregated one without a delta is still owed."""
+    lines = [_line(4744.34, "red-optical"), _line(5801.749, "red-optical")]
+    arts = [_sel(tmp_path, [(4744.34, "fitted", ""), (5801.749, "fitted", "")]),
+            _fit(tmp_path, "1D-LTE", [(4744.34, "False", "FIT-NOT-PHYSICAL: 3.1 dex", ""),
+                                      (5801.749, "True", "", "")])]
+    _setup(tmp_path, monkeypatch, lines, arts)
+    cov = lc.line_coverage("solar", "K", coverage_rows=_rows("1D-LTE", "ENGINE-A"))
+    a = {r["wavelength_air_A"]: r for r in cov["rows"] if r["treatment"] == "ENGINE-A"}
+    assert a[4744.34]["status"] == lc.CHECKED
+    assert "FIT-NOT-PHYSICAL" in a[4744.34]["evidence"]
+    assert a[5801.749]["status"] == lc.OWED
+
+
 def test_engine_a_line_the_grid_records_as_not_derivable_is_held(tmp_path, monkeypatch):
     lines = [_line(15982.222, "red-optical")]
     arts = [_sel(tmp_path, [(15982.222, "fitted", "")]),
@@ -236,3 +251,19 @@ def test_the_j_edge_list_stays_out_of_every_nir_cells_identity():
     lists = rm.synthesis_lists_for(nir.lo_A - rm.GF_SCOPE_PAD_A, nir.hi_A + rm.GF_SCOPE_PAD_A)
     assert all("ispec_j_" not in str(p) for p in lists)
     assert SYNTH_BANDS["J-edge"].lo_A - SYNTH_BANDS["J-edge"].half_width_A >= 13011.0
+
+
+def test_a_fine_structure_pair_matches_as_the_canonical_physical_line():
+    """K I 7541.397 is canonical's centroid of GES 7541.336 + 7541.411 (different upper
+    levels); the selection must match it the way cluster_physical_lines built it."""
+    from derive_band_products import _match_hfs_centroids
+    dt = [("element", "U8"), ("wave_A", "f8"), ("loggf", "f8"), ("lower_state_eV", "f8"),
+          ("lower_state_cm1", "f8"), ("upper_state_cm1", "f8")]
+    ll = np.array([("K 1", 7541.336, -3.780, 2.607, 21026.6, 34282.0),
+                   ("K 1", 7541.411, -3.153, 2.607, 21026.6, 34281.0),
+                   ("K 1", 7541.552, -4.080, 2.607, 21534.7, 34790.0)], dtype=dt)
+    keep, missing = _match_hfs_centroids([7541.3967], [2.607], ll, "K 1", 0.01)
+    assert keep == [1] and missing == []
+    # a neighbouring transition at another EP never joins
+    keep, missing = _match_hfs_centroids([7541.3967], [3.5], ll, "K 1", 0.01)
+    assert keep == [] and missing == [7541.3967]
