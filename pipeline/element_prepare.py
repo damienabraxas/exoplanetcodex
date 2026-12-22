@@ -403,12 +403,14 @@ def prepare(star: str, element: str) -> dict:
     # 13000-15000 and 17500-19400 A) has no cell, and an NLTE row for it is wasted compute.
     windows = sorted({(d.lo_A, d.hi_A) for d in rm.expand(star, element, engines=["ts-lte"],
                                                           methods=["synthesis"], pools=["codex"])})
+    from pipeline import solar_nlte_tables           # one read per species, not one per line
+    _cited = {sp: solar_nlte_tables.deltas(element, sp.split()[1], sorted(set(map(float, q))), "1D", star=star)
+              for sp, q in graded.groupby(graded.species.astype(str)).wavelength_air_A}
     for _, g in graded.iterrows():
         sp, w = str(g.species), float(g.wavelength_air_A)
         if not any(lo <= w <= hi for lo, hi in windows):
             continue
-        from pipeline import solar_nlte_tables
-        cited = solar_nlte_tables.deltas(element, sp.split()[1], [w], "1D", star=star)
+        cited = w in _cited[sp]
         if not is_culled(sp, w) and not cited and not nlte_has_line(table, provenance, sp, w):
             rep["nlte_missing"].append({"species": sp, "wavelength_A": w})
     rep["nlte_table"] = str(nlte.relative_to(ROOT)) if nlte.exists() else None
