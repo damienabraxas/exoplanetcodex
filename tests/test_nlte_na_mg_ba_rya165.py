@@ -33,7 +33,7 @@ NEW = {
     'Na': {'ion': 1, 'grid': 'Na_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},
     'Mg': {'ion': 1, 'grid': 'Mg_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},
     'Ba': {'ion': 2, 'grid': 'Ba_Korotin2015.csv',      'flag': 'NLTE_Korotin2015_1D'},
-    'Mn': {'ion': 1, 'grid': 'Mn_Bergemann_MPIA.csv',   'flag': 'NLTE_MPIA_MAFAGS_1D'},  # gap-fill (stayed MPIA)
+    'Mn': {'ion': 1, 'grid': 'Mn_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},  # RYA-730, HFS-resolved
     'Si': {'ion': 1, 'grid': 'Si_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},  # negligible, documented
 }
 

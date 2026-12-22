@@ -62,6 +62,13 @@ DECKS = {
                atom_sha256="dcbebdf513f9a39643604ee2610b99fbfd0a942fdbe051f64d21f8714d3a0872",
                abundance_axis=_axis(5.10, 7.20), convlim=1e-4, seconds=3600, threads=4,
                h_collisions="as in the Keeper atom header (ni538qm)"),
+    # RYA-730: Keeper mn281kbc, byte-identical to the Gerber deck's (md5 a457d2ef..., Sirius
+    # 2026-12-22). 198 Mn I + 81 Mn II levels. Hyperfine structure is not in the atom: it enters
+    # through the Turbospectrum line list, whose components share their level departures.
+    "Mn": dict(Z=25, nk=281, atom="atom.mn281kbc",
+               atom_sha256="d2c60165fdd4110046d6c951bf035880ffe95c4011e5772f8ed9a9b0cc46ac3c",
+               abundance_axis=_axis(4.50, 6.50), convlim=1e-4, seconds=3600, threads=4,
+               h_collisions="as in the Keeper atom header (mn281kbc; Bergemann et al. 2019)"),
 }
 
 _CACHE: dict = {}

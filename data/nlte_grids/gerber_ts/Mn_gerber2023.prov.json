@@ -18,5 +18,15 @@
     "anchor": "+0.10 (Bergemann&Gehren 2008 / our Mn_Bergemann_MPIA +0.107; Gerber atom.mn281kbc = Bergemann 2019 lineage)",
     "verdict": "PASS (|median - anchor| = 0.057 <= 0.06). NOTE: TS-Gerber +0.043 is ~half the registered Bergemann +0.107 — a meaningful cross-engine data point, consistent with the RYA-411 Amarsi(+0.05)-vs-Bergemann(+0.107) Mn model-atom discrepancy; the Gerber/Bergemann-2019 atom sits nearer the Amarsi value.",
     "departures_engaged": true
+  },
+  "registered": {
+    "ticket": "RYA-730", "date": "2026-12-22",
+    "decks": ["Mn", "Mn@mean3D"],
+    "mean3d_files_md5": {
+      "NLTEgrid4TS_Mn_STAGGERmean3D_May-17-2021.bin": "17af18b30b08393084bc372252fcebf6",
+      "auxData_Mn_STAGGERmean3D_May-17-2021_marcs_names.txt": "2bee651c0cf10257a9e19e77338ddd58"
+    },
+    "ion_reach": "data/reference/nlte_atom_reach/atom.mn281kbc.json (Mn I 1645 and Mn II 44 bound-bound transitions)",
+    "shared_atom": "The Amarsi 2020 Mn grid (ENGINE-A), this deck and the OpenMULTI3D deck use the same atom (198 Mn I levels / 1645 transitions, 82 Mn II / 44). Agreement between them tests codes and solvers, not the atom."
   }
 }
