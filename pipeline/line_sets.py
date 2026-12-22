@@ -71,7 +71,9 @@ def _expand_auto(tpl: dict) -> list[dict]:
                                                              "excitation_potential_eV"])
     from pipeline.gf_grades import is_gf_graded
     ung = canon[~is_gf_graded(canon) & canon.wavelength_air_A.between(*AUTO_WINDOW_A)
-                & canon.species.astype(str).str.match(r"^[A-Z][a-z]? [IVX]+$")]
+                & canon.species.astype(str).str.match(r"^[A-Z][a-z]? [IVX]+$")
+                # RYA-730: a wide hyperfine pattern is one line, listed at its strongest row
+                & ~canon.adjudication_status.astype(str).str.startswith(("hfs_fragment_of_", "duplicate_of_"))]
     out = []
     for el in sorted({str(sp).split()[0] for sp in ung.species}):
         spec = {k: v for k, v in tpl.items() if k != "auto"}

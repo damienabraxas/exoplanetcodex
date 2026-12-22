@@ -20,6 +20,12 @@ E  BW07     Blackwell-Whitehead & Bergemann 2007 Table 1 (94 lines; PDF supplied
             z6D 7/2 are not transcribed: their printed gf contradict the paper's own branching
             fractions and lifetime by up to 0.6 dex. A move over 0.5 dex is held (Ryan 2026-10-23).
             Set lines keep Scott's gf; the ones he took from BW07 get its error and lab tier.
+F  FRAGMENT IR hyperfine patterns wider than the catalogue's 0.10 A component gap are stored as
+            several rows, one per cluster (the resolver needs them: one canonical row per list
+            cluster). They are ONE transition: the strongest row is the line, the others are marked
+            hfs_fragment_of_<it> so sets and coverage count it once. Where a lab total exists for
+            the transition (17496.09 BW07, 13415.64 BW11), every row gets the same shift so the
+            pattern sums to the lab value; its branching is untouched.
 D  COUNT    hfs_n_components = what the cell now synthesises (pipeline.hfs_overlay).
 """
 from __future__ import annotations
@@ -46,6 +52,57 @@ SCALE_DEX, SCALE_SIGMA = -0.13, 0.035
 SCALE_TAG = "MN_BOOTH84_3EV_RESCALED"
 #: set lines: their gf and sigma arrive through the MN_AGSS21 adoption (prepare --apply)
 SET_LINES = {"gf_088548", "gf_088664", "gf_088669", "gf_088683", "gf_088696", "gf_088698"}
+
+
+def fragments(mn, lab, out: dict) -> None:
+    """Rule F, into `out`. Transitions come from the IR synthesis lists (they carry J)."""
+    from config.synth_bands import GAP_BANDS, SYNTH_BANDS
+    names = ["NIR", "J", "H-blue", "H", "H-red", "K"]
+    one = mn[(mn.species == "Mn I") & (mn.wavelength_air_A > 9199)]
+    for b in ({**SYNTH_BANDS, **GAP_BANDS}[n] for n in names):
+        t = pd.read_csv(b.linelist, sep="\t", low_memory=False)
+        t = t[t.element == "Mn 1"].sort_values(["lower_state_eV", "lower_j", "upper_j", "wave_A"])
+        new = ((t.lower_state_eV.diff().abs() > .001) | (t.lower_j != t.lower_j.shift())
+               | (t.upper_j != t.upper_j.shift()) | (t.upper_state_eV.diff().abs() > .0015)
+               | (t.wave_A.diff().abs() > 1.2)).cumsum()
+        for _, g in t.groupby(new):
+            if len(g) < 3:
+                continue
+            rows = one[one.wavelength_air_A.between(g.wave_A.min() - .02, g.wave_A.max() + .02)
+                       & ((one.excitation_potential_eV - g.lower_state_eV.iloc[0]).abs() < .002)
+                       & ~one.adjudication_status.astype(str).str.startswith("duplicate_of")]
+            # a canonical row belongs to this transition only if it is one of its own clusters
+            gw, gf = g.wave_A.to_numpy(float), 10 ** g.loggf.to_numpy(float)
+            cl = (g.wave_A.diff() > 0.10).cumsum().to_numpy()
+            cen = [float((gw[cl == k] * gf[cl == k]).sum() / gf[cl == k].sum()) for k in set(cl)]
+            rows = rows[[min(abs(w - c) for c in cen) < 0.02 for w in rows.wavelength_air_A]]
+            if len(rows) < 2:
+                continue
+            f = 10 ** rows.log_gf.astype(float)
+            head, total = f.idxmax(), math.log10(f.sum())
+            w0 = float((rows.wavelength_air_A * f).sum() / f.sum())
+            hit = lab[((lab.wavelength_air_A - w0).abs() < 0.3)
+                      & ((lab.ep_eV - rows.excitation_potential_eV.iloc[0]).abs() < .01)]
+            shift, src = 0.0, None
+            if len(hit) == 1:
+                src = hit.iloc[0]
+                shift = float(src.loggf) - total
+                if abs(shift) > HOLD:
+                    HELD.append((w0, round(total, 3), src.loggf, "fragmented line moves by more than 0.5 dex"))
+                    shift, src = 0.0, None
+            for lid, r in rows.iterrows():
+                e = {"_why": f"F fragment of one transition at {w0:.2f}"}
+                if lid != head:
+                    e["adjudication_status"] = f"hfs_fragment_of_{head}"
+                if src is not None:
+                    if abs(shift) > 1e-6:
+                        e["log_gf"] = round(float(r.log_gf) + shift, 6)
+                    if lid == head:
+                        e.update(gf_sigma_dex=src.loggf_sigma_dex, lab_source_tag=src.paper, gf_tier="LAB",
+                                 gf_source_doi=src.doi, adjudication_status="adopted_rya730_lab_total",
+                                 loggf_reference=f"{src.paper} lab total {src.loggf:+.3f} shared over "
+                                                 f"{len(rows)} hyperfine clusters")
+                out[lid] = e
 
 
 def plan() -> dict:
@@ -77,7 +134,7 @@ def plan() -> dict:
                         lab_source_tag=SCALE_TAG, adjudication_status="adopted_rya730_booth_rescaled",
                         _why="B Booth 3 eV scale")
     bw = pd.read_csv(ROOT / "data/reference/lab_gf_tables/lab_gf_lines.csv")
-    bw = bw[bw.paper == "bwb2007_mn"]
+    bw_all, bw = bw, bw[bw.paper == "bwb2007_mn"]
     one = mn[mn.species == "Mn I"]
     for r in bw.itertuples():
         hit = one[((one.wavelength_air_A - r.wavelength_air_A).abs() < 0.06)
@@ -105,6 +162,7 @@ def plan() -> dict:
         out[lid] = dict(log_gf=r.loggf, gf_sigma_dex=r.loggf_sigma_dex, loggf_reference=BW, nist_grade="",
                         lab_source_tag="bwb2007_mn", gf_source_doi=r.doi, gf_tier="LAB",
                         adjudication_status="adopted_rya730_bw07", _why="E BW07 lab value")
+    fragments(mn, bw_all[bw_all.paper.isin(["bwb2007_mn", "bw2011_mn1"])], out)
     out["gf_171110"] = dict(log_gf=mn.log_gf["gf_168309"], hfs_n_components=int(mn.hfs_n_components["gf_168309"]),
                             loggf_reference=mn.loggf_reference["gf_168309"],
                             gf_source_doi=mn.gf_source_doi["gf_168309"],
