@@ -1452,6 +1452,25 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
         if not _dep_per_abundance:
             _dep = _gn.for_node(_deck_key, teff, logg, feh)
 
+    # RYA-730 chunk mode (pipeline/synth_cache.py): every-line passes share one synthesis per
+    # 60 A block. The bracket is the physical range every accepted fit must lie in anyway
+    # (fit_validity), and each abundance node carries its own departures.
+    from pipeline import synth_cache as _sc
+    _chunk = _sc.chunks_on()
+    if _chunk:
+        from pipeline.fit_validity import VALIDITY_HALF_WIDTH_DEX, solar_reference
+        _ref = solar_reference(element)
+        a_lo, a_hi = max(a_lo, _ref - VALIDITY_HALF_WIDTH_DEX), min(a_hi, _ref + VALIDITY_HALF_WIDTH_DEX)
+        if _gn is None:
+            _sc.set_departures(element)
+        else:
+            _nd_at = (lambda A: _gn.as_ispec_tuple(
+                _gn.for_node(_deck_key, teff, logg, feh, abundance=float(A))
+                if _dep_per_abundance else _dep, float(A)))
+            _dlab = _sc.departures_label(nlte_deck, _deck_key, _nd_at(0.5 * (a_lo + a_hi)))
+            _sc.set_departures(element, _dlab, _nd_at,
+                               *((_ax[0], _ax[-1]) if _dep_per_abundance else (-99.0, 99.0)))
+
     n_eval = [0]
     fail   = [None]
 
@@ -1468,7 +1487,9 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
             # Al was the only element that worked, because it is the one that assigns.
             # Bind the outer value to a DIFFERENT name; nothing else changes.
             dep = _dep
-            if _dep_per_abundance:
+            if _chunk and float(a_x) < _sc._CHUNKS["a_floor"]:
+                dep = None                  # the line-absent probe: no departures to apply
+            elif _dep_per_abundance:
                 # Per-trial, because the departures really do depend on A(X) here.
                 # `for_node` caches on (deck, node, abundance), so the 31 axis nodes are
                 # each read at most once across the whole fit.
@@ -1527,7 +1548,7 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
     # axis for LTE; a deck with an abundance axis clips, so its probe is skipped (NaN).
     from pipeline.fit_constraint import measure_detection, pixels_per_resel
     from pipeline.constraint_gate import DETECTION_Z
-    if edge_pinned or _dep_per_abundance:
+    if edge_pinned or (_dep_per_abundance and not _chunk):
         det = None
     else:
         det = measure_detection(

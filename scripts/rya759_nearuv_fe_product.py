@@ -249,6 +249,9 @@ def fit_one(ctx: dict, segs, wave_A: float, hw_A: float, tmp_dir: str,
     # reproduce is not a window to take an abundance from, and the ratio says which.
     cont = np.nan
     try:
+        from pipeline import synth_cache as _sc
+        if _sc.chunks_on():         # RYA-730: a diagnostic nothing reads; it would cost one
+            raise LookupError       # extra synthesis per line of an every-line pass
         from pipeline.nearuv_synth import synthesize_band
         s = synthesize_band(ctx, lo_A, hi_A, element='Fe',
                             trial_A=(r['A_X'] if np.isfinite(r.get('A_X', np.nan))

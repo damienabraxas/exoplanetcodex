@@ -3060,6 +3060,9 @@ def main() -> None:
                          "the synth leg picks its own (stronger) lines and any difference "
                          "in A(X) conflates method with selection — RYA-842, line "
                          "selection dominates.")
+    ap.add_argument("--synth-chunks", action="store_true",
+                    help="RYA-730: share syntheses between neighbouring lines (one 60 A block "
+                         "per abundance node). For every-line passes over hundreds of lines.")
     ap.add_argument("--free-continuum", action="store_true",
                     help="RYA-470 IR-HFS special case: fit a continuum scale jointly with "
                          "A(X) per line (Takeda 1995 / Elgueta 2024). Own stem (_FREECONT); "
@@ -3189,6 +3192,13 @@ def main() -> None:
     # syntheses on every warm pass); CODEX_SYNTH_CACHE=0 turns it off.
     from pipeline import synth_cache as _sc
     _sc.install()
+    if a.synth_chunks:
+        # RYA-730: an every-line pass shares its syntheses per 60 A block (synth_cache).
+        from pipeline.fit_validity import VALIDITY_HALF_WIDTH_DEX, solar_reference
+        _sc.enable_chunks(solar_reference(a.element) - VALIDITY_HALF_WIDTH_DEX - 0.01)
+        print(f"  [synth-chunks] {_sc.CHUNK_NM * 10:.0f} A blocks, abundance nodes every "
+              f"{_sc.CHUNK_STEP_A} dex, search limited to solar +/- {VALIDITY_HALF_WIDTH_DEX} dex "
+              f"(the range every accepted fit must lie in)")
 
     pol_early = resolve_band(0.5 * (a.lo + a.hi))
     # 🔴 RYA-1006 — the conditioning flags are honoured ONLY by `synthesis_route`. On the

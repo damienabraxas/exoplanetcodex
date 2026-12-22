@@ -226,6 +226,19 @@ def star_graded_csv(row: dict, star: str) -> str:
     return base
 
 
+#: RYA-730: a set cell with at least this many lines is fitted in chunk mode
+#: (pipeline.synth_cache). Below it the per-line cache is as fast; K's sets (<= 82) stay on it.
+CHUNK_MIN_LINES = 100
+
+
+def _set_lines_in(rel: str, lo: float, hi: float) -> int:
+    import csv
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    with (root / rel).open(newline="", encoding="utf-8") as fh:
+        return sum(lo <= float(r["wavelength_air_A"]) <= hi for r in csv.DictReader(fh))
+
+
 def set_derivation_csv(row: dict, star: str) -> str:
     """The declared source file used to derive a published reference set.
 
@@ -453,6 +466,10 @@ def resolve(descriptor: RunDescriptor, *, interpreter: str | None = None,
             # suppress cited model corrections before that budget is assembled.
             pool_args = ["--lines-from-set",
                          f"{_name}={set_derivation_csv(_row, descriptor.star)}"]
+            # RYA-730: an every-line pass over hundreds of neighbours shares its syntheses.
+            if _set_lines_in(set_derivation_csv(_row, descriptor.star),
+                             descriptor.lo_A, descriptor.hi_A) >= CHUNK_MIN_LINES:
+                pool_args.append("--synth-chunks")
     elif descriptor.pool is not None:
         spec = POOLS.get(descriptor.pool)
         if spec is None or method not in spec["methods"]:
