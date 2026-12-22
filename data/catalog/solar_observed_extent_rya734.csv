@@ -1,0 +1,11 @@
+# RYA-734 -- where the SOLAR holdings stop: the wavelength stretches no solar spectrum we hold observes.
+# A line there is HELD (nothing to measure it on); a line outside every synthesis band but INSIDE a
+# holding's extent is OWED (the band definition cuts off real pixels). Measured 2026-12-22 on Sirius:
+# CRIRES+ J1226/J1228 telluric products (data/results/rya1219_crires_products/J, order 1) reach
+# 13472.8 / 13494.8 A; the CRIRES+ H arm starts at 15007.11 and stops at 17493.69 (config/synth_bands.yaml
+# bounds_note, Elgueta+2026 H extent); the K arm runs 19459.3-24855.3 (CRIRES+ K2148-K2217 products, K2192 widest). 17494-19452 A is the 1.8-1.95 um
+# water band, opaque from the ground. Re-measure when a holding is added.
+star,lo_A,hi_A,evidence
+solar,13494.8,15007.11,"J arm ends 13494.8 (CRIRES+ J1228 order 1); H arm starts 15007.11"
+solar,17493.69,19452.42,"H arm ends 17493.69; K arm starts 19452.42 (1.8-1.95 um water band)"
+solar,24855.3,25000.01,"K arm ends 24855.3 (CRIRES+ K2192, measured 2026-12-22)"

@@ -222,6 +222,10 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
         w, ion, band = ln["wavelength_air_A"], ln["ion"], ln["band"]
         base = {k: ln[k] for k in ("species", "wavelength_air_A", "log_gf", "gf_tier",
                                    "grade_class")}
+        if band is None and (gap := _unobserved(star, float(ln["wavelength_air_A"]))):
+            out_rows.append({**base, "band": "", "treatment": "", "status": HELD,
+                             "evidence": f"no solar holding observes it: {gap}"})
+            continue
         if ln["grade_class"] == "not-in-canonical":
             out_rows.append({**base, "band": band or "", "treatment": "", "status": OWED,
                              "evidence": f"NIST ASD line ({ln['gf_tier']}) absent from "
@@ -306,6 +310,19 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
     if not sel_hits:
         return OWED, "no selection record for this band's cells (re-run the band)"
     return OWED, "never fitted: " + "; ".join(notes)[:140]
+
+
+UNOBSERVED = ROOT / "data" / "catalog" / "solar_observed_extent_rya734.csv"
+
+
+def _unobserved(star: str, w: float) -> str | None:
+    """The measured reason no holding of `star` observes `w`, or None (data/catalog file)."""
+    import pandas as pd
+    if not UNOBSERVED.exists():
+        return None
+    d = pd.read_csv(UNOBSERVED, comment="#")
+    hit = d[(d.star == star) & (d.lo_A <= w) & (w < d.hi_A)]
+    return str(hit.evidence.iloc[0]) if len(hit) else None
 
 
 def _cited_3d_waves(symbol: str, ion: str, star: str, waves: list[float]) -> list[float]:

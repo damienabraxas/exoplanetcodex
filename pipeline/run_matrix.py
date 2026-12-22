@@ -997,9 +997,13 @@ def synthesis_lists_for(lo: float, hi: float) -> list[Path]:
 
 
 def _rows_fingerprint(path: Path, col: str, lo: float, hi: float, *, sep: str = ",",
-                      for_element: str | None = None) -> str:
+                      for_element: str | None = None, overlay_element: str | None = None) -> str:
     """sha256 of the rows of a table whose `col` lies in [lo, hi] (sorted, so row order and
     rows elsewhere in the file do not move it). Memoised on the file's identity.
+
+    `overlay_element` (RYA-734): canonical rows of lines ANOTHER element added to its own
+    element overlay (adjudication_status OVERLAY_STATUS*) are never synthesised outside that
+    element's fit, so they do not count in this element's identity.
 
     `for_element` (RYA-728): rows another element added under the clash guard
     (`published_line_add.read_scoped_additions`) do not count in this element's identity."""
@@ -1007,7 +1011,7 @@ def _rows_fingerprint(path: Path, col: str, lo: float, hi: float, *, sep: str = 
         st = path.stat()
     except OSError as exc:
         return f"ABSENT:{type(exc).__name__}"
-    key = (str(path), st.st_mtime_ns, st.st_size, col, lo, hi, for_element)
+    key = (str(path), st.st_mtime_ns, st.st_size, col, lo, hi, for_element, overlay_element)
     if key not in _HASH_CACHE:
         import pandas as pd
         tkey = (str(path), st.st_mtime_ns, st.st_size)
@@ -1017,6 +1021,11 @@ def _rows_fingerprint(path: Path, col: str, lo: float, hi: float, *, sep: str = 
         d = _TABLE_CACHE[tkey]
         w = pd.to_numeric(d[col], errors="coerce")
         sub = d[(w >= lo) & (w <= hi)]
+        if overlay_element is not None and "adjudication_status" in sub:
+            from pipeline.element_overlay import OVERLAY_STATUS
+            other = (sub.adjudication_status.str.startswith(OVERLAY_STATUS)
+                     & (sub.species.str.split().str[0] != overlay_element))
+            sub = sub[~other]
         if for_element is not None:
             from pipeline.published_line_add import read_scoped_additions
             scoped = read_scoped_additions(path)
@@ -1107,7 +1116,8 @@ def input_fingerprints(descriptor: RunDescriptor, resolved, *,
     # can see belong to its identity.
     lo, hi = float(descriptor.lo_A) - GF_SCOPE_PAD_A, float(descriptor.hi_A) + GF_SCOPE_PAD_A
     rows.append({"kind": "ledger_scoped", "name": f"{CANONICAL_GF.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
-                 "digest": _rows_fingerprint(CANONICAL_GF, "wavelength_air_A", lo, hi)})
+                 "digest": _rows_fingerprint(CANONICAL_GF, "wavelength_air_A", lo, hi,
+                                             overlay_element=descriptor.element)})
     # RYA-728: the GES list is fingerprinted by the engine install, its sidecar here. Only this
     # element's rows in this window, on NLTE cells: nobody else's identity moves.
     if descriptor.engine_deck in ("gerber-nlte", "gerber-mean3d"):
@@ -1117,6 +1127,9 @@ def input_fingerprints(descriptor: RunDescriptor, resolved, *,
             rows.append({"kind": "nlte_labels",
                          "name": f"{GES_SIDECAR.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                          "digest": _fp})
+    # RYA-734: this element's overlay rows (none -> no row, so no other cell's identity moves).
+    from pipeline.element_overlay import fingerprints as _overlay_fps
+    rows.extend(_overlay_fps(descriptor.element, lo, hi))
     for _lst in synthesis_lists_for(lo, hi):
         rows.append({"kind": "synthesis_list", "name": f"{_lst.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                      "digest": _rows_fingerprint(_lst, "wave_A", lo, hi, sep="\t",
