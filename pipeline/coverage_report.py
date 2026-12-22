@@ -470,7 +470,11 @@ def coverage(star: str, element: str, *, report_dir: Path | None = None) -> dict
                        q.get("treatment")): q for q in feed.get("quarantine", [])}
 
     rows = []
-    for ion in rm.graded_ions(symbol) or ["I"]:
+    # RYA-734: every ion the ORCH dispatches -- graded, plus Theoretical Codex-only ions
+    # (K II/III), the same list run_matrix.expand uses.
+    _ions = rm.graded_ions(symbol) + [i for i in rm.theoretical_codex_ions(symbol, star)
+                                      if i not in rm.graded_ions(symbol)]
+    for ion in _ions or ["I"]:
         # The THREE grades (Ryan): Reference, Codex, Deep. Reference Grade has TWO pools
         # (RYA-1213): the published line set(s) AND the `reference` pool -- every lab-gf line,
         # no depth gate. Both are expected cells.
@@ -541,8 +545,15 @@ def coverage(star: str, element: str, *, report_dir: Path | None = None) -> dict
                              "correction_applied": list(applied) if applied else None})
     counts = {k: sum(r["outcome"] == k for r in rows)
               for k in ("PUBLISHED", "CODE_DRIFT", "HELD", "NOT_RUN", "STALE")}
+    # 🔴 RYA-734: cells done is NOT the element done. Every canonical line, every ion and gf
+    # tier, must have an outcome in every treatment of its band (pipeline/line_coverage).
+    from pipeline import line_coverage as lc
+    lines_cov = lc.line_coverage(star, symbol, coverage_rows=rows)
+    cells_done = counts["NOT_RUN"] == 0 and counts["STALE"] == 0
     return {"star": star, "element": element, "feed_version": feed.get("version"),
-            "counts": counts, "done": counts["NOT_RUN"] == 0 and counts["STALE"] == 0,
+            "counts": counts, "cells_done": cells_done,
+            "done": cells_done and lines_cov["done"],
+            "line_coverage": lines_cov,
             "checklist": checklist(rows),
             "disagreements": disagreements(products),
             "asplund": asplund_comparison(products, symbol),
@@ -625,7 +636,9 @@ def checklist(rows: list[dict]) -> list[dict]:
 def render(cov: dict) -> str:
     lines = [f"COVERAGE  {cov['star']} {cov['element']}  feed v{cov['feed_version']}  "
              + "  ".join(f"{k} {v}" for k, v in cov["counts"].items())
-             + ("  -> DONE" if cov["done"] else "  -> NOT DONE (NOT_RUN / STALE cells owe work)")]
+             + ("  -> DONE" if cov["done"] else
+                ("  -> NOT DONE (lines owed: see LINE COVERAGE)" if cov.get("cells_done")
+                 else "  -> NOT DONE (NOT_RUN / STALE cells owe work)"))]
     lines.append("  CHECKLIST  [x] done, nothing owed   [-] every cell held, with its reason   [ ] work owed")
     for i in cov.get("checklist", []):
         mark = "x" if i["ok"] else ("-" if not i["owed"] else " ")   # '-': all held, each with a reason
@@ -633,6 +646,9 @@ def render(cov: dict) -> str:
                      f"held {i['held']:4}  owed {i['owed']:4}"
                      + (f"  ({i['unverified']} with no per-line evidence of the correction)"
                         if i.get("unverified") else ""))
+    if cov.get("line_coverage"):
+        from pipeline import line_coverage as lc
+        lines.append(lc.render(cov["line_coverage"]))
     flags = cov.get("disagreements", [])
     lines.append(f"  HOLDINGS THAT DISAGREE ({len(flags)}; flagged for a decision, not blocked)")
     for f in flags:

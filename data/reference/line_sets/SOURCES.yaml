@@ -698,3 +698,30 @@ sets:
       gf_origin: theoretical
       gf_method: Papoulia et al. 2019 multiconfiguration Dirac-Hartree-Fock calculation
       limitations: "Supplemental one-feature Solar fit. The calculated strengths have no published per-component uncertainty."
+
+  # RYA-734 (Ryan 2026-12-22): every line, every band, every engine -- "including our reference
+  # grade and theoretical grade products". A TEMPLATE, expanded by pipeline.line_sets to one set
+  # per element: every canonical_gf line of the element (every ion, 3000-25000 A) with NO
+  # published gf uncertainty. Those lines are in no graded pool and were never fitted (K: ~150).
+  - name: "{EL}_THEORETICAL"
+    auto: every_ungraded_canonical_line
+    species: {column: species}
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band: band, gf_source: gf_source}
+    match: {canonical_id_col: line_id}
+    bib: kurucz_online
+    doi: ""
+    citation: "Every ungraded canonical_gf line of the element (Kurucz, VALD3 and other sources, per line); set selected by the Codex (RYA-734)"
+    gf_basis: "the canonical_gf row's own source per line (gf_tier column of the set CSV); no published uncertainty"
+    solar_literature: false
+    grade: THEORETICAL_CODEX
+    adoption:
+      approved_by: Ryan Schmitt
+      date: 2026-12-22
+      ticket: RYA-734
+      gf_origin: theoretical
+      gf_method: per line, the canonical_gf source (mostly Kurucz calculations; some VALD3 compilations whose origin carries no uncertainty)
+      limitations: >-
+        No published gf uncertainty for any line. Ryan 2026-12-22: "every line including our
+        reference grade and theoretical grade products". Most lines are expected to be too weak
+        to detect; the detection gate (constraint_gate.detection_verdict) decides, never an
+        assumption. The published sigma is the Asplund budget, which carries no gf term.

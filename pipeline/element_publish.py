@@ -541,7 +541,12 @@ def publish(star: str, element: str, *, report: dict, jobs: int = 8,
     summary["coverage"] = {"counts": cov["counts"], "done": cov["done"],
                            "checklist": cov["checklist"],
                            "owed": [r for r in cov["rows"] if r["outcome"] in ("NOT_RUN", "STALE")],
-                           "disagreements": cov["disagreements"]}
+                           "disagreements": cov["disagreements"],
+                           # RYA-734: per line, per section
+                           "lines_done": cov["line_coverage"]["done"],
+                           "sections": cov["line_coverage"]["sections"]}
+    from pipeline import line_coverage
+    line_coverage.persist(cov["line_coverage"], star, element.split()[0])
     (work / "coverage.json").write_text(json.dumps(cov, indent=1, default=str) + "\n")
     (work / "publish_summary.json").write_text(json.dumps(summary, indent=1, default=str) + "\n")
     print(coverage_report.render(cov))

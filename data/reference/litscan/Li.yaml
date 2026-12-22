@@ -4,7 +4,7 @@
 # Band = anchor +/- sigma, DEVIATE at 2 sigma (Si/Al rule). Anchor: AG26 unchanged from AGSS21; AGSS21 kept (RYA-1251).
 element: Li
 ion: I
-ions: [I]
+ions: [I, II]   # II: RYA-734 every-line pass (one theoretical-gf line, EP 60.8 eV)
 source_of_truth: RYA-1268
 scale: as adopted by AGSS21 (Wang et al. 2021 3D-NLTE, Li I 670.8 nm)
 entries:
@@ -88,6 +88,10 @@ literature_sweep:
   # A(Li)=0.96 on the production 1D model (scripts/rya740_li_line_strengths.py ->
   # data/audit/rya740/li_line_strengths.csv). Screen for "worth measuring": EW >= 0.1 mA.
   bands:
+    - ion: II
+      band: red-optical
+      searched: [AGSS21, AG26, Wang+2021, Lodders+2025, NIST ASD]
+      result: 'No solar study measures Li II. Its one canonical_gf line (8517.37, Kurucz gf) lies 60.8 eV above the ground state; it is measured by the LI_THEORETICAL set with the detection gate (RYA-734), never assumed absent.'
     - ion: I
       band: near-UV
       searched: [Wiese & Fuhr 2009 (JPCRD 38, 565, Table 19), NIST ASD (Li I 300-2500 nm, local pull RYA-1268), Wang+2021, Lind+2009, AGSS21, AG26]
