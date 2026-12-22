@@ -736,6 +736,13 @@ def _load_synth_resources(linelist_file: str = None,
             ll, _n_lab = apply_sidecar(ll, path, element=nlte_label_element)
             if _n_lab:
                 print(f"  [synth] NLTE level labels merged from the sidecar: {_n_lab} lines")
+        # RYA-730: hyperfine components for this element's lines that GES carries unsplit. After
+        # the labels (components inherit them), before canonical gf (the total stays canonical).
+        from pipeline.hfs_overlay import apply as _hfs_overlay
+        ll, _n_hfs = _hfs_overlay(ll, path, nlte_label_element)
+        if _n_hfs:
+            print(f"  [synth] hyperfine overlay: {_n_hfs} {nlte_label_element} lines split "
+                  f"into measured components")
         if apply_canonical_gf:
             # RYA-353 single-source gf: overwrite GES loggf from canonical (the shared
             # ispec/ tsv is read-only, so we rescale after read — branching preserved).

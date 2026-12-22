@@ -1107,6 +1107,13 @@ def input_fingerprints(descriptor: RunDescriptor, resolved, *,
             rows.append({"kind": "nlte_labels",
                          "name": f"{GES_SIDECAR.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                          "digest": _fp})
+    # RYA-730: the element's hyperfine overlay on the GES list, LTE and NLTE cells alike.
+    from pipeline import hfs_overlay
+    _hfs = hfs_overlay.fingerprint(descriptor.element, lo, hi)
+    if _hfs is not None:
+        rows.append({"kind": "hfs_overlay",
+                     "name": f"{hfs_overlay.OVERLAY.relative_to(ROOT)}[{descriptor.element} "
+                             f"{lo:.0f}-{hi:.0f}]", "digest": _hfs})
     for _lst in synthesis_lists_for(lo, hi):
         rows.append({"kind": "synthesis_list", "name": f"{_lst.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                      "digest": _rows_fingerprint(_lst, "wave_A", lo, hi, sep="\t",

@@ -106,6 +106,20 @@ DECKS = {
                       atmosphere_family="<3D> STAGGER (Magic et al. 2013)",
                       node_coords="Teff 5777 / logg 4.44 — STAGGER, NOT MARCS 5750/4.5",
                       read_via="direct"),
+    # RYA-730 -- Mn, the Bergemann et al. 2019 atom (198 Mn I + 81 Mn II levels). 1D staged and
+    # gated in RYA-534 (Mn_gerber2023.prov.json, PASS on 6013/6021). The vendor spells the 1D
+    # files MN; the abundance axis (4.3 and up in 0.1 steps) is read from the aux.
+    "Mn": dict(Z=25, atom="atom.mn281kbc",
+               aux="auxData_MN_MARCS_Mar-15-2023.dat",
+               grid="NLTEgrid4TS_MN_MARCS_Mar-15-2023.bin"),
+    "Mn@mean3D": dict(Z=25, atom="atom.mn281kbc",
+                      aux="auxData_Mn_STAGGERmean3D_May-17-2021_marcs_names.txt",
+                      grid="NLTEgrid4TS_Mn_STAGGERmean3D_May-17-2021.bin",
+                      atmos=str(ROOT / "data" / "atmospheres" / "stagger_avg3d_rya442"
+                                / "sun_avg3d_stagger.mod"),
+                      atmosphere_family="<3D> STAGGER (Magic et al. 2013)",
+                      node_coords="Teff 5777 / logg 4.44 — STAGGER, NOT MARCS 5750/4.5",
+                      read_via="direct"),
     "Fe": dict(Z=26, atom="atom.fe607a",
                aux="auxData_Fe_MARCS_May-07-2021.dat",
                grid="NLTEgrid4TS_Fe_MARCS_May-07-2021.bin"),

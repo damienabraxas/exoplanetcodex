@@ -455,10 +455,15 @@ def _hfs_modelled_evidence(rows: pd.DataFrame) -> dict | None:
         tag = f"{r.species.split()[0]} {1 if r.species.split()[1] == 'I' else 2}"
         c = ll[(ll.element == tag) & ((ll.wave_A - w).abs() <= 0.1)
                & ((ll.lower_state_eV - float(r.excitation_potential_eV)).abs() <= 0.01)]
-        if len(c) < 2:
+        # RYA-730: GES carries some lines unsplit; the element's cells synthesise the overlay's
+        # components instead (pipeline.hfs_overlay), so those are what this counts.
+        from pipeline import hfs_overlay
+        n_over = (hfs_overlay.n_components(r.species, w, float(r.excitation_potential_eV))
+                  if path == _synthesis_list_for(5000.0) else None)
+        if len(c) < 2 and not n_over:
             return None
         out[f"{w:.3f}"] = {"n_components_canonical": int(r.hfs_n_components),
-                           "n_components_in_synthesis": int(len(c)),
+                           "n_components_in_synthesis": int(n_over or len(c)),
                            "max_component_depth": float(c.theoretical_depth.max()),
                            "synthesis_list": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT)
                            else path.name}

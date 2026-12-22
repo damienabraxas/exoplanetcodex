@@ -86,6 +86,34 @@ def atomic(wl: float):
     return loggf, ep, ep + 12398.42 / wl, (vw if vw > 0 else 0.0)
 
 
+def hfs_components(wl: float, ep: float, loggf: float, jl: float, ju: float):
+    """[(wave, log gf)] the synthesis uses for this line, scaled to its canonical total; None
+    when it is one component. Only for an element in the hyperfine overlay (RYA-730), so other
+    elements' tables are derived as they were."""
+    from pipeline import hfs_overlay
+    d = hfs_overlay.read(ELEMENT)
+    if d.empty:
+        return None
+    d = d[(d.element == f"{ELEMENT} {ION}") & ((d.parent_wave_A - wl).abs() <= 0.02)
+          & ((d.lower_state_eV - ep).abs() <= 0.01)]
+    if len(d):
+        w, f = d.wave_A.to_numpy(float), d.gf_fraction.to_numpy(float)
+    else:
+        path = NEARUV[2] if NEARUV[0] <= wl < NEARUV[1] else GES
+        for lo, f_ in SYNTH_LISTS:
+            if wl >= lo:
+                path = f_
+        ll = pd.read_csv(path, sep="\t", low_memory=False,
+                         usecols=["element", "wave_A", "lower_state_eV", "loggf", "lower_j", "upper_j"])
+        s = ll[(ll.element == f"{ELEMENT} {ION}") & ((ll.wave_A - wl).abs() < 0.5)
+               & ((ll.lower_state_eV - ep).abs() <= 0.005) & (ll.lower_j == jl) & (ll.upper_j == ju)]
+        if len(s) < 2:
+            return None
+        g = 10 ** s.loggf.to_numpy(float)
+        w, f = s.wave_A.to_numpy(float), g / g.sum()
+    return [(float(a), loggf + float(np.log10(b))) for a, b in zip(w, f)]
+
+
 #: wavelength -> why its levels could not be resolved (RYA-1315). One unlabelled line used
 #: to abort every other line in the batch; it is now held, printed, and written to provenance.
 UNLABELLED: dict = {}
@@ -107,7 +135,11 @@ def build_lines(waves):
             print(f"  {wl:10.3f} HELD: {UNLABELLED[wl]}", flush=True)
             continue
         line = (wl, loggf, ep, jl, eup, ju, tl, tu, vw)
-        out.append(line + (None, data[4]) if ION != 1 else line)
+        # RYA-730: a hyperfine-split line is derived component by component, as it is measured.
+        comps = hfs_components(wl, ep, loggf, jl, ju) if ION == 1 else None
+        out.append(line + (None, data[4]) if ION != 1 else line + (comps,) if comps else line)
+        if comps:
+            print(f"  {'':10s} {len(comps)} hyperfine components", flush=True)
         print(f"  {wl:10.3f} loggf={loggf:+.3f} EP={ep:.3f} {tl} -> {tu} "
               f"(J{jl:.1f}->{ju:.1f}) vdW={vw:.1f}" + (f"  [{note}]" if note else ""), flush=True)
     return out
