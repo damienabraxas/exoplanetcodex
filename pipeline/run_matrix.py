@@ -792,7 +792,8 @@ def excluded_holding_bands(star: str) -> list[dict]:
     return [{"holding": h["holding_id"], "band": band, "reason": why}
             for h in holdings_for(star)
             for (inst, band), why in sorted(EXCLUDED_HOLDING_BANDS.items())
-            if h["instrument_id"] == inst and not is_raw(h)]
+            if h["instrument_id"] == inst and not is_raw(h)
+            and band not in GAP_BANDS]          # violet lies inside VIS, which is named already
 
 
 def unwired_holdings(star: str) -> list[str]:
