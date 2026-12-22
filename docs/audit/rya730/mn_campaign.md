@@ -92,6 +92,14 @@ run's mean-3D cells failed instead of using a metal-poor Sun. The records in the
 of the 25 abundances has exactly one solar record, so the reader now uses the record's own name. The Al, Ca, Ti,
 Cr and Ni indexes have no wrong rows.
 
+**Zero-flux pixels at the window edges, in every NLTE fit whose departures depend on abundance.** Those
+spectra were computed on the fit window itself with no margin, so the first and last pixels came back as zero
+flux and the broadening smeared them inwards. LTE fits, and Fe (one abundance in its file), used a wider grid and
+were clean. On Mn I 6013, 6016 and 6021 in mean-3D NLTE the reduced chi-squared was 84 to 94 and is now 1.9, 12.4
+and 7.1, the same as in LTE. The abundances moved by -0.004 to -0.006 dex and the error priced from the fit
+fell by a factor of 3 to 7. The finished elements' stored Gerber fits (Al, Ca, Cr, Ti) show the same raised
+chi-squared; the same small effect on their values is expected but has not been measured.
+
 **All three NLTE routes use one model atom.** The Amarsi grid's level and transition counts (198 / 1645
 Mn I, 82 / 44 Mn II) are those of `mn281kbc`. Agreement between them tests the codes and the solvers. It
 says nothing about errors in the atom.

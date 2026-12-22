@@ -110,7 +110,7 @@ def chunks_on() -> bool:
 
 def set_departures(element: str, label: str | None = None, fn=None,
                    lo: float | None = None, hi: float | None = None) -> None:
-    """The departures of the fit in progress, as a function of A (chunk mode only)."""
+    """The departures of the fit in progress, as a function of A."""
     if fn is None:
         _DEPARTURES.pop(element, None)
     else:
@@ -119,7 +119,11 @@ def set_departures(element: str, label: str | None = None, fn=None,
 
 def departures_label(provider: str, deck_key: str, tup) -> str:
     """Identity of a deck for the cache key: its name plus the digest of one node's content."""
-    return f"{provider}:{deck_key}:{_digest(tuple(np.asarray(x) if isinstance(x, np.ndarray) else x for x in tup))}"
+    return f"{provider}:{deck_key}:{_digest(_plain(tup))}"
+
+
+def _plain(tup) -> tuple:
+    return tuple(np.asarray(x) if isinstance(x, np.ndarray) else x for x in tup)
 
 
 def chunk_bounds(w_lo: float, w_hi: float) -> tuple[float, float] | None:
@@ -164,6 +168,68 @@ def _lagrange(trial: float, nodes: list[float], fluxes: list) -> np.ndarray:
                 lj *= (trial - am) / (aj - am)
         out += lj * np.asarray(fj, float)
     return out
+
+
+def _fine_grid(w):
+    lo = np.floor((w.min() - PAD_NM) / 0.01) * 0.01
+    hi = np.ceil((w.max() + PAD_NM) / 0.01) * 0.01
+    return lo, hi, np.arange(lo, hi + FINE_NM / 2, FINE_NM)
+
+
+def axis_nodes(trial: float, lo: float, hi: float) -> list[float]:
+    """The four STEP_A nodes nearest `trial` inside the deck's axis (its ends are nodes)."""
+    i = int(np.floor(trial / STEP_A + 1e-9))
+    grid = sorted({g for g in (round((i + j) * STEP_A, 3) for j in range(-4, 6)) if lo <= g <= hi}
+                  | {round(lo, 3), round(hi, 3)})
+    j = min(max(int(np.searchsorted(grid, trial, side="right")) - 2, 0), max(len(grid) - 4, 0))
+    return grid[j:j + 4]
+
+
+def _axis_flux(orig, w, trial, kw, extra):
+    """(fine grid, flux before the instrumental Gaussian) for a deck whose departures depend on
+    A(X) (RYA-730).
+
+    🔴 These calls used to go to `orig` on the caller's own pixels, with no margin: the first and
+    last pixel of every window came back as flux 0 and the broadening smeared them inwards. The
+    fake pixels are the same at every trial A, so the fitted value hardly moves, but chi2 rose
+    5-80x and the error priced from the fit with it (every element but Fe, whose deck has one
+    A(X) and took the padded path).
+
+    With the fitter's provider registered (`set_departures`) each node carries its own departures
+    and is shared like an LTE node. Without it, one padded synthesis at the trial itself."""
+    kw = dict(kw)
+    nd = kw.pop("nlte_departures")
+    lo, hi, fine = _fine_grid(w)
+    el = next(iter(nd))
+    dep = _DEPARTURES.get(el) if len(nd) == 1 else None
+    if dep is not None and not (dep[2] <= trial <= dep[3]
+                                and _digest(_plain(dep[1](trial))) == _digest(_plain(nd[el]))):
+        dep = None                       # not the departures this call passed
+    if dep is None:
+        STATS["synth"] += 1
+        return fine, orig(fine, trial_A=trial, R=0, nlte_departures=nd, **kw, **extra)
+    key = _kw_digest(dict(kw, _window=[round(float(lo), 4), round(float(hi), 4), FINE_NM],
+                          _departures=dep[0], _mode="axis-1"))
+
+    def node(a_):
+        f = cache_dir() / f"{key}_{a_:+.3f}.pkl"
+        if f.exists():
+            with f.open("rb") as fh:
+                return pickle.load(fh)
+        flux = orig(fine, trial_A=float(a_), R=0, nlte_departures={el: dep[1](float(a_))},
+                    **kw, **extra)
+        STATS["synth"] += 1
+        if flux is None:
+            return None
+        fd, tp = tempfile.mkstemp(dir=cache_dir(), suffix=".tmp")
+        with os.fdopen(fd, "wb") as fh:
+            pickle.dump(flux, fh)
+        os.replace(tp, f)
+        return flux
+
+    nodes = axis_nodes(trial, dep[2], dep[3])
+    fl = [node(a_) for a_ in nodes]
+    return fine, (None if any(f is None for f in fl) else _lagrange(trial, nodes, fl))
 
 
 def _chunk_flux(orig, w, trial, kw, extra):
@@ -251,7 +317,7 @@ def install() -> bool:
         # that bsyn checks against the synthesis abundance (gerber_nlte.coefficients). For a
         # deck with ONE A(X) node (Fe) the coefficients are node-fixed, so the stamp is
         # restamped per grid node and the key ignores it. A deck WITH an abundance axis has
-        # coefficients that depend on A: the cache steps aside and synthesises directly.
+        # coefficients that depend on A: `_axis_flux` gives every node its own.
         nd = kw.get("nlte_departures")
         if _CHUNKS and (not nd or set(nd) <= set(_DEPARTURES)):
             hit = _chunk_flux(orig, w, trial, kw, {"tmp_dir": tmp} if tmp is not None else {})
@@ -268,11 +334,15 @@ def install() -> bool:
             # element, which would call an OpenMULTI3D Fe deck node-fixed and raise on O.
             if any(getattr(t, "abundance_dependent", False) or _gn.has_abundance_axis(el)
                    for el, t in nd.items()):
-                return orig(*a, **k)
+                fine, out = _axis_flux(orig, w, trial, kw, {"tmp_dir": tmp} if tmp is not None else {})
+                if out is None:
+                    return None
+                if R is not None and R > 0:
+                    out = convolve_spectrum(create_spectrum_structure(fine, out), R,
+                                            from_resolution=None, frame=None)["flux"]
+                return np.interp(w, fine, out)
             kw["nlte_departures"] = {el: tuple(t[:5]) + (None,) + tuple(t[6:]) for el, t in nd.items()}
-        lo = np.floor((w.min() - PAD_NM) / 0.01) * 0.01
-        hi = np.ceil((w.max() + PAD_NM) / 0.01) * 0.01
-        fine = np.arange(lo, hi + FINE_NM / 2, FINE_NM)
+        lo, hi, fine = _fine_grid(w)
         key = _digest([round(float(lo), 4), round(float(hi), 4), FINE_NM, kw])
         d = cache_dir()
 

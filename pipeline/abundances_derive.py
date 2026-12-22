@@ -1472,15 +1472,18 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
         from pipeline.fit_validity import VALIDITY_HALF_WIDTH_DEX, solar_reference
         _ref = solar_reference(element)
         a_lo, a_hi = max(a_lo, _ref - VALIDITY_HALF_WIDTH_DEX), min(a_hi, _ref + VALIDITY_HALF_WIDTH_DEX)
-        if _gn is None:
-            _sc.set_departures(element)
-        else:
-            _nd_at = (lambda A: _gn.as_ispec_tuple(
-                _gn.for_node(_deck_key, teff, logg, feh, abundance=float(A))
-                if _dep_per_abundance else _dep, float(A)))
-            _dlab = _sc.departures_label(nlte_deck, _deck_key, _nd_at(0.5 * (a_lo + a_hi)))
-            _sc.set_departures(element, _dlab, _nd_at,
-                               *((_ax[0], _ax[-1]) if _dep_per_abundance else (-99.0, 99.0)))
+    if _gn is None or not (_chunk or _dep_per_abundance):
+        _sc.set_departures(element)
+    else:
+        _nd_at = (lambda A: _gn.as_ispec_tuple(
+            _gn.for_node(_deck_key, teff, logg, feh, abundance=float(A))
+            if _dep_per_abundance else _dep, float(A)))
+        # the label is taken at a fixed A (the middle of the axis), so every line, window and
+        # holding of one deck shares it
+        _dlab = _sc.departures_label(nlte_deck, _deck_key, _nd_at(
+            0.5 * (_ax[0] + _ax[-1]) if _dep_per_abundance else 0.5 * (a_lo + a_hi)))
+        _sc.set_departures(element, _dlab, _nd_at,
+                           *((_ax[0], _ax[-1]) if _dep_per_abundance else (-99.0, 99.0)))
 
     n_eval = [0]
     fail   = [None]
