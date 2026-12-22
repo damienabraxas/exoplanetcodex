@@ -24,581 +24,51 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 0,
-   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-   "A": 4.937,
+   "unit": 1,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
-   "selector": "GRADED",
+   "selector": "SET-K_NIST_ALL",
    "element": "K",
-   "band": "VIS",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_products.csv",
-   "sigma_reported": 0.08354020411190682,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0808948434886863
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 0,
-   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
-   "A": 4.904,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "VIS",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
-   "sigma_reported": 0.08876353813959341,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0808948434886863
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 0,
-   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-   "A": 4.937,
-   "key_treatment": "ENGINE-B",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "VIS",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-   "sigma_reported": 0.08354020411190682,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0808948434886863
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 0,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-   "A": 5.454,
-   "key_treatment": "1D-LTE",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_products.csv",
-   "sigma_reported": 0.19619486345071432,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.19500337603915133
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.007043278908134888
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 0,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
-   "A": 5.115,
-   "key_treatment": "ENGINE-A-3DNLTE",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_products.csv",
-   "sigma_reported": 0.04573433826949806,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0275070844865259
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 0,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
-   "A": 5.301,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
-   "sigma_reported": 0.22000945903457036,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.21688258179694034
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.007043278908134888
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 0,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-   "A": 5.454,
-   "key_treatment": "ENGINE-B",
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-   "sigma_reported": 0.19619486345071432,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.19500337603915133
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.007043278908134888
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
   },
   {
    "unit": 1,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 2,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 2,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 3,
    "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": null,
    "key_treatment": "1D-LTE",
@@ -609,7 +79,7 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 1,
+   "unit": 3,
    "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": null,
    "key_treatment": "ENGINE-B",
@@ -620,909 +90,51 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 1,
-   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-   "A": 4.941,
+   "unit": 4,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
+   "selector": "SET-K_NIST_ALL",
    "element": "K",
-   "band": "VIS",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_products.csv",
-   "sigma_reported": 0.06461738632884323,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0611589455106199
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 1,
-   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
-   "A": 4.908,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "VIS",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
-   "sigma_reported": 0.07124188807135151,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0611589455106199
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 1,
-   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-   "A": 4.941,
+   "unit": 4,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
+   "selector": "SET-K_NIST_ALL",
    "element": "K",
-   "band": "VIS",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-   "sigma_reported": 0.06461738632884323,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0611589455106199
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 1,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-   "A": 5.412,
+   "unit": 5,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
+   "selector": "SET-K_THEORETICAL",
    "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_products.csv",
-   "sigma_reported": 0.23596850552563148,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.23493390559900026
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.008408067554438415
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 1,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
-   "A": 5.096,
-   "key_treatment": "ENGINE-A-3DNLTE",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_products.csv",
-   "sigma_reported": 0.07151719000531717,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0614794149797852
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0043
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "N/A",
-     null
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 1,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
-   "A": 5.1,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
-   "sigma_reported": 0.26257499249622474,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.25992004748459185
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.008408067554438415
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 1,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-   "A": 5.412,
+   "unit": 5,
+   "stem": "KI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
+   "selector": "SET-K_THEORETICAL",
    "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-   "sigma_reported": 0.23596850552563148,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.23493390559900026
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.008408067554438415
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.020408331631958588
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 1,
-   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-   "A": 5.293,
-   "key_treatment": "1D-LTE",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "NIR",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_products.csv",
-   "sigma_reported": 0.11211623655831483,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.11000245451806978
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0019230184606498192
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.021582689823096714
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 1,
-   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
-   "A": 5.271,
-   "key_treatment": "ENGINE-A-3DNLTE",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "NIR",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_products.csv",
-   "sigma_reported": 0.047746990515044004,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.015635459802759228
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0030405591591021546
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.021582689823096714
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.0395
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 1,
-   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
-   "A": 5.202,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "NIR",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
-   "sigma_reported": 0.11124568778534624,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0900039824383363
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0019230184606498192
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.021582689823096714
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.0616877272727273
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 1,
-   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-   "A": 5.293,
-   "key_treatment": "ENGINE-B",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
-   "element": "K",
-   "band": "NIR",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-   "sigma_reported": 0.11211623655831483,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.11000245451806978
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.0019230184606498192
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.021582689823096714
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 2,
+   "unit": 6,
    "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 4.937,
    "key_treatment": "1D-LTE",
@@ -1604,7 +216,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 2,
+   "unit": 6,
    "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 4.904,
    "key_treatment": "ENGINE-A",
@@ -1686,7 +298,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 2,
+   "unit": 6,
    "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 4.937,
    "key_treatment": "ENGINE-B",
@@ -1768,7 +380,319 @@
    "telluric_per_line": []
   },
   {
-   "unit": 3,
+   "unit": 7,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 4.937,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.08354020411190682,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0808948434886863
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.020408331631958588
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 7,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 4.904,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.08876353813959341,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0808948434886863
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.020408331631958588
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 7,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 4.937,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.08354020411190682,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0808948434886863
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.020408331631958588
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 8,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 8,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 9,
+   "stem": "KII_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 9,
+   "stem": "KII_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 10,
+   "stem": "KIII_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 10,
+   "stem": "KIII_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 11,
    "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 4.941,
    "key_treatment": "1D-LTE",
@@ -1850,7 +774,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 3,
+   "unit": 11,
    "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 4.908,
    "key_treatment": "ENGINE-A",
@@ -1932,7 +856,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 3,
+   "unit": 11,
    "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 4.941,
    "key_treatment": "ENGINE-B",
@@ -2014,7 +938,319 @@
    "telluric_per_line": []
   },
   {
-   "unit": 4,
+   "unit": 12,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 4.941,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.06461738632884323,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0611589455106199
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.020408331631958588
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 12,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 4.908,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.07124188807135151,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0611589455106199
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.020408331631958588
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 12,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 4.941,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.06461738632884323,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0611589455106199
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.020408331631958588
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 13,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 13,
+   "stem": "KI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 14,
+   "stem": "KII_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 14,
+   "stem": "KII_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 15,
+   "stem": "KIII_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 15,
+   "stem": "KIII_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 16,
    "stem": "KI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": null,
    "key_treatment": "1D-LTE",
@@ -2025,7 +1261,7 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 4,
+   "unit": 16,
    "stem": "KI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": null,
    "key_treatment": "ENGINE-B",
@@ -2036,7 +1272,95 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 5,
+   "unit": 17,
+   "stem": "KI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 17,
+   "stem": "KI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 18,
+   "stem": "KI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 18,
+   "stem": "KI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 19,
+   "stem": "KII_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 19,
+   "stem": "KII_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 20,
+   "stem": "KIII_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 20,
+   "stem": "KIII_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 21,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 5.421,
    "key_treatment": "1D-LTE",
@@ -2118,7 +1442,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 5,
+   "unit": 21,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.125,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -2200,7 +1524,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 5,
+   "unit": 21,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 5.292,
    "key_treatment": "ENGINE-A",
@@ -2282,7 +1606,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 5,
+   "unit": 21,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 5.421,
    "key_treatment": "ENGINE-B",
@@ -2364,7 +1688,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 6,
+   "unit": 22,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_AGSS21_1D-LTE_lines.csv",
    "A": 5.126,
    "key_treatment": "1D-LTE",
@@ -2446,7 +1770,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 6,
+   "unit": 22,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_AGSS21_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.125,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -2528,7 +1852,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 6,
+   "unit": 22,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_AGSS21_ENGINE-A_lines.csv",
    "A": 5.09,
    "key_treatment": "ENGINE-A",
@@ -2610,7 +1934,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 6,
+   "unit": 22,
    "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_AGSS21_ENGINE-B_lines.csv",
    "A": 5.126,
    "key_treatment": "ENGINE-B",
@@ -2692,7 +2016,543 @@
    "telluric_per_line": []
   },
   {
-   "unit": 7,
+   "unit": 23,
+   "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.43,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.18302184459785134,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.18134304508306912
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.008408067554438415
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 23,
+   "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.437,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.2181200241795105,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.21462676754792318
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.008408067554438415
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 23,
+   "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.43,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.18302184459785134,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.18134304508306912
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.008408067554438415
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 24,
+   "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": 6.084,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_products.csv",
+   "sigma_reported": 0.05046617386859799,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.04478654602596139
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 24,
+   "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_ENGINE-A_lines.csv",
+   "A": 6.09,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_iag",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_ENGINE-A_products.csv",
+   "sigma_reported": 0.05870974965826002,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.04478654602596139
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 24,
+   "stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": 6.084,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_ENGINE-B_products.csv",
+   "sigma_reported": 0.05046617386859799,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.04478654602596139
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 25,
+   "stem": "KII_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 25,
+   "stem": "KII_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 26,
+   "stem": "KIII_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 26,
+   "stem": "KIII_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 27,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 5.454,
    "key_treatment": "1D-LTE",
@@ -2774,7 +2634,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 7,
+   "unit": 27,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.115,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -2856,7 +2716,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 7,
+   "unit": 27,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 5.301,
    "key_treatment": "ENGINE-A",
@@ -2938,7 +2798,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 7,
+   "unit": 27,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 5.454,
    "key_treatment": "ENGINE-B",
@@ -3020,7 +2880,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 8,
+   "unit": 28,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_AGSS21_1D-LTE_lines.csv",
    "A": 5.116,
    "key_treatment": "1D-LTE",
@@ -3102,7 +2962,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 8,
+   "unit": 28,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_AGSS21_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.115,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -3184,7 +3044,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 8,
+   "unit": 28,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_AGSS21_ENGINE-A_lines.csv",
    "A": 5.08,
    "key_treatment": "ENGINE-A",
@@ -3266,7 +3126,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 8,
+   "unit": 28,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_AGSS21_ENGINE-B_lines.csv",
    "A": 5.116,
    "key_treatment": "ENGINE-B",
@@ -3348,7 +3208,543 @@
    "telluric_per_line": []
   },
   {
-   "unit": 9,
+   "unit": 29,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.646,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.17419388941955197,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.17263403810115518
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 29,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.653,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.20466436821277206,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.20111316122007813
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 29,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.646,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.17419388941955197,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.17263403810115518
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 30,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": 6.36,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_products.csv",
+   "sigma_reported": 0.1680889645396151,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.16647191955401963
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 30,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-A_lines.csv",
+   "A": 6.366,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-A_products.csv",
+   "sigma_reported": 0.170758657328936,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1664857923451157
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 30,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": 6.36,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_products.csv",
+   "sigma_reported": 0.1680889645396151,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.16647191955401963
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 31,
+   "stem": "KII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 31,
+   "stem": "KII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 32,
+   "stem": "KIII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 32,
+   "stem": "KIII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 33,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 5.412,
    "key_treatment": "1D-LTE",
@@ -3430,7 +3826,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 9,
+   "unit": 33,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.096,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -3512,7 +3908,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 9,
+   "unit": 33,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 5.1,
    "key_treatment": "ENGINE-A",
@@ -3594,7 +3990,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 9,
+   "unit": 33,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 5.412,
    "key_treatment": "ENGINE-B",
@@ -3676,7 +4072,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 10,
+   "unit": 34,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_1D-LTE_lines.csv",
    "A": 5.097,
    "key_treatment": "1D-LTE",
@@ -3758,7 +4154,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 10,
+   "unit": 34,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.096,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -3840,7 +4236,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 10,
+   "unit": 34,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_ENGINE-A_lines.csv",
    "A": 5.061,
    "key_treatment": "ENGINE-A",
@@ -3922,7 +4318,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 10,
+   "unit": 34,
    "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_ENGINE-B_lines.csv",
    "A": 5.097,
    "key_treatment": "ENGINE-B",
@@ -4004,27 +4400,27 @@
    "telluric_per_line": []
   },
   {
-   "unit": 11,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-   "A": 5.412,
+   "unit": 35,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.726,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
+   "selector": "SET-K_NIST_ALL",
    "element": "K",
    "band": "red-optical",
    "holds": [],
    "verdict": null,
    "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_products.csv",
-   "sigma_reported": 0.23596850552563148,
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.26866175683065374,
    "components": {
     "measurement": [
      "MEASURED",
-     0.23493390559900026
+     0.2674487489844238
     ],
     "transition_data": [
      "MEASURED",
-     0.008408067554438415
+     0.010454962936328372
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4040,7 +4436,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.020408331631958588
+     0.023259406699226114
     ],
     "blends": [
      "N/A",
@@ -4086,23 +4482,479 @@
    "telluric_per_line": []
   },
   {
-   "unit": 11,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
-   "A": 5.096,
-   "key_treatment": "ENGINE-A-3DNLTE",
+   "unit": 35,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.572,
+   "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
-   "selector": "GRADED",
+   "selector": "SET-K_NIST_ALL",
    "element": "K",
    "band": "red-optical",
    "holds": [],
    "verdict": null,
    "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_products.csv",
-   "sigma_reported": 0.07151719000531717,
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.3118483846597396,
    "components": {
     "measurement": [
      "MEASURED",
-     0.0614794149797852
+     0.309352725484824
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.010454962936328372
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 35,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.726,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.26866175683065374,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.2674487489844238
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.010454962936328372
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 36,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": 6.418,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_products.csv",
+   "sigma_reported": 0.16717406098634635,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1655480796224065
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 36,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-A_lines.csv",
+   "A": 6.424,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-A_products.csv",
+   "sigma_reported": 0.16984459438707591,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.16554813874674137
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 36,
+   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": 6.418,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_products.csv",
+   "sigma_reported": 0.16717406098634635,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1655480796224065
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 37,
+   "stem": "KII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 37,
+   "stem": "KII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 38,
+   "stem": "KIII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 38,
+   "stem": "KIII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 39,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": 5.546,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1082375055124967
     ],
     "transition_data": [
      "MEASURED",
@@ -4122,21 +4974,17 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.020408331631958588
+     0.023259406699226114
     ],
     "blends": [
      "N/A",
      null
     ],
     "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
      "N/A",
      null
     ],
-    "hfs_isotopes": [
+    "pseudo_continuum": [
      "N/A",
      null
     ],
@@ -4163,32 +5011,38 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 11,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
-   "A": 5.1,
+   "unit": 39,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-A_lines.csv",
+   "A": 5.553,
    "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
+   "holding": "solar_iag",
    "selector": "GRADED",
    "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
-   "sigma_reported": 0.26257499249622474,
+   "prod_stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-A_products.csv",
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.25992004748459185
+     0.1082375055124967
     ],
     "transition_data": [
      "MEASURED",
-     0.008408067554438415
+     0.0043
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4204,7 +5058,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.020408331631958588
+     0.023259406699226114
     ],
     "blends": [
      "N/A",
@@ -4218,10 +5072,6 @@
      "N/A",
      null
     ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
     "molecular_coupling": [
      "N/A",
      null
@@ -4245,32 +5095,38 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 11,
-   "stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-   "A": 5.412,
+   "unit": 39,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": 5.546,
    "key_treatment": "ENGINE-B",
-   "holding": "solar_kpno_molecfit_corrected",
+   "holding": "solar_iag",
    "selector": "GRADED",
    "element": "K",
-   "band": "red-optical",
-   "holds": [],
-   "verdict": null,
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
-   "prod_stem": "KI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-   "sigma_reported": 0.23596850552563148,
+   "prod_stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-B_products.csv",
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.23493390559900026
+     0.1082375055124967
     ],
     "transition_data": [
      "MEASURED",
-     0.008408067554438415
+     0.0043
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4286,7 +5142,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.020408331631958588
+     0.023259406699226114
     ],
     "blends": [
      "N/A",
@@ -4299,10 +5155,6 @@
     "pseudo_continuum": [
      "N/A",
      null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
     ],
     "molecular_coupling": [
      "N/A",
@@ -4327,32 +5179,422 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 11,
+   "unit": 40,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 40,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 41,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.546,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1082375055124967
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 41,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.553,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1082375055124967
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 41,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.546,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1082375055124967
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0043
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 42,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 42,
+   "stem": "KI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 43,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 43,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 44,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 44,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 45,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 45,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 46,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 46,
+   "stem": "KI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 47,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-   "A": 5.293,
+   "A": 5.29,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "GRADED",
    "element": "K",
    "band": "NIR",
-   "holds": [],
-   "verdict": null,
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
    "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_products.csv",
-   "sigma_reported": 0.11211623655831483,
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11000245451806978
+     0.09930740713114565
     ],
     "transition_data": [
      "MEASURED",
-     0.0019230184606498192
+     0.0017554676489946108
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4382,10 +5624,6 @@
      "N/A",
      null
     ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
     "molecular_coupling": [
      "N/A",
      null
@@ -4409,12 +5647,16 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 11,
+   "unit": 47,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.271,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -4496,27 +5738,29 @@
    "telluric_per_line": []
   },
   {
-   "unit": 11,
+   "unit": 47,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
-   "A": 5.202,
+   "A": 5.176,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "GRADED",
    "element": "K",
    "band": "NIR",
-   "holds": [],
-   "verdict": null,
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
    "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
-   "sigma_reported": 0.11124568778534624,
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.0900039824383363
+     0.07479053620196642
     ],
     "transition_data": [
      "MEASURED",
-     0.0019230184606498192
+     0.0017554676489946108
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4540,15 +5784,11 @@
     ],
     "nlte": [
      "MEASURED",
-     0.0616877272727273
+     0.052093863636363646
     ],
     "pseudo_continuum": [
      "N/A",
      null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
     ],
     "molecular_coupling": [
      "N/A",
@@ -4573,32 +5813,38 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 11,
+   "unit": 47,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-   "A": 5.293,
+   "A": 5.29,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "GRADED",
    "element": "K",
    "band": "NIR",
-   "holds": [],
-   "verdict": null,
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
    "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-   "sigma_reported": 0.11211623655831483,
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11000245451806978
+     0.09930740713114565
     ],
     "transition_data": [
      "MEASURED",
-     0.0019230184606498192
+     0.0017554676489946108
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4628,10 +5874,6 @@
      "N/A",
      null
     ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
     "molecular_coupling": [
      "N/A",
      null
@@ -4655,32 +5897,38 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 12,
+   "unit": 48,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
-   "A": 5.304,
+   "A": 5.283,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "GRADED-FREECONT",
    "element": "K",
    "band": "NIR",
-   "holds": [],
-   "verdict": null,
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
    "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_products.csv",
-   "sigma_reported": 0.11853594602482406,
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11653866311229076
+     0.1608878836678235
     ],
     "transition_data": [
      "MEASURED",
-     0.0019230184606498192
+     0.0017554676489946108
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4710,10 +5958,6 @@
      "N/A",
      null
     ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
     "molecular_coupling": [
      "N/A",
      null
@@ -4737,12 +5981,16 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 12,
+   "unit": 48,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.243,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -4824,27 +6072,29 @@
    "telluric_per_line": []
   },
   {
-   "unit": 12,
+   "unit": 48,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_ENGINE-A_lines.csv",
-   "A": 5.217,
+   "A": 5.181,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "GRADED-FREECONT",
    "element": "K",
    "band": "NIR",
-   "holds": [],
-   "verdict": null,
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
    "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_ENGINE-A_products.csv",
-   "sigma_reported": 0.10857179240198708,
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.08667726293155428
+     0.12354394501889672
     ],
     "transition_data": [
      "MEASURED",
-     0.0019230184606498192
+     0.0017554676489946108
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4868,15 +6118,11 @@
     ],
     "nlte": [
      "MEASURED",
-     0.0616877272727273
+     0.052093863636363646
     ],
     "pseudo_continuum": [
      "N/A",
      null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
     ],
     "molecular_coupling": [
      "N/A",
@@ -4901,32 +6147,38 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 12,
+   "unit": 48,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
-   "A": 5.304,
+   "A": 5.283,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "GRADED-FREECONT",
    "element": "K",
    "band": "NIR",
-   "holds": [],
-   "verdict": null,
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
    "notes": [],
    "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_ENGINE-B_products.csv",
-   "sigma_reported": 0.11853594602482406,
+   "sigma_reported": null,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11653866311229076
+     0.1608878836678235
     ],
     "transition_data": [
      "MEASURED",
-     0.0019230184606498192
+     0.0017554676489946108
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4956,10 +6208,6 @@
      "N/A",
      null
     ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
     "molecular_coupling": [
      "N/A",
      null
@@ -4983,12 +6231,16 @@
     "telluric": [
      "N/A",
      null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
     ]
    },
    "telluric_per_line": []
   },
   {
-   "unit": 13,
+   "unit": 49,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_1D-LTE_lines.csv",
    "A": 5.29,
    "key_treatment": "1D-LTE",
@@ -5070,7 +6322,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 13,
+   "unit": 49,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.271,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -5152,7 +6404,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 13,
+   "unit": 49,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_ENGINE-A_lines.csv",
    "A": 5.211,
    "key_treatment": "ENGINE-A",
@@ -5234,7 +6486,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 13,
+   "unit": 49,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_ENGINE-B_lines.csv",
    "A": 5.29,
    "key_treatment": "ENGINE-B",
@@ -5316,7 +6568,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 14,
+   "unit": 50,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_FREECONT_1D-LTE_lines.csv",
    "A": 5.261,
    "key_treatment": "1D-LTE",
@@ -5398,7 +6650,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 14,
+   "unit": 50,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_FREECONT_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.243,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -5480,7 +6732,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 14,
+   "unit": 50,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_FREECONT_ENGINE-A_lines.csv",
    "A": 5.183,
    "key_treatment": "ENGINE-A",
@@ -5562,7 +6814,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 14,
+   "unit": 50,
    "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_AGSS21_FREECONT_ENGINE-B_lines.csv",
    "A": 5.261,
    "key_treatment": "ENGINE-B",
@@ -5644,7 +6896,643 @@
    "telluric_per_line": []
   },
   {
-   "unit": 15,
+   "unit": 51,
+   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.29,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.15373590721320335
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.00215
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 51,
+   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.122,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.11812953276235975
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.00215
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.0923145454545455
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 51,
+   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.29,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.15373590721320335
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.00215
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 52,
+   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": 5.384,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.2531124173827379
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.00215
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 52,
+   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_lines.csv",
+   "A": 5.178,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.19454704569313327
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.00215
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.0923145454545455
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 52,
+   "stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": 5.384,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "holds": [
+    "hfs_isotopes"
+   ],
+   "verdict": "unresolved components: hfs_isotopes",
+   "notes": [],
+   "prod_stem": "KI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_products.csv",
+   "sigma_reported": null,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.2531124173827379
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.00215
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "HOLD",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 53,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 53,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 54,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 54,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 55,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 55,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 56,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 56,
+   "stem": "KI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 57,
+   "stem": "KI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 57,
+   "stem": "KI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 58,
+   "stem": "KI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 58,
+   "stem": "KI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 59,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 5.254,
    "key_treatment": "1D-LTE",
@@ -5726,7 +7614,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 15,
+   "unit": 59,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.216,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -5808,7 +7696,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 15,
+   "unit": 59,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 5.141,
    "key_treatment": "ENGINE-A",
@@ -5890,7 +7778,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 15,
+   "unit": 59,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 5.254,
    "key_treatment": "ENGINE-B",
@@ -5972,7 +7860,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 16,
+   "unit": 60,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
    "A": 5.238,
    "key_treatment": "1D-LTE",
@@ -6054,7 +7942,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 16,
+   "unit": 60,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.202,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -6136,7 +8024,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 16,
+   "unit": 60,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_ENGINE-A_lines.csv",
    "A": 5.146,
    "key_treatment": "ENGINE-A",
@@ -6218,7 +8106,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 16,
+   "unit": 60,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
    "A": 5.238,
    "key_treatment": "ENGINE-B",
@@ -6300,7 +8188,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 17,
+   "unit": 61,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_1D-LTE_lines.csv",
    "A": 5.234,
    "key_treatment": "1D-LTE",
@@ -6382,7 +8270,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 17,
+   "unit": 61,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.216,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -6464,7 +8352,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 17,
+   "unit": 61,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_ENGINE-A_lines.csv",
    "A": 5.155,
    "key_treatment": "ENGINE-A",
@@ -6546,7 +8434,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 17,
+   "unit": 61,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_ENGINE-B_lines.csv",
    "A": 5.234,
    "key_treatment": "ENGINE-B",
@@ -6628,7 +8516,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 18,
+   "unit": 62,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_FREECONT_1D-LTE_lines.csv",
    "A": 5.22,
    "key_treatment": "1D-LTE",
@@ -6710,7 +8598,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 18,
+   "unit": 62,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_FREECONT_ENGINE-A-3DNLTE_lines.csv",
    "A": 5.202,
    "key_treatment": "ENGINE-A-3DNLTE",
@@ -6792,7 +8680,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 18,
+   "unit": 62,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_FREECONT_ENGINE-A_lines.csv",
    "A": 5.141,
    "key_treatment": "ENGINE-A",
@@ -6874,7 +8762,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 18,
+   "unit": 62,
    "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_AGSS21_FREECONT_ENGINE-B_lines.csv",
    "A": 5.22,
    "key_treatment": "ENGINE-B",
@@ -6956,7 +8844,1199 @@
    "telluric_per_line": []
   },
   {
-   "unit": 19,
+   "unit": 63,
+   "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.379,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.21178644117758497,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.2104906965481689
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0024826061575153905
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 63,
+   "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.09,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.2271420289951187,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.1895567437732496
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0024826061575153905
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.1229413636363637
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 63,
+   "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.379,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "NIR",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.21178644117758497,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.2104906965481689
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0024826061575153905
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 64,
+   "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": 5.458,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_products.csv",
+   "sigma_reported": 0.09430062448243785,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.09135340412072458
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0024826061575153905
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 64,
+   "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_lines.csv",
+   "A": 5.169,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_products.csv",
+   "sigma_reported": 0.13660151411771254,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.05475610863775542
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0024826061575153905
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.1229413636363637
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 64,
+   "stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": 5.458,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "NIR",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_products.csv",
+   "sigma_reported": 0.09430062448243785,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.09135340412072458
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0024826061575153905
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 65,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "J-edge",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 65,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED",
+   "element": "K",
+   "band": "J-edge",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 66,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": 6.569,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_products.csv",
+   "sigma_reported": 0.07747234496506798,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0733962140330582
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0086
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 66,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": 6.569,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_ENGINE-B_products.csv",
+   "sigma_reported": 0.07747234496506798,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0733962140330582
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0086
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 67,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 6.06,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.07999258135400301,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0765363513088832
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 67,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 6.06,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.07999258135400301,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0765363513088832
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 68,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": 6.569,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_products.csv",
+   "sigma_reported": 0.07747234496506798,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0733962140330582
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0086
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 68,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": 6.569,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_products.csv",
+   "sigma_reported": 0.07747234496506798,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0733962140330582
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0086
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 69,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": 6.06,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_THEORETICAL_products.csv",
+   "sigma_reported": 0.07999258135400301,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0765363513088832
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 69,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": 6.06,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "J-edge",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_THEORETICAL_ENGINE-B_products.csv",
+   "sigma_reported": 0.07999258135400301,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0765363513088832
+    ],
+    "transition_data": [
+     "N/A",
+     null
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 70,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_THEORETICAL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_THEORETICAL-FREECONT",
+   "element": "K",
+   "band": "J-edge",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 70,
+   "stem": "KI_13012_13487_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-K_THEORETICAL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-K_THEORETICAL-FREECONT",
+   "element": "K",
+   "band": "J-edge",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 71,
    "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 5.441,
    "key_treatment": "1D-LTE",
@@ -7038,7 +10118,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 19,
+   "unit": 71,
    "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 5.449,
    "key_treatment": "ENGINE-A",
@@ -7120,7 +10200,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 19,
+   "unit": 71,
    "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 5.441,
    "key_treatment": "ENGINE-B",
@@ -7202,7 +10282,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 20,
+   "unit": 72,
    "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
    "A": 5.306,
    "key_treatment": "1D-LTE",
@@ -7284,7 +10364,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 20,
+   "unit": 72,
    "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-A_lines.csv",
    "A": 5.313,
    "key_treatment": "ENGINE-A",
@@ -7366,7 +10446,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 20,
+   "unit": 72,
    "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
    "A": 5.306,
    "key_treatment": "ENGINE-B",
@@ -7448,7 +10528,543 @@
    "telluric_per_line": []
   },
   {
-   "unit": 21,
+   "unit": 73,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.441,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.07428166182376492,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.06870018401212744
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 73,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.449,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.08011095607530955,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.06870018401212744
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 73,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.441,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.07428166182376492,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.06870018401212744
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 74,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": 5.306,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_FREECONT_products.csv",
+   "sigma_reported": 0.09452746523297052,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.09020749239043532
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 74,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_lines.csv",
+   "A": 5.313,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_products.csv",
+   "sigma_reported": 0.09917379534620246,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.09020749239043532
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 74,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": 5.306,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_products.csv",
+   "sigma_reported": 0.09452746523297052,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.09020749239043532
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 75,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 75,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 76,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_THEORETICAL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_THEORETICAL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 76,
+   "stem": "KI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-K_THEORETICAL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-K_THEORETICAL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 77,
    "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": 5.005,
    "key_treatment": "1D-LTE",
@@ -7530,7 +11146,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 21,
+   "unit": 77,
    "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-A_lines.csv",
    "A": 5.012,
    "key_treatment": "ENGINE-A",
@@ -7612,7 +11228,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 21,
+   "unit": 77,
    "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": 5.005,
    "key_treatment": "ENGINE-B",
@@ -7694,7 +11310,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 22,
+   "unit": 78,
    "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
    "A": 4.987,
    "key_treatment": "1D-LTE",
@@ -7776,7 +11392,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 22,
+   "unit": 78,
    "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-A_lines.csv",
    "A": 4.995,
    "key_treatment": "ENGINE-A",
@@ -7858,7 +11474,7 @@
    "telluric_per_line": []
   },
   {
-   "unit": 22,
+   "unit": 78,
    "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
    "A": 4.987,
    "key_treatment": "ENGINE-B",
@@ -7940,7 +11556,543 @@
    "telluric_per_line": []
   },
   {
-   "unit": 23,
+   "unit": 79,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": 5.005,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_products.csv",
+   "sigma_reported": 0.03273599749753704,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.016540723447260302
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 79,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_ENGINE-A_lines.csv",
+   "A": 5.012,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_ENGINE-A_products.csv",
+   "sigma_reported": 0.04440321533581494,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.016540723447260302
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 79,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": 5.005,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_ENGINE-B_products.csv",
+   "sigma_reported": 0.03273599749753704,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.016540723447260302
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 80,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": 4.987,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_FREECONT_products.csv",
+   "sigma_reported": 0.033331829846583914,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.017690700407887124
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 80,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_lines.csv",
+   "A": 4.995,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-A_products.csv",
+   "sigma_reported": 0.04484429596862484,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.017690700407887124
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 80,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": 4.987,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_products.csv",
+   "sigma_reported": 0.033331829846583914,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.017690700407887124
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.01603277892319357
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.023259406699226114
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 81,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 81,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 82,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_THEORETICAL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_THEORETICAL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 82,
+   "stem": "KI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-K_THEORETICAL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-K_THEORETICAL-FREECONT",
+   "element": "K",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 83,
    "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_1D-LTE_lines.csv",
    "A": null,
    "key_treatment": "1D-LTE",
@@ -7951,7 +12103,7 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 23,
+   "unit": 83,
    "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_ENGINE-B_lines.csv",
    "A": null,
    "key_treatment": "ENGINE-B",
@@ -7962,7 +12114,7 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 24,
+   "unit": 84,
    "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
    "A": null,
    "key_treatment": "1D-LTE",
@@ -7973,12 +12125,100 @@
    "skip": "product has no value (no line in the aggregate)"
   },
   {
-   "unit": 24,
+   "unit": 84,
    "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
    "A": null,
    "key_treatment": "ENGINE-B",
    "holding": "solar_crires_plus_k_rya1219",
    "selector": "GRADED-FREECONT",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 85,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 85,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_NIST_ALL",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 86,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 86,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_NIST_ALL-FREECONT",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 87,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 87,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_THEORETICAL",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 88,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_THEORETICAL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_THEORETICAL-FREECONT",
+   "element": "K",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 88,
+   "stem": "KI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-K_THEORETICAL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-K_THEORETICAL-FREECONT",
    "element": "K",
    "band": "K",
    "skip": "product has no value (no line in the aggregate)"
