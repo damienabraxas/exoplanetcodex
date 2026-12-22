@@ -132,6 +132,8 @@ def test_a_line_in_a_band_gap_is_owed(tmp_path, monkeypatch):
 
 def test_band_of_follows_the_synthesis_bands():
     assert lc.band_of(6938.763) == "red-optical"
+    assert lc.band_of(13381.93) == "J-edge"         # CRIRES+ J pixels past NIR (RYA-734)
+    assert lc.band_of(12999.0) == "NIR"             # NIR itself is unchanged
     assert lc.band_of(14190.0) is None              # J-H gap
     assert lc.band_of(18624.787) is None            # H-K gap
 
@@ -223,3 +225,14 @@ def test_a_gap_no_holding_observes_is_held_but_an_observed_gap_is_owed(tmp_path,
     st = {r["wavelength_air_A"]: r for r in cov["rows"]}
     assert st[14152.4]["status"] == lc.HELD and "J arm ends" in st[14152.4]["evidence"]
     assert st[13377.79]["status"] == lc.OWED
+
+
+def test_the_j_edge_list_stays_out_of_every_nir_cells_identity():
+    """RYA-734 (Ryan: "don't touch finished elements"): NIR cells fingerprint every list whose
+    name range overlaps their +GF_SCOPE_PAD_A scope; the J-edge list must not be one of them."""
+    from pipeline import run_matrix as rm
+    from config.synth_bands import SYNTH_BANDS
+    nir = SYNTH_BANDS["NIR"]
+    lists = rm.synthesis_lists_for(nir.lo_A - rm.GF_SCOPE_PAD_A, nir.hi_A + rm.GF_SCOPE_PAD_A)
+    assert all("ispec_j_" not in str(p) for p in lists)
+    assert SYNTH_BANDS["J-edge"].lo_A - SYNTH_BANDS["J-edge"].half_width_A >= 13011.0
