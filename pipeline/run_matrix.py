@@ -490,7 +490,7 @@ def _openmulti3d_hold(d: RunDescriptor) -> str:
 
         atom = omn.DECKS[d.element]["atom"]
         reach = atom_ion_reach(atom)
-        if reach and reach.get(parse_ion(d.ion)) is False:
+        if reach and not reach.get(parse_ion(d.ion), False):
             return f"ENGINE: {atom} has no bound-bound transitions for {d.element} {d.ion}"
     return ""
 
@@ -1863,7 +1863,11 @@ def ensure_nlte_labels(element: str, *, dry_run: bool, echo: bool = True) -> dic
                     from pipeline.model_atom import read_gerber_atom
                     levels = read_gerber_atom(Path(str(codex_path("grids.gerber_ts"))) / deck["atom"])
                 raw = Path(str(codex_path("data.vald_raw")))
-                rows, st = nls.label_list(lst, element, levels, [raw / e for e in extracts])
+                # An overlay holds the lines VALD's extracts lack: take their levels' terms from
+                # the levels' other transitions (RYA-730).
+                rows, st = nls.label_list(lst, element, levels, [raw / e for e in extracts],
+                                          level_paths=([raw / e for e in extracts]
+                                                       if name.startswith("element_overlays/") else None))
                 if len(rows):
                     nls.write_sidecar(lst, [rows])
                 out[name] = ", ".join(f"{k} labelled {v['labelled']}/{v['lines']}" for k, v in st.items()) or "no lines"
@@ -1895,8 +1899,19 @@ def _ensure_ges_labels(element: str, deck: dict, gen, *, dry_run: bool) -> str:
     if not graded:
         return "no graded set: GES labels used as they are"
     lab, n = nls.ges_graded_share(element, ges, graded)
-    if not n or lab / n >= nls.GES_MIN_GRADED_SHARE:
+    if not n:
         return f"GES labels {lab}/{n} graded lines: used as they are"
+    if lab / n >= nls.GES_MIN_GRADED_SHARE:
+        from pipeline.model_atom import read_gerber_atom as _rga
+        try:
+            wrong = nls.ges_labels_against_j(
+                element, ges, _rga(Path(str(codex_path("grids.gerber_ts"))) / deck["atom"]))
+        except Exception as exc:                              # noqa: BLE001
+            return (f"GES labels {lab}/{n} graded lines: used as they are "
+                    f"(J check not possible here: {type(exc).__name__})")
+        if not wrong:
+            return f"GES labels {lab}/{n} graded lines: used as they are"
+        print(f"NLTE labels {element} ges_v6: {wrong} GES label(s) contradict the line's own J")
     if (ROOT / "data" / "products" / "solar" / f"{element}.json").exists():
         return f"GES labels only {lab}/{n} graded lines; feed published, NOT relabelled (Ryan's call)"
     if dry_run:

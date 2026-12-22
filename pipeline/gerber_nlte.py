@@ -396,9 +396,9 @@ def nlte_ion_capability(element: str, ion) -> tuple:
         stage = int(parse_ion(ion))
     except (KeyError, ValueError, TypeError):
         return (None, "")
-    ok = reach.get(stage)
-    if ok is None:
-        return (None, "")
+    # A stage a MEASURED atom does not contain (Mn IV in atom.mn281kbc) has no levels to depart:
+    # that is a no, not an unknown (RYA-730: Mn IV cells would have run and returned LTE).
+    ok = reach.get(stage, False)
     if ok:
         return (True, "")
     note = FE_II_NLTE_LIMIT if (element == "Fe" and stage == 2) else (
