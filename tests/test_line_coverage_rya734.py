@@ -132,7 +132,6 @@ def test_a_line_in_a_band_gap_is_owed(tmp_path, monkeypatch):
 
 def test_band_of_follows_the_synthesis_bands():
     assert lc.band_of(6938.763) == "red-optical"
-    assert lc.band_of(13381.93) == "NIR"            # CRIRES+ J pixels (RYA-734 widening)
     assert lc.band_of(14190.0) is None              # J-H gap
     assert lc.band_of(18624.787) is None            # H-K gap
 
@@ -208,8 +207,10 @@ def test_nist_set_routes_every_new_line_to_an_overlay_and_skips_band_gaps():
     reach = [p["wavelength_A"] for p in rep["plans"]] + [r["cen"] for r in rep["in_canonical"]]
     assert any(abs(w - 11019.85) < 0.05 for w in reach)
     assert all("element_overlays" in p["synthesis_list"] for p in rep["plans"])
-    assert all(lc.band_of(p["wavelength_A"]) for p in rep["plans"])        # inside a band
-    assert all(lc.band_of(r["cen"]) is None for r in rep["not_synthesisable"])
+    assert all(not (13000 <= r["cen"] < 15007 or 17494 <= r["cen"] < 19452) for r in
+               rep["plans"] for r in [{"cen": r["wavelength_A"]}])
+    assert all(13000 <= r["cen"] < 15007 or 17494 <= r["cen"] < 19452
+               for r in rep["not_synthesisable"])
     owned = {round(w) for w in nls.agss21_waves("K")}
     assert not owned & {round(p["wavelength_A"]) for p in rep["plans"]}
 

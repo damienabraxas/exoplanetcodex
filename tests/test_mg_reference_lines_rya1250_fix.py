@@ -17,7 +17,7 @@ from pipeline import published_line_add as pla
 ROOT = Path(__file__).resolve().parents[1]
 LISTS = {"ir": ROOT / "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv",
          "h": ROOT / "data/linelists/ispec_h_15007_17494/atomic_lines.tsv",
-         "k": ROOT / "data/linelists/ispec_k_19452_25000/atomic_lines.tsv"}
+         "k": ROOT / "data/linelists/ispec_k_19452_24846/atomic_lines.tsv"}
 
 
 def _synth_totals(lst: str, tag: str) -> dict:

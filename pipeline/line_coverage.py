@@ -222,7 +222,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
         w, ion, band = ln["wavelength_air_A"], ln["ion"], ln["band"]
         base = {k: ln[k] for k in ("species", "wavelength_air_A", "log_gf", "gf_tier",
                                    "grade_class")}
-        if (gap := _unobserved(star, float(ln["wavelength_air_A"]))):
+        if band is None and (gap := _unobserved(star, float(ln["wavelength_air_A"]))):
             out_rows.append({**base, "band": "", "treatment": "", "status": HELD,
                              "evidence": f"no solar holding observes it: {gap}"})
             continue
