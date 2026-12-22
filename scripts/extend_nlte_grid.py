@@ -78,13 +78,20 @@ def _synth_rows(wl: float) -> pd.DataFrame:
 def atomic(wl: float):
     """(log gf, EP, E_up, vdW) -- gf/EP from canonical_gf, vdW from the synthesis list."""
     cg = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False,
-                     usecols=["species", "wavelength_air_A", "excitation_potential_eV", "log_gf", "gf_sigma_dex"])
-    m = cg[(cg.species == f"{ELEMENT} {_INT2ROMAN[ION]}") & ((cg.wavelength_air_A - wl).abs() < 0.01)]
+                     usecols=["species", "wavelength_air_A", "excitation_potential_eV", "log_gf", "gf_sigma_dex",
+                              "line_id", "adjudication_status"])
+    frag = cg.adjudication_status.astype(str).str.extract(r"hfs_fragment_of_([^;,\s]+)")[0]
+    m = cg[frag.isna() & (cg.species == f"{ELEMENT} {_INT2ROMAN[ION]}") & ((cg.wavelength_air_A - wl).abs() < 0.01)]
     if len(m) > 1 and m.gf_sigma_dex.notna().sum() == 1:
         m = m[m.gf_sigma_dex.notna()]            # the graded line; prepare only asks for those
     if len(m) != 1:
         raise ValueError(f"{ELEMENT} {_INT2ROMAN[ION]} {wl}: {len(m)} canonical rows within 0.01 A")
-    loggf, ep = float(m.log_gf.iloc[0]), float(m.excitation_potential_eV.iloc[0])
+    # RYA-730: a wide IR hyperfine pattern is several canonical rows; the line's gf is their sum
+    loggf = float(m.log_gf.iloc[0])
+    parts = cg.log_gf[frag == str(m.line_id.iloc[0])].astype(float)
+    if len(parts):
+        loggf = float(np.log10(10 ** loggf + (10 ** parts).sum()))
+    ep = float(m.excitation_potential_eV.iloc[0])
     ll = _synth_rows(wl)
     s = ll[((ll.wave_A - wl).abs() < 0.05) & ((ll.lower_state_eV - ep).abs() < 0.03)]
     if ION != 1:
