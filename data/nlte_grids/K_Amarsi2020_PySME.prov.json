@@ -101,6 +101,25 @@
       "atomic_data": "log gf + EP from canonical_gf (the values the measurement used); vdW from the covering synthesis list (RYA-410 rule); labels by pysme_nlte.labels_by_selection_rules",
       "existing_rows": "untouched",
       "script": "scripts/extend_nlte_grid.py"
+    },
+    {
+      "ticket": "RYA-734",
+      "date": "2026-12-22",
+      "ion": 1,
+      "added_waves": [
+        7686.785,
+        7777.672,
+        7865.106,
+        7866.039,
+        7956.824,
+        8078.103,
+        9595.689,
+        11019.847
+      ],
+      "why": "line coverage: 8 aggregated K I lines had no ENGINE-A row",
+      "atomic_data": "log gf + EP from canonical_gf (the values the measurement used); vdW from the covering synthesis list (RYA-410 rule); labels by pysme_nlte.labels_by_selection_rules",
+      "existing_rows": "untouched",
+      "script": "scripts/extend_nlte_grid.py"
     }
   ],
   "not_derivable_by_ion": {
