@@ -214,16 +214,20 @@ def apply(plans: list[dict], *, citation: dict, tier: str | None = None, status:
             by_list.setdefault(p["synthesis_list"], []).extend(p["_components"])
     for rel, recs in by_list.items():
         path = ROOT / rel
-        base = ispec.read_atomic_linelist(str(path))
+        # An element overlay (RYA-734) starts empty: the first add creates it.
+        from pipeline import element_overlay as eo
+        ov = eo.is_overlay(path)
         add = nl.to_ispec_array(recs)
+        base = (None if not path.exists() else
+                eo.read(path, add.dtype) if ov else ispec.read_atomic_linelist(str(path)))
         # fdamp 0.0 is NOT a default: our Turbospectrum DROPS the line (RYA-1232, measured).
         # VALD gives no vdW for these -> Unsöld x 2.5, GESv6's own factor (Na I 2.0), the
         # value RYA-1232's nearuv_linelist.unsold_fdamp writes.
         z = add["turbospectrum_fdamp"] == 0.0
         add["turbospectrum_fdamp"][z] = [UNSOLD_FDAMP.get(str(e).split()[0], 2.5)
                                          for e in add["element"][z]]
-        merged = np.concatenate([base, add.astype(base.dtype)])
-        nl.write(merged[np.argsort(merged["wave_A"], kind="stable")], path)
+        merged = add if base is None else np.concatenate([base, add.astype(base.dtype)])
+        (eo.write if ov else nl.write)(merged[np.argsort(merged["wave_A"], kind="stable")], path)
         if element_scoped:
             keep = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False,
                                usecols=["element", "wave_A"])

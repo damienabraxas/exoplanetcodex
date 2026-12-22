@@ -126,29 +126,6 @@ def _nist_not_ingested(symbol: str, canon_sel) -> list[dict]:
     return out
 
 
-def _no_spectrum(star: str, w: float) -> str:
-    """RYA-730: the reason when NO wired holding holds flux at `w` (asked of the reader the
-    fits use, holding by holding), else "". Only the reader's own "not covered" (LookupError)
-    counts: a missing file or any other failure leaves the line OWED."""
-    import sys
-    if str(ROOT / "scripts") not in sys.path:
-        sys.path.insert(0, str(ROOT / "scripts"))
-    from measure_band_ew import load_window_ex
-    unwired, n = set(rm.unwired_holdings(star)), 0
-    for h in rm.holdings_for(star):
-        if rm.is_raw(h) or h["holding_id"] in unwired:
-            continue
-        try:
-            load_window_ex(h["instrument_id"], float(w), 0.5, holding=h["holding_id"])
-        except LookupError:
-            n += 1
-        except Exception:                                      # noqa: BLE001
-            return ""
-        else:
-            return ""
-    return f"no spectrum we hold covers this wavelength ({n} holdings asked)" if n else ""
-
-
 def _ledger(star: str, symbol: str) -> dict:
     led = json.loads((rm.REPORT_DIR / "inputs_hashes.json").read_text())
     return {k: v for k, v in led.items() if k.startswith(f"{star}|{symbol}|")}
@@ -247,17 +224,16 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
         w, ion, band = ln["wavelength_air_A"], ln["ion"], ln["band"]
         base = {k: ln[k] for k in ("species", "wavelength_air_A", "log_gf", "gf_tier",
                                    "grade_class")}
+        if band is None and (gap := _unobserved(star, float(ln["wavelength_air_A"]))):
+            out_rows.append({**base, "band": "", "treatment": "", "status": HELD,
+                             "evidence": f"no solar holding observes it: {gap}"})
+            continue
         if ln["grade_class"] == "not-in-canonical":
             out_rows.append({**base, "band": band or "", "treatment": "", "status": OWED,
                              "evidence": f"NIST ASD line ({ln['gf_tier']}) absent from "
                                          f"canonical_gf: ingest it, then measure it"})
             continue
         if band is None:
-            _why = _no_spectrum(star, w)
-            if _why:
-                out_rows.append({**base, "band": "", "treatment": "", "status": HELD,
-                                 "evidence": _why})
-                continue
             out_rows.append({**base, "band": "", "treatment": "", "status": OWED,
                              "evidence": "no ORCH band covers this wavelength (band gap)"})
             continue
@@ -336,6 +312,19 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
     if not sel_hits:
         return OWED, "no selection record for this band's cells (re-run the band)"
     return OWED, "never fitted: " + "; ".join(notes)[:140]
+
+
+UNOBSERVED = ROOT / "data" / "catalog" / "solar_observed_extent_rya734.csv"
+
+
+def _unobserved(star: str, w: float) -> str | None:
+    """The measured reason no holding of `star` observes `w`, or None (data/catalog file)."""
+    import pandas as pd
+    if not UNOBSERVED.exists():
+        return None
+    d = pd.read_csv(UNOBSERVED, comment="#")
+    hit = d[(d.star == star) & (d.lo_A <= w) & (w < d.hi_A)]
+    return str(hit.evidence.iloc[0]) if len(hit) else None
 
 
 def _cited_3d_waves(symbol: str, ion: str, star: str, waves: list[float]) -> list[float]:

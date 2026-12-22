@@ -174,6 +174,10 @@ def _in_synthesis_list(species: str, w: float) -> str | None:
         from config.constants import ISPEC_DIR
         path = ISPEC_DIR / \
             "input/linelists/transitions/GESv6_atom_hfs_iso.420_920nm/atomic_lines.tsv"
+    from pipeline.element_overlay import holds as _overlay_holds
+    _ov = _overlay_holds(species, w)
+    if _ov:
+        return _ov
     if not path.exists():
         return None
     if path not in _SYN:

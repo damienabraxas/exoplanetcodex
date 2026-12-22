@@ -5,6 +5,7 @@ checked for that band and engine, that means every line." K reached `coverage DO
 graded lines and every theoretical-gf line never fitted; these tests pin the per-line gate.
 """
 import csv
+import numpy as np
 import json
 import sys
 from pathlib import Path
@@ -123,8 +124,7 @@ def test_engine_a_line_the_grid_records_as_not_derivable_is_held(tmp_path, monke
 
 
 def test_a_line_in_a_band_gap_is_owed(tmp_path, monkeypatch):
-    _setup(tmp_path, monkeypatch, [_line(14190.105, None)], [])
-    monkeypatch.setattr(lc, "_no_spectrum", lambda star, w: "")   # a holding reaches it
+    _setup(tmp_path, monkeypatch, [_line(13397.06, None)], [])   # on CRIRES+ J pixels
     cov = lc.line_coverage("solar", "K", coverage_rows=[])
     assert cov["rows"][0]["status"] == lc.OWED and "band gap" in cov["rows"][0]["evidence"]
     assert not cov["done"]
@@ -155,3 +155,71 @@ def test_the_ungraded_template_expands_to_a_theoretical_codex_set_per_element():
     names = {s["name"] for s in ls.load_sources()}
     assert {"K_THEORETICAL", "LI_THEORETICAL"} <= names
     assert ls.theoretical_codex("K_THEORETICAL") is not None
+
+
+# ── element overlays (pipeline/element_overlay.py) ────────────────────────────────────────
+
+def _ispec():
+    import os
+    p = os.environ.get("ISPEC_DIR")
+    if p and p not in sys.path:
+        sys.path.insert(0, p)
+    import pytest
+    return pytest.importorskip("ispec")
+
+
+def test_overlay_merges_only_for_its_own_element(tmp_path, monkeypatch):
+    ispec = _ispec()
+    from pipeline import element_overlay as eo
+    base = ROOT / "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv"
+    ll = ispec.read_atomic_linelist(str(base))
+    monkeypatch.setattr(eo, "OVERLAY_ROOT", tmp_path)
+    one = ll[[str(e).strip() == "K 1" for e in ll["element"]]][:1].copy()
+    one["wave_A"] = 11019.847
+    eo.write(one, eo.overlay_for(base))                      # a ONE-line overlay round-trips
+    same, n = eo.merge(ll, base, "Fe")
+    assert n == 0 and same is ll                             # another element: untouched
+    merged, n = eo.merge(ll, base, "K")
+    assert n == 1 and len(merged) == len(ll) + 1
+    assert np.all(np.diff(merged["wave_A"]) >= 0)
+    assert eo.fingerprints("Fe", 9200, 13000) == []          # no row -> no identity row
+    assert len(eo.fingerprints("K", 9200, 13000)) == 1
+
+
+def test_another_elements_overlay_rows_leave_canonical_identity_alone(tmp_path):
+    from pipeline import run_matrix as rm
+    from pipeline.element_overlay import OVERLAY_STATUS
+    f = tmp_path / "canon.csv"
+    hdr = "line_id,species,wavelength_air_A,adjudication_status\n"
+    f.write_text(hdr + "gf_1,Fe I,11000.0,lab\n")
+    fe_before = rm._rows_fingerprint(f, "wavelength_air_A", 10000, 12000, overlay_element="Fe")
+    k_before = rm._rows_fingerprint(f, "wavelength_air_A", 10000, 12000, overlay_element="K")
+    f.write_text(hdr + "gf_1,Fe I,11000.0,lab\n" + f"gf_2,K I,11019.847,{OVERLAY_STATUS}_nist_rya734\n")
+    assert rm._rows_fingerprint(f, "wavelength_air_A", 10000, 12000, overlay_element="Fe") == fe_before
+    assert rm._rows_fingerprint(f, "wavelength_air_A", 10000, 12000, overlay_element="K") != k_before
+
+
+def test_nist_set_routes_every_new_line_to_an_overlay_and_skips_band_gaps():
+    from pipeline import nist_line_set as nls
+    rep = nls.build("K", "I", write=False, echo=False)
+    # Either still to add or already added: K I 11019.85 (NIST AA, never in canonical_gf
+    # before RYA-734) must be reachable through the set.
+    reach = [p["wavelength_A"] for p in rep["plans"]] + [r["cen"] for r in rep["in_canonical"]]
+    assert any(abs(w - 11019.85) < 0.05 for w in reach)
+    assert all("element_overlays" in p["synthesis_list"] for p in rep["plans"])
+    assert all(not (13000 <= r["cen"] < 15007 or 17494 <= r["cen"] < 19452) for r in
+               rep["plans"] for r in [{"cen": r["wavelength_A"]}])
+    assert all(13000 <= r["cen"] < 15007 or 17494 <= r["cen"] < 19452
+               for r in rep["not_synthesisable"])
+    owned = {round(w) for w in nls.agss21_waves("K")}
+    assert not owned & {round(p["wavelength_A"]) for p in rep["plans"]}
+
+
+def test_a_gap_no_holding_observes_is_held_but_an_observed_gap_is_owed(tmp_path, monkeypatch):
+    # 14152 A: between the J arm (ends 13494.8) and H (starts 15007.11) -> HELD, cited.
+    # 13377.79: outside every synthesis band, but on CRIRES+ J1226/J1228 pixels -> OWED.
+    _setup(tmp_path, monkeypatch, [_line(14152.4, None), _line(13377.79, None)], [])
+    cov = lc.line_coverage("solar", "K", coverage_rows=[])
+    st = {r["wavelength_air_A"]: r for r in cov["rows"]}
+    assert st[14152.4]["status"] == lc.HELD and "J arm ends" in st[14152.4]["evidence"]
+    assert st[13377.79]["status"] == lc.OWED

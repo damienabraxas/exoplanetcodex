@@ -728,6 +728,12 @@ def _load_synth_resources(linelist_file: str = None,
         label = 'GES' if linelist_file is None else Path(str(path)).parent.name
         print(f"  [synth] Loading {label} linelist (first call — cached)...")
         ll = ispec.read_atomic_linelist(str(path))
+        # RYA-734: lines this element added beside the list (pipeline/element_overlay.py),
+        # merged for this element only -- every other element's list is unchanged.
+        from pipeline.element_overlay import merge as _overlay_merge
+        ll, _n_ov = _overlay_merge(ll, path, nlte_label_element)
+        if _n_ov:
+            print(f"  [synth] element overlay: {_n_ov} {nlte_label_element} line(s) merged")
         if linelist_file is not None:
             # RYA-1250: NLTE level labels live beside a VALD-built list, not in it, so an
             # LTE cell's fingerprint does not move when an element is labelled. LTE ignores
