@@ -290,19 +290,19 @@ def resolve_lines(element: str, ion: str, wavelengths, linelist,
     rows = []
     for i, w in enumerate(ws):
         ep = eps[i]
+        tol = LINELIST_MATCH_TOL_A if ep is None else LINELIST_MATCH_TOL_EPKEY_A
         if ep is not None and wide:
             same = np.flatnonzero(np.abs(lep - ep) <= EP_MATCH_TOL_EV)
             same = same[np.argsort(lw[same])]
             part = np.split(same, np.flatnonzero(np.diff(lw[same]) > CLUSTER_GAP_A) + 1)
             part = [c for c in part if len(c) > 1
-                    and np.abs(lw[c] - w).min() <= LINELIST_MATCH_TOL_EPKEY_A]
+                    and np.abs(lw[c] - w).min() <= tol]
             if len(part) == 1:
                 c = part[0]
                 rows.append({"wavelength_air_A": w, "ep_eV": float(lep[c].mean()),
                              "log_gf": float(np.log10(np.sum(10.0 ** lgf[c]))),
                              "resolved": True, "unresolved_why": ""})
                 continue
-        tol = LINELIST_MATCH_TOL_A if ep is None else LINELIST_MATCH_TOL_EPKEY_A
         m = np.abs(lw - w) <= tol
         if ep is not None:
             m = m & (np.abs(lep - ep) <= EP_MATCH_TOL_EV)
