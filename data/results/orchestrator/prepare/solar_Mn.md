@@ -1,15 +1,34 @@
-PREPARE solar Mn  -> NOT READY -- blocking: cull_candidates 101
+PREPARE solar Mn  -> NOT READY -- blocking: literature_sweep 4
   F literature: litscan yes; set bibliography keys ['scott2015']
-  A published sets: 14 lines; adopt authors' gf on 0; missing from canonical_gf: 0
-  B gf source NIST_ASD: 132 graded lines, classified
-  B gf source denhartog2011: 44 graded lines, classified
+  F3 literature sweep: 8 ion x band recorded, 4 owed (owed cells are HELD until the search is recorded in the litscan)
+      OWED Mn I H: lines but no graded gf: no measured diagnostic
+      OWED Mn I K: lines but no graded gf: no measured diagnostic
+      OWED Mn I red-optical: lines but no graded gf: no measured diagnostic
+      OWED Mn II NIR: lines but no graded gf: no measured diagnostic
+  I line inventory (in list / set / reference / codex / ungraded / lab table):
+      Mn I   H               79 /   0 /    0 /    0 /    79 /    0
+      Mn I   K              115 /   0 /    0 /    0 /   115 /    0
+      Mn I   NIR              6 /   0 /    2 /    2 /     4 /    2
+      Mn I   VIS           2680 /  14 /   31 /   84 /  2596 /   36
+      Mn I   near-UV        913 /   0 /    9 /   29 /   884 /   11  lab not adopted [3531.99, 3532.11]
+      Mn I   red-optical   1687 /   0 /    0 /    0 /  1687 /    0
+      Mn II  H                0 /   0 /    0 /    0 /     0 /    0
+      Mn II  K                0 /   0 /    0 /    0 /     0 /    0
+      Mn II  NIR              1 /   0 /    0 /    0 /     1 /    0
+      Mn II  VIS           1481 /   0 /    0 /   27 /  1454 /    0
+      Mn II  near-UV        450 /   0 /    9 /   26 /   424 /    9
+      Mn II  red-optical   1021 /   0 /    0 /   18 /  1003 /    0
+  A published sets: 14 lines; adopt authors' gf on 0; sigma only 0; prior-adjudication conflicts 0; missing from canonical_gf: 0
+  B gf source NIST_ASD: 112 graded lines, classified
+  B gf source denhartog2011: 47 graded lines, classified
+  B gf source MN_BOOTH84_3EV_RESCALED: 13 graded lines, classified
   B gf source bw2011_mn1: 12 graded lines, classified
-  B gf source MN_AGSS21: 4 graded lines, classified
+  B gf source MN_AGSS21: 11 graded lines, classified
   F2 literature need: 1687 Mn I lines in the red-optical band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_iag, solar_kpno_kurucz2005_corrected, solar_kpno_molecfit_corrected]
   F2 literature need: 1 Mn II lines in the NIR band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_j_rya1219, solar_crires_plus_y_rya794, solar_crires_plus_y_wide_rya1054, solar_iag, solar_kpno_kurucz2005_corrected, solar_kpno_molecfit_corrected]
   F2 literature need: 79 Mn I lines in the H band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_h_rya1094, solar_crires_plus_h_rya1232]
   F2 literature need: 115 Mn I lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
-  C cull candidates (saturated, not a solar-literature line): 101
+  C saturated, not a solar-literature line (measured, reported, NOT culled): 103
       Mn I 3790.209: rew -3.98 depth 0.815
       Mn I 3799.2541: rew -3.933 depth 0.631
       Mn I 3806.7143: rew -4.025 depth 0.926
@@ -60,6 +79,8 @@ PREPARE solar Mn  -> NOT READY -- blocking: cull_candidates 101
       Mn I 5394.67: rew -4.782 depth 0.496
       Mn I 5407.4168: rew -4.753 depth 0.321
       Mn I 5432.539: rew -4.666 depth 0.37
+      Mn I 6013.51: rew -4.769 depth 0.527
+      Mn I 6016.6397: rew -4.755 depth 0.577
       Mn I 6021.7889: rew -4.75 depth 0.607
       Mn II 4284.428: rew -4.24 depth 0.412
       Mn II 4308.158: rew -3.875 depth 0.735
@@ -111,5 +132,5 @@ PREPARE solar Mn  -> NOT READY -- blocking: cull_candidates 101
       Mn I 3728.891: rew -4.24 depth 0.506
       Mn I 3776.531: rew -4.299 depth 0.649
       Mn I 12899.76: rew -4.72 depth 0.487
-  D NLTE: 184 graded line(s) not in None
-  E holdings: 19 windows; 0 not serving / frame off rest
+  D NLTE: 187 graded line(s) not in a PySME table (none exists for Mn)
+  E holdings: 17 windows; 0 not serving / frame off rest

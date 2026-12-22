@@ -1,7 +1,7 @@
 {
  "star": "solar",
  "element": "Mn",
- "generated": "2026-10-24",
+ "generated": "2026-12-22",
  "sets": [
   {
    "set": "MN_AGSS21",
@@ -25,13 +25,13 @@
    "ep_eV": 2.941,
    "solar_literature": true,
    "authors_loggf": -0.4,
-   "authors_sigma_dex": null,
+   "authors_sigma_dex": 0.08,
    "authors_gf_source": "Booth84c, renormalised to the absolute scale of BW07 (lines with excitation $\\mathrm{potential}\\approx3$\\,eV; see Sect.~\\protect\\ref{Mngfs})",
    "canonical_wavelength_A": 4265.918,
-   "canonical_loggf": -0.271,
-   "canonical_tier": "NIST-C+",
-   "canonical_sigma": 0.0719,
-   "d_loggf": -0.129
+   "canonical_loggf": -0.4,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": 0.08,
+   "d_loggf": 0.0
   },
   {
    "set": "MN_AGSS21",
@@ -40,13 +40,13 @@
    "ep_eV": 2.941,
    "solar_literature": true,
    "authors_loggf": -0.62,
-   "authors_sigma_dex": null,
+   "authors_sigma_dex": 0.043,
    "authors_gf_source": "BW07",
    "canonical_wavelength_A": 4452.999,
-   "canonical_loggf": -0.49,
-   "canonical_tier": "NIST-C+",
-   "canonical_sigma": 0.0414,
-   "d_loggf": -0.13
+   "canonical_loggf": -0.62,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": 0.043,
+   "d_loggf": 0.0
   },
   {
    "set": "MN_AGSS21",
@@ -55,13 +55,13 @@
    "ep_eV": 3.073,
    "solar_literature": true,
    "authors_loggf": -0.685,
-   "authors_sigma_dex": null,
+   "authors_sigma_dex": 0.08,
    "authors_gf_source": "Booth84c, renormalised to the absolute scale of BW07 (lines with excitation $\\mathrm{potential}\\approx3$\\,eV; see Sect.~\\protect\\ref{Mngfs})",
    "canonical_wavelength_A": 4457.034,
-   "canonical_loggf": -0.554,
-   "canonical_tier": "NIST-C+",
-   "canonical_sigma": 0.0719,
-   "d_loggf": -0.131
+   "canonical_loggf": -0.685,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": 0.08,
+   "d_loggf": 0.0
   },
   {
    "set": "MN_AGSS21",
@@ -70,13 +70,13 @@
    "ep_eV": 2.941,
    "solar_literature": true,
    "authors_loggf": -0.56,
-   "authors_sigma_dex": null,
+   "authors_sigma_dex": 0.043,
    "authors_gf_source": "BW07",
    "canonical_wavelength_A": 4470.132,
-   "canonical_loggf": -0.444,
-   "canonical_tier": "NIST-C+",
-   "canonical_sigma": 0.0414,
-   "d_loggf": -0.116
+   "canonical_loggf": -0.56,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": 0.043,
+   "d_loggf": 0.0
   },
   {
    "set": "MN_AGSS21",
@@ -85,13 +85,13 @@
    "ep_eV": 2.941,
    "solar_literature": true,
    "authors_loggf": -0.46,
-   "authors_sigma_dex": null,
+   "authors_sigma_dex": 0.043,
    "authors_gf_source": "BW07",
    "canonical_wavelength_A": 4498.891,
-   "canonical_loggf": -0.345,
-   "canonical_tier": "NIST-C+",
-   "canonical_sigma": 0.0414,
-   "d_loggf": -0.115
+   "canonical_loggf": -0.46,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": 0.043,
+   "d_loggf": 0.0
   },
   {
    "set": "MN_AGSS21",
@@ -100,13 +100,13 @@
    "ep_eV": 2.92,
    "solar_literature": true,
    "authors_loggf": -0.43,
-   "authors_sigma_dex": null,
+   "authors_sigma_dex": 0.043,
    "authors_gf_source": "BW07",
    "canonical_wavelength_A": 4502.213,
-   "canonical_loggf": -0.344,
-   "canonical_tier": "NIST-C+",
-   "canonical_sigma": 0.0414,
-   "d_loggf": -0.086
+   "canonical_loggf": -0.43,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": 0.043,
+   "d_loggf": 0.0
   },
   {
    "set": "MN_AGSS21",
@@ -190,13 +190,13 @@
    "ep_eV": 3.373,
    "solar_literature": true,
    "authors_loggf": -1.62,
-   "authors_sigma_dex": null,
+   "authors_sigma_dex": 0.043,
    "authors_gf_source": "BW07",
    "canonical_wavelength_A": 5388.503,
-   "canonical_loggf": -1.69,
-   "canonical_tier": "OTHER",
-   "canonical_sigma": null,
-   "d_loggf": 0.07
+   "canonical_loggf": -1.62,
+   "canonical_tier": "PUBLISHED-SET",
+   "canonical_sigma": 0.043,
+   "d_loggf": 0.0
   },
   {
    "set": "MN_AGSS21",
@@ -215,16 +215,23 @@
   }
  ],
  "adopt": [],
+ "sigma_only": [],
+ "adopt_conflicts": [],
  "missing_lines": [],
  "gf_sources": [
   {
    "lab_source_tag": "NIST_ASD",
-   "n_graded_lines": 132,
+   "n_graded_lines": 112,
    "classified": true
   },
   {
    "lab_source_tag": "denhartog2011",
-   "n_graded_lines": 44,
+   "n_graded_lines": 47,
+   "classified": true
+  },
+  {
+   "lab_source_tag": "MN_BOOTH84_3EV_RESCALED",
+   "n_graded_lines": 13,
    "classified": true
   },
   {
@@ -234,7 +241,7 @@
   },
   {
    "lab_source_tag": "MN_AGSS21",
-   "n_graded_lines": 4,
+   "n_graded_lines": 11,
    "classified": true
   }
  ],
@@ -790,6 +797,28 @@
    "rew": -4.666,
    "saturated": true,
    "core_dv_kms": 0.17
+  },
+  {
+   "species": "Mn I",
+   "wavelength_A": 6013.51,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.527,
+   "ew_mA": 102.3,
+   "rew": -4.769,
+   "saturated": true,
+   "core_dv_kms": -0.72
+  },
+  {
+   "species": "Mn I",
+   "wavelength_A": 6016.6397,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.577,
+   "ew_mA": 105.7,
+   "rew": -4.755,
+   "saturated": true,
+   "core_dv_kms": 0.44
   },
   {
    "species": "Mn I",
@@ -1648,6 +1677,10 @@
   },
   {
    "species": "Mn I",
+   "wavelength_A": 5388.503
+  },
+  {
+   "species": "Mn I",
    "wavelength_A": 5394.67
   },
   {
@@ -1673,6 +1706,14 @@
   {
    "species": "Mn I",
    "wavelength_A": 5516.766
+  },
+  {
+   "species": "Mn I",
+   "wavelength_A": 6013.51
+  },
+  {
+   "species": "Mn I",
+   "wavelength_A": 6016.6397
   },
   {
    "species": "Mn I",
@@ -2159,7 +2200,7 @@
    "band": "VIS",
    "lo_A": 3780.0,
    "hi_A": 6910.0,
-   "graded_lines": 109,
+   "graded_lines": 112,
    "served": 5,
    "tested": 5,
    "off_rest": [],
@@ -2181,7 +2222,7 @@
    "band": "VIS",
    "lo_A": 3780.0,
    "hi_A": 6910.0,
-   "graded_lines": 109,
+   "graded_lines": 112,
    "served": 5,
    "tested": 5,
    "off_rest": [],
@@ -2203,7 +2244,7 @@
    "band": "VIS",
    "lo_A": 3782.6,
    "hi_A": 6910.0,
-   "graded_lines": 109,
+   "graded_lines": 112,
    "served": 5,
    "tested": 5,
    "off_rest": [],
@@ -2216,60 +2257,6 @@
     1.15
    ],
    "frame_median_dv_kms": 0.88,
-   "frame_n_lines": 20,
-   "frame_ok": true,
-   "ok": true
-  },
-  {
-   "holding": "solar_iag_reiners2016",
-   "band": "VIS",
-   "lo_A": 4047.46,
-   "hi_A": 5001.1,
-   "graded_lines": 49,
-   "served": 5,
-   "tested": 5,
-   "off_rest": [
-    {
-     "wavelength_A": 4063.53,
-     "dv_kms": 3.4
-    }
-   ],
-   "not_served": [],
-   "dv_kms": [
-    0.18,
-    0.61,
-    0.33,
-    3.39,
-    -0.32
-   ],
-   "frame_median_dv_kms": 0.51,
-   "frame_n_lines": 20,
-   "frame_ok": true,
-   "ok": true
-  },
-  {
-   "holding": "solar_iag",
-   "band": "VIS",
-   "lo_A": 5001.1,
-   "hi_A": 6910.0,
-   "graded_lines": 41,
-   "served": 5,
-   "tested": 5,
-   "off_rest": [
-    {
-     "wavelength_A": 5149.148,
-     "dv_kms": -3.5
-    }
-   ],
-   "not_served": [],
-   "dv_kms": [
-    -0.18,
-    1.33,
-    -0.5,
-    0.32,
-    -3.49
-   ],
-   "frame_median_dv_kms": 0.53,
    "frame_n_lines": 20,
    "frame_ok": true,
    "ok": true
@@ -2497,6 +2484,7 @@
   "missing_bib_keys": []
  },
  "nlte_table": null,
+ "gerber_unregistered": [],
  "literature_needs": [
   {
    "species": "Mn I",
@@ -2547,13 +2535,251 @@
    "why_needed": "115 Mn I lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input)"
   }
  ],
+ "literature_sweep": {
+  "recorded": 8,
+  "owed": [
+   {
+    "ion": "I",
+    "band": "H",
+    "why": "lines but no graded gf: no measured diagnostic"
+   },
+   {
+    "ion": "I",
+    "band": "K",
+    "why": "lines but no graded gf: no measured diagnostic"
+   },
+   {
+    "ion": "I",
+    "band": "red-optical",
+    "why": "lines but no graded gf: no measured diagnostic"
+   },
+   {
+    "ion": "II",
+    "band": "NIR",
+    "why": "lines but no graded gf: no measured diagnostic"
+   }
+  ]
+ },
+ "line_inventory": [
+  {
+   "ion": "I",
+   "band": "H",
+   "in_list": 79,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 79,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_h_rya1094",
+    "solar_crires_plus_h_rya1232"
+   ]
+  },
+  {
+   "ion": "I",
+   "band": "K",
+   "in_list": 115,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 115,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_k_rya1219"
+   ]
+  },
+  {
+   "ion": "I",
+   "band": "NIR",
+   "in_list": 6,
+   "set": 0,
+   "reference": 2,
+   "codex": 2,
+   "ungraded": 4,
+   "lab_table": 2,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_j_rya1219",
+    "solar_crires_plus_y_rya794",
+    "solar_crires_plus_y_wide_rya1054",
+    "solar_iag",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "I",
+   "band": "VIS",
+   "in_list": 2680,
+   "set": 14,
+   "reference": 31,
+   "codex": 84,
+   "ungraded": 2596,
+   "lab_table": 36,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_harps_molecfit_corrected",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "I",
+   "band": "near-UV",
+   "in_list": 913,
+   "set": 0,
+   "reference": 9,
+   "codex": 29,
+   "ungraded": 884,
+   "lab_table": 11,
+   "lab_unadopted": [
+    3531.99,
+    3532.11
+   ],
+   "lab_absent": [],
+   "holdings": [
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "I",
+   "band": "red-optical",
+   "in_list": 1687,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 1687,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_iag",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "H",
+   "in_list": 0,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 0,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_h_rya1094",
+    "solar_crires_plus_h_rya1232"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "K",
+   "in_list": 0,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 0,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_k_rya1219"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "NIR",
+   "in_list": 1,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 1,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_j_rya1219",
+    "solar_crires_plus_y_rya794",
+    "solar_crires_plus_y_wide_rya1054",
+    "solar_iag",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "VIS",
+   "in_list": 1481,
+   "set": 0,
+   "reference": 0,
+   "codex": 27,
+   "ungraded": 1454,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_harps_molecfit_corrected",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "near-UV",
+   "in_list": 450,
+   "set": 0,
+   "reference": 9,
+   "codex": 26,
+   "ungraded": 424,
+   "lab_table": 9,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "red-optical",
+   "in_list": 1021,
+   "set": 0,
+   "reference": 0,
+   "codex": 18,
+   "ungraded": 1003,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_iag",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  }
+ ],
  "blocking": {
   "nlte_missing": 0,
   "adopt": 0,
-  "cull_candidates": 101,
+  "cull_candidates": 0,
   "missing_solar_literature_lines": 0,
   "holdings_frame": 0,
-  "literature": 0
+  "literature": 0,
+  "literature_sweep": 4
+ },
+ "pending_rule_plan": {
+  "adopt": 0,
+  "sigma_only": 0,
+  "add_lines": 0
  },
  "ready": false
 }
