@@ -19,7 +19,7 @@ Scope: all bands, all holdings, all engines with a model. Literature first.
 | Scott+2015 (A&A 573 A26) | 3D LTE + 1D NLTE (Bergemann, S_H = 1), disk centre | 5.42 +/- 0.04 | 14 Mn I lines, Table 1. No Mn II line judged usable |
 | Asplund+2021 | = Scott+2015 | 5.42 +/- 0.06 | sigma widened |
 | Lodders+2025 | compilation | 5.52 +/- 0.05 | |
-| Blackwell-Whitehead & Bergemann 2007 | 1D LTE | 5.37 +/- 0.05 | NOT HELD; the publisher refuses automated download |
+| Blackwell-Whitehead & Bergemann 2007 | 1D LTE and 1D NLTE | LTE 5.33 +/- 0.1, NLTE 5.37 +/- 0.05 | 94 lab gf (Table 1), adopted where they move a line by 0.5 dex or less |
 | Bergemann & Gehren 2007 | 1D NLTE formation | -- | Table 1 prints the Booth gf; Table 5 the hyperfine constants |
 
 Per ion and band searches: `data/reference/litscan/Mn.yaml`. New rows in `data/refs/bibliography.csv`.
@@ -41,14 +41,39 @@ Per ion and band searches: `data/reference/litscan/Mn.yaml`. New rows in `data/r
      without any solar abundance: Booth minus lab is +0.115 +/- 0.035 on the 12 lines held on both scales,
      and +0.007 on the 5 lines at 2 eV. Extra 0.035 dex carried on those rows.
    - 7 set lines moved to the gf Scott+2015 used (4265, 4453, 4457, 4470, 4498, 4502, 5388).
-4. **No synthesis list from 3780 to 4200 A.** The set line 4082.945 and the 4030-4034 resonance triplet
-   cannot be measured by synthesis. A graded pool there would also need every blend in the window.
+   - Blackwell-Whitehead & Bergemann 2007 lab gf on the lines they measured. Moves over 0.5 dex are held.
+     Their scale confirms the 0.13 dex Booth correction.
+   - Wide infrared hyperfine patterns are stored as several catalogue rows. Each pattern is now counted
+     as one line, and the rows sum to the lab total where there is one (13415.64, 17496.09, 9243.28, 10692.08).
+
+### Every line, UV to IR
+
+Ryan, 2026-12-22: every line, theoretical ones included, for every engine. What was missing, and the fix:
+
+| Gap found | Fix |
+|---|---|
+| Lines without a published gf error were in no pool, so never fitted (about 9,000) | `MN_THEORETICAL` sets for Mn I, II, III and IV (per-line gate and sets from RYA-734) |
+| No synthesis list from 3780 to 4200 A: 472 Mn lines, among them the 4030-4034 resonance triplet and set line 4082.94 | Gap band `violet` |
+| Pixels beyond the band edges in the CRIRES+ J and H products | Gap bands `J` (13000-13489.5), `H-blue`, `H-red` |
+| The near-IR list held 3 of the 83 Mn transitions VALD has there, and the catalogue was no better, so no check could see it | The rest added with full hyperfine patterns |
+| 63 NIST lines and 2 lab-measured lines in no list | Added |
+| No molecular opacity from 378 to 400 nm or in the other gaps | CH, CN, NH and OH lists built from our VALD extracts |
+
+Gap bands and added lines are scoped to Mn (`config/synth_bands.yaml`, `data/linelists/element_overlays/`).
+Other elements keep the same bands, lists and cell identities. Other elements very likely have the same
+near-IR and 3780-4200 A gaps.
+
+Lines no spectrum of ours reaches (13489.5-14943, 17585-19452 A) are listed as held, with that reason.
+
+**Shared synthesis for large sets.** One synthesis per line per trial abundance would take days for 9,000
+lines. A set of 100 lines or more shares synthesis blocks 6 nm wide, on abundance nodes 0.2 dex apart with
+cubic interpolation. The interpolation error on a curve of growth is under 0.002 in flux.
 
 ## 4. NLTE sources
 
 | Engine | Source | Mn I | Mn II |
 |---|---|---|---|
-| ENGINE-A | Amarsi+2020 grid through PySME, hyperfine-resolved | yes | see Sect. 5 |
+| ENGINE-A | Amarsi+2020 grid through PySME, hyperfine-resolved | yes | where the grid holds both levels |
 | Gerber 1D and mean 3D | `atom.mn281kbc` | yes (1645 transitions) | yes (44) |
 | OpenMULTI3D 1D | `atom.mn281kbc`, solved on the solar MARCS model, 21 abundances 4.5-6.5 | yes | yes |
 | ENGINE-A-3DNLTE | Scott+2015 Table 1, 3D NLTE minus MARCS LTE, +0.063 to +0.151 | 14 set lines | no |
