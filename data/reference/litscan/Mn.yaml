@@ -59,10 +59,12 @@ literature_sweep:
       band: H
       searched: [Andersson+2015 (theory hfs gf), Melendez 1999 (hfs), Melendez & Barbuy 1999 (astrophysical gf), Smith+2021, NIST ASD, VALD gf references, web search 2026-12-22]
       result: No lab gf inside the list (Blackwell-Whitehead & Bergemann 2007 measured 17496.09, 17606.63 and 17744.48, just past its 17494 A end). Andersson+2015 is a relativistic calculation of the 17325-17362 A hyperfine blends (theoretical-grade candidate). Melendez & Barbuy fitted gf to the Sun, so they cannot be used to measure it.
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: I
       band: K
       searched: [Blackwell-Whitehead+2011, NIST ASD, VALD gf references]
       result: No lab gf. Kurucz theory only.
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: II
       band: near-UV
       searched: [Den Hartog+2011, Kling & Griesmann 2000 (via Den Hartog+2011), Sneden+2016, NIST ASD, VALD gf references]
@@ -79,6 +81,7 @@ literature_sweep:
       band: NIR
       searched: [NIST ASD, VALD gf references]
       result: One line, no lab gf.
+      diagnostic: data/audit/orchestrator_prepare/solar_Mn_band_diagnostics.csv
     - ion: II
       band: H
       searched: [NIST ASD, VALD gf references]

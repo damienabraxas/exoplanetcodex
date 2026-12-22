@@ -1,0 +1,6 @@
+ion,band,holding,wavelength_air_A,A_1d_lte,in_aggregate,note
+I,H,solar_crires_plus_h_rya1232,15159.05,5.39,True,"ungraded gf (Kurucz 2007 theory); 3 lines, 1D LTE, median 5.390, scatter 0.049. Sirius 2026-12-22, derive_band_products --lines-tier all"
+I,H,solar_crires_plus_h_rya1232,15217.423,5.348,True,ungraded gf (Kurucz 2007 theory)
+I,H,solar_crires_plus_h_rya1232,15261.882,5.445,True,ungraded gf (Kurucz 2007 theory)
+I,K,solar_crires_plus_k_rya1219,,,False,not measured: none of the 115 Mn I rows reaches the selection floor (theoretical depth 0.15). Sirius 2026-12-22
+II,NIR,solar_kpno_molecfit_corrected,9199.8413,,False,not measured: the only Mn II row sits on the band edge (EP 13.44 eV) and the 9203-12976 A synthesis list holds no Mn II line. Checked 2026-12-22
