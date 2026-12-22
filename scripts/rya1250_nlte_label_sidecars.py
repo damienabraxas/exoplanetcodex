@@ -36,6 +36,11 @@ LISTS = {"ispec_nearuv_3000_3780": ["vald_solar_nearuv_2000_3780_hfson_raw.txt"]
 from config.synth_bands import GAP_SPECS as _GAPS  # noqa: E402
 LISTS.update({str(Path(s["linelist"]).parent.relative_to("data/linelists")): [s["raw"]]
               for s in _GAPS.values()})
+#: extracts whose term names serve any element-overlay list (RYA-730)
+OVERLAY_EXTRACTS = ["vald_solar_nearuv_2000_3780_hfson_raw.txt", "vald_solar_raw.txt",
+                    "vald_solar_redopt_6910_9500_hfson_raw.txt",
+                    "vald_solar_ir_9500_17000_hfson_raw.txt",
+                    "vald_solar_ir_17000_25000_hfson_raw.txt"]
 SKIP = {("ispec_ir_9200_13000", "Fe"), ("ispec_h_15007_17494", "Fe")}
 
 

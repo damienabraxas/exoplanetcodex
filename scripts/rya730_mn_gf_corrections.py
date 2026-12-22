@@ -57,12 +57,18 @@ SET_LINES = {"gf_088548", "gf_088664", "gf_088669", "gf_088683", "gf_088696", "g
 def fragments(mn, lab, out: dict) -> None:
     """Rule F, into `out`. Transitions come from the IR synthesis lists (they carry J)."""
     from config.synth_bands import GAP_BANDS, SYNTH_BANDS
+    from pipeline.element_overlay import overlay_for
     names = ["NIR", "J", "H-blue", "H", "H-red", "K"]
     one = mn[(mn.species == "Mn I") & (mn.wavelength_air_A > 9199)]
     for b in ({**SYNTH_BANDS, **GAP_BANDS}[n] for n in names):
         t = pd.read_csv(b.linelist, sep="\t", low_memory=False)
-        t = t[t.element == "Mn 1"].sort_values(["lower_state_eV", "lower_j", "upper_j", "wave_A"])
-        new = ((t.lower_state_eV.diff().abs() > .001) | (t.lower_j != t.lower_j.shift())
+        if overlay_for(b.linelist).exists():
+            t = pd.concat([t, pd.read_csv(overlay_for(b.linelist), sep="\t", low_memory=False)])
+        # one level's energy is printed 4.3318 and 4.3319 within one pattern: group on the gap
+        t = t[t.element == "Mn 1"].sort_values("lower_state_eV")
+        t = t.assign(lev=(t.lower_state_eV.diff() > .0005).cumsum()).sort_values(
+            ["lev", "lower_j", "upper_j", "wave_A"])
+        new = ((t.lev != t.lev.shift()) | (t.lower_j != t.lower_j.shift())
                | (t.upper_j != t.upper_j.shift()) | (t.upper_state_eV.diff().abs() > .0015)
                | (t.wave_A.diff().abs() > 1.2)).cumsum()
         for _, g in t.groupby(new):
@@ -156,7 +162,7 @@ def plan() -> dict:
             out.setdefault(lid, {}).update(gf_sigma_dex=sig, lab_source_tag="bwb2007_mn", gf_tier="LAB",
                                            _why="E set line, BW07 gf and printed error")
             continue
-        if row.adjudication_status != "adopted_rya730_bw07" and abs(row.log_gf - r.loggf) > HOLD:
+        if not str(row.adjudication_status).endswith("adopted_rya730_bw07") and abs(row.log_gf - r.loggf) > HOLD:
             HELD.append((r.wavelength_air_A, row.log_gf, r.loggf, "moves the line by more than 0.5 dex"))
             continue
         out[lid] = dict(log_gf=r.loggf, gf_sigma_dex=r.loggf_sigma_dex, loggf_reference=BW, nist_grade="",
@@ -187,6 +193,11 @@ def main() -> int:
         if lid not in p:
             continue
         row = dict(zip(head, next(csv.reader([ln]))))
+        # a row that lives only in an element overlay keeps saying so (run_matrix leaves such
+        # rows out of every other element's cell identity)
+        st = p[lid].get("adjudication_status")
+        if st and row["adjudication_status"].startswith("element_overlay") and not st.startswith("element_overlay"):
+            p[lid]["adjudication_status"] = f"element_overlay_{st}"
         for k, v in p[lid].items():
             if k.startswith("_") or str(row[k]) == str(v):
                 continue

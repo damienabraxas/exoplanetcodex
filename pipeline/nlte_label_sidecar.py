@@ -76,7 +76,12 @@ _TERM = re.compile(r"^([a-zA-Z]?)(\d+)([SPDFGHIKLMNOQRT])(\*?)$")
 
 
 def is_ges_list(list_path) -> bool:
-    return Path(list_path).parent.name in GES_LIST_DIRS
+    # an element overlay (RYA-734) of the GES list shares its directory name but not its rules
+    return Path(list_path).parent.name in GES_LIST_DIRS and not is_overlay_list(list_path)
+
+
+def is_overlay_list(list_path) -> bool:
+    return Path(list_path).parent.parent.name == "element_overlays"
 
 
 def sidecar_path(list_path) -> Path:
@@ -305,6 +310,8 @@ def apply_sidecar(linelist, list_path, element: str | None = None):
         return linelist, 0
     s = pd.read_csv(p, sep="\t")
     el = np.char.strip(linelist["element"].astype(str))
+    if is_overlay_list(list_path):           # RYA-730: only the element whose rows were merged
+        s = s[s.element.str.split().str[0] == element] if element else s.iloc[0:0]
     if is_ges_list(list_path):
         s = s[s.element.str.split().str[0] == element] if element else s.iloc[0:0]
         if s.empty:

@@ -80,7 +80,7 @@ def expected_lines(symbol: str) -> list[dict]:
     sel = cg[sp.str.match(rf"^{symbol} [IVX]+$") &
              cg.wavelength_air_A.between(*SCIENCE_WINDOW_A) &
              # RYA-730: rows of one wide hyperfine pattern are one line, counted at its strongest
-             ~cg.adjudication_status.astype(str).str.startswith(("hfs_fragment_of_", "duplicate_of_"))]
+             ~cg.adjudication_status.astype(str).str.contains("hfs_fragment_of_|duplicate_of_")]
     graded = is_gf_graded(cg)
     out = []
     for i, r in sel.sort_values(["species", "wavelength_air_A"]).iterrows():

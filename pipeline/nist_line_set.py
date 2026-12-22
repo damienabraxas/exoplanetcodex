@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -59,7 +60,8 @@ def nist_components(symbol: str, ion: str) -> list[dict]:
         for r in csv.DictReader(fh, delimiter="\t"):
             if not r["log_gf"] or not r["nist_grade"]:
                 continue
-            lo_ev, hi_ev = [float(x) for x in r["ei_ek_raw"].replace("-", " ").split()[:2]]
+            # NIST flags a tentative or interpolated level: "8.637136?", "[7.1]", "(7.1)"
+            lo_ev, hi_ev = [float(x) for x in re.findall(r"\d+\.?\d*", r["ei_ek_raw"])[:2]]
             w_vac = 1e8 / ((hi_ev - lo_ev) / EV_PER_CM)
             w_air = float(vac_to_air(np.array([w_vac]))[0])
             gi, fik, aki = float(r["gi"]), float(r["fik"]), float(r["aki_s-1"])

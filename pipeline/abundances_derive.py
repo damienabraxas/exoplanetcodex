@@ -742,6 +742,11 @@ def _load_synth_resources(linelist_file: str = None,
             ll, _n_lab = apply_sidecar(ll, path, element=nlte_label_element)
             if _n_lab:
                 print(f"  [synth] NLTE level labels merged from the sidecar: {_n_lab} lines")
+        if _n_ov:                            # RYA-730: the overlay lines' own NLTE labels
+            from pipeline.element_overlay import overlay_for as _ov_for
+            from pipeline.nlte_label_sidecar import apply_sidecar as _ov_labels
+            ll, _n_ol = _ov_labels(ll, _ov_for(path), element=nlte_label_element)
+            print(f"  [synth] element overlay NLTE labels: {_n_ol} lines")
         # RYA-730: hyperfine components for this element's lines that GES carries unsplit. After
         # the labels (components inherit them), before canonical gf (the total stays canonical).
         from pipeline.hfs_overlay import apply as _hfs_overlay

@@ -1143,6 +1143,14 @@ def input_fingerprints(descriptor: RunDescriptor, resolved, *,
     # RYA-734: this element's overlay rows (none -> no row, so no other cell's identity moves).
     from pipeline.element_overlay import fingerprints as _overlay_fps
     rows.extend(_overlay_fps(descriptor.element, lo, hi))
+    if descriptor.engine_deck in ("gerber-nlte", "gerber-mean3d"):
+        from pipeline.element_overlay import OVERLAY_ROOT as _ORT
+        from pipeline.nlte_label_sidecar import fingerprint_rows as _ofr
+        for _ol in sorted(_ORT.glob("*/atomic_lines.tsv")):
+            if (_fp := _ofr(_ol, descriptor.element, lo, hi)) is not None:
+                rows.append({"kind": "nlte_labels", "digest": _fp,
+                             "name": f"element_overlays/{_ol.parent.name}/nlte_labels.tsv"
+                                     f"[{lo:.0f}-{hi:.0f}]"})
     for _lst in synthesis_lists_for(lo, hi, descriptor.element):
         rows.append({"kind": "synthesis_list", "name": f"{_lst.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                      "digest": _rows_fingerprint(_lst, "wave_A", lo, hi, sep="\t",
@@ -1806,7 +1814,13 @@ def ensure_nlte_labels(element: str, *, dry_run: bool, echo: bool = True) -> dic
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     out, levels = {}, None
-    for name, extracts in gen.LISTS.items():
+    from pipeline.element_overlay import OVERLAY_ROOT, _symbol, overlay_for
+    overlays = {}                                # RYA-730: this element's overlay lists too
+    for _o in sorted(OVERLAY_ROOT.glob("*/atomic_lines.tsv")):
+        _d = pd.read_csv(_o, sep="\t", usecols=["element"])
+        if (_d.element.map(_symbol) == element).any():
+            overlays[f"element_overlays/{_o.parent.name}"] = gen.OVERLAY_EXTRACTS
+    for name, extracts in {**gen.LISTS, **overlays}.items():
         lst = ROOT / "data" / "linelists" / name / "atomic_lines.tsv"
         if (name, element) in gen.SKIP or not lst.exists():
             continue
