@@ -157,6 +157,10 @@ Not published, with the measured reason:
   0.3 A redward) and CN 12523.33; Zhang+2006 name CN/C2 blends. NIR synthesis runs with molecules on.
   The CRIRES+ J 1D LTE (5.234) and AGSS21 1D LTE (5.09 mean of the two) differ by 0.14: flux vs
   intensity is the expected carrier (5c).
+  Checked 2026-12-22: the NIR synthesis DOES carry CN (Turbospectrum `12C14N_1087-1320.bsyn`, incl.
+  11769.941 log gf -0.917, and the 12523 CN lines; `use_molecules: true` for NIR), so the CN blend
+  Zhang names on 11769 is modelled. There is NO C2 list above 950 nm, so the C2 blend Zhang names on
+  12522 is not: a line-list gap (C2 Phillips/Ballik-Ramsay system), logged, not built for.
 * **H band 15163/15168**: the two CRIRES+ H holdings disagree by 0.44 (rya1232 5.00, rya1094 5.44,
   stat 0.46 on rya1094 = the two lines disagree there). Holding-level, logged.
 * The red-optical graded pool is pulled up by the flagged 8503/8505 pair (median of 5-6 lines).
