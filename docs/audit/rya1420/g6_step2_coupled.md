@@ -87,9 +87,35 @@ rounds 2 and 3. A few grid points are still settling, but the abundance has conv
 - The populations were solved at A(O) = 8.70 and the lines scaled for 8.6 and 8.8, as in step 1.
 - Column (78,18), whose base does not reach log tau500 = +2, keeps its 1.5D populations (1 of 1,600).
 - One snapshot. Several snapshots would test how much one moment of the granulation matters.
-- **Horizontal resolution is the open question.** 400 to 1,600 columns moved the step-1 mean by
-  -0.012 dex, more than the coupling itself. A run on all 6,400 columns (the snapshot's native
-  80 x 80) of the step-1 method is running (`rya1420-native-80x80`) to show whether 1,600 is enough.
+- Horizontal resolution: tested below, on the columns-on-their-own method; 1,600 columns is enough
+  for the mean.
+
+## Horizontal resolution: all 6,400 columns
+
+Going from 400 to 1,600 columns moved the step-1 mean by -0.012 dex, more than the coupling itself.
+So the step-1 method (columns on their own, 3D trace) was rerun on all 6,400 columns of the snapshot's
+native 80 x 80 grid. The rule set before the run: if the mean moves by 0.003 dex or less, 1,600 columns
+is enough and the coupled 1,600-column value stands.
+
+| columns | mu 0.999 | 0.793 | 0.608 | 0.424 | 0.197 | mean | limb minus centre |
+|---|---|---|---|---|---|---|---|
+| 400 | | | | | | 8.705 | +0.020 |
+| 1,600 | 8.679 | 8.702 | 8.699 | 8.698 | 8.690 | 8.693 | +0.011 |
+| **6,400** | **8.677** | **8.707** | **8.697** | **8.694** | **8.684** | **8.692** | **+0.007** |
+
+The mean moved by -0.001 dex: converged, so the coupled 1,600-column result stands (mean 8.696).
+The single angles moved by up to 0.006 dex (+0.005 at mu 0.793, -0.006 at mu 0.197), so a single angle
+carries about 0.006 dex of resolution uncertainty; the mean does not.
+
+How the full grid was run:
+- The 1,600 columns already solved are a subset of the 6,400 and were reused; the other 4,800 were solved
+  the same way (`scripts/rya1420_native_res.sh`).
+- Four columns do not span the -6 to +2 grid: three bases at log tau500 +1.94 to +1.99, and (21,8),
+  whose top is at -5.85. They were solved on their native 240 layers and their departure coefficients
+  moved to the grid (`--native-fallback`, recorded in each file).
+- The 80 x 80 cube does not fit in memory in one piece, so the trace runs in six wavelength pieces, each
+  with a margin wider than the largest Doppler shift in the cube. On the 1,600-column cube this
+  reproduces the one-piece trace to 1e-5 in equivalent width.
 
 ## Where it lives
 
@@ -97,6 +123,7 @@ rounds 2 and 3. A few grid points are still settling, but the abundance has conv
   (`radiative_rate_correction`, `rate_scale`), `scripts/rya1420_jbar.py`, `scripts/rya1420_rate_scale.py`,
   `scripts/rya1420_coupled_rounds.sh`, `scripts/rya1420_lanes.sh`.
 - Mac runs: `~/codex/bride_mac_checks/rya1420-jbar-s2`, `rya1420-jbar-s4`, `rya1420-coupled`
-  (`rounds.log`; `trace_r3/summary.json` is the result).
+  (`rounds.log`; `trace_r3/summary.json` is the result), `rya1420-native-80x80` (6,400 columns,
+  `trace/summary.json`), `rya1420-chunk-validation`.
 
 Experimental. No product or grid change.
