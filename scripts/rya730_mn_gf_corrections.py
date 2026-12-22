@@ -94,7 +94,9 @@ def plan() -> dict:
             if abs(row.log_gf - r.loggf) > 0.011:
                 HELD.append((r.wavelength_air_A, row.log_gf, r.loggf, "set line keeps Scott+2015's gf"))
                 continue
-            out.setdefault(lid, {}).update(gf_sigma_dex=r.loggf_sigma_dex, lab_source_tag="bwb2007_mn", gf_tier="LAB",
+            # 4671.69 already carries the lab error the set table states (0.0195, Den Hartog)
+            sig = 0.0195 if lid == "gf_088777" else r.loggf_sigma_dex
+            out.setdefault(lid, {}).update(gf_sigma_dex=sig, lab_source_tag="bwb2007_mn", gf_tier="LAB",
                                            _why="E set line, BW07 gf and printed error")
             continue
         if row.adjudication_status != "adopted_rya730_bw07" and abs(row.log_gf - r.loggf) > HOLD:
