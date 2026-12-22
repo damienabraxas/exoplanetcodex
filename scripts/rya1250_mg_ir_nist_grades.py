@@ -39,7 +39,7 @@ CANON = ROOT / "data/linelists/canonical_gf.csv"
 SNAP = ROOT / "data/reference/nist/mg_ir_rya1250.csv"
 #: (lo, hi, synthesis list) -- the IR lists the solar Mg cells read.
 BANDS = [(9200, 13000, "ispec_ir_9200_13000"), (15000, 17500, "ispec_h_15007_17494"),
-         (19450, 24850, "ispec_k_19452_24846")]
+         (19450, 24850, "ispec_k_19452_25000")]
 W_TOL, EP_TOL, GF_TOL, DOMINANT = 0.15, 0.01, 0.03, 0.5
 KEEP_TIERS = {"LAB", "PUBLISHED-SET", "NIST-C+", "PR2024-CALC"}
 

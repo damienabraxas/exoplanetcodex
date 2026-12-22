@@ -152,7 +152,17 @@ bands:
 
   NIR:
     lo_A: 9199.0
-    hi_A: 13000.0
+    # RYA-734 (Ryan 2026-12-22: "that should have already been extended"). WAS 13000.0 --
+    # Kitt Peak's limit (the 2960-13000 A atlas), inherited by the RYA-762 list, never
+    # moved when the CRIRES+ J holding arrived (RYA-1219). J1226/J1228 order 1 telluric
+    # products reach 13472.8 / 13494.8 A (measured on Sirius 2026-12-22); K I 13377.79 and
+    # 13381.93 (NIST A+/A) sit on those pixels. The list gains 12977-13494.8 from the
+    # hfs-ON SOLAR VALD extract vald_solar_ir_9500_17000_hfson_raw.txt (708 lines, 26
+    # species; 51 CN rows go to the .bsyn lists by design). The directory keeps its
+    # historical name ispec_ir_9200_13000: the red-optical cells fingerprint this list by
+    # NAME (their +10 A scope reaches 9209), and renaming it would stale every element's
+    # red-optical cell for rows that did not change. Content: 9203.2-13493.9 A.
+    hi_A: 13494.8
     anchor_A: 12000.0
     linelist: data/linelists/ispec_ir_9200_13000/atomic_lines.tsv
     half_width_A: 1.40
@@ -204,9 +214,14 @@ bands:
       Na I 0/4) and is a line-SELECTION table, not a blend inventory over 2500 A.
   K:
     lo_A: 19452.42
-    hi_A: 24845.62
+    # RYA-734: WAS 24845.62, the CRIRES+ K product's measured edge; the band now runs to the
+    # science window's end (Ryan 2026-12-22: "we will be doing out to 25000"), so an
+    # instrument reaching further is not cut off by the band. Today's CRIRES+ K data still
+    # ends at 24845.62 (rest frame); the list gains 24854.8-24986.0 (50 lines) from
+    # vald_solar_ir_17000_25000_hfson_raw.txt.
+    hi_A: 25000.0
     anchor_A: 22149.0
-    linelist: data/linelists/ispec_k_19452_24846/atomic_lines.tsv
+    linelist: data/linelists/ispec_k_19452_25000/atomic_lines.tsv
     half_width_A: 2.58
     min_sep_A: 4.0
     n_lines: 40
@@ -220,6 +235,8 @@ bands:
       DERIVED, not carried: 20.51 Doppler sigma at the band midpoint 22149.0 A.
       sigma_D = 22149.0 * 1.7 km/s / c = 0.125598 A; 20.51 * 0.125598 = 2.5760 -> 2.58.
       Midpoint anchor for the same reason as H: no prior published anchor to carry.
+      RYA-734: the anchor stays the midpoint of the K DATA (19452.42-24845.62), not of the
+      widened 19452.42-25000 band, so the window width does not move with a bound no data reaches.
     bounds_note: >-
       Bounds are the RYA-1214 rest-frame-conditioned CRIRES+ K product's own measured
       extent (RYA-1219 corrected Vesta IDPs, four settings co-added), NOT a lab pool's.

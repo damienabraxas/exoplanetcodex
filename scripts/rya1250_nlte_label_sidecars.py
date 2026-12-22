@@ -28,7 +28,7 @@ LISTS = {"ispec_nearuv_3000_3780": ["vald_solar_nearuv_2000_3780_hfson_raw.txt"]
          "ispec_ir_9200_13000": ["vald_solar_redopt_6910_9500_hfson_raw.txt",
                                  "vald_solar_ir_9500_17000_hfson_raw.txt"],
          "ispec_h_15007_17494": ["vald_solar_ir_9500_17000_hfson_raw.txt"],
-         "ispec_k_19452_24846": ["vald_solar_ir_17000_25000_hfson_raw.txt"]}
+         "ispec_k_19452_25000": ["vald_solar_ir_17000_25000_hfson_raw.txt"]}
 #: Labelled IN the list by RYA-1094 and feeding published Fe products. The routes here
 #: reproduce those labels (IR 191/191, H 498/502, 0 disagreements) and would add 12 IR and
 #: 296 H lines -- a change to finished Fe work, so not made here (Ryan's call).

@@ -35,7 +35,7 @@ from pipeline import nearuv_linelist as nl  # noqa: E402
 
 RAW = ROOT / "data/linelists/vald_solar_ir_17000_25000_hfson_raw.txt"
 PRODUCT = ROOT / "data/results/rya1214_crires_jk/solar_crires_plus_k_rya1219_rest.csv"
-OUT = ROOT / "data/linelists/ispec_k_19452_24846/atomic_lines.tsv"
+OUT = ROOT / "data/linelists/ispec_k_19452_25000/atomic_lines.tsv"
 AUDIT = ROOT / "data/audit/rya1214_crires_jk/k_band_build.json"
 
 

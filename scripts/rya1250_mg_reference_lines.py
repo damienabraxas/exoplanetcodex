@@ -47,7 +47,7 @@ LISTS = {"ges": Path(os.environ.get("ISPEC_DIR", Path.home() / "codex/ispec"))
          / "input/linelists/transitions/GESv6_atom_hfs_iso.420_920nm/atomic_lines.tsv",
          "ir": ROOT / "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv",
          "h": ROOT / "data/linelists/ispec_h_15007_17494/atomic_lines.tsv",
-         "k": ROOT / "data/linelists/ispec_k_19452_24846/atomic_lines.tsv"}
+         "k": ROOT / "data/linelists/ispec_k_19452_25000/atomic_lines.tsv"}
 
 PR17 = ("Pehlivan Rhodin et al. 2017, A&A 598 A102", "10.1051/0004-6361/201629849")
 B17 = ("Bergemann et al. 2017, ApJ 847, 15, Table 2", "10.3847/1538-4357/aa88cb")

@@ -79,7 +79,7 @@ def me_saturation(depth):
 
 ISP = Path('/Users/ryanschmitt/codex/engines/ispec_src')
 ISPEC_LL = [ROOT / 'data/linelists/ispec_ir_9200_13000/atomic_lines.tsv', ROOT / 'data/linelists/ispec_h_15007_17494/atomic_lines.tsv',
-            ROOT / 'data/linelists/ispec_k_19452_24846/atomic_lines.tsv',
+            ROOT / 'data/linelists/ispec_k_19452_25000/atomic_lines.tsv',
             ISP / 'input/linelists/transitions/GESv6_atom_hfs_iso.420_920nm/atomic_lines.tsv']
 COG_OFF = np.array([-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5])
 MIN_COG_SLOPE = 0.3

@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline.nearuv_linelist import unsold_fdamp  # noqa: E402
 
-LISTS = ("ispec_ir_9200_13000", "ispec_h_15007_17494", "ispec_k_19452_24846")
+LISTS = ("ispec_ir_9200_13000", "ispec_h_15007_17494", "ispec_k_19452_25000")
 
 
 def main() -> int:
