@@ -155,7 +155,8 @@ def _measure_rew(element: str, ion: str, w: float) -> dict:
 
 #: The synthesis line lists by wavelength range (the files derive synthesises with).
 SYNTH_LISTS = ((9200.0, ROOT / "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv"),
-               (13000.0, ROOT / "data/linelists/ispec_h_15007_17494/atomic_lines.tsv"),
+               (13011.0, ROOT / "data/linelists/ispec_j_13011_13495/atomic_lines.tsv"),   # RYA-734
+               (13494.8, ROOT / "data/linelists/ispec_h_15007_17494/atomic_lines.tsv"),
                (19000.0, ROOT / "data/linelists/ispec_k_19452_24846/atomic_lines.tsv"))
 _SYN: dict = {}
 
@@ -170,6 +171,10 @@ def _in_synthesis_list(species: str, w: float) -> str | None:
         from config.constants import ISPEC_DIR
         path = ISPEC_DIR / \
             "input/linelists/transitions/GESv6_atom_hfs_iso.420_920nm/atomic_lines.tsv"
+    from pipeline.element_overlay import holds as _overlay_holds
+    _ov = _overlay_holds(species, w)
+    if _ov:
+        return _ov
     if not path.exists():
         return None
     if path not in _SYN:

@@ -38,8 +38,69 @@ EV_PER_CM = 1 / 8065.544
 STAR_ID = {"Sun": "solar"}
 
 
+#: RYA-734: a SOURCES.yaml entry with `auto: every_ungraded_canonical_line` is a TEMPLATE,
+#: expanded here to one set per element (`{EL}` in its name) holding every canonical_gf line
+#: of that element -- every ion, SCIENCE window -- that carries NO published gf uncertainty.
+#: Those lines are in no graded pool, so before this they were never fitted at all (K: ~150
+#: K I/II/III lines). Their product is Theoretical Codex grade, never Reference or Codex.
+AUTO_UNGRADED = "every_ungraded_canonical_line"
+AUTO_WINDOW_A = (3000.0, 25000.0)
+_SOURCES_CACHE: dict = {}
+
+
 def load_sources() -> list[dict]:
-    return yaml.safe_load(SOURCES.read_text())["sets"]
+    key = SOURCES.stat().st_mtime_ns
+    if _SOURCES_CACHE.get("key") == key:
+        return _SOURCES_CACHE["specs"]
+    specs = []
+    for spec in yaml.safe_load(SOURCES.read_text())["sets"]:
+        if spec.get("auto") == AUTO_UNGRADED:
+            specs += _expand_auto(spec)
+        else:
+            specs.append(spec)
+    _SOURCES_CACHE.update(key=key, specs=specs)
+    return specs
+
+
+def _expand_auto(tpl: dict) -> list[dict]:
+    """One spec per element with at least one ungraded canonical line in the window."""
+    canon = pd.read_csv(CANONICAL, low_memory=False, usecols=["species", "wavelength_air_A",
+                                                             "gf_tier", "nist_grade", "gf_sigma_dex",
+                                                             "lab_source_tag", "adjudication_status",
+                                                             "log_gf", "line_id",
+                                                             "excitation_potential_eV"])
+    from pipeline.gf_grades import is_gf_graded
+    ung = canon[~is_gf_graded(canon) & canon.wavelength_air_A.between(*AUTO_WINDOW_A)
+                & canon.species.astype(str).str.match(r"^[A-Z][a-z]? [IVX]+$")]
+    out = []
+    for el in sorted({str(sp).split()[0] for sp in ung.species}):
+        spec = {k: v for k, v in tpl.items() if k != "auto"}
+        spec["name"] = tpl["name"].replace("{EL}", el.upper())
+        spec["element"] = el
+        spec["_auto"] = AUTO_UNGRADED
+        out.append(spec)
+    return out
+
+
+def _auto_rows(spec: dict) -> list[dict]:
+    from pipeline.gf_grades import is_gf_graded
+    canon = pd.read_csv(CANONICAL, low_memory=False)
+    m = (~is_gf_graded(canon) & canon.wavelength_air_A.between(*AUTO_WINDOW_A)
+         & canon.species.astype(str).str.match(rf"^{spec['element']} [IVX]+$"))
+    rows = []
+    for _, r in canon[m].sort_values(["species", "wavelength_air_A"]).iterrows():
+        w = float(r.wavelength_air_A)
+        rows.append({"species": r.species, "line_id": str(r.line_id),
+                     "wavelength_air_A": f"{w:.4f}".rstrip("0").rstrip("."),
+                     "ep_eV": f"{float(r.excitation_potential_eV):.4f}",
+                     "loggf": f"{float(r.log_gf):.3f}", "band": _band_name(w),
+                     "gf_source": str(r.get("gf_tier") or "")})
+    return rows
+
+
+def _band_name(w: float) -> str:
+    from config.synth_bands import SYNTH_BANDS
+    return next((n for n, b in SYNTH_BANDS.items() if b.lo_A <= w < b.hi_A), "none")
 
 
 THEORETICAL_CODEX = "THEORETICAL_CODEX"
@@ -85,6 +146,8 @@ def _tol(text: str) -> float:
 
 
 def _source_rows(spec: dict) -> list[dict]:
+    if spec.get("_auto") == AUTO_UNGRADED:
+        return _auto_rows(spec)
     with (ROOT / spec["source"]).open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(l for l in fh if not l.startswith("#")))
     for k, v in (spec.get("where") or {}).items():
@@ -238,8 +301,12 @@ def build(element: str | None = None, *, quiet: bool = False) -> list[dict]:
                   f"{per_star.get('solar', len(gr))} for solar)  {min(ws):8.1f}-{max(ws):8.1f} A")
     # The registry carries every element: rebuilding one element keeps the others' rows.
     if element and REGISTRY.exists():
+        # RYA-734: a set built by its own script (LI_NIST_ALL) has no SOURCES entry; a
+        # per-element rebuild must not delete its row.
+        declared = {s["name"] for s in specs}
         with REGISTRY.open(newline="") as fh:
-            reg = [r for r in csv.DictReader(fh) if r["element"] != element] + reg
+            reg = [r for r in csv.DictReader(fh)
+                   if r["element"] != element or r["set_name"] not in declared] + reg
         reg.sort(key=lambda r: (r["element"], r["set_name"], r["ion"]))
     with REGISTRY.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(reg[0]))

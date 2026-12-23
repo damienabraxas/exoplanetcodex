@@ -2,8 +2,9 @@
  "element": "K",
  "n_rows": 231,
  "held_reason": {
-  "UNGRADED_GF": 157,
-  "GRADED_NOT_LAB": 74
+  "UNGRADED_GF": 156,
+  "GRADED_NOT_LAB": 74,
+  "REGISTRY_EXCLUDED": 1
  },
  "flags": {
   "UNRATED_GF": 231,
@@ -22,7 +23,7 @@
   "K II VIS",
   "K II red-optical"
  ],
- "with_codex_fit_evidence": 0,
+ "with_codex_fit_evidence": 49,
  "candidate_for": "theoretical grade (RYA-1351) or laboratory measurement",
  "gf_source": "data/linelists/canonical_gf.csv, joined by line_id"
 }

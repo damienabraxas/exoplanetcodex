@@ -521,7 +521,7 @@ def publication_problems(product):
         #: RYA-1315: a term recorded N/A as outside the Asplund+2021 budget is not owed
         asplund_na = {k for k, c in terms.items()
                       if c["state"] == "N/A" and (c.get("evidence") or {}).get("asplund_budget")}
-        if (product.get("band") in {"NIR", "H", "K"} and terms["telluric"]["state"] == "N/A"
+        if (product.get("band") in {"NIR", "J-edge", "H", "K"} and terms["telluric"]["state"] == "N/A"
                 and "telluric" not in asplund_na):
             raise UncertaintyError("IR products require quantified telluric residual uncertainty")
         if terms["stellar.xi"]["state"] == "N/A" and "stellar.xi" not in asplund_na:
