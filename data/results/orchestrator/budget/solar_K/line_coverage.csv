@@ -71,24 +71,24 @@ K I,3447.375,-3.287,NIST-C+,graded,near-UV,synth-1D-NLTE-openmulti3d,HELD,"ENGIN
 K I,3447.375,-3.287,NIST-C+,graded,near-UV,1D-LTE,CHECKED,"GRADED: not detected: NOT-DETECTED: z = 0.69 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
 K I,3447.375,-3.287,NIST-C+,graded,near-UV,ENGINE-A,CHECKED,"GRADED: 1D-LTE not detected: NOT-DETECTED: z = 0.69 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
 K I,3447.375,-3.287,NIST-C+,graded,near-UV,ENGINE-A-3DNLTE,CHECKED,"GRADED: 1D-LTE not detected: NOT-DETECTED: z = 0.69 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
-K I,4044.142,-1.945,NIST-C+,graded,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
-K I,4044.142,-1.945,NIST-C+,graded,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
-K I,4044.142,-1.945,NIST-C+,graded,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
-K I,4044.142,-1.945,NIST-C+,graded,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
-K I,4044.142,-1.945,NIST-C+,graded,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
-K I,4044.142,-1.945,NIST-C+,graded,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
-K I,4044.142,-1.945,NIST-C+,graded,VIS,1D-LTE,OWED,no selection record for this band's cells (re-run the band)
-K I,4044.142,-1.945,NIST-C+,graded,VIS,ENGINE-A,OWED,no selection record for this band's cells (re-run the band)
-K I,4044.142,-1.945,NIST-C+,graded,VIS,ENGINE-A-3DNLTE,HELD,no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv
-K I,4047.213,-2.279,NIST-C+,graded,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
-K I,4047.213,-2.279,NIST-C+,graded,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
-K I,4047.213,-2.279,NIST-C+,graded,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
-K I,4047.213,-2.279,NIST-C+,graded,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
-K I,4047.213,-2.279,NIST-C+,graded,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
-K I,4047.213,-2.279,NIST-C+,graded,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
-K I,4047.213,-2.279,NIST-C+,graded,VIS,1D-LTE,OWED,no selection record for this band's cells (re-run the band)
-K I,4047.213,-2.279,NIST-C+,graded,VIS,ENGINE-A,OWED,no selection record for this band's cells (re-run the band)
-K I,4047.213,-2.279,NIST-C+,graded,VIS,ENGINE-A-3DNLTE,HELD,no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv
+K I,4044.142,-1.945,NIST-C+,graded,violet,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
+K I,4044.142,-1.945,NIST-C+,graded,violet,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
+K I,4044.142,-1.945,NIST-C+,graded,violet,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
+K I,4044.142,-1.945,NIST-C+,graded,violet,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
+K I,4044.142,-1.945,NIST-C+,graded,violet,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
+K I,4044.142,-1.945,NIST-C+,graded,violet,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
+K I,4044.142,-1.945,NIST-C+,graded,violet,1D-LTE,CHECKED,"SET-K_NIST_ALL: aggregated, A=5.039"
+K I,4044.142,-1.945,NIST-C+,graded,violet,ENGINE-A,CHECKED,"SET-K_NIST_ALL: aggregated, A=4.974645454545454"
+K I,4044.142,-1.945,NIST-C+,graded,violet,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K I,4047.213,-2.279,NIST-C+,graded,violet,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
+K I,4047.213,-2.279,NIST-C+,graded,violet,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
+K I,4047.213,-2.279,NIST-C+,graded,violet,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
+K I,4047.213,-2.279,NIST-C+,graded,violet,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
+K I,4047.213,-2.279,NIST-C+,graded,violet,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
+K I,4047.213,-2.279,NIST-C+,graded,violet,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Ni, O); RYA-1371 adds one per Keeper atom"
+K I,4047.213,-2.279,NIST-C+,graded,violet,1D-LTE,CHECKED,"GRADED: not detected: NOT-DETECTED: z = 1.74 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+K I,4047.213,-2.279,NIST-C+,graded,violet,ENGINE-A,CHECKED,"GRADED: 1D-LTE not detected: NOT-DETECTED: z = 1.74 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
+K I,4047.213,-2.279,NIST-C+,graded,violet,ENGINE-A-3DNLTE,CHECKED,"GRADED: 1D-LTE not detected: NOT-DETECTED: z = 1.74 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
 K I,4632.416,-2.865,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Na, Ni, Ti)"
 K I,4632.416,-2.865,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
 K I,4632.416,-2.865,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Ni, Ti)"
