@@ -155,6 +155,16 @@ def bezier3_upward(layer, z, mu):
     piecewise_bezier3_1d (FormalScalar.cpp) with its THERMALISED lower boundary, the source
     function standing in for B at the bottom two points. `layer(k)` -> (chi, S) arrays of one
     shape for layer k (top first); z heights (top first); path lengths |dz| / mu."""
+    return bezier3_sweep(layer, z, mu)
+
+
+def bezier3_sweep(layer, z, mu, *, start='diffusion', record=None):
+    """The bezier3_upward integration from layer n-1 to layer 0, with the intensity at every
+    layer passed to `record(k, I)` (k = n-1 first) when given. start='diffusion' is Lightweaver's
+    thermalised lower boundary; start='zero' is no incoming radiation (a downward ray entering at
+    the top, with the layers given in reverse order). Returns the intensity at layer 0."""
+    if start not in ('diffusion', 'zero'):
+        raise ValueError("start must be 'diffusion' or 'zero'")
     n = len(z)
     if n < 4:
         raise ValueError('Need at least 4 layers')
@@ -171,7 +181,9 @@ def bezier3_upward(layer, z, mu):
     chi_b, S_b = L(n - 1)
     chi_a, S_a = L(n - 2)
     dtau0 = 0.5 * (chi_b + chi_a) * d[n - 2]
-    I = S_b + (S_b - S_a) / dtau0                               # diffusion condition
+    I = S_b + (S_b - S_a) / dtau0 if start == 'diffusion' else np.zeros_like(S_b * chi_a)
+    if record is not None:
+        record(n - 1, I)
     k = n - 2
     ds_uw, ds_dw = d[k], d[k - 1]
     c_u, c_0, c_d = L(k + 1)[0], L(k)[0], L(k - 1)[0]
@@ -192,6 +204,8 @@ def bezier3_upward(layer, z, mu):
         S_u, S_0, S_d = L(k + 1)[1], L(k)[1], L(k - 1)[1]
         dS_c = _cent_deriv(dtau_uw, dtau_dw, S_u, S_0, S_d)
         I = I * e + a * S_u + b * S_0 + g * (S_u + dtau_uw / 3. * dS_uw) + dl * (S_0 - dtau_uw / 3. * dS_c)
+        if record is not None:
+            record(k, I)
         ds_uw, ds_dw, dx_uw, dx_c, dtau_uw, dS_uw = ds_dw, ds_dw2, dx_c, dx_dw, dtau_dw, dS_c
         k -= 1
     # k = 1
@@ -205,28 +219,36 @@ def bezier3_upward(layer, z, mu):
     S_u, S_0, S_d = L(2)[1], L(1)[1], L(0)[1]
     dS_c = _cent_deriv(dtau_uw, dtau_dw, S_u, S_0, S_d)
     I = I * e + a * S_u + b * S_0 + g * (S_u + dtau_uw / 3. * dS_uw) + dl * (S_0 - dtau_uw / 3. * dS_c)
+    if record is not None:
+        record(1, I)
     # k = 0: piecewise linear
     dtau = 0.5 * (L(0)[0] + L(1)[0]) * d[0]
     dS = (L(0)[1] - L(1)[1]) / dtau
     w0, w1 = _w2(dtau)
-    return (1. - w0) * I + w0 * L(0)[1] - w1 * dS
+    I = (1. - w0) * I + w0 * L(0)[1] - w1 * dS
+    if record is not None:
+        record(0, I)
+    return I
 
 
-def emergent(chi, eta, z, *, mu, phi=0., dx=None, dy=None, vx=None, vy=None, vz=None, wave_air_A=None):
-    """Emergent intensity (ny, nx, lam) at the cube's top for the ray (mu, phi).
-
-    chi, eta: (nz, ny, nx, lam) at rest, top layer first; z (nz) heights, decreasing.
-    dx, dy: horizontal grid spacing (m), needed for mu < 1. vx, vy, vz (nz, ny, nx) m/s and the
-    uniform air-wavelength grid wave_air_A: needed for any velocity (omit all for a static cube).
-    """
-    z = np.asarray(z, float)          # chi, eta: arrays or any object whose [k] gives layer k
+def _ray_sampler(chi, eta, z, *, mu, phi, dx, dy, vx, vy, vz, wave_air_A, up=True, plane_parallel=False):
+    """For the ray of direction n = (sin cos phi, sin sin phi, +mu if up else -mu) through each top
+    grid point P (an upward ray ENDS at P, a downward ray STARTS at P), returns
+      layer(k) -> (chi, S) of layer k sampled where the ray crosses it (periodic cubic shift of
+                  log chi, log eta; Doppler shifted by v.n, v.n > 0 toward the observer = blue),
+      shifts(k) -> (sy, sx), that crossing point minus P in grid units,
+      dfrac(k)  -> per-point Doppler index shift, or None for a static cube.
+    plane_parallel=True keeps every column on its own (no horizontal shift, v.n = +-vz mu): the
+    1.5D limit of the same solver."""
+    z = np.asarray(z, float)
     if not np.all(np.diff(z) < 0):
         raise ValueError('z must be heights, top first')
     if not 0. < mu <= 1.:
         raise ValueError('mu must be in (0, 1]')
     sin = np.sqrt(max(0., 1. - mu * mu))
-    tan = sin / mu
+    tan = 0. if plane_parallel else sin / mu
     cx, cy = np.cos(phi), np.sin(phi)
+    sgn = 1. if up else -1.
     moving = vz is not None
     if moving:
         w = np.asarray(wave_air_A, float)
@@ -237,23 +259,95 @@ def emergent(chi, eta, z, *, mu, phi=0., dx=None, dy=None, vx=None, vy=None, vz=
     if tan > 0 and (dx is None or dy is None):
         raise ValueError('dx, dy required for inclined rays')
 
-    def layer(k):
-        """chi, S of layer k sampled on this ray's points (shifted, Doppler shifted)."""
-        lc, le = np.log(np.asarray(chi[k], float)), np.log(np.asarray(eta[k], float))
+    def shifts(k):
+        off = (z[0] - z[k]) * tan                     # horizontal distance from P along the ray
+        return -sgn * off * cy / dy if tan else 0., -sgn * off * cx / dx if tan else 0.
+
+    def _sample(a, k, f):
         if tan > 0:
-            off = (z[0] - z[k]) * tan                 # horizontal distance back along the ray
-            sx, sy = -off * cx / dx, -off * cy / dy
-            for a, s in ((0, sy), (1, sx)):
-                lc, le = _periodic_shift(lc, s, a), _periodic_shift(le, s, a)
+            sy, sx = shifts(k)
+            for ax, s in ((0, sy), (1, sx)):
+                a = f(a, s, ax)
+        return a
+
+    def dfrac(k):
+        if not moving:
+            return None
+        vn = sgn * vz[k] * mu
+        if tan > 0:
+            vn = vn + sin * (cx * vx[k] + cy * vy[k])
+        return _sample(vn, k, _periodic_shift_linear) * per_ms
+
+    def layer(k):
+        lc = _sample(np.log(np.asarray(chi[k], float)), k, _periodic_shift)
+        le = _sample(np.log(np.asarray(eta[k], float)), k, _periodic_shift)
         c, e = np.exp(lc), np.exp(le)
         if moving:
-            vn = vz[k] * mu
-            if tan > 0:
-                vn = vn + sin * (cx * vx[k] + cy * vy[k])
-                for a, s in ((0, sy), (1, sx)):
-                    vn = _periodic_shift_linear(vn, s, a)
-            frac = vn * per_ms
-            c, e = _doppler(c, frac), _doppler(e, frac)
+            fr = dfrac(k)
+            c, e = _doppler(c, fr), _doppler(e, fr)
         return c, e / c
 
-    return bezier3_upward(layer, z, mu)
+    return layer, shifts, dfrac
+
+
+def emergent(chi, eta, z, *, mu, phi=0., dx=None, dy=None, vx=None, vy=None, vz=None, wave_air_A=None):
+    """Emergent intensity (ny, nx, lam) at the cube's top for the ray (mu, phi).
+
+    chi, eta: (nz, ny, nx, lam) at rest, top layer first; z (nz) heights, decreasing.
+    dx, dy: horizontal grid spacing (m), needed for mu < 1. vx, vy, vz (nz, ny, nx) m/s and the
+    uniform air-wavelength grid wave_air_A: needed for any velocity (omit all for a static cube).
+    """
+    layer, _, _ = _ray_sampler(chi, eta, z, mu=mu, phi=phi, dx=dx, dy=dy, vx=vx, vy=vy, vz=vz,
+                               wave_air_A=wave_air_A)
+    return bezier3_upward(layer, np.asarray(z, float), mu)
+
+
+#: Angle set for mean intensities: 3 Gauss-Legendre mu on (0, 1) x 4 azimuths (45 + 90 j deg),
+#: each up and down (24 rays); weights sum to 1.
+_GL_X, _GL_W = np.polynomial.legendre.leggauss(3)
+MEAN_RAYS = [(float(0.5 * (x + 1)), float(np.pi / 4 + j * np.pi / 2), up, float(0.5 * w / 8))
+             for x, w in zip(_GL_X, _GL_W) for j in range(4) for up in (True, False)]
+
+
+def mean_line_intensity(chi, eta, z, profile, *, windows, wave_air_A, dx=None, dy=None, vx=None, vy=None,
+                        vz=None, rays=None, plane_parallel=False):
+    """Profile-weighted angle-averaged intensity J-bar (nz, ny, nx, nwin) at every grid point.
+
+    profile(k) -> (ny, nx, lam) rest-frame weight of layer k (the line opacity); within each
+    wavelength window [lo, hi) J-bar = sum I_rest * w / sum w, the lab-frame intensity moved to
+    each point's rest frame by its own v.n. Upward rays start from the thermalised lower boundary,
+    downward rays from zero incoming intensity at the top. plane_parallel=True gives the 1.5D
+    (column-by-column) J-bar with the same solver, angles and vertical velocities."""
+    z = np.asarray(z, float)
+    n = len(z)
+    w = np.asarray(wave_air_A, float)
+    masks = [(w >= lo) & (w < hi) for lo, hi in windows]
+    out = None
+    for mu, phi, up, wt in (MEAN_RAYS if rays is None else rays):
+        layer, shifts, dfrac = _ray_sampler(chi, eta, z, mu=mu, phi=phi, dx=dx, dy=dy, vx=vx, vy=vy, vz=vz,
+                                            wave_air_A=wave_air_A, up=up, plane_parallel=plane_parallel)
+
+        def record(k, I, shifts=shifts, dfrac=dfrac):
+            nonlocal out
+            sy, sx = shifts(k)
+            fr = None if dfrac is None else dfrac(k)
+            if sy or sx:                             # back from the ray's crossing points to the grid
+                lI = np.log(np.maximum(I, 1e-300))
+                for ax, s in ((0, -sy), (1, -sx)):
+                    lI = _periodic_shift(lI, s, ax)
+                    fr = None if fr is None else _periodic_shift_linear(fr, s, ax)
+                I = np.exp(lI)
+            if fr is not None:
+                I = _doppler(I, -fr)                 # lab frame -> the point's rest frame
+            p = np.asarray(profile(k), float)
+            jb = np.stack([(I[..., m] * p[..., m]).sum(-1) / p[..., m].sum(-1) for m in masks], -1)
+            if out is None:
+                out = np.zeros((n,) + jb.shape)
+            out[k] += wt * jb
+
+        if up:
+            bezier3_sweep(layer, z, mu, record=record)
+        else:                                        # integrate top -> bottom: layers in reverse order
+            bezier3_sweep(lambda k, layer=layer: layer(n - 1 - k), -z[::-1], mu, start='zero',
+                          record=lambda k, I, record=record: record(n - 1 - k, I))
+    return out

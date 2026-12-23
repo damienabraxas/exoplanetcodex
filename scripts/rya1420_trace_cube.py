@@ -8,7 +8,13 @@ and traces rays at Pereira's five mu and four azimuths (0, 90, 180, 270 deg) wit
 bride_3d_synthesis.emergent (periodic box, projected velocities). Spectra are averaged over the
 surface and the azimuths; EWs are inverted per line and mu.
 
-usage: [TRACE_STRIDE=2] rya1420_trace_cube.py EXTRACT_DIR OUT_DIR trace A [A ...]   (writes spectra_A<A>.npz)
+Memory: the line cube is (layers, ny, nx, wavelengths) float32 twice; TRACE_CHUNKS=k (default 1)
+traces the wavelength grid in k pieces, each loaded with a margin wider than the largest Doppler
+shift in the cube (|v| max), so every kept wavelength sees exactly what the whole-grid trace sees
+(each wavelength is solved on its own; only the per-layer Doppler resampling reaches neighbours).
+
+usage: [TRACE_STRIDE=2] [TRACE_CHUNKS=1] rya1420_trace_cube.py EXTRACT_DIR OUT_DIR trace A [A ...]
+       (writes spectra_A<A>.npz)
        rya1420_trace_cube.py EXTRACT_DIR OUT_DIR analyse           (reads them, writes summary.json)
 """
 from __future__ import annotations
@@ -35,17 +41,36 @@ OBS = {'7771.941': [84.8, 80.0, 72.1, 63.8, 50.9], '7774.166': [74.4, 69.6, 62.1
        '7775.390': [59.0, 54.7, 48.3, 41.7, 30.8]}
 
 
-def load(extract, stride=2, offset=0):
+def read_cube():
     from multi3d_read import read_atmos_multi3d
     from config.constants import require_codex_path
     sys.path.insert(0, str(ROOT / 'scripts'))
     from run_bride_stagger_columns import SNAPSHOT
     base = Path(require_codex_path('engines.bride_eval'))
-    cube = read_atmos_multi3d(str(base / f'mesh.{SNAPSHOT}'), str(base / f'atm3d.{SNAPSHOT}'))
+    return read_atmos_multi3d(str(base / f'mesh.{SNAPSHOT}'), str(base / f'atm3d.{SNAPSHOT}'))
+
+
+def chunks(nlam, k, margin):
+    """k contiguous kept index ranges [keep0, keep1) covering 0..nlam, each loaded as [lo, hi), the
+    kept range widened by margin on both sides (clipped at the grid ends)."""
+    edges = np.linspace(0, nlam, k + 1).round().astype(int)
+    return [(max(a - margin, 0), min(b + margin, nlam), a, b) for a, b in zip(edges[:-1].tolist(), edges[1:].tolist())]
+
+
+def doppler_margin(cube, wave):
+    """Wavelength points spanned by the largest |v| in the cube, plus 2 (interpolation stencil)."""
+    vmax = float(np.sqrt(cube['vx'] ** 2 + cube['vy'] ** 2 + cube['vz'] ** 2).max())
+    return int(np.ceil(vmax / 2.99792458e8 * wave.mean() / (wave[1] - wave[0]))) + 2
+
+
+def load(extract, stride=2, offset=0, lam=slice(None), cube=None):
+    """The trimmed cube on the stride grid; lam selects wavelength points of the line grid."""
+    cube = read_cube() if cube is None else cube
     ny, nx = cube['temperature'].shape[1:]
     ys, xs = list(range(offset, ny, stride)), list(range(offset, nx, stride))
     f0 = np.load(extract / f'x{xs[0]:02d}_y{ys[0]:02d}.npz')
-    nz, nl = f0['chi'].shape
+    nz = f0['chi'].shape[0]
+    nl = len(f0['wave_air_A'][lam])
     lt = np.empty((nz, len(ys), len(xs)), np.float32)
     for j, iy in enumerate(ys):
         for i, ix in enumerate(xs):
@@ -55,11 +80,12 @@ def load(extract, stride=2, offset=0):
     shape = (n, len(ys), len(xs))
     chil, etal = np.empty(shape + (nl,), np.float32), np.empty(shape + (nl,), np.float32)
     chic, etac = np.empty(shape + (6,), np.float32), np.empty(shape + (6,), np.float32)
-    wave, wc = f0['wave_air_A'], f0['cont_air_A']
+    wave, wc = f0['wave_air_A'][lam], f0['cont_air_A']
     for j, iy in enumerate(ys):
         for i, ix in enumerate(xs):
             f = np.load(extract / f'x{ix:02d}_y{iy:02d}.npz')
-            c, e, cc, ec = (f[k][:n] for k in ('chi', 'eta', 'chic', 'etac'))
+            c, e = f['chi'][:n, lam], f['eta'][:n, lam]
+            cc, ec = f['chic'][:n], f['etac'][:n]
             chic[:, j, i], etac[:, j, i] = cc, ec
             # line part = total - background (background linear in wavelength between the 6 points)
             cb = np.array([np.interp(wave, wc, row) for row in cc])
@@ -89,28 +115,41 @@ class Scaled:
 
 def trace(extract, out, abundances):
     from pipeline.bride_3d_synthesis import emergent
-    d = load(extract, stride=int(os.environ.get('TRACE_STRIDE', 2)))
+    stride, k = int(os.environ.get('TRACE_STRIDE', 2)), int(os.environ.get('TRACE_CHUNKS', 1))
+    cube = read_cube()
+    xs = sorted(extract.glob('x*_y*.npz'))
+    wave = np.load(xs[0])['wave_air_A']
+    parts = chunks(len(wave), k, doppler_margin(cube, wave))
     out.mkdir(parents=True, exist_ok=True)
-    meta = {k: d[k] for k in ('dx', 'dy', 'trim_layer', 'trim_depth_km', 'ncol')}
-    print(json.dumps(meta), flush=True)
-    cont = np.zeros((len(MU), len(PHI), len(d['wc'])))
-    for m, mu in enumerate(MU):
-        for p, phi in enumerate(PHI):
-            cont[m, p] = emergent(d['chic'], d['etac'], d['z'], mu=mu, phi=phi, dx=d['dx'], dy=d['dy']).mean((0, 1))
-    for A in abundances:
-        s = 10 ** (A - A_POPS)
-        chi = Scaled(d['chil'], d['chic'], d['wave'], d['wc'], s)
-        eta = Scaled(d['etal'], d['etac'], d['wave'], d['wc'], s)
-        line = np.zeros((len(MU), len(PHI), len(d['wave'])))
-        for m, mu in enumerate(MU):
-            for p, phi in enumerate(PHI):
-                t0 = time.perf_counter()
-                line[m, p] = emergent(chi, eta, d['z'], mu=mu, phi=phi, dx=d['dx'], dy=d['dy'], vx=d['vx'],
-                                      vy=d['vy'], vz=d['vz'], wave_air_A=d['wave']).mean((0, 1))
-                print(json.dumps(dict(A=A, mu=mu, phi=round(phi, 3), seconds=round(time.perf_counter() - t0, 1))),
-                      flush=True)
-        np.savez(out / f'spectra_A{A:.2f}.npz', line=line, cont=cont, wave=d['wave'], wc=d['wc'], mu=MU, phi=PHI,
-                 meta=json.dumps(meta))
+    line = np.zeros((len(abundances), len(MU), len(PHI), len(wave)))
+    for lo, hi, a, b in parts:
+        d = load(extract, stride=stride, lam=slice(lo, hi), cube=cube)
+        if a == 0:
+            meta = {k: d[k] for k in ('dx', 'dy', 'trim_layer', 'trim_depth_km', 'ncol')}
+            meta['chunks'] = [list(c) for c in parts]
+            print(json.dumps(meta), flush=True)
+            cont = np.zeros((len(MU), len(PHI), len(d['wc'])))
+            for m, mu in enumerate(MU):
+                for p, phi in enumerate(PHI):
+                    cont[m, p] = emergent(d['chic'], d['etac'], d['z'], mu=mu, phi=phi, dx=d['dx'],
+                                          dy=d['dy']).mean((0, 1))
+        keep = slice(a - lo, b - lo)
+        for ia, A in enumerate(abundances):
+            s = 10 ** (A - A_POPS)
+            chi = Scaled(d['chil'], d['chic'], d['wave'], d['wc'], s)
+            eta = Scaled(d['etal'], d['etac'], d['wave'], d['wc'], s)
+            for m, mu in enumerate(MU):
+                for p, phi in enumerate(PHI):
+                    t0 = time.perf_counter()
+                    line[ia, m, p, a:b] = emergent(chi, eta, d['z'], mu=mu, phi=phi, dx=d['dx'], dy=d['dy'],
+                                                   vx=d['vx'], vy=d['vy'], vz=d['vz'],
+                                                   wave_air_A=d['wave']).mean((0, 1))[keep]
+                    print(json.dumps(dict(A=A, chunk=[a, b], mu=mu, phi=round(phi, 3),
+                                          seconds=round(time.perf_counter() - t0, 1))), flush=True)
+        del d, chi, eta
+    for ia, A in enumerate(abundances):
+        np.savez(out / f'spectra_A{A:.2f}.npz', line=line[ia], cont=cont, wave=wave, wc=np.load(xs[0])['cont_air_A'],
+                 mu=MU, phi=PHI, meta=json.dumps(meta))
 
 
 def analyse(out):
