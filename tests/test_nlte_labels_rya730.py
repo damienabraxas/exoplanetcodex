@@ -20,7 +20,8 @@ def test_openmulti3d_refuses_the_same_stages():
     from types import SimpleNamespace as NS
     from pipeline import run_matrix as rm
     for ion, held in (("I", False), ("II", False), ("III", True), ("IV", True)):
-        why = rm._openmulti3d_hold(NS(element="Mn", star="solar", ion=ion, engine_deck="openmulti3d-nlte"))
+        why = rm._openmulti3d_hold(NS(element="Mn", star="solar", ion=ion, engine_deck="openmulti3d-nlte",
+                                      method="synthesis"))
         assert bool(why) is held, (ion, why)
 
 
