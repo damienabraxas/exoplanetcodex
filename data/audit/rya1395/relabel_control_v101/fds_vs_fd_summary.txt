@@ -1,0 +1,36 @@
+#### v89
+== 4s 3S 1: sumA ours 2.062e+08  Li 1.748e+08  ratio 1.18
+== 5s 3S 1: sumA ours 1.059e+08  Li 7.409e+07  ratio 1.43
+== 6s 3S 1: sumA ours 6.414e+07  Li 3.741e+07  ratio 1.71
+== 6p 3P 1: sumA ours 2.240e+06  Li 7.637e+05  ratio 2.93
+== 3s 3D 3: sumA ours 1.950e+08  Li 2.370e+08  ratio 0.82
+#### v101
+== 4s 3S 1: sumA ours 2.061e+08  Li 1.748e+08  ratio 1.18
+== 5s 3S 1: sumA ours 1.054e+08  Li 7.409e+07  ratio 1.42
+== 6s 3S 1: sumA ours 6.404e+07  Li 3.741e+07  ratio 1.71
+== 6p 3P 1: sumA ours 2.242e+06  Li 7.637e+05  ratio 2.94
+== 3s 3D 3: sumA ours 1.950e+08  Li 2.370e+08  ratio 0.82
+== relabel_control_v89/n6_relabel_E1/loggf_vs_li2023.csv n= 989
+  order flips 291; median sigma_model-sigma_nist +16987 cm-1
+  A: n= 79 med d_B -0.017  med|d_B| 0.048  med scaled gauge gap 0.031
+  B: n=126 med d_B +0.005  med|d_B| 0.043  med scaled gauge gap 0.024
+  C: n=316 med d_B -0.043  med|d_B| 0.144  med scaled gauge gap 0.118
+  D: n=270 med d_B -0.046  med|d_B| 0.697  med scaled gauge gap 0.685
+  E: n=198 med d_B -0.023  med|d_B| 1.036  med scaled gauge gap 0.642
+  777.4 (3s5S-3p5P3): 3s 5S 2 - 3p 5P 2  d_B +0.020  dsig +16890
+  844.6: 3s 3S 1 - 3p 3P 0  d_B -0.006  dsig +17880
+  130.6: 2p(4) 3P 0 - 3s 3S 1  d_B -0.048  dsig -8539
+  135.6 IC: 2p(4) 3P 1 - 3s 5S 2  d_B -0.062  dsig -8036
+  1129: 3p 3P 0 - 3d 3D 1  d_B +0.005  dsig +852
+== relabel_control_v101/n6_relabel_E1/loggf_vs_li2023.csv n= 989
+  order flips 291; median sigma_model-sigma_nist +16987 cm-1
+  A: n= 79 med d_B -0.016  med|d_B| 0.048  med scaled gauge gap 0.031
+  B: n=126 med d_B +0.005  med|d_B| 0.043  med scaled gauge gap 0.024
+  C: n=316 med d_B -0.043  med|d_B| 0.160  med scaled gauge gap 0.113
+  D: n=270 med d_B -0.029  med|d_B| 0.705  med scaled gauge gap 0.612
+  E: n=198 med d_B -0.023  med|d_B| 1.070  med scaled gauge gap 0.675
+  777.4 (3s5S-3p5P3): 3s 5S 2 - 3p 5P 2  d_B +0.020  dsig +16890
+  844.6: 3s 3S 1 - 3p 3P 0  d_B -0.006  dsig +17880
+  130.6: 2p(4) 3P 0 - 3s 3S 1  d_B -0.048  dsig -8539
+  135.6 IC: 2p(4) 3P 1 - 3s 5S 2  d_B -0.057  dsig -8036
+  1129: 3p 3P 0 - 3d 3D 1  d_B +0.005  dsig +852
