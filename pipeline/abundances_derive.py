@@ -1503,6 +1503,14 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
             dep = _dep
             if _chunk and float(a_x) < _sc._CHUNKS["a_floor"]:
                 dep = None                  # the line-absent probe: no departures to apply
+            elif _dep_per_abundance and float(a_x) < _ax[0]:
+                # RYA-730: the search itself never leaves the axis, so a trial below it is
+                # measure_detection's line-absent probe (a_best - 6 dex). With a millionth of
+                # the opacity left the departures cannot matter, and the deck has none there.
+                dep = None
+            elif _dep_per_abundance and _sc.serves(element):
+                # answered from the axis nodes, each with its own departures
+                _nd = {element: _sc.ProviderDepartures()}
             elif _dep_per_abundance:
                 # Per-trial, because the departures really do depend on A(X) here.
                 # `for_node` caches on (deck, node, abundance), so the 31 axis nodes are
@@ -1558,11 +1566,12 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
                             red_chi2=float(red_chi2), a_lo=a_lo, a_hi=a_hi)
     edge_pinned = cm.edge_distance_dex < 1e-2
     # RYA-740 -- is the line there at all? Measured on the same objective; the decision is
-    # constraint_gate.detection_verdict's. Lowering A never needs a deck node outside the
-    # axis for LTE; a deck with an abundance axis clips, so its probe is skipped (NaN).
+    # constraint_gate.detection_verdict's. The line-absent probe is synthesised without
+    # departures when it falls below a deck's abundance axis (RYA-730: it used to be skipped,
+    # so a line LTE rejected as NOT-DETECTED still entered the NLTE product of the same cell).
     from pipeline.fit_constraint import measure_detection, pixels_per_resel
     from pipeline.constraint_gate import DETECTION_Z
-    if edge_pinned or (_dep_per_abundance and not _chunk):
+    if edge_pinned:
         det = None
     else:
         det = measure_detection(

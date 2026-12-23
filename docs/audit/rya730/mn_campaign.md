@@ -100,6 +100,16 @@ and 7.1, the same as in LTE. The abundances moved by -0.004 to -0.006 dex and th
 fell by a factor of 3 to 7. The finished elements' stored Gerber fits (Al, Ca, Cr, Ti) show the same raised
 chi-squared; the same small effect on their values is expected but has not been measured.
 
+**NLTE fits on those same files had no detection test.** The test compares the fit with a spectrum that has no
+line in it, at an abundance far below the file's range, so it was skipped. A line that LTE rejected as not
+detected could still count in the NLTE mean: Mn I 3776.53 (z = 0.2) was in the near-UV NLTE products. The
+line-free spectrum needs no departures, so the test now runs for every deck. Refitting the 25 graded near-UV
+lines left every abundance unchanged and removed that one line. The big theoretical sets were already tested.
+
+**Near-UV NLTE and LTE means are not over the same lines.** The Mn files stop at A = 6.1 (1D) and 6.4 (mean 3D),
+and a line whose fit runs to that limit is excluded, never extrapolated. In the near-UV that removes the
+high-abundance lines from NLTE only, which pulls the NLTE mean down. Compare treatments line by line there.
+
 **All three NLTE routes use one model atom.** The Amarsi grid's level and transition counts (198 / 1645
 Mn I, 82 / 44 Mn II) are those of `mn281kbc`. Agreement between them tests the codes and the solvers. It
 says nothing about errors in the atom.

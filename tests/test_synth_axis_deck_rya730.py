@@ -90,3 +90,43 @@ def test_nodes_stay_on_the_axis():
 
 def test_the_direct_call_is_gone():
     assert "return orig(*a, **k)" not in inspect.getsource(sc)
+
+
+def test_the_marker_is_answered_from_the_nodes(cached):
+    """The fitter no longer computes the trial's own departures; the answer is identical."""
+    synth, _ = cached
+    sc.set_departures("Mn", "deck", _nd, 4.0, 6.4)
+    assert sc.serves("Mn")
+    full = synth(W, trial_A=5.43, element="Mn", nlte_departures={"Mn": _nd(5.43)})
+    mark = synth(W, trial_A=5.43, element="Mn", nlte_departures={"Mn": sc.ProviderDepartures()})
+    assert np.array_equal(full, mark)
+    with pytest.raises(RuntimeError):
+        synth(W, trial_A=6.9, element="Mn", nlte_departures={"Mn": sc.ProviderDepartures()})
+    sc.set_departures("Mn")
+    assert not sc.serves("Mn")
+
+
+def test_an_interpolated_node_is_computed_once_per_machine(tmp_path, monkeypatch):
+    from pipeline import gerber_nlte as gn
+    monkeypatch.setenv("CODEX_SYNTH_CACHE_DIR", str(tmp_path / "cache"))
+    monkeypatch.setenv("CODEX_SYNTH_CACHE", "1")
+    for n in ("interp", "grid", "aux", "atm"):
+        (tmp_path / n).write_text(n)
+    monkeypatch.setattr(gn, "INTERP", str(tmp_path / "interp"))
+    monkeypatch.setattr(gn, "GT", str(tmp_path))
+    monkeypatch.setitem(gn.DECKS, "Mn", dict(gn.DECKS["Mn"], grid="grid", aux="aux"))
+    monkeypatch.setattr(gn, "deck_atmosphere", lambda e: str(tmp_path / "atm"))
+    runs = []
+
+    def vendor(element, node, teff, logg, feh, abundance, workdir):
+        runs.append(abundance)
+        p = tmp_path / "coef.dat"
+        p.write_text(f"departures at {abundance:.2f}")
+        return str(p)
+    monkeypatch.setattr(gn, "_interpolate", vendor)
+    ask = lambda a: open(gn._interpolate_once("Mn", "solar", 5777, 4.44, 0.0, a, "x")).read()
+    assert ask(5.40) == ask(5.40) == "departures at 5.40" and ask(5.45) == "departures at 5.45"
+    assert runs == [5.40, 5.45]
+    (tmp_path / "grid").write_text("restaged deck")
+    ask(5.40)
+    assert runs == [5.40, 5.45, 5.40]

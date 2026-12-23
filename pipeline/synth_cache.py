@@ -60,6 +60,7 @@ _CHUNKS: dict = {}       # {"a_floor": A below which a trial means "absent"} whe
 _DEPARTURES: dict = {}   # element -> (label, fn(A) -> iSpec tuple, axis_lo, axis_hi)
 _MEM: dict = {}          # (key, node) -> flux, the blocks in use (chunk mode)
 _MEM_MAX = 400
+_KEYS: dict = {}         # the last window's (bounds, argument digest) -> its cache key
 _ARR_DIGEST: dict = {}   # id(array) -> (array, digest): the line list is hashed once
 #: per-process synthesis scratch dirs seen by the cache; removed at exit (RYA-1232: 2,039 of
 #: them, 50 GB, filled the Mac's disk mid-run)
@@ -115,6 +116,21 @@ def set_departures(element: str, label: str | None = None, fn=None,
         _DEPARTURES.pop(element, None)
     else:
         _DEPARTURES[element] = (str(label), fn, float(lo), float(hi))
+
+
+class ProviderDepartures(tuple):
+    """Stands for "the registered provider's own departures at this trial" (RYA-730).
+
+    The nodes carry their own departures, so the ones at the trial itself are never synthesised
+    with; computing them only to compare a digest was 237 of the 380 s of a three-line Mn fit
+    (5 s per call of the vendor interpolator). The fitter passes this marker instead, and only
+    when `serves` says the cache will answer the call."""
+    abundance_dependent = True
+
+
+def serves(element: str) -> bool:
+    """True when a trial of `element` is answered from the registered provider's nodes."""
+    return _INSTALLED and element in _DEPARTURES
 
 
 def departures_label(provider: str, deck_key: str, tup) -> str:
@@ -202,8 +218,11 @@ def _axis_flux(orig, w, trial, kw, extra):
     lo, hi, fine = _fine_grid(w)
     el = next(iter(nd))
     dep = _DEPARTURES.get(el) if len(nd) == 1 else None
-    if dep is not None and not (dep[2] <= trial <= dep[3]
-                                and _digest(_plain(dep[1](trial))) == _digest(_plain(nd[el]))):
+    if isinstance(nd[el], ProviderDepartures):
+        if dep is None or not dep[2] <= trial <= dep[3]:
+            raise RuntimeError(f"no registered departures for {el} at A = {trial:.3f}")
+    elif dep is not None and not (dep[2] <= trial <= dep[3]
+                                  and _digest(_plain(dep[1](trial))) == _digest(_plain(nd[el]))):
         dep = None                       # not the departures this call passed
     if dep is None:
         STATS["synth"] += 1
@@ -343,7 +362,12 @@ def install() -> bool:
                 return np.interp(w, fine, out)
             kw["nlte_departures"] = {el: tuple(t[:5]) + (None,) + tuple(t[6:]) for el, t in nd.items()}
         lo, hi, fine = _fine_grid(w)
-        key = _digest([round(float(lo), 4), round(float(hi), 4), FINE_NM, kw])
+        # the key hashes the whole line list; a fit asks for the same window ~25 times
+        short = (float(lo), float(hi), _kw_digest(kw))
+        key = _KEYS.get(short)
+        if key is None:
+            _KEYS.clear()
+            key = _KEYS[short] = _digest([round(float(lo), 4), round(float(hi), 4), FINE_NM, kw])
         d = cache_dir()
 
         def node(a_):

@@ -1009,6 +1009,39 @@ def _interpolate(element: str, node: str, teff: float, logg: float, feh: float,
 _CACHE: dict[tuple, dict] = {}
 
 
+def _interpolate_once(element: str, node: str, teff: float, logg: float, feh: float,
+                      abundance: float, workdir: str) -> str:
+    """`_interpolate`, kept on disk: one vendor run per deck node per machine, not per process.
+
+    The same few dozen abundance nodes were recomputed by every cell, 5 s each (RYA-730). The
+    key holds everything the interpolator is given -- the printed node values and the identity
+    (path, size, mtime) of the binary, the grid, its index and the atmosphere -- so a restaged
+    deck is a new key. The file is the interpolator's own output, byte for byte."""
+    if os.environ.get("CODEX_SYNTH_CACHE", "1") == "0":
+        return _interpolate(element, node, teff, logg, feh, abundance, workdir)
+    import hashlib
+    import shutil
+    import tempfile
+    from pipeline.synth_cache import cache_dir
+    cfg = DECKS[element]
+    ident = [element, f"{teff:.0f}", f"{logg:+.2f}", f"{feh:+.2f}", f"{abundance:.2f}"]
+    for p in (INTERP, f"{GT}/{cfg['grid']}", f"{GT}/{cfg['aux']}", deck_atmosphere(element)):
+        if not os.path.exists(p):
+            return _interpolate(element, node, teff, logg, feh, abundance, workdir)
+        st = os.stat(p)
+        ident.append(f"{os.path.realpath(p)}:{st.st_size}:{st.st_mtime_ns}")
+    d = cache_dir() / "departures"
+    d.mkdir(exist_ok=True)
+    out = d / f"{element}_{abundance:.2f}_{hashlib.sha256('|'.join(ident).encode()).hexdigest()[:24]}.dat"
+    if not out.exists():
+        src = _interpolate(element, node, teff, logg, feh, abundance, workdir)
+        fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+        os.close(fd)
+        shutil.copyfile(src, tmp)
+        os.replace(tmp, out)
+    return str(out)
+
+
 def departures_at_abundance(element: str, teff: float, logg: float, feh: float,
                             abundance: float) -> dict:
     """Departures at an ARBITRARY A(X), interpolated along the deck's abundance axis.
@@ -1172,7 +1205,7 @@ def for_node(element: str, teff: float, logg: float, feh: float,
         _CACHE[key] = parsed
         return parsed
 
-    dep_path = _interpolate(element, node, teff, logg, feh, a_deck, workdir or default_workdir())
+    dep_path = _interpolate_once(element, node, teff, logg, feh, a_deck, workdir or default_workdir())
     parsed = read_departure_file(dep_path)
 
     # Verify against the file's OWN footer, not against our intent.

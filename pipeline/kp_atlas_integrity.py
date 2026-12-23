@@ -59,9 +59,23 @@ class SegmentReport:
         return asdict(self)
 
 
+_SEGMENTS: dict = {}     # (path, size, mtime) -> its report
+
+
 def inspect_segment(path: Path) -> SegmentReport:
-    """Read one `lmNNNN` segment and say -- with a reason -- whether it is data."""
+    """Read one `lmNNNN` segment and say -- with a reason -- whether it is data. Read once per
+    process while the file is unchanged: every window re-read the whole atlas (RYA-730)."""
     path = Path(path)
+    if not path.exists():
+        return _inspect_segment(path)
+    st = path.stat()
+    key = (str(path), st.st_size, st.st_mtime_ns)
+    if key not in _SEGMENTS:
+        _SEGMENTS[key] = _inspect_segment(path)
+    return _SEGMENTS[key]
+
+
+def _inspect_segment(path: Path) -> SegmentReport:
     size = path.stat().st_size if path.exists() else 0
     stem_nm = float("nan")
     if path.name.startswith("lm") and path.name[2:].isdigit():
@@ -162,9 +176,16 @@ def require_parseable(reports) -> None:
     raise KpAtlasCorrupt("\n".join(lines))
 
 
-def read_kurucz2005_residual(path: Path, lo: float, hi: float):
-    """(air_A, residual_flux) from irradrelwl.dat. Vacuum nm in, air Angstrom out."""
-    from pipeline.wavelength_util import vac_to_air
+_KURUCZ2005: dict = {}   # the last atlas file parsed: (path, size, mtime) -> (vacuum A, flux)
+
+
+def _kurucz2005_table(path: Path):
+    """The whole residual atlas, parsed once per process while the file is unchanged. It was
+    re-read for every window, 2 s each: a third of a fit's time (RYA-730)."""
+    st = Path(path).stat()
+    key = (str(Path(path).resolve()), st.st_size, st.st_mtime_ns)
+    if key in _KURUCZ2005:
+        return _KURUCZ2005[key]
     w, f = [], []
     with Path(path).open(errors="replace") as fh:
         for line in fh:
@@ -175,9 +196,18 @@ def read_kurucz2005_residual(path: Path, lo: float, hi: float):
                 x, y = float(q[0]) * 10.0, float(q[1])
             except ValueError:
                 continue                      # header lines
-            if lo - 5.0 <= x <= hi + 5.0:
-                w.append(x); f.append(y)
-    w, f = np.asarray(w), np.asarray(f)
+            w.append(x); f.append(y)
+    _KURUCZ2005.clear()
+    _KURUCZ2005[key] = (np.asarray(w), np.asarray(f))
+    return _KURUCZ2005[key]
+
+
+def read_kurucz2005_residual(path: Path, lo: float, hi: float):
+    """(air_A, residual_flux) from irradrelwl.dat. Vacuum nm in, air Angstrom out."""
+    from pipeline.wavelength_util import vac_to_air
+    w, f = _kurucz2005_table(path)
+    m = (w >= lo - 5.0) & (w <= hi + 5.0)
+    w, f = w[m], f[m]                         # copies: a caller cannot edit the table
     if not w.size:
         return w, f
     return np.asarray(vac_to_air(w)), f

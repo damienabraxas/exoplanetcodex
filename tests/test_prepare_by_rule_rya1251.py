@@ -295,7 +295,7 @@ def test_an_abundance_dependent_nlte_fit_never_probes_off_its_deck(monkeypatch):
     monkeypatch.setattr(g, "as_ispec_tuple", lambda dep, a: dep)
 
     def synth(sw, trial_A, nlte_departures=None, **kw):
-        trials.append(trial_A)
+        trials.append((trial_A, nlte_departures))
         return 1.0 - 0.5 * np.exp(-((sw - 615.42) / 0.01) ** 2) * (trial_A - 3.0) / 3.0
     monkeypatch.setattr(ad, "_synth_flux_at_abund", synth)
     w = np.linspace(615.3, 615.5, 201)
@@ -304,7 +304,12 @@ def test_an_abundance_dependent_nlte_fit_never_probes_off_its_deck(monkeypatch):
     r = ad._fit_synth_flux(w, obs, None, 5772.0, 4.44, 0.0, 1.0, None, None, None, "Na", 11,
                            615.3, 615.5, 3.24, 11.24, 700000.0, 0.0, 0.0, nlte_deck="gerber")
     assert r["status"] == "ok" and abs(r["A_X"] - 6.25) < 0.01
-    assert trials and min(trials) >= 4.29 and max(trials) <= 7.29
+    # RYA-730: the one trial off the axis is the line-absent probe, and it carries no departures
+    # (`for_node` above still raises if the deck is ever asked for one).
+    on = [a for a, nd in trials if nd is not None]
+    off = [a for a, nd in trials if nd is None]
+    assert on and min(on) >= 4.29 and max(on) <= 7.29
+    assert len(off) == 1 and off[0] < 4.29
 
 
 def test_a_cell_whose_every_line_failed_synthesis_is_not_current(tmp_path, monkeypatch):
