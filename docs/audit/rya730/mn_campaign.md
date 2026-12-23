@@ -173,3 +173,10 @@ NLTE engine is held there and only the LTE engines measure them. The orchestrato
 OpenMULTI3D NLTE cell to the fitter, which refused it (one FAILED cell): its hold check read the
 band's base line list only, and these lines come from the element's overlay list. The check now
 counts both lists; no other Mn cell changes.
+
+**H band: no graded line is measurable.** Eleven of the graded Mn I lines there (15949.693 to
+17103.535 A, lower level 2.11 to 2.19 eV) are forbidden transitions from NIST with log gf between
+-9.6 and -11.9; the Sun shows no line and every fit ends at the edge of the range or without a
+minimum. They are kept, with that reason, and give no abundance. The H-band values come from the
+theoretical set only (OpenMULTI3D NLTE, solar_crires_plus_h_rya1232, six lines: 15152.357,
+15159.218, 15217.662, 15262.416, 16707.959, 16913.749 A).
