@@ -196,9 +196,25 @@ def _not_derivable(symbol: str, ion: str) -> dict[float, str]:
     prov = ROOT / "data" / "nlte_grids" / (Path(str(src)).stem + ".prov.json")
     if not prov.exists():
         return {}
-    nd = (json.loads(prov.read_text()).get("not_derivable_by_ion") or {})
+    rec = json.loads(prov.read_text())
+    nd = rec.get("not_derivable_by_ion") or {}
     key = {"I": "1", "II": "2", "III": "3"}.get(ion, ion)
-    return {float(w): why for w, why in (nd.get(key) or {}).items()}
+    out = {float(w): why for w, why in (nd.get(key) or {}).items()}
+    floor = (rec.get("theoretical_min_strength_by_ion") or {}).get(key)
+    if floor is not None:
+        # RYA-730: the ungraded lines the grid was not extended to, because at the Sun's
+        # temperature they are too weak to show (scripts/extend_nlte_grid.py `strength`)
+        import numpy as np
+        import pandas as pd
+        cg = pd.read_csv(ROOT / "data" / "linelists" / "canonical_gf.csv", low_memory=False)
+        cg = cg[(cg.species == f"{symbol} {ion}") & cg.gf_sigma_dex.isna()]
+        w = cg.wavelength_air_A.astype(float)
+        s = (cg.log_gf.astype(float) - 5040.0 / 5777.0 * cg.excitation_potential_eV.astype(float)
+             + np.log10(w / 5000.0))
+        for x, v in zip(w[s < floor], s[s < floor]):
+            out.setdefault(float(x), f"too weak in the Sun for a correction (predicted strength {v:.1f}, "
+                                     f"table goes to {floor:g})")
+    return out
 
 
 def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
