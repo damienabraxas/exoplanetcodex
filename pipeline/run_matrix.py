@@ -1813,6 +1813,10 @@ def ensure_generated_linelists(*, dry_run: bool, echo: bool = True) -> dict:
             r = subprocess.run([py, *argv], cwd=root, capture_output=True, text=True)
             out[name] = ("built" if r.returncode == 0 and path.exists() else
                          f"BUILD FAILED rc={r.returncode}: {(r.stderr or r.stdout)[-300:]}")
+            if out[name] != "built" and path.exists():
+                # RYA-730: a build that died half way left an unlabelled list, which the next
+                # run found "present" and used. It did not exist before this call: remove it.
+                path.unlink()
         if echo:
             print(f"line list {name}: {out[name]}")
     return out

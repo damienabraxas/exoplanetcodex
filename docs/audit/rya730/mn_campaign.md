@@ -116,3 +116,18 @@ says nothing about errors in the atom.
 
 The cited 3D table is Scott's 3D LTE abundance plus a separate 1D NLTE correction, at disk centre. It is not
 a consistent 3D NLTE solution, and it averages +0.11 where Bergemann+2019 quote +0.15 in flux.
+
+**Lines with no NLTE label.** A synthesis list must name each line's lower and upper level in the model atom.
+Where it does not, Turbospectrum would compute the line in LTE under an NLTE name. Those lines are left out of
+the NLTE products and recorded as `NO-NLTE-LABEL`, and the per-line gate reports them as held, not checked. The
+atom has 44 Mn II transitions, so none of the near-UV theoretical Mn II lines has an NLTE value.
+
+## 5. Notes for readers of the products
+
+- **Near-UV and infrared values vary more than the visible.** This is expected (Ryan, 2026-12-22). They are
+  published with their uncertainty and a note, not held. In the near-UV the lines are crowded and weak against
+  absorption the line lists do not hold; Cr and Ti run high in the same band.
+- **The two Kitt Peak atlases differ in the near-UV.** For the laboratory lines of Mn I in 1D LTE the 1984 atlas gives
+  5.53 +/- 0.14 and the 2005 atlas 5.75 +/- 0.16 (statistical). Both are published as measured. Neither atlas is
+  renormalised.
+- **Mn II in H and K.** The 11 theoretical Mn II lines in H, H-red and K were test-fitted. None is detected.

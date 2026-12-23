@@ -29,3 +29,17 @@ def test_segment_report_follows_the_file(tmp_path, monkeypatch):
     p.write_text("<html>error 500</html>")
     assert not k.inspect_segment(p).ok
     assert not k.inspect_segment(tmp_path / "lm0999").ok
+
+
+def test_a_failed_list_build_leaves_nothing_behind(tmp_path, monkeypatch):
+    """A build that dies after writing its list must not be found "present" by the next run."""
+    from pipeline import run_matrix as rm
+    monkeypatch.setattr(rm, "__file__", str(tmp_path / "pipeline" / "run_matrix.py"))
+    monkeypatch.delenv("CODEX_SYNTH_PYTHON", raising=False)
+    lst = tmp_path / "data" / "linelists" / "ispec_x" / "atomic_lines.tsv"
+    lst.parent.mkdir(parents=True)
+    code = f"open({str(lst)!r}, 'w').write('half'); raise SystemExit(3)"
+    monkeypatch.setattr(rm, "GENERATED_LINELISTS", {"ispec_x": ["-c", code]})
+    for _ in range(2):
+        assert rm.ensure_generated_linelists(dry_run=False, echo=False)["ispec_x"].startswith("BUILD FAILED rc=3")
+        assert not lst.exists()
