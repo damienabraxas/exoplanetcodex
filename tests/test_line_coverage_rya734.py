@@ -267,3 +267,33 @@ def test_a_fine_structure_pair_matches_as_the_canonical_physical_line():
     # a neighbouring transition at another EP never joins
     keep, missing = _match_hfs_centroids([7541.3967], [3.5], ll, "K 1", 0.01)
     assert keep == [] and missing == [7541.3967]
+
+
+def test_violet_takes_the_strip_vis_never_reached_without_moving_vis_or_near_uv():
+    # Ryan 2026-12-22: the 3780-4200 strip had no synthesis list (GES starts at 4200), so
+    # K I 4044/4047 could never be fitted. violet is nested in VIS: its lines resolve there,
+    # and neither VIS nor near-UV cells (padded identity windows) take its list as an input.
+    from config.synth_bands import SYNTH_BANDS
+    from pipeline import band_policy
+    from pipeline.line_coverage import band_of
+    from pipeline.run_matrix import GF_SCOPE_PAD_A as P, synthesis_lists_for
+    v = SYNTH_BANDS["violet"]
+    assert v.nested_in == "VIS" and SYNTH_BANDS["VIS"].lo_A < v.lo_A < v.hi_A <= 4200.0
+    for w in (4044.14, 4047.21, 3795.06):
+        assert band_of(w) == "violet" and band_policy.resolve(w).name == "violet"
+    assert band_policy.resolve(4200.0).name == "VIS" and band_of(4300.0) == "VIS"
+    vio = v.linelist.resolve()
+    for name in ("near-UV", "VIS"):
+        b = SYNTH_BANDS[name]
+        assert vio not in [p.resolve() for p in synthesis_lists_for(b.lo_A - P, b.hi_A + P)]
+    assert vio in [p.resolve() for p in synthesis_lists_for(3782.6 - P, v.hi_A + P)]
+
+
+def test_a_violet_window_is_declared_violet_not_vis():
+    # the band-edge check picks the NARROWEST containing band, so a nested window agrees
+    # with band_policy instead of tripping BAND-EDGE DISAGREEMENT
+    from types import SimpleNamespace
+    from pipeline.run_matrix import _band_of
+    d = SimpleNamespace(lo_A=3782.6, hi_A=4200.0)
+    b = _band_of(d, "solar"); assert b.name_declared == "violet" and not b.disagreement
+    assert _band_of(SimpleNamespace(lo_A=3782.6, hi_A=6910.0), "solar").name_declared == "VIS"

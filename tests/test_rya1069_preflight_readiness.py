@@ -154,7 +154,10 @@ def test_no_reader_means_zero_reachable_lines_not_an_empty_pool():
 def test_band_edges_come_from_config_and_are_clipped_to_the_instrument():
     from config import synth_bands
     bands = dict((n, (lo, hi)) for n, lo, hi in pr.bands_for("harps"))
-    assert set(bands) == {"VIS"}, "HARPS reaches 378-691 nm and nothing else"
+    # RYA-734: violet (3781.5-4200) is nested in VIS and HARPS reaches it too
+    assert set(bands) == {"violet", "VIS"}, "HARPS reaches 378-691 nm and nothing else"
+    assert bands["violet"] == pytest.approx((synth_bands.SYNTH_BANDS["violet"].lo_A,
+                                             synth_bands.SYNTH_BANDS["violet"].hi_A))
     assert bands["VIS"][1] == pytest.approx(synth_bands.SYNTH_BANDS["VIS"].hi_A)
     stis = dict((n, (lo, hi)) for n, lo, hi in pr.bands_for("hst_stis"))
     assert stis["NIR"][1] == pytest.approx(10270.0), "clipped to the catalog reach"

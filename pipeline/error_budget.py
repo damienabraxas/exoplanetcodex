@@ -748,7 +748,9 @@ def build(element: str, wavelength_A: float, n_lines: int, *,
         # ~10% level in the worst windows, and no number of lines fixes that.
         b.add(Term("pseudo-continuum", 0.10, False,
                    f"{pol.name}: the true continuum is never observed (median flux "
-                   f"0.283-0.805); the envelope stands in for it and the residual does "
+                   + ("0.283-0.805" if pol.name == "near-UV" else   # RYA-734: violet's own
+                      f"{pol.continuum_median:.3f}, p95 {pol.continuum_p95:.3f}")
+                   + "); the envelope stands in for it and the residual does "
                    f"not average down"))
     if pol.telluric_required:
         b.add(Term("telluric residual", 0.03, False,

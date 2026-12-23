@@ -68,6 +68,46 @@ bands:
     continuum:
       apply: false
 
+  violet:
+    # RYA-734 (Ryan 2026-12-22: "if it is relevant for K, then do it, but note it for future
+    # re-audit of our elements"). VIS is declared 3780-6910 but its list (iSpec GES v6) starts
+    # at 4200, so every VIS cell is clipped to 4200+ and 3780-4200 was in NO synthesis list:
+    # K I 4044.14/4047.21 and Li I 3795-4133 could never be fitted. This band takes that strip
+    # WITHOUT moving VIS: VIS keeps its edges and its list, and this list is `nested_in` VIS,
+    # so VIS cells (which never read it) leave it out of their identity
+    # (run_matrix.synthesis_lists_for). Listed BEFORE VIS so first-match lookups
+    # (band_policy.resolve, line_coverage.band_of, base_list_for) send 3781.5-4200 here.
+    # Finished elements gain only NEW, unrun violet cells: their re-audit is owed (RYA-734 note).
+    lo_A: 3781.5
+    hi_A: 4200.0
+    anchor_A: 3990.75
+    nested_in: VIS
+    linelist: data/linelists/ispec_violet_3781_4201/atomic_lines.tsv
+    half_width_A: 0.46
+    min_sep_A: 4.0
+    n_lines: 40
+    use_molecules: true
+    # MEASURED 2026-12-22, 3781.5-4200 A: HARPS median 0.609 / p95 0.889, Kitt Peak median
+    # 0.600 / p95 0.942 -- the near-UV regime (0.607 / 0.916), not VIS. The true continuum is
+    # not observed here, so the local envelope is measured and recorded, not divided out.
+    continuum:
+      apply: false
+    half_width_note: >-
+      DERIVED: 20.51 Doppler sigma at the band midpoint 3990.75 A. sigma_D = 3990.75 * 1.7
+      km/s / c = 0.022630 A; 20.51 * 0.022630 = 0.4641 -> 0.46.
+    bounds_note: >-
+      lo 3781.5 = the list's first row (3781.0 cut, first line 3781.01) + one half-width; the
+      list name starts at 3781 so near-UV cells (hi 3780) keep their identity. 3780-3781.5
+      stays in VIS's nominal span with no list (as before). hi 4200.0 = where GES v6 starts.
+      Molecules: CH/CN/NH 378-400 nm lists already in iSpec's molecules dir, iSpec's own
+      400+ nm lists above.
+    build_hint: >-
+      RYA-734. pipeline.nearuv_linelist.build() from the hfs-ON solar VALD extract
+      vald_solar_raw.txt (3780-6910, Sirius /mnt/codex-data/rya1218_run/data/linelists),
+      3781.0-4201.0 A: 28,298 atomic lines / 86 species, 67.4 lines/A, median gap 0.003 A
+      (K I 4044.14 x6, 4047.21 x4 hfs; Ca II H&K); 4,246 CH/CN/NH/OH/SiH rows excluded
+      from the atomic list by design, 35 H I rows engine-rejected.
+
   VIS:
     lo_A: 3780.0
     hi_A: 6910.0

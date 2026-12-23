@@ -73,6 +73,9 @@ class SynthBand:
     #: envelope is fitted AND divided out; False = measured and recorded only (the near-UV,
     #: where the true continuum is never observed).
     continuum_apply: bool = True
+    #: RYA-734: a band carved out of ANOTHER band's nominal span (violet inside VIS). The
+    #: outer band's cells never read the nested band's list, so it is not in their identity.
+    nested_in: str = ""
 
     @property
     def linelist(self) -> Path:
@@ -120,7 +123,8 @@ def _load() -> tuple[dict[str, SynthBand], float]:
             half_width_note=str(b["half_width_note"]).strip(),
             build_hint=str(b["build_hint"]).strip(),
             use_molecules=bool(b.get("use_molecules", False)),
-            continuum_apply=bool((b.get("continuum") or {}).get("apply", True)))
+            continuum_apply=bool((b.get("continuum") or {}).get("apply", True)),
+            nested_in=str(b.get("nested_in") or ""))
     return bands, k
 
 

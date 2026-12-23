@@ -775,6 +775,8 @@ def raw_holdings(star: str) -> list[str]:
 EXCLUDED_HOLDING_BANDS = {
     ("iag_fts_solar_atlas", "VIS"): "IAG is the near-IR arm; VIS is HARPS + Kitt Peak "
                                     "(Ryan 2026-10-28, RYA-1310)",
+    ("iag_fts_solar_atlas", "violet"): "violet is carved from VIS (RYA-734); IAG is the near-IR "
+                                       "arm, VIS is HARPS + Kitt Peak (Ryan 2026-10-28, RYA-1310)",
 }
 
 
@@ -988,10 +990,21 @@ GF_SCOPE_PAD_A = 10.0
 def synthesis_lists_for(lo: float, hi: float) -> list[Path]:
     """The repo's own band synthesis lists overlapping [lo, hi] (the GES list below 9200 A is
     iSpec's, outside the repo, and is fingerprinted by the engine install)."""
+    from config.synth_bands import SYNTH_BANDS
+    # RYA-734: a nested band's list (violet, inside VIS) is read only by cells INSIDE the
+    # nested band; the outer band's cells (and the neighbour's, whose +-GF_SCOPE_PAD_A
+    # identity window reaches into it) never synthesise with it, so it is not their input.
+    # [lo, hi] arrives padded, so "inside" is judged against the span padded the same way.
+    nested = {(ROOT / b.linelist_spec).resolve(): (b.lo_A - GF_SCOPE_PAD_A,
+                                                   b.hi_A + GF_SCOPE_PAD_A)
+              for b in SYNTH_BANDS.values() if b.nested_in}
     out = []
     for f in sorted((ROOT / "data" / "linelists").glob("ispec_*/atomic_lines.tsv")):
         m = re.search(r"_(\d+)_(\d+)$", f.parent.name)
         if m and float(m.group(1)) <= hi and float(m.group(2)) >= lo:
+            span = nested.get(f.resolve())
+            if span is not None and not (span[0] <= lo and hi <= span[1]):
+                continue
             out.append(f)
     return out
 
@@ -2363,7 +2376,10 @@ def _band_of(d: RunDescriptor, star: str) -> _Band:
     # so it is a sub-interval of the band it belongs to rather than the band itself.
     from config import synth_bands
     declared = ""
-    for name, b in sorted(synth_bands.SYNTH_BANDS.items(), key=lambda kv: kv[1].lo_A):
+    # RYA-734: bands may nest (violet inside VIS); the window belongs to the NARROWEST band
+    # containing it. For non-overlapping bands this is the old first-containing answer.
+    for name, b in sorted(synth_bands.SYNTH_BANDS.items(),
+                          key=lambda kv: (kv[1].hi_A - kv[1].lo_A, kv[1].lo_A)):
         if b.lo_A <= d.lo_A and d.hi_A <= b.hi_A:
             declared = name
             break

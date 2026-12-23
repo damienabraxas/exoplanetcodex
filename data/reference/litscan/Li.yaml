@@ -98,6 +98,11 @@ literature_sweep:
       result: 'No solar Li I diagnostic. The 2s-3p resonance line 3232.66 (AA) is predicted at EW 0.007 mA, the 2p-nd lines 3671-3746 at <= 0.0002 mA. No published solar or stellar analysis uses a near-UV Li I line.'
       diagnostic: data/audit/rya740/li_line_strengths.csv
     - ion: I
+      band: violet
+      searched: [Wang+2021 (MNRAS 500, 2159), Lind+2009, AGSS21, AG26, Lodders+2025, Wiese & Fuhr 2009, NIST ASD]
+      result: 'The 2p-nd series 3795.06 / 3835.62 / 3915.33 / 3985.52 / 4132.59 is the only Li I in 3781.5-4200 A. No solar study uses any of them: predicted EW <= 0.017 mA at A=0.96 (1D LTE, data/audit/rya740/li_line_strengths.csv), two orders below the 6707 doublet, inside the CN-violet / Ca II H&K forest. None is in the hfs-on VALD extract (depth-selected), so they reach the synthesis only through the element overlay. Measured with the detection gate, upper limits at best, never a headline (RYA-734 violet band).'
+      diagnostic: data/audit/rya740/li_line_strengths.csv
+    - ion: I
       band: VIS
       searched: [Wang+2021 (MNRAS 500, 2159), Ghezzi+2009 (ApJ 698, 451), Melendez+2012 (A&A 543, A29), Harutyunyan+2018, Mott+2020, Lind+2009, Lind+2013, Asplund+2009, AGSS21, AG26, Lodders+2025, Wiese & Fuhr 2009, NIST ASD]
       result: 'The 2s-2p resonance doublet 6707.76/6707.91 (NIST AAA, Yan+1998) is the only solar Li diagnostic (predicted EW 2.86 mA at A=0.96, 1D LTE; Wang+2021 measured 3.0 +/- 0.2 mA). It is CN/Fe I-blended (problem child MOLECULAR_BLEND): synthesis only. The 2p-3d line 6103.6 (AAA) is predicted at EW 0.11 mA (central depth 6e-4), at the screen; Wang+2021 call it inaccessible in the solar spectrum, and it sits beside Ca I 6102.72 and Fe II 6104.45: upper limit at best. 2p-nd lines 3795-4972 and 3s-nf 6873: <= 0.017 mA.'
