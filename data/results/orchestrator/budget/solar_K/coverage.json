@@ -1,7 +1,7 @@
 {
  "star": "solar",
  "element": "K",
- "feed_version": "1.190",
+ "feed_version": "1.212",
  "counts": {
   "PUBLISHED": 72,
   "CODE_DRIFT": 0,
@@ -15233,7 +15233,7 @@
     "band": "NIR",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "GRADED: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "K I",
@@ -15244,7 +15244,7 @@
     "band": "NIR",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: 1D-LTE not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
+    "evidence": "GRADED: 1D-LTE not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
    },
    {
     "species": "K I",
@@ -15255,7 +15255,7 @@
     "band": "NIR",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: 1D-LTE not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
+    "evidence": "GRADED: 1D-LTE not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
    },
    {
     "species": "K I",
@@ -15827,7 +15827,7 @@
     "band": "NIR",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: not detected: NOT-DETECTED: z = 0.58 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "GRADED: not detected: NOT-DETECTED: z = 0.58 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "K I",
@@ -15838,7 +15838,7 @@
     "band": "NIR",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: 1D-LTE not detected: NOT-DETECTED: z = 0.58 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
+    "evidence": "GRADED: 1D-LTE not detected: NOT-DETECTED: z = 0.58 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
    },
    {
     "species": "K I",
@@ -15849,7 +15849,7 @@
     "band": "NIR",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: 1D-LTE not detected: NOT-DETECTED: z = 0.58 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
+    "evidence": "GRADED: 1D-LTE not detected: NOT-DETECTED: z = 0.58 < 3 (chi2 gain of the fit over the line's absence, residual-rescale (ENGINE-A rides that inversion, RYA-871)"
    },
    {
     "species": "K I",
@@ -29888,7 +29888,7 @@
     "evidence": "no solar holding observes it: H arm ends 17493.69; K arm starts 19452.42 (1.8-1.95 um water band)"
    }
   ],
-  "artifacts_digest": "d76a85706ff0990aa499f0e71883f7fd975f2a08725835de2dacae5295b13975"
+  "artifacts_digest": "38ac1656a9280d2a2d8589bb2b0d3934d9a4a0d73f2dcac383aaa39c53e62cb8"
  },
  "checklist": [
   {
