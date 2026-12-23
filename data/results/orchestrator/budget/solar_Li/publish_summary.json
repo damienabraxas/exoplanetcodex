@@ -2,38 +2,88 @@
  "star": "solar",
  "element": "Li",
  "units": [
+  "I near-UV solar_kpno_kurucz2005_corrected ts-lte codex",
+  "I near-UV solar_kpno_kurucz2005_corrected ts-lte set:LI_NIST_ALL",
+  "I near-UV solar_kpno_molecfit_corrected ts-lte codex",
+  "I near-UV solar_kpno_molecfit_corrected ts-lte set:LI_NIST_ALL",
   "I VIS solar_kpno_kurucz2005_corrected ts-lte codex",
   "I VIS solar_kpno_kurucz2005_corrected ts-lte set:LI_AGSS21",
   "I VIS solar_kpno_kurucz2005_corrected ts-lte set:LI_NIST_ALL",
+  "I VIS solar_kpno_kurucz2005_corrected ts-lte set:LI_THEORETICAL",
   "I VIS solar_kpno_molecfit_corrected ts-lte codex",
   "I VIS solar_kpno_molecfit_corrected ts-lte set:LI_AGSS21",
   "I VIS solar_kpno_molecfit_corrected ts-lte set:LI_NIST_ALL",
+  "I VIS solar_kpno_molecfit_corrected ts-lte set:LI_THEORETICAL",
+  "I violet solar_kpno_kurucz2005_corrected ts-lte codex",
+  "I violet solar_kpno_kurucz2005_corrected ts-lte set:LI_NIST_ALL",
+  "I violet solar_kpno_molecfit_corrected ts-lte codex",
+  "I violet solar_kpno_molecfit_corrected ts-lte set:LI_NIST_ALL",
   "I VIS solar_harps_molecfit_corrected ts-lte codex",
+  "I violet solar_harps_molecfit_corrected ts-lte codex",
   "I VIS solar_harps_molecfit_corrected ts-lte set:LI_AGSS21",
   "I VIS solar_harps_molecfit_corrected ts-lte set:LI_NIST_ALL",
+  "I violet solar_harps_molecfit_corrected ts-lte set:LI_NIST_ALL",
+  "I VIS solar_harps_molecfit_corrected ts-lte set:LI_THEORETICAL",
+  "I red-optical solar_iag ts-lte codex",
   "I red-optical solar_iag ts-lte set:LI_NIST_ALL",
+  "I red-optical solar_iag ts-lte set:LI_THEORETICAL",
+  "II red-optical solar_iag ts-lte set:LI_THEORETICAL",
+  "I red-optical solar_kpno_kurucz2005_corrected ts-lte codex",
   "I red-optical solar_kpno_kurucz2005_corrected ts-lte set:LI_NIST_ALL",
+  "I red-optical solar_kpno_kurucz2005_corrected ts-lte set:LI_THEORETICAL",
+  "II red-optical solar_kpno_kurucz2005_corrected ts-lte set:LI_THEORETICAL",
+  "I red-optical solar_kpno_molecfit_corrected ts-lte codex",
   "I red-optical solar_kpno_molecfit_corrected ts-lte set:LI_NIST_ALL",
+  "I red-optical solar_kpno_molecfit_corrected ts-lte set:LI_THEORETICAL",
+  "II red-optical solar_kpno_molecfit_corrected ts-lte set:LI_THEORETICAL",
+  "I NIR solar_iag ts-lte codex",
+  "I NIR solar_iag ts-lte codex",
   "I NIR solar_iag ts-lte set:LI_NIST_ALL",
   "I NIR solar_iag ts-lte set:LI_NIST_ALL",
+  "I NIR solar_kpno_kurucz2005_corrected ts-lte codex",
+  "I NIR solar_kpno_kurucz2005_corrected ts-lte codex",
   "I NIR solar_kpno_kurucz2005_corrected ts-lte set:LI_NIST_ALL",
   "I NIR solar_kpno_kurucz2005_corrected ts-lte set:LI_NIST_ALL",
+  "I NIR solar_kpno_molecfit_corrected ts-lte codex",
+  "I NIR solar_kpno_molecfit_corrected ts-lte codex",
   "I NIR solar_kpno_molecfit_corrected ts-lte set:LI_NIST_ALL",
   "I NIR solar_kpno_molecfit_corrected ts-lte set:LI_NIST_ALL",
+  "I NIR solar_crires_plus_y_wide_rya1054 ts-lte codex",
+  "I NIR solar_crires_plus_y_wide_rya1054 ts-lte codex",
   "I NIR solar_crires_plus_y_wide_rya1054 ts-lte set:LI_NIST_ALL",
   "I NIR solar_crires_plus_y_wide_rya1054 ts-lte set:LI_NIST_ALL",
   "I NIR solar_crires_plus_y_rya794 ts-lte set:LI_NIST_ALL",
   "I NIR solar_crires_plus_y_rya794 ts-lte set:LI_NIST_ALL",
+  "I NIR solar_crires_plus_j_rya1219 ts-lte codex",
+  "I NIR solar_crires_plus_j_rya1219 ts-lte codex",
   "I NIR solar_crires_plus_j_rya1219 ts-lte set:LI_NIST_ALL",
   "I NIR solar_crires_plus_j_rya1219 ts-lte set:LI_NIST_ALL",
   "I H solar_crires_plus_h_rya1094 ts-lte set:LI_NIST_ALL",
   "I H solar_crires_plus_h_rya1094 ts-lte set:LI_NIST_ALL",
   "I H solar_crires_plus_h_rya1232 ts-lte set:LI_NIST_ALL",
   "I H solar_crires_plus_h_rya1232 ts-lte set:LI_NIST_ALL",
+  "I K solar_crires_plus_k_rya1219 ts-lte codex",
+  "I K solar_crires_plus_k_rya1219 ts-lte codex",
   "I K solar_crires_plus_k_rya1219 ts-lte set:LI_NIST_ALL",
   "I K solar_crires_plus_k_rya1219 ts-lte set:LI_NIST_ALL"
  ],
  "dropped": [
+  {
+   "product": "near-UV solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "near-UV solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "near-UV solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "near-UV solar_kpno_molecfit_corrected SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
   {
    "product": "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
@@ -44,6 +94,10 @@
   },
   {
    "product": "VIS solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "VIS solar_kpno_kurucz2005_corrected SET-LI_THEORETICAL ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
@@ -59,7 +113,31 @@
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
+   "product": "VIS solar_kpno_molecfit_corrected SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "violet solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "violet solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "violet solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "violet solar_kpno_molecfit_corrected SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
    "product": "VIS solar_harps_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "violet solar_harps_molecfit_corrected GRADED ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
@@ -71,7 +149,31 @@
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
+   "product": "violet solar_harps_molecfit_corrected SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "VIS solar_harps_molecfit_corrected SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_iag GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
    "product": "red-optical solar_iag SET-LI_NIST_ALL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_iag SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_iag SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
@@ -79,11 +181,35 @@
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
+   "product": "red-optical solar_kpno_kurucz2005_corrected SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_kurucz2005_corrected SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
    "product": "red-optical solar_kpno_molecfit_corrected SET-LI_NIST_ALL ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
-   "product": "red-optical solar_iag SET-LI_NIST_ALL ENGINE-B",
+   "product": "red-optical solar_kpno_molecfit_corrected SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected SET-LI_THEORETICAL ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_iag GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_iag GRADED-FREECONT ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
@@ -95,6 +221,14 @@
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
+   "product": "NIR solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_kpno_kurucz2005_corrected GRADED-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
    "product": "NIR solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
@@ -103,11 +237,27 @@
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
+   "product": "NIR solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_kpno_molecfit_corrected GRADED-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
    "product": "NIR solar_kpno_molecfit_corrected SET-LI_NIST_ALL ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
    "product": "NIR solar_kpno_molecfit_corrected SET-LI_NIST_ALL-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_y_wide_rya1054 GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_y_wide_rya1054 GRADED-FREECONT ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
@@ -124,6 +274,14 @@
   },
   {
    "product": "NIR solar_crires_plus_y_rya794 SET-LI_NIST_ALL-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 GRADED-FREECONT ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
@@ -148,6 +306,14 @@
   },
   {
    "product": "H solar_crires_plus_h_rya1232 SET-LI_NIST_ALL-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED-FREECONT ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
@@ -181,11 +347,63 @@
  ],
  "held": [
   {
+   "product": "near-UV solar_kpno_kurucz2005_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "near-UV solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "near-UV solar_kpno_molecfit_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "near-UV solar_kpno_molecfit_corrected SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
    "product": "VIS solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
+   "product": "VIS solar_kpno_kurucz2005_corrected SET-LI_THEORETICAL 1D-LTE",
+   "why": "unresolved components: model_atmosphere"
+  },
+  {
+   "product": "VIS solar_kpno_kurucz2005_corrected SET-LI_THEORETICAL ENGINE-A",
+   "why": "unresolved components: model_atmosphere"
+  },
+  {
    "product": "VIS solar_kpno_molecfit_corrected SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "VIS solar_kpno_molecfit_corrected SET-LI_THEORETICAL 1D-LTE",
+   "why": "unresolved components: model_atmosphere"
+  },
+  {
+   "product": "VIS solar_kpno_molecfit_corrected SET-LI_THEORETICAL ENGINE-A",
+   "why": "unresolved components: model_atmosphere"
+  },
+  {
+   "product": "violet solar_kpno_kurucz2005_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "violet solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "violet solar_kpno_molecfit_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "violet solar_kpno_molecfit_corrected SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "violet solar_harps_molecfit_corrected GRADED 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
@@ -193,7 +411,35 @@
    "why": "product has no value (no line in the aggregate)"
   },
   {
+   "product": "violet solar_harps_molecfit_corrected SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "VIS solar_harps_molecfit_corrected SET-LI_THEORETICAL 1D-LTE",
+   "why": "unresolved components: model_atmosphere"
+  },
+  {
+   "product": "VIS solar_harps_molecfit_corrected SET-LI_THEORETICAL ENGINE-A",
+   "why": "unresolved components: model_atmosphere"
+  },
+  {
+   "product": "red-optical solar_iag GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
    "product": "red-optical solar_iag SET-LI_NIST_ALL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "red-optical solar_iag SET-LI_THEORETICAL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "red-optical solar_iag SET-LI_THEORETICAL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "red-optical solar_kpno_kurucz2005_corrected GRADED 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
@@ -201,11 +447,35 @@
    "why": "product has no value (no line in the aggregate)"
   },
   {
+   "product": "red-optical solar_kpno_kurucz2005_corrected SET-LI_THEORETICAL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "red-optical solar_kpno_kurucz2005_corrected SET-LI_THEORETICAL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
    "product": "red-optical solar_kpno_molecfit_corrected SET-LI_NIST_ALL 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
-   "product": "red-optical solar_iag SET-LI_NIST_ALL 1D-LTE",
+   "product": "red-optical solar_kpno_molecfit_corrected SET-LI_THEORETICAL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected SET-LI_THEORETICAL 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_iag GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_iag GRADED-FREECONT 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
@@ -217,6 +487,14 @@
    "why": "product has no value (no line in the aggregate)"
   },
   {
+   "product": "NIR solar_kpno_kurucz2005_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_kpno_kurucz2005_corrected GRADED-FREECONT 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
    "product": "NIR solar_kpno_kurucz2005_corrected SET-LI_NIST_ALL 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
@@ -225,11 +503,27 @@
    "why": "product has no value (no line in the aggregate)"
   },
   {
+   "product": "NIR solar_kpno_molecfit_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_kpno_molecfit_corrected GRADED-FREECONT 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
    "product": "NIR solar_kpno_molecfit_corrected SET-LI_NIST_ALL 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
    "product": "NIR solar_kpno_molecfit_corrected SET-LI_NIST_ALL-FREECONT 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_crires_plus_y_wide_rya1054 GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_crires_plus_y_wide_rya1054 GRADED-FREECONT 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
@@ -246,6 +540,14 @@
   },
   {
    "product": "NIR solar_crires_plus_y_rya794 SET-LI_NIST_ALL-FREECONT 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 GRADED-FREECONT 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
@@ -270,6 +572,14 @@
   },
   {
    "product": "H solar_crires_plus_h_rya1232 SET-LI_NIST_ALL-FREECONT 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED-FREECONT 1D-LTE",
    "why": "product has no value (no line in the aggregate)"
   },
   {
@@ -302,7 +612,7 @@
   "counts": {
    "PUBLISHED": 18,
    "CODE_DRIFT": 0,
-   "HELD": 927,
+   "HELD": 1161,
    "NOT_RUN": 0,
    "STALE": 0
   },
@@ -311,7 +621,7 @@
    {
     "item": "treatment synth-1D-LTE-gerber",
     "done": 0,
-    "held": 105,
+    "held": 131,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -319,7 +629,7 @@
    {
     "item": "treatment synth-mean3D-NLTE-gerber-stagger",
     "done": 0,
-    "held": 105,
+    "held": 131,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -327,7 +637,7 @@
    {
     "item": "treatment synth-mean3D-LTE-gerber-stagger",
     "done": 0,
-    "held": 105,
+    "held": 131,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -335,7 +645,7 @@
    {
     "item": "treatment ENGINE-B-NLTE",
     "done": 0,
-    "held": 105,
+    "held": 131,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -343,7 +653,7 @@
    {
     "item": "treatment synth-1D-LTE-openmulti3d",
     "done": 0,
-    "held": 105,
+    "held": 131,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -351,7 +661,7 @@
    {
     "item": "treatment synth-1D-NLTE-openmulti3d",
     "done": 0,
-    "held": 105,
+    "held": 131,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -359,7 +669,7 @@
    {
     "item": "treatment 1D-LTE",
     "done": 6,
-    "held": 99,
+    "held": 125,
     "owed": 0,
     "unverified": 0,
     "ok": true
@@ -367,7 +677,7 @@
    {
     "item": "treatment ENGINE-A",
     "done": 6,
-    "held": 99,
+    "held": 125,
     "owed": 0,
     "unverified": 0,
     "ok": true
@@ -375,7 +685,7 @@
    {
     "item": "treatment ENGINE-A-3DNLTE",
     "done": 6,
-    "held": 99,
+    "held": 125,
     "owed": 0,
     "unverified": 0,
     "ok": true
@@ -383,7 +693,7 @@
    {
     "item": "instrument CRIRES+",
     "done": 0,
-    "held": 432,
+    "held": 459,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -391,7 +701,7 @@
    {
     "item": "instrument HARPS",
     "done": 6,
-    "held": 39,
+    "held": 84,
     "owed": 0,
     "unverified": 0,
     "ok": true
@@ -399,7 +709,7 @@
    {
     "item": "instrument Kitt Peak",
     "done": 12,
-    "held": 348,
+    "held": 492,
     "owed": 0,
     "unverified": 0,
     "ok": true
@@ -407,13 +717,673 @@
    {
     "item": "instrument IAG",
     "done": 0,
-    "held": 108,
+    "held": 126,
     "owed": 0,
     "unverified": 0,
     "ok": false
    }
   ],
   "owed": [],
-  "disagreements": []
+  "disagreements": [],
+  "lines_done": true,
+  "sections": [
+   {
+    "species": "Li I",
+    "band": "(none)",
+    "treatment": "(none)",
+    "status": "HELD",
+    "checked": 0,
+    "held": 9,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 1,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 1,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 1,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "H",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 7,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 7,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 7,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "DONE",
+    "checked": 1,
+    "held": 6,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "DONE",
+    "checked": 1,
+    "held": 6,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "DONE",
+    "checked": 1,
+    "held": 6,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "DONE",
+    "checked": 1,
+    "held": 6,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "DONE",
+    "checked": 1,
+    "held": 6,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "K",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "DONE",
+    "checked": 1,
+    "held": 6,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 13,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 13,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 13,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "HELD",
+    "checked": 0,
+    "held": 13,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "HELD",
+    "checked": 0,
+    "held": 13,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 13,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 13,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 13,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "NIR",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 13,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 11,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 11,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 10,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "DONE",
+    "checked": 2,
+    "held": 9,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "DONE",
+    "checked": 2,
+    "held": 9,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "DONE",
+    "checked": 2,
+    "held": 9,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "DONE",
+    "checked": 2,
+    "held": 9,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "DONE",
+    "checked": 2,
+    "held": 9,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "VIS",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "DONE",
+    "checked": 2,
+    "held": 9,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 4,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 4,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 4,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "HELD",
+    "checked": 0,
+    "held": 4,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "HELD",
+    "checked": 0,
+    "held": 4,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 4,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 4,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 4,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "near-UV",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 4,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 9,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 9,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 9,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "DONE",
+    "checked": 1,
+    "held": 8,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "DONE",
+    "checked": 1,
+    "held": 8,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "DONE",
+    "checked": 1,
+    "held": 8,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "DONE",
+    "checked": 1,
+    "held": 8,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "DONE",
+    "checked": 1,
+    "held": 8,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "red-optical",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "DONE",
+    "checked": 1,
+    "held": 8,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 5,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 5,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 5,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "HELD",
+    "checked": 0,
+    "held": 5,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "HELD",
+    "checked": 0,
+    "held": 5,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 5,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 5,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 5,
+    "owed": 0
+   },
+   {
+    "species": "Li I",
+    "band": "violet",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 5,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "1D-LTE",
+    "status": "DONE",
+    "checked": 1,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "ENGINE-A",
+    "status": "DONE",
+    "checked": 1,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "ENGINE-A-3DNLTE",
+    "status": "DONE",
+    "checked": 1,
+    "held": 0,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "ENGINE-B-NLTE",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "synth-1D-LTE-gerber",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "synth-1D-LTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "synth-1D-NLTE-openmulti3d",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "synth-mean3D-LTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   },
+   {
+    "species": "Li II",
+    "band": "red-optical",
+    "treatment": "synth-mean3D-NLTE-gerber-stagger",
+    "status": "HELD",
+    "checked": 0,
+    "held": 1,
+    "owed": 0
+   }
+  ]
  }
 }

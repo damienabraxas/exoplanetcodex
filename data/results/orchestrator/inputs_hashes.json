@@ -448655,42 +448655,6 @@
   "solar|Li|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|SYNTH|GRADED": {
     "artifacts": [
       {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
-        "sha256": "b2ae1be3067e0bf5107a8018a3f0cb8d90a8f3fa482297611ecba981e586be69"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_budgets.txt",
-        "sha256": "309730e81ab5d3fb4b0f1aaa995ccf5d115b01171390f16bf6cebb5d7e1bff6a"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
-        "sha256": "4ff9f1e9e3a930e8c7ff98f642f3c20c1a8f5b06fe8ce19ed6fd9012ceb4549f"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
-        "sha256": "d2deedcd7137c8bd31d1c3fa5f528b6a4b201a3b7c8b2195491b78cfdeffb07e"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_provenance.txt",
-        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_budgets.txt",
-        "sha256": "309730e81ab5d3fb4b0f1aaa995ccf5d115b01171390f16bf6cebb5d7e1bff6a"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_products.csv",
-        "sha256": "e9415ec3213a4e0fc051acbee5cc49728df689d4e552d66f00c091fe2f9c740e"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_provenance.txt",
-        "sha256": "8fd62bf91ed7a798b6ea9a9396731d8d57bf952fa1337d6a172d4b6f62f63662"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_selection.csv",
-        "sha256": "e61001f1c6a7e2e18418da996a98cc33fe7e85bc9d3edbcafb8c57f5e16d4460"
-      },
-      {
         "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
         "sha256": "43854f80fe1a82b8e0c9069077ba5e3730bdf8577ddd4ba5e87749d88d8d0025"
       },
@@ -448759,7 +448723,7 @@
         "sha256": "8f855f125c873dccbad9bd233fa90f219000aba6441e87dfd2c6f61076277c89"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "bd4fc451e87c0d39970e73f2fd5fada5345eee59ec11203e41330d35295efcf1",
@@ -448827,7 +448791,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3773-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3773-6920]"
       },
@@ -448852,13 +448816,13 @@
         "name": "data/registry/problem_children.csv[3773-6920]"
       }
     ],
-    "inputs_hash": "65eff5025177e2289e0427c3932a8cf3c13d65f1608491b107622fa09dc66dad",
+    "inputs_hash": "a08fff77918e958a2e492996dcf1bea01f3be7c123fda8906f1f498f7d260ea6",
     "products": [
       "Li|I|VIS|harps|solar_harps_molecfit_corrected|GRADED|GRADED|SYNTH|1D-LTE|our-graded",
       "Li|I|VIS|harps|solar_harps_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-A-3DNLTE|our-graded",
       "Li|I|VIS|harps|solar_harps_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-A|our-graded"
     ],
-    "recorded_at": "2026-12-23T06:36:54Z"
+    "recorded_at": "2026-12-23T06:53:20Z"
   },
   "solar|Li|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|SYNTH|SET-LI_AGSS21": {
     "artifacts": [
@@ -448931,7 +448895,7 @@
         "sha256": "3a705d88bcd8033a0232f525e0370161a4a97d98bb957d6cac0f7469a606aa2e"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "2f115e9fa60dde942a7ac4eb019fbdf149314dc20bbc3fde75de14fdb3126aa3",
@@ -449009,7 +448973,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3773-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3773-6920]"
       },
@@ -449034,52 +448998,16 @@
         "name": "data/registry/problem_children.csv[3773-6920]"
       }
     ],
-    "inputs_hash": "4f0955adaed2469c7c4e051248f17f0448f709b81c4610b5fced039fd0c6f7a1",
+    "inputs_hash": "c7c9c06797775d7327d40d78ac7d99b9dea72c7a61fb5d1d1ba3f33762a847aa",
     "products": [
       "Li|I|VIS|harps|solar_harps_molecfit_corrected|ALL|SET-LI_AGSS21|SYNTH|1D-LTE|our-all",
       "Li|I|VIS|harps|solar_harps_molecfit_corrected|ALL|SET-LI_AGSS21|SYNTH|ENGINE-A-3DNLTE|our-all",
       "Li|I|VIS|harps|solar_harps_molecfit_corrected|ALL|SET-LI_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-12-23T06:36:48Z"
+    "recorded_at": "2026-12-23T06:53:06Z"
   },
   "solar|Li|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|SYNTH|SET-LI_NIST_ALL": {
     "artifacts": [
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
-        "sha256": "b2ae1be3067e0bf5107a8018a3f0cb8d90a8f3fa482297611ecba981e586be69"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_budgets.txt",
-        "sha256": "309730e81ab5d3fb4b0f1aaa995ccf5d115b01171390f16bf6cebb5d7e1bff6a"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
-        "sha256": "4ff9f1e9e3a930e8c7ff98f642f3c20c1a8f5b06fe8ce19ed6fd9012ceb4549f"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_products.csv",
-        "sha256": "d2deedcd7137c8bd31d1c3fa5f528b6a4b201a3b7c8b2195491b78cfdeffb07e"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_provenance.txt",
-        "sha256": "b6a268594c33f6852a87cadf1a15df024d9cfe1e30064dbc2889caf63cf3d450"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_budgets.txt",
-        "sha256": "309730e81ab5d3fb4b0f1aaa995ccf5d115b01171390f16bf6cebb5d7e1bff6a"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_products.csv",
-        "sha256": "e9415ec3213a4e0fc051acbee5cc49728df689d4e552d66f00c091fe2f9c740e"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_provenance.txt",
-        "sha256": "8fd62bf91ed7a798b6ea9a9396731d8d57bf952fa1337d6a172d4b6f62f63662"
-      },
-      {
-        "path": "data/results/band_products/LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_selection.csv",
-        "sha256": "e61001f1c6a7e2e18418da996a98cc33fe7e85bc9d3edbcafb8c57f5e16d4460"
-      },
       {
         "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
         "sha256": "244ca58edf42a92d72f51a003bd96b796aad365a08f76ee55372122fd6cb38a5"
@@ -449117,7 +449045,7 @@
         "sha256": "8ec0cd3071babf1beb195c36caa8fc65da4e7b63f8a4c99341806e50a695a2af"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "563b5ab52a9d0b29349f1056e07edfe887371c63230e47b2faaf10a5270749dc",
@@ -449195,7 +449123,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3773-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3773-6920]"
       },
@@ -449220,15 +449148,31 @@
         "name": "data/registry/problem_children.csv[3773-6920]"
       }
     ],
-    "inputs_hash": "8ba2deb48ee55c8ca3cfae37ba13ed24ea76544056381339993e028fc26c5c4a",
+    "inputs_hash": "0717f24377f844e81cd79e39119b7d5109479718e1e5ddb71ac4110e960e3106",
     "products": [],
-    "recorded_at": "2026-12-23T06:37:14Z"
+    "recorded_at": "2026-12-23T06:53:32Z"
   },
   "solar|Li|I|VIS|harps|solar_harps_molecfit_corrected|ts-lte|SYNTH|SET-LI_THEORETICAL": {
     "artifacts": [
       {
         "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
         "sha256": "3fc567f5e3d24576adffaa4300755183e70a8e9cdf60e678af93c4cfd6dad9f8"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_budgets.txt",
+        "sha256": "0ba6404eafe0c1d1cc75c2e9322905dc86cf1ff80d0b1e0d491b88ee692ed301"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_lines.csv",
+        "sha256": "97daba478a2fdcbdab18211d9fded105a8c424acc9811d13385a3d70021de242"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_products.csv",
+        "sha256": "e4f0d6cefd203a15d55b4ac7c115788bc1ebd1229dd1c211dcfcb7c9a62ff2e0"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_provenance.txt",
+        "sha256": "deb908410aa8a66e5c2bc2329be767cf37c1627f4242d70e7db7cd2e7dc42e77"
       },
       {
         "path": "data/results/band_products/LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_budgets.txt",
@@ -449263,7 +449207,7 @@
         "sha256": "85b21323687b67ab38b90275cc8024c8be9667c397a4197088ca6f5c49b7a932"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "4ad99a0307973169bee0fd4af3667854f6c4d3e9def1b13640cfd8eea2ca44bf",
@@ -449341,7 +449285,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3773-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3773-6920]"
       },
@@ -449366,9 +449310,9 @@
         "name": "data/registry/problem_children.csv[3773-6920]"
       }
     ],
-    "inputs_hash": "d722e2093c98b7a535fdb5bb805c76ce37654164f5749d18c6a335db745c6bd8",
+    "inputs_hash": "fa6be7022b29aa11ae69cf6a5632c2387b0d3b640ce3946f555c7320977492ce",
     "products": [],
-    "recorded_at": "2026-12-23T06:37:22Z"
+    "recorded_at": "2026-12-23T06:53:22Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|GRADED": {
     "artifacts": [
@@ -449441,7 +449385,7 @@
         "sha256": "8f855f125c873dccbad9bd233fa90f219000aba6441e87dfd2c6f61076277c89"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "56401ff4fd7f1c17904fca6986500ca950ac438c00d266c57c88f13865d7a2f5",
@@ -449509,7 +449453,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -449534,13 +449478,13 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "9cd52c0e796e47ad62b0e4446c8444321b78a21365bf2ee9dc385da5f043a5f4",
+    "inputs_hash": "629108b253b61671647eecb57a6f6d2e1a1da18cc50bdfe1f0dd77eae3979618",
     "products": [
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|1D-LTE|our-graded",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-A-3DNLTE|our-graded",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|GRADED|GRADED|SYNTH|ENGINE-A|our-graded"
     ],
-    "recorded_at": "2026-12-23T06:34:30Z"
+    "recorded_at": "2026-12-23T06:51:16Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|SET-LI_AGSS21": {
     "artifacts": [
@@ -449613,7 +449557,7 @@
         "sha256": "3a705d88bcd8033a0232f525e0370161a4a97d98bb957d6cac0f7469a606aa2e"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "452d3f5df889911065429ef461ebc6dcb3ea09da0e2b44c2f345325be454ccd6",
@@ -449691,7 +449635,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -449716,13 +449660,13 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "5ddfb8de80a6d37103aa81c23ab3c3800354a63b0c60f9f5d33f0d3f7bffa4dd",
+    "inputs_hash": "295e1d909b4a7d4ace92fd41b17cdfcf62b487dde600fff6f3f009c3e14f794e",
     "products": [
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-LI_AGSS21|SYNTH|1D-LTE|our-all",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-LI_AGSS21|SYNTH|ENGINE-A-3DNLTE|our-all",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ALL|SET-LI_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-12-23T06:34:12Z"
+    "recorded_at": "2026-12-23T06:50:55Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|SET-LI_NIST_ALL": {
     "artifacts": [
@@ -449763,7 +449707,7 @@
         "sha256": "8ec0cd3071babf1beb195c36caa8fc65da4e7b63f8a4c99341806e50a695a2af"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "250b378f81f175c74b758ab6a94674afacf2b0d4e7f737f904d9ecf3b73b9a80",
@@ -449841,7 +449785,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -449866,15 +449810,31 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "f33b87ee5d386cba86cb0e02f4fcf62bea34827b587cceb3bee2615af2b74d30",
+    "inputs_hash": "a71db75ca02b576ec243029be2106e929bda170251c7c5daff98b48ffcba8919",
     "products": [],
-    "recorded_at": "2026-12-23T06:34:50Z"
+    "recorded_at": "2026-12-23T06:51:17Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|SET-LI_THEORETICAL": {
     "artifacts": [
       {
         "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
         "sha256": "a551d05528623798db0aaabfd98e656c696e5de96d85a70669f5341e8a0e8975"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_budgets.txt",
+        "sha256": "0ba6404eafe0c1d1cc75c2e9322905dc86cf1ff80d0b1e0d491b88ee692ed301"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_lines.csv",
+        "sha256": "ea3da03534a2f561bec3c63e93500e12364be3395d1393ee239b8e34aa6e7b28"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_products.csv",
+        "sha256": "892146a99305ccbcd0cc87a49c72062ca7cbc5a064b29ce0653c9a207d6d6ea0"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_provenance.txt",
+        "sha256": "deb908410aa8a66e5c2bc2329be767cf37c1627f4242d70e7db7cd2e7dc42e77"
       },
       {
         "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_budgets.txt",
@@ -449909,7 +449869,7 @@
         "sha256": "85b21323687b67ab38b90275cc8024c8be9667c397a4197088ca6f5c49b7a932"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "54de88a643c03c6d9f2d525a5f90653239064071b02bca86dabbd59bf4429070",
@@ -449987,7 +449947,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -450012,9 +449972,9 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "7820f3e8ba0a05c3e372a47711dd7050cb13bb9703d748a24934cbd76010f892",
+    "inputs_hash": "7aec310856a75201c90ab79596f1eab6746e1d1e5ca8ec6ba0b961ed50431c4b",
     "products": [],
-    "recorded_at": "2026-12-23T06:34:49Z"
+    "recorded_at": "2026-12-23T06:51:20Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|GRADED": {
     "artifacts": [
@@ -450087,7 +450047,7 @@
         "sha256": "8f855f125c873dccbad9bd233fa90f219000aba6441e87dfd2c6f61076277c89"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "e086e68f4bde90e433289e79da4fe058262f14659f76a44cc7fd507032f1fd86",
@@ -451445,7 +451405,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -451470,13 +451430,13 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "cf8c743b19257a283a053f9b9b1c89d64938f25a958f1351158cdb4585141e38",
+    "inputs_hash": "77e72f96efd52c5cfb8cf2de131a5596ee2c620fdc5b89f60ad74861da27efff",
     "products": [
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|1D-LTE|our-graded",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-A-3DNLTE|our-graded",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|GRADED|GRADED|SYNTH|ENGINE-A|our-graded"
     ],
-    "recorded_at": "2026-12-23T06:35:17Z"
+    "recorded_at": "2026-12-23T06:52:07Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-LI_AGSS21": {
     "artifacts": [
@@ -451549,7 +451509,7 @@
         "sha256": "3a705d88bcd8033a0232f525e0370161a4a97d98bb957d6cac0f7469a606aa2e"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "96733ece0c069d2aed7253d1c289eb05bfa2401f07c790809458b49dc61e21f1",
@@ -452917,7 +452877,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -452942,13 +452902,13 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "91f406b429ceb77b5df94556e708b972f0171f0961ca90536a7df1f2df8bb1e2",
+    "inputs_hash": "cebcb19be2b5bd912577d63cfcf1bb9dddf18a9d031f60bd2c070ea92d6374d4",
     "products": [
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-LI_AGSS21|SYNTH|1D-LTE|our-all",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-LI_AGSS21|SYNTH|ENGINE-A-3DNLTE|our-all",
       "Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ALL|SET-LI_AGSS21|SYNTH|ENGINE-A|our-all"
     ],
-    "recorded_at": "2026-12-23T06:35:19Z"
+    "recorded_at": "2026-12-23T06:51:55Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-LI_NIST_ALL": {
     "artifacts": [
@@ -452989,7 +452949,7 @@
         "sha256": "8ec0cd3071babf1beb195c36caa8fc65da4e7b63f8a4c99341806e50a695a2af"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "c5ce9166915b3d60f33570cf5ce258f7445552d6f4c0dadd1ea0f2814a92d199",
@@ -454357,7 +454317,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -454382,15 +454342,31 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "ec20f25d82b31283d247dd6070235b59a63b49660d1f2b7ff97ed9007f735c24",
+    "inputs_hash": "6f848d0ee48133b9c964edc777e9fd866ddd684bce96e8fb0008b5fba4261c45",
     "products": [],
-    "recorded_at": "2026-12-23T06:35:40Z"
+    "recorded_at": "2026-12-23T06:52:25Z"
   },
   "solar|Li|I|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|SYNTH|SET-LI_THEORETICAL": {
     "artifacts": [
       {
         "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
         "sha256": "cb5d66e9e62118900995d95c4910124e570948da22f47521509758dc68c260a6"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_budgets.txt",
+        "sha256": "0ba6404eafe0c1d1cc75c2e9322905dc86cf1ff80d0b1e0d491b88ee692ed301"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_lines.csv",
+        "sha256": "d62d646ea0e8af1e386c5f0f3292bea8cd6fb0b54defa24c276f865be1f02af9"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_products.csv",
+        "sha256": "cda84113a4b6a7c00faac6e5e460c2d75670b465391fb279c3ba53c24209ed41"
+      },
+      {
+        "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-A_provenance.txt",
+        "sha256": "deb908410aa8a66e5c2bc2329be767cf37c1627f4242d70e7db7cd2e7dc42e77"
       },
       {
         "path": "data/results/band_products/LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_budgets.txt",
@@ -454425,7 +454401,7 @@
         "sha256": "85b21323687b67ab38b90275cc8024c8be9667c397a4197088ca6f5c49b7a932"
       }
     ],
-    "code_commit": "390694a87bb2d7dcbd9fdb70a60ed967588aadb8-dirty",
+    "code_commit": "eb3754cc0dea085af6e6645dde728b4f6d541e8e-dirty",
     "inputs": [
       {
         "digest": "22870f1ffda40371c0b9d3e9ac819f37042eec12ca038bf71e2dddae686e59fb",
@@ -455793,7 +455769,7 @@
         "name": "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv[3770-6920]"
       },
       {
-        "digest": "41b59d1670c02a6ea9dcb28576f74c47853ca09b05955dd42f5f134e86b32464",
+        "digest": "b77ec74f863dd77461841965bdfc9b8a6b097015edd4b8189fa5532663fe17d9",
         "kind": "nlte_scoped",
         "name": "data/nlte_grids/Li_Amarsi2020_PySME.csv[3770-6920]"
       },
@@ -455818,9 +455794,9 @@
         "name": "data/registry/problem_children.csv[3770-6920]"
       }
     ],
-    "inputs_hash": "baf68d61890c49c57e50553e733e4acb7c454e8dd141ab152a2f23d52ba43ca2",
+    "inputs_hash": "16d3c1cee14a54bb6741dc9cce403e15f129057584eac6e821c09e6d544eabd7",
     "products": [],
-    "recorded_at": "2026-12-23T06:35:29Z"
+    "recorded_at": "2026-12-23T06:52:31Z"
   },
   "solar|Li|I|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|SYNTH|GRADED": {
     "artifacts": [

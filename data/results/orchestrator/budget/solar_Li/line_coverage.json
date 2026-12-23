@@ -1,0 +1,667 @@
+{
+ "star": "solar",
+ "element": "Li",
+ "n_lines": 60,
+ "n_owed_line_rows": 0,
+ "done": true,
+ "sections": [
+  {
+   "species": "Li I",
+   "band": "(none)",
+   "treatment": "(none)",
+   "status": "HELD",
+   "checked": 0,
+   "held": 9,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "H",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 7,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 7,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 7,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "K",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 13,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 13,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 13,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 13,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "HELD",
+   "checked": 0,
+   "held": 13,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 13,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 13,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 13,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "NIR",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 13,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 11,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 11,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 10,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 2,
+   "held": 9,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 2,
+   "held": 9,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 2,
+   "held": 9,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 2,
+   "held": 9,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 2,
+   "held": 9,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "VIS",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 2,
+   "held": 9,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 4,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 4,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 4,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 4,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "HELD",
+   "checked": 0,
+   "held": 4,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 4,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 4,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 4,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "near-UV",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 4,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 9,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 9,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 9,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 8,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 1,
+   "held": 8,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1,
+   "held": 8,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1,
+   "held": 8,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1,
+   "held": 8,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1,
+   "held": 8,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 5,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 5,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 5,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 5,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "HELD",
+   "checked": 0,
+   "held": 5,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 5,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 5,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 5,
+   "owed": 0
+  },
+  {
+   "species": "Li I",
+   "band": "violet",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 5,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Li II",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  }
+ ],
+ "artifacts_digest": "f88892755d8b5c21e5c16e62834265196b4d64e111b800c7c34fb7b9ef7886c9"
+}
