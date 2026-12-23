@@ -166,3 +166,10 @@ headline or a cross-instrument comparison.
 (z7P* 2,3,4 and z5P* 1,2,3). A bound-bound departure needs both levels, so only 11 graded Mn II
 lines qualify, all near-UV (3438.97-3497.53 A). No graded Mn II line from 4200 A to 13000 A has
 its upper level in the atom. Those NLTE cells are held with that reason; no LTE value stands in.
+
+**K-band Mn II has no NLTE product.** The three Mn II lines in the band (20860.773, 20889.931,
+20996.724 A) start from levels at 10.18 eV that carry no label in the model atom, so every
+NLTE engine is held there and only the LTE engines measure them. The orchestrator first sent the
+OpenMULTI3D NLTE cell to the fitter, which refused it (one FAILED cell): its hold check read the
+band's base line list only, and these lines come from the element's overlay list. The check now
+counts both lists; no other Mn cell changes.

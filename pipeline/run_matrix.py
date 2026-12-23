@@ -560,17 +560,24 @@ def _nlte_label_hold(d: RunDescriptor) -> str:
         key = (str(path), species, d.lo_A, d.hi_A)
         if key not in _LABEL_COUNTS:
             n_lines = n_lab = 0
-            for f, labelled in ((path, lambda t: _gn_is_label(t.nlte_label_low)
-                                 & _gn_is_label(t.nlte_label_up)),
-                                (path.parent / "nlte_labels.tsv",
-                                 lambda t: t["nlte"].astype(str) == "T")):
+            # RYA-730: the element's overlay rows are synthesised with the band list, so they
+            # count here too. The three Mn II K-band lines exist only there: read as "0 lines",
+            # the cell was dispatched and FAILED inside derive.
+            from pipeline.element_overlay import overlay_for
+            overlay = overlay_for(path)
+            in_list = (lambda t: _gn_is_label(t.nlte_label_low)
+                       & _gn_is_label(t.nlte_label_up))
+            in_sidecar = (lambda t: t["nlte"].astype(str) == "T")
+            for f, labelled in ((path, in_list), (path.parent / "nlte_labels.tsv", in_sidecar),
+                                (overlay, in_list),
+                                (overlay.parent / "nlte_labels.tsv", in_sidecar)):
                 if not f.exists():
                     continue
                 t = pd.read_csv(f, sep="\t", low_memory=False)
                 t = t[(t.element.astype(str).str.strip() == species)
                       & (t.wave_A.astype(float) >= d.lo_A) & (t.wave_A.astype(float) <= d.hi_A)]
-                if f == path:
-                    n_lines = len(t)
+                if f in (path, overlay):
+                    n_lines += len(t)
                 try:
                     n_lab += int(labelled(t).sum())
                 except (AttributeError, KeyError):

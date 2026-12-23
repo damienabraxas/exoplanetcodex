@@ -172,6 +172,36 @@ def test_an_nlte_cell_with_no_labelled_line_is_held_not_failed(tmp_path, monkeyp
     assert rm._nlte_label_hold(d) == ""
 
 
+def test_the_nlte_hold_counts_the_elements_overlay_lines(tmp_path, monkeypatch):
+    """RYA-730: Mn II in the K band exists only in the overlay. Unlabelled there -> held, not
+    dispatched to fail; labelled there -> runs, even when the base list labels nothing."""
+    from dataclasses import replace
+    from config import synth_bands as sb
+    from pipeline import element_overlay as eo
+    head = "element\twave_A\tnlte_label_low\tnlte_label_up\n"
+    lst = tmp_path / "ispec_x" / "atomic_lines.tsv"
+    ovl = tmp_path / "overlays" / "ispec_x" / "atomic_lines.tsv"
+    for f in (lst, ovl):
+        f.parent.mkdir(parents=True)
+    lst.write_text(head + "Fe 1\t10750.0\t3d6\t4p\n")
+    ovl.write_text(head + "Mn 2\t10746.4\tnone\tnone\n")
+    monkeypatch.setattr(eo, "OVERLAY_ROOT", tmp_path / "overlays")
+    band = replace(next(iter(sb.SYNTH_BANDS.values())), lo_A=10000.0, hi_A=11000.0,
+                   linelist_spec=str(lst))
+    monkeypatch.setattr(sb, "SYNTH_BANDS", {"x": band})
+    monkeypatch.setattr(sb, "gap_band_for", lambda *a: None)
+    d = rm.RunDescriptor(element="Mn", ion="II", instrument="i", holding="h", lo_A=10000.0,
+                         hi_A=11000.0, engine_deck="openmulti3d-nlte", method="synthesis",
+                         pool="graded", star="solar")
+    rm._LABEL_COUNTS.clear()
+    assert "none of the 1 Mn II lines" in rm._nlte_label_hold(d)
+    lst.write_text(head + "Mn 2\t10800.0\tnone\tnone\n")
+    (ovl.parent / "nlte_labels.tsv").write_text("element\twave_A\tnlte\nMn 2\t10746.4\tT\n")
+    rm._LABEL_COUNTS.clear()
+    assert rm._nlte_label_hold(d) == ""
+    rm._LABEL_COUNTS.clear()
+
+
 def test_gerber_departure_scratch_is_per_process(monkeypatch):
     """RYA-1250/1251: one shared /tmp/rya798_gerber let parallel jobs clobber each other's
     departure file; the default is now per process."""
