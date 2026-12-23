@@ -26,6 +26,9 @@ F  FRAGMENT IR hyperfine patterns wider than the catalogue's 0.10 A component ga
             hfs_fragment_of_<it> so sets and coverage count it once. Where a lab total exists for
             the transition (17496.09 BW07, 13415.64 BW11), every row gets the same shift so the
             pattern sums to the lab value; its branching is untouched.
+G  LAB SUM  3532.057 is one row for two transitions 0.1 A apart, 3531.99 and 3532.11. Den Hartog+2011
+            measured both; neither matches the merged row alone, so it had stayed a list value. The
+            row takes the sum. Both rest on the same calibration, so the errors add linearly.
 D  COUNT    hfs_n_components = what the cell now synthesises (pipeline.hfs_overlay).
 """
 from __future__ import annotations
@@ -127,6 +130,14 @@ def plan() -> dict:
         out[lid] = dict(log_gf=r.loggf, gf_sigma_dex=r.loggf_sigma_dex, loggf_reference=DH, nist_grade="",
                         lab_source_tag="denhartog2011", gf_source_doi=DH_DOI, gf_tier="LAB",
                         adjudication_status="adopted_rya730_lab_table", _why="A lab value on the synthesised row")
+    parts = lab[lab.wavelength_air_A.isin([3531.99, 3532.11])]
+    assert len(parts) == 2 and abs(mn.wavelength_air_A["gf_160964"] - 3532.057) < 0.001
+    gf = 10 ** parts.loggf.astype(float)
+    out["gf_160964"] = dict(log_gf=round(math.log10(gf.sum()), 4),
+                            gf_sigma_dex=round(float((gf * parts.loggf_sigma_dex).sum() / gf.sum()), 4),
+                            loggf_reference=DH + "; sum of 3531.99 and 3532.11", lab_source_tag="denhartog2011",
+                            gf_source_doi=DH_DOI, gf_tier="LAB", nist_grade="",
+                            adjudication_status="adopted_rya730_lab_sum", _why="G lab sum of a merged row")
     booth = mn[mn.loggf_reference.astype(str).str.contains("TP ref T4649")
                & (mn.adjudication_status != "adopted_rya730_booth_rescaled")   # never lowered twice
                & mn.excitation_potential_eV.between(2.85, 3.15)]

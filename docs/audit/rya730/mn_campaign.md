@@ -131,3 +131,20 @@ atom has 44 Mn II transitions, so none of the near-UV theoretical Mn II lines ha
   5.53 +/- 0.14 and the 2005 atlas 5.75 +/- 0.16 (statistical). Both are published as measured. Neither atlas is
   renormalised.
 - **Mn II in H and K.** The 11 theoretical Mn II lines in H, H-red and K were test-fitted. None is detected.
+
+## 6. Merged physical lines (found 2026-12-22)
+
+`canonical_gf` keeps one row per physical line: transitions from one lower level closer than 0.10 A,
+at their gf-weighted centre with their gf summed. The fitter looked for a single list row within
+0.005 A of that centre, so a merged line could be reported "not in the synthesis list" although the
+synthesis carried it. In Mn this dropped 52 lines over all bands, among them the strong Mn I 3532.06
+and the lab line 4018.10. Every selector now uses the gf step's own grouping and tolerances, and
+every Mn I and Mn II line of every band matches (checked band by band against the loaded lists).
+
+- Four lines at 9199.1-9199.9 A sat between the optical list and the near-IR list. They are now in the
+  near-IR overlay, with their GES components.
+- 3532.057 is the sum of 3531.99 and 3532.11, both measured by Den Hartog+2011: log gf 0.386 +/- 0.016
+  (the list sum was 0.385). It moves from the theoretical to the graded set. All 262 merged Mn lines
+  were checked against the lab tables; it is the only one.
+- 3007.65 and 3706.07 are covered by NIST only at grades E and D, below the C needed for a graded line.
+- Other elements have merged rows too; the effect on them has not been measured.
