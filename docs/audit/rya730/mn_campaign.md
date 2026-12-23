@@ -148,3 +148,21 @@ every Mn I and Mn II line of every band matches (checked band by band against th
   were checked against the lab tables; it is the only one.
 - 3007.65 and 3706.07 are covered by NIST only at grades E and D, below the C needed for a graded line.
 - Other elements have merged rows too; the effect on them has not been measured.
+
+## 7. Findings during the full run (2026-12-23)
+
+**HARPS below 4200 A has a normalisation fault.** The measured local continuum
+(`continuum_level`) of `solar_harps_molecfit_corrected` against the synthesis is 0.12 at 3790 A,
+0.27 at 3807, 0.64 at 3824, 0.79-0.91 at 3834-3844, and 0.83-0.91 over 4018-4197 A. Kitt Peak
+1984 on the same lines is 0.92-1.00 above 4018 A. `pipeline/local_continuum.py` measures the
+offset but does not apply it here ("MEASURED, NOT APPLIED: pseudo-continuum regime"), and keeps
+the shipped continuum where the level is past its limits; redward of 4200 A it applies it.
+Effect on Mn I MN_GRADED_ALL, 1D LTE: HARPS 5.842 (17 lines) against Kitt Peak 5.378 (24) and
+5.454 (23), so about +0.4 dex. It is the spectrum, not the lines: from 4200 A HARPS gives 5.332,
+Kitt Peak 5.311 and 5.313. The HARPS violet value must carry this note and must not enter a
+headline or a cross-instrument comparison.
+
+**Mn II NLTE is limited by the model atom.** `atom.mn281kbc` holds six odd-parity Mn II levels
+(z7P* 2,3,4 and z5P* 1,2,3). A bound-bound departure needs both levels, so only 11 graded Mn II
+lines qualify, all near-UV (3438.97-3497.53 A). No graded Mn II line from 4200 A to 13000 A has
+its upper level in the atom. Those NLTE cells are held with that reason; no LTE value stands in.
