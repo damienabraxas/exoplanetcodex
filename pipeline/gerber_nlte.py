@@ -1009,6 +1009,38 @@ def _interpolate(element: str, node: str, teff: float, logg: float, feh: float,
 _CACHE: dict[tuple, dict] = {}
 
 
+#: RYA-730: folder of departure files extracted from a deck on the host that holds it, for a host
+#: without room for the binary (Mn: 37 GB for 37 files of 0.2 MB). Written by
+#: scripts/extract_gerber_departures.py.
+EXTRACT_ENV = "CODEX_GERBER_EXTRACT"
+
+
+def _sha256(path) -> str:
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _from_extract(element: str, teff: float, logg: float, feh: float, abundance: float) -> str:
+    """The interpolator's own file for this node, from a checksummed extract. Refuses anything the
+    extract does not hold: a missing node is an error, never a neighbour and never LTE."""
+    import json
+    d = Path(os.environ[EXTRACT_ENV])
+    man = json.loads((d / f"{element}.json").read_text(encoding="utf-8"))
+    cfg = DECKS[element]
+    if man["grid"] != cfg["grid"]:
+        raise GerberDeckError(f"{element}: extract is of {man['grid']}, the deck is {cfg['grid']}")
+    if man["atmosphere_sha256"] != _sha256(deck_atmosphere(element)):
+        raise GerberDeckError(f"{element}: extract was made on another model atmosphere")
+    node = f"{teff:.0f}/{logg:+.2f}/{feh:+.2f}/{abundance:.2f}"
+    rec = man["nodes"].get(node)
+    if rec is None:
+        raise GerberDeckError(f"{element}: extract {d} holds no departures at {node}")
+    p = d / rec["file"]
+    if _sha256(p) != rec["sha256"]:
+        raise GerberDeckError(f"{element}: {p} does not match its checksum")
+    return str(p)
+
+
 def _interpolate_once(element: str, node: str, teff: float, logg: float, feh: float,
                       abundance: float, workdir: str) -> str:
     """`_interpolate`, kept on disk: one vendor run per deck node per machine, not per process.
@@ -1024,6 +1056,8 @@ def _interpolate_once(element: str, node: str, teff: float, logg: float, feh: fl
     import tempfile
     from pipeline.synth_cache import cache_dir
     cfg = DECKS[element]
+    if os.environ.get(EXTRACT_ENV) and not os.path.exists(f"{GT}/{cfg['grid']}"):
+        return _from_extract(element, teff, logg, feh, abundance)
     ident = [element, f"{teff:.0f}", f"{logg:+.2f}", f"{feh:+.2f}", f"{abundance:.2f}"]
     for p in (INTERP, f"{GT}/{cfg['grid']}", f"{GT}/{cfg['aux']}", deck_atmosphere(element)):
         if not os.path.exists(p):
