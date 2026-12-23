@@ -404,6 +404,26 @@ def _match_hfs_centroids(want, eps, linelist, species: str, tol_A: float) -> tup
     return keep, missing
 
 
+def _centroid_fallback(df, keep: list, missing: list, linelist, species: str,
+                       label: str) -> tuple[list, list]:
+    """RYA-734: the tier selectors' share of the set selector's RYA-1251 rule. canonical_gf holds
+    a physical line as the gf-weighted CENTROID of its hfs / J components (Li I 3795.057 =
+    3795.025 + 3795.074 x2), so no single list row sits within `_EW_MATCH_TOL_A` and the line
+    was dropped as "not in the synthesis list" while the list holds every component. Same
+    match as the set route: components' centroid inside the tolerance, lower level within
+    `_GRADED_MASK_EP_TOL_EV`, exactly one group."""
+    if not missing or not {"lower_state_cm1", "upper_state_cm1"} <= set(linelist.dtype.names):
+        return keep, missing
+    ep_of = dict(zip(df.wavelength_air_A.astype(float), df.excitation_potential_eV.astype(float)))
+    miss_w = [w for w, _ in missing]
+    got, still = _match_hfs_centroids(miss_w, [ep_of[w] for w in miss_w], linelist, species,
+                                      _EW_MATCH_TOL_A)
+    if got:
+        print(f"  [{label}] {len(got)} line(s) matched as the gf-weighted centroid of their "
+              f"hfs / J components (RYA-734)")
+    return keep + got, [(w, d) for w, d in missing if w in still]
+
+
 def _feature_depth(waves: np.ndarray, species: str = "Fe") -> np.ndarray:
     """Each line's FEATURE depth, grouped exactly as `line_accounting_rya709.features()`.
 
@@ -505,6 +525,7 @@ def _cand_deep_graded(linelist, *, lo_A: float, hi_A: float, species: str) -> pd
         _d.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_d.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    keep, missing = _centroid_fallback(_d, keep, missing, linelist, species, "deep-graded")
     if missing:
         # LOUD (RYA-711/833). A graded line the synthesis list does not carry is not
         # "not recovered" — it was never a candidate, and the distinction is the whole
@@ -619,6 +640,7 @@ def _cand_graded(linelist, *, lo_A: float, hi_A: float, species: str,
         _s.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_s.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    keep, missing = _centroid_fallback(_s, keep, missing, linelist, species, "graded")
     if missing:
         _note_dropped([w for w, _ in missing], "not in the synthesis list")
         print(f"  [graded] {len(missing)} of {len(sel)} are NOT in the synthesis list "
@@ -727,6 +749,7 @@ def _cand_reference(linelist, *, lo_A: float, hi_A: float, species: str) -> pd.D
         _l.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_l.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    keep, missing = _centroid_fallback(_l, keep, missing, linelist, species, "reference")
     if missing:
         # LOUD (RYA-711/833/977): a lab line the synthesis list does not carry was never
         # a candidate, which is a different statement from "measured and rejected".

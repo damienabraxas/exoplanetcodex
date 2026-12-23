@@ -297,3 +297,29 @@ def test_a_violet_window_is_declared_violet_not_vis():
     d = SimpleNamespace(lo_A=3782.6, hi_A=4200.0)
     b = _band_of(d, "solar"); assert b.name_declared == "violet" and not b.disagreement
     assert _band_of(SimpleNamespace(lo_A=3782.6, hi_A=6910.0), "solar").name_declared == "VIS"
+
+
+def test_a_tier_pool_finds_a_canonical_centroid_line_through_its_components():
+    # Li I 3795.057 (canonical) = 3795.025 + 3795.074 x2 in the violet overlay: no row within
+    # 0.005 A, so the graded/deep/reference selectors dropped it; the RYA-1251 centroid rule
+    # (already on the set route) now runs there too
+    import sys
+    import numpy as np
+    import pandas as pd
+    from pipeline import nearuv_linelist as nl
+    from pipeline.element_overlay import OVERLAY_ROOT, read
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import derive_band_products as dbp
+    nl._ensure_ispec_on_path()
+    import ispec
+    base = ispec.read_atomic_linelist(str(ROOT / "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv"))
+    ll = read(OVERLAY_ROOT / "ispec_violet_3781_4201" / "atomic_lines.tsv", base.dtype)
+    df = pd.DataFrame({"wavelength_air_A": [3795.057, 4132.594], "excitation_potential_eV": [1.848, 1.848]})
+    w = np.asarray(ll["wave_A"], dtype=float)
+    idx = np.argsort(w)
+    keep, missing = dbp._match_into_list(df.wavelength_air_A.values, w[idx], idx,
+                                         want_ep=df.excitation_potential_eV.values,
+                                         ep_all=np.asarray(ll["lower_state_eV"], dtype=float))
+    assert len(missing) == 2 and not keep
+    keep, missing = dbp._centroid_fallback(df, keep, missing, ll, "Li 1", "graded")
+    assert len(keep) == 2 and not missing
