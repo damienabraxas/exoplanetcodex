@@ -6,6 +6,7 @@ after the runs, so a missing sigma on an otherwise-correct gf must never hold a 
 "I didnt say cull anything" -- cull candidates are measured and reported, never culled.
 """
 import csv
+import sys
 from pathlib import Path
 
 import pytest
@@ -439,3 +440,20 @@ def test_the_canocchi_table_reproduces_from_the_grid():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.main(["--grid", str(grid), "--check"])
+
+
+def test_a_physical_line_is_matched_by_the_gf_steps_own_clustering():
+    """RYA-730: canonical_gf's Mn I 3532.06 is several transitions, up to 0.1 A apart, at their gf-weighted
+    centre; no single row or transition is within 5 mA, so the line was silently never fitted."""
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import derive_band_products as dbp
+    ll = np.array([("Mn 1", 3532.110, 2.2816, 0.092), ("Mn 1", 3532.012, 2.2816, -0.083),
+                   ("Mn 1", 3531.994, 2.2816, -0.440), ("Mn 1", 3531.838, 2.2816, -0.159),
+                   ("Fe 1", 3532.057, 2.2816, 0.0)],
+                  dtype=[("element", "U4"), ("wave_A", float), ("lower_state_eV", float), ("loggf", float)])
+    match = lambda w, ep, keep=(): dbp._match_physical_lines([(w, 0.05)], {w: ep}, list(keep), ll, "Mn 1")
+    assert match(3532.057, 2.2816) == ([0], [])              # its strongest component stands for it
+    assert match(3532.057, 3.5)[0] == []                     # another lower level is another line
+    assert match(3532.090, 2.2816)[0] == []                  # beyond the gf step's 0.02 A
+    assert match(3532.057, 2.2816, keep=[1])[0] == []        # already represented: not twice

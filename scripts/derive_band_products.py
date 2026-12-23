@@ -392,6 +392,49 @@ def _match_hfs_centroids(want, eps, linelist, species: str, tol_A: float) -> tup
     return keep, missing
 
 
+def _match_physical_lines(missing: list, eps: dict, keep: list, linelist,
+                          species: str) -> tuple[list, list]:
+    """The set lines the nearest-row match missed, found by the rule the gf step uses (RYA-730).
+
+    🔴 canonical_gf holds one row per PHYSICAL LINE: components of one lower level closer than
+    `gf_resolver.HFS_GAP`, at their gf-weighted centroid, with their gf summed. That includes
+    unresolved fine structure (Mn I 3532.06 is three transitions 0.05 A apart), so no single
+    row, and no single transition's centroid, need lie within the matcher's 5 mA. Such lines
+    were dropped as "not in the synthesis list" while the synthesis carried them with exactly
+    the canonical total -- 19 near-UV Mn lines and the lab line 4018.10.
+
+    `apply_to_synth_array` gives a cluster the canonical row within WTOL / EPTOL of its centroid,
+    so that is the identity used here: same clustering, same tolerances, nearest cluster. The
+    line is represented by its strongest component, as the hfs match does. A cluster that a
+    matched line already stands for is not claimed twice. Returns (rows, still missing)."""
+    from pipeline import gf_resolver as gr
+    if not missing:
+        return [], []
+    names = linelist.dtype.names
+    w_A = np.asarray(linelist["wave_A"] if "wave_A" in names
+                     else linelist["wave_nm"] * 10.0, dtype=float)
+    ep = np.asarray(linelist["lower_state_eV"], dtype=float)
+    gf = 10.0 ** np.asarray(linelist["loggf"], dtype=float)
+    idx = np.flatnonzero(np.asarray([str(x).strip() for x in linelist["element"]]) == species)
+    clusters = []
+    for cl in gr.cluster_physical_lines([0] * len(idx), w_A[idx], ep[idx]):
+        g = idx[cl]
+        clusters.append((float(np.sum(w_A[g] * gf[g]) / gf[g].sum()), float(ep[g].mean()), g))
+    taken = set(int(k) for k in keep)
+    found, still = [], []
+    for w, d in missing:
+        e = eps.get(w, float("nan"))
+        hits = sorted((abs(c - w), n) for n, (c, em, _g) in enumerate(clusters)
+                      if abs(c - w) <= gr.WTOL and abs(em - e) <= gr.EPTOL)
+        g = clusters[hits[0][1]][2] if hits else []
+        if len(g) and not taken & set(int(i) for i in g):
+            found.append(int(g[np.argmax(gf[g])]))
+            taken |= set(int(i) for i in g)
+        else:
+            still.append((w, d))
+    return found, still
+
+
 def _feature_depth(waves: np.ndarray, species: str = "Fe") -> np.ndarray:
     """Each line's FEATURE depth, grouped exactly as `line_accounting_rya709.features()`.
 
@@ -493,6 +536,11 @@ def _cand_deep_graded(linelist, *, lo_A: float, hi_A: float, species: str) -> pd
         _d.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_d.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    more, missing = _match_physical_lines(
+        missing, dict(zip(_d.wavelength_air_A.values.astype(float),
+                          _d.excitation_potential_eV.values.astype(float))),
+        keep, linelist, species)
+    keep += more
     if missing:
         # LOUD (RYA-711/833). A graded line the synthesis list does not carry is not
         # "not recovered" — it was never a candidate, and the distinction is the whole
@@ -607,6 +655,11 @@ def _cand_graded(linelist, *, lo_A: float, hi_A: float, species: str,
         _s.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_s.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    more, missing = _match_physical_lines(
+        missing, dict(zip(_s.wavelength_air_A.values.astype(float),
+                          _s.excitation_potential_eV.values.astype(float))),
+        keep, linelist, species)
+    keep += more
     if missing:
         _note_dropped([w for w, _ in missing], "not in the synthesis list")
         print(f"  [graded] {len(missing)} of {len(sel)} are NOT in the synthesis list "
@@ -715,6 +768,11 @@ def _cand_reference(linelist, *, lo_A: float, hi_A: float, species: str) -> pd.D
         _l.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_l.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    more, missing = _match_physical_lines(
+        missing, dict(zip(_l.wavelength_air_A.values.astype(float),
+                          _l.excitation_potential_eV.values.astype(float))),
+        keep, linelist, species)
+    keep += more
     if missing:
         # LOUD (RYA-711/833/977): a lab line the synthesis list does not carry was never
         # a candidate, which is a different statement from "measured and rejected".
@@ -913,6 +971,11 @@ def _cand_from_ew_artifact(linelist, ew_csv: Path, *, lo_A: float, hi_A: float,
                   f"centroid of their hfs components (RYA-1251)")
         keep += hfs_keep
         missing = [(w, d) for w, d in missing if w in still]
+        more, missing = _match_physical_lines(missing, dict(zip(miss_w, eps)), keep, linelist, species)
+        if more:
+            print(f"  [{source_label}] {len(more)} line(s) matched as a whole physical line, by "
+                  f"the gf step's own clustering (RYA-730)")
+        keep += more
     # LOUD, never silent (RYA-711). A line the EW leg measured that the synthesis list
     # does not contain cannot be compared, and the count is itself a result: it is the
     # NOT-IN-SYNTH-LINELIST population RYA-959's Engine-B already reported.

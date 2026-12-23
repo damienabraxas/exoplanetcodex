@@ -188,3 +188,16 @@ def test_no_new_deep_product_is_planned():
     assert rm.deep_policy_hold(N(pool="deep", star="solar", element="Mn")) == cr.DEEP_POLICY
     assert rm.deep_policy_hold(N(pool="deep", star="solar", element="Fe")) == ""
     assert rm.deep_policy_hold(N(pool="codex", star="solar", element="Mn")) == ""
+
+
+def test_openmulti3d_is_held_on_the_profile_route_not_failed():
+    from pipeline import run_matrix as rm
+    from pipeline.run_descriptor import RunDescriptor
+    import types
+    d = types.SimpleNamespace(element="Mn", ion="I", star="solar", engine_deck="openmulti3d-1d-lte",
+                              method="profile-fit")
+    rt = rm.route_of(d)
+    assert rt == "PROFILEFIT"
+    assert "synthesis route only" in rm._openmulti3d_hold(d)
+    d.method = next(k for k, v in rm.ROUTE_TOKEN.items() if v == "SYNTH")
+    assert rm._openmulti3d_hold(d) == ""

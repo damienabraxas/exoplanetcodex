@@ -484,6 +484,10 @@ def _openmulti3d_hold(d: RunDescriptor) -> str:
     if str(getattr(d, "star", "sun")).lower() not in ("sun", "solar"):
         return (f"ENGINE: the OpenMULTI3D deck is solved on the solar MARCS node only; "
                 f"{d.star} needs its own solve")
+    if d.method == "profile-fit":
+        # derive refuses it (RYA-1371), so a planned cell could only FAIL (RYA-730)
+        return (f"ENGINE: {d.engine_deck} is wired on the synthesis route only; the same lines "
+                f"are fitted by this band's SYNTH cells")
     if d.engine_deck == "openmulti3d-nlte":
         from pipeline.gerber_nlte import atom_ion_reach
         from pipeline.species import parse_ion
