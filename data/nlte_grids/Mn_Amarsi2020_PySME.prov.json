@@ -1064,6 +1064,20 @@
       "atomic_data": "log gf + EP from canonical_gf (the values the measurement used); vdW from the covering synthesis list (RYA-410 rule); labels by strict_labels (both levels' energy and J)",
       "existing_rows": "re-derived: [3532.057, 3548.02, 3548.182, 3569.808, 3570.03, 3728.891, 4034.48, 4457.539, 4458.248, 4462.015, 5150.93, 5197.195, 5482.007, 6382.149, 6440.933, 6519.355]",
       "script": "scripts/extend_nlte_grid.py"
+    },
+    {
+      "ticket": "RYA-1233",
+      "date": "2026-12-24",
+      "ion": 1,
+      "added_waves": [
+        4626.868,
+        5402.588,
+        5426.191
+      ],
+      "why": "prepare check D: 3 gf-graded Mn I lines had no ENGINE-A row",
+      "atomic_data": "log gf + EP from canonical_gf (the values the measurement used); vdW from the covering synthesis list (RYA-410 rule); labels by pysme_nlte.labels_by_selection_rules",
+      "existing_rows": "untouched",
+      "script": "scripts/extend_nlte_grid.py"
     }
   ],
   "theoretical_min_strength_by_ion": {
