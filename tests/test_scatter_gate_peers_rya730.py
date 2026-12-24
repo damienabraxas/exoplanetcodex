@@ -41,6 +41,12 @@ def test_a_real_outlier_among_measured_peers_is_still_flagged():
     assert pe.scatter_ratio(_p("SET-X", 9, 0.15), peers) == pytest.approx(5.0)
 
 
+def test_two_lines_are_not_a_scatter_and_three_are():
+    peers = [_p("SET-X", 2, 0.01, t) for t in "abcd"]
+    assert pe.scatter_ratio(_p("SET-X", 2, 0.0535), peers) is None
+    assert pe.scatter_ratio(_p("SET-X", 3, 0.0535), peers) > pe.ANOMALY_RATIO
+
+
 @pytest.mark.parametrize("path", sorted(glob.glob(str(ROOT / "data/products/solar/*.json"))))
 def test_the_line_set_key_flags_nothing_the_old_key_passed(path):
     """Null on the published feeds: the correction must not condemn finished products."""
