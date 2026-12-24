@@ -40,3 +40,21 @@ def test_a_lab_line_fitted_off_its_centroid_gets_its_correction(w):
 def test_mn_ii_is_served_from_the_registered_table():
     assert nlte_ions("Mn") == (1, 2)
     assert abs(_mpia_element_delta("Mn", 3460.314, 5772.0, 4.44, 0.0, tol=0.06, ion="II")) < 0.05
+
+
+def test_a_cited_3d_value_reaches_a_merged_line():
+    """Mn I 5004.894 is fitted at 5004.877; its cited value is keyed on the centroid."""
+    _need("Mn I", 5004.894)
+    from pipeline import solar_nlte_tables as snt
+    d = snt.deltas("Mn", "I", [5004.877, 5004.80], "3D", star="solar")
+    assert set(d) == {5004.877} and d[5004.877] == pytest.approx(0.07)
+
+
+def test_a_refusal_keeps_its_reason_past_the_log_lines(tmp_path, monkeypatch):
+    import json
+    from pipeline import run_matrix as rm
+    monkeypatch.setattr(rm, "EMPTY_POOLS", tmp_path / "e.json")
+    log = "[2026-12-23 12:36:48,627] [INFO] [spectrum:x:789]: Spectra convolved!"
+    rm.record_empty_pool("k", "h", " | ".join([f"derive_products: exit 1: {log}", log, log,
+                                                "NLTE was requested but NOT ONE of the 26 lines"]))
+    assert "NOT ONE of the 26" in json.loads((tmp_path / "e.json").read_text())["k"]["why"]

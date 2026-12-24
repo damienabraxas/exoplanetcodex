@@ -189,6 +189,19 @@ def test_a_pool_with_no_nlte_level_pair_holds_its_own_lines_only(tmp_path, monke
     assert st == {8000.0: lc.HELD, 8010.0: lc.OWED}
 
 
+def test_a_line_grouped_by_its_strongest_component_belongs_to_that_feature(tmp_path, monkeypatch):
+    """8000.00's strongest component is 8000.10, grouped with 8000.50; the record says "not in this
+    pool" of its centroid. 8005.00 has no fitted neighbour and stays owed."""
+    lines = [_line(w, "red-optical") for w in (8000.0, 8000.5, 8005.0)]
+    _set_cell(tmp_path, monkeypatch, [(8000.0, "not in this pool", ""), (8000.5, "fitted", ""),
+                                      (8005.0, "not in this pool", "")],
+              {"1D-LTE": [8000.5]}, lines, [8000.0, 8000.5, 8005.0])
+    monkeypatch.setattr(lc.merged_lines, "components", lambda s, w, ep: [w + .1, w - .1])
+    st = {r["wavelength_air_A"]: r["status"]
+          for r in lc.line_coverage("solar", "K", coverage_rows=_rows("1D-LTE"))["rows"]}
+    assert st == {8000.0: lc.CHECKED, 8000.5: lc.CHECKED, 8005.0: lc.OWED}
+
+
 def test_a_correction_needs_an_accepted_lte_abundance(tmp_path, monkeypatch):
     lines = [_line(8000.0, "red-optical"), _line(8010.0, "red-optical")]
     arts = [_sel(tmp_path, [(8000.0, "fitted", ""), (8010.0, "fitted", "")]),
