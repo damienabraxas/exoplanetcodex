@@ -1,3 +1,7 @@
+## 2026-12-24 — RYA-730 solar Mn published (this branch)
+
+- **RYA-730** — first ORCH publication of solar Mn (feed v1.1099: 818 live products, 28 quarantined; 10,174 lines, theoretical included; cell and line coverage DONE, 0 owed). Graded visible Mn I on HARPS and both Kitt Peak atlases: 1D LTE 5.31-5.34, 1D NLTE 5.34-5.39, cited 3D NLTE 5.41-5.44, mean-3D NLTE 5.46-5.47 (AG26 5.47 +/- 0.08, AGSS21 5.42 +/- 0.06). Asplund mu=1: 12 lines 5.315 in 1D LTE, mean -0.012 from Scott+2015 on the same lines. Resonance lines 0.11 dex low in LTE, 0.07 in mean-3D NLTE. Scatter gate compares measured scatters of one line set and abstains below 3 lines (141 -> 13 Mn quarantines; no new flag on 17 published feeds). IAG near-IR single line 9332.05 (6.73) withdrawn. Record: `docs/audit/rya730/mn_campaign.md`.
+
 ## 2026-12-23 — RYA-730 solar Mn (this branch); #658 and #659 landed
 
 > **Current as of `main` e49708f8** (PR #659; #658 landed as 22cf7a3d).

@@ -2,37 +2,40 @@ PREPARE solar Mn  -> READY to measure
   F literature: litscan yes; set bibliography keys ['kurucz_online', 'nist_asd', 'scott2015']
   F3 literature sweep: 20 ion x band recorded, 0 owed (owed cells are HELD until the search is recorded in the litscan)
   I line inventory (in list / set / reference / codex / ungraded / lab table):
-      Mn I   H               90 /  75 /    0 /   11 /    79 /    0
+      Mn I   H              100 /  85 /    0 /   11 /    89 /    0
       Mn I   H-blue           6 /   3 /    0 /    0 /     6 /    0
-      Mn I   H-red            8 /   1 /    1 /    1 /     7 /    1  lab not adopted [17496.0867]
-      Mn I   J               16 /  15 /    4 /    4 /    12 /    4
-      Mn I   K              115 /  54 /    0 /    0 /   115 /    0
-      Mn I   NIR             71 /  64 /    7 /    7 /    64 /    8  lab ABSENT from list [10434.2077, 10691.8212]
-      Mn I   VIS           2683 / 2697 /   65 /   99 /  2584 /   94  lab not adopted [4370.8646, 5294.4249, 5481.3864, 6519.355]
-      Mn I   near-UV        914 / 914 /   16 /   31 /   883 /   18  lab not adopted [3531.99, 3532.11]
-      Mn I   red-optical   1687 / 1687 /   11 /   11 /  1676 /   15  lab not adopted [7002.5103, 7005.5028, 7088.2968, 7174.4107]
-      Mn I   violet         424 / 425 /   16 /   29 /   395 /   22
-      Mn II  H                0 /   0 /    0 /    0 /     0 /    0
+      Mn I   H-red            9 /   2 /    1 /    1 /     8 /    1  lab not adopted [17496.0867]
+      Mn I   J               23 /  22 /    4 /    4 /    19 /    4
+      Mn I   K              126 /  65 /    0 /    0 /   126 /    0
+      Mn I   NIR            169 / 162 /    7 /    7 /   162 /    8  lab ABSENT from list [10434.2077, 10691.8212]
+      Mn I   VIS           2780 / 2794 /   65 /   99 /  2681 /   94  lab not adopted [4370.8646, 5294.4249, 5481.3864, 6519.355]
+      Mn I   near-UV       1142 / 1142 /   17 /   32 /  1110 /   18
+      Mn I   red-optical   1694 / 1694 /   11 /   11 /  1683 /   15  lab not adopted [7002.5103, 7005.5028, 7088.2968, 7174.4107]
+      Mn I   violet         513 / 514 /   16 /   29 /   484 /   22
+      Mn II  H                7 /   7 /    0 /    0 /     7 /    0
       Mn II  H-blue           0 /   0 /    0 /    0 /     0 /    0
-      Mn II  H-red            0 /   0 /    0 /    0 /     0 /    0
+      Mn II  H-red            1 /   1 /    0 /    0 /     1 /    0
       Mn II  J                0 /   0 /    0 /    0 /     0 /    0
-      Mn II  K                0 /   0 /    0 /    0 /     0 /    0
-      Mn II  NIR             24 /  24 /    0 /    8 /    16 /    0
-      Mn II  VIS           1494 / 1494 /    0 /   40 /  1454 /    0
-      Mn II  near-UV        458 / 458 /    9 /   34 /   424 /    9
-      Mn II  red-optical   1041 / 1041 /    0 /   38 /  1003 /    0
-      Mn II  violet          49 /  49 /    0 /    0 /    49 /    0
-  A published sets: 9382 lines; adopt authors' gf on 0; sigma only 0; prior-adjudication conflicts 0; missing from canonical_gf: 0
+      Mn II  K                3 /   3 /    0 /    0 /     3 /    0
+      Mn II  NIR             35 /  35 /    0 /    8 /    27 /    0
+      Mn II  VIS           1573 / 1573 /    0 /   40 /  1533 /    0
+      Mn II  near-UV        702 / 702 /    9 /   34 /   668 /    9
+      Mn II  red-optical   1043 / 1043 /    0 /   38 /  1005 /    0
+      Mn II  violet         107 / 107 /    0 /    0 /   107 /    0
+  A published sets: 10188 lines; adopt authors' gf on 0; sigma only 0; prior-adjudication conflicts 0; missing from canonical_gf: 0
   B gf source NIST_ASD: 159 graded lines, classified
   B gf source bwb2007_mn: 58 graded lines, classified
-  B gf source denhartog2011: 47 graded lines, classified
+  B gf source denhartog2011: 48 graded lines, classified
   B gf source bw2011_mn1: 13 graded lines, classified
   B gf source MN_BOOTH84_3EV_RESCALED: 7 graded lines, classified
   B gf source MN_AGSS21: 5 graded lines, classified
-  F2 literature need: 49 Mn II lines in the violet band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_harps_molecfit_corrected, solar_iag_reiners2016, solar_kpno_kurucz2005_corrected, solar_kpno_molecfit_corrected]
+  F2 literature need: 107 Mn II lines in the violet band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_harps_molecfit_corrected, solar_kpno_kurucz2005_corrected, solar_kpno_molecfit_corrected]
   F2 literature need: 6 Mn I lines in the H-blue band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_h_rya1232]
-  F2 literature need: 115 Mn I lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
-  C saturated, not a solar-literature line (measured, reported, NOT culled): 119
+  F2 literature need: 7 Mn II lines in the H band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_h_rya1094, solar_crires_plus_h_rya1232]
+  F2 literature need: 1 Mn II lines in the H-red band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_h_rya1232]
+  F2 literature need: 126 Mn I lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
+  F2 literature need: 3 Mn II lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
+  C saturated, not a solar-literature line (measured, reported, NOT culled): 120
       Mn I 3790.209: rew -3.98 depth 0.815
       Mn I 3799.2541: rew -3.933 depth 0.631
       Mn I 3806.7143: rew -4.025 depth 0.926
@@ -122,6 +125,7 @@ PREPARE solar Mn  -> READY to measure
       Mn I 3505.862: rew -4.343 depth 0.388
       Mn I 3523.528: rew -4.02 depth 0.455
       Mn I 3531.838: rew -3.998 depth 0.858
+      Mn I 3532.057: rew -3.979 depth 0.7
       Mn I 3547.798: rew -4.023 depth 0.903
       Mn I 3548.02: rew -3.937 depth 0.895
       Mn I 3548.182: rew -3.978 depth 0.938
@@ -152,5 +156,5 @@ PREPARE solar Mn  -> READY to measure
       Mn II 4310.709: rew -4.014 depth 0.658
       Mn II 4311.215: rew -4.006 depth 0.656
       Mn I 5409.782: rew -4.522 depth 0.812
-  D NLTE: 99 graded line(s) not in data/nlte_grids/Mn_Amarsi2020_PySME.csv -> on Sirius: scripts/extend_nlte_grid.py --element Mn --write
-  E holdings: 24 windows; 0 not serving / frame off rest
+  D NLTE: 0 graded line(s) not in data/nlte_grids/Mn_Amarsi2020_PySME.csv
+  E holdings: 23 windows; 0 not serving / frame off rest

@@ -285,6 +285,14 @@ checks every file against its recorded digest.
 
 ## 10. Results
 
+Feed v1.1099: 818 live products, 28 in quarantine (13 by the scatter gate, 15 withdrawn, see below).
+Coverage: 10,174 lines over every band and engine, none owed in cells or lines; 1,930 product cells are held, each with its
+reason in `coverage.json`. The verdict reads REVIEW, as for K and Ni, because LTE and theoretical products are
+judged against the literature value too.
+
+The committed `solar_Mn_latest.json` leaves out its copy of the problem-line list (48 of 57 MB); the same rows are in
+`solar_problem_lines.csv`.
+
 Numbers come from `figures/mn_comparisons.json`, written by `scripts/rya730_mn_figures.py` from the feed.
 
 ### Graded visible Mn I (4200-6910 A, 48 to 57 lines; 11 or 12 for the cited 3D NLTE)
