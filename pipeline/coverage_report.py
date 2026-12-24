@@ -157,9 +157,15 @@ def _set_moved(rel: str, commit: str | None, digest: str | None,
     The ledger hashes the whole file, so 20 near-UV lines moved every infrared cell of the set.
     None unless the build commit's file re-hashes to the recorded digest."""
     import hashlib
+    import subprocess
     import pandas as pd
-    text = _git_text(commit.removesuffix("-dirty"), rel) if commit and digest else None
-    if text is None or hashlib.sha256(text.encode("utf-8")).hexdigest() != digest:
+    if not commit or not digest:
+        return None
+    # the bytes, not `_git_text`: text mode drops the CR of these CRLF files, and the ledger
+    # hashed the file as it lies on disk
+    built = subprocess.run(["git", "show", f"{commit.removesuffix('-dirty')}:{rel}"],
+                           cwd=rm.ROOT, capture_output=True)
+    if built.returncode or hashlib.sha256(built.stdout).hexdigest() != digest:
         return None
     old, new = _git_table(commit.removesuffix("-dirty"), rel), _git_table(None, rel)
     if old is None or new is None or list(old.columns) != list(new.columns):

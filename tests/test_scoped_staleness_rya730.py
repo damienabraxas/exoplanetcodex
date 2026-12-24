@@ -1,5 +1,8 @@
 """RYA-730: 20 Mn I lines gained a laboratory gf with their log gf unchanged. The cells whose pool
 they join are stale; every other band, ion and element is not."""
+import hashlib
+import subprocess
+
 import pytest
 
 from pipeline import coverage_report as cr
@@ -8,6 +11,16 @@ from pipeline import run_matrix as rm
 BASE = "6456375e"          # the build the 20 lines are compared with
 GF = "data/linelists/canonical_gf.csv"
 SETS = "data/reference/line_sets/"
+#: the digests the Mn ledger recorded for these files (CRLF on disk)
+BUILT = {SETS + "mn_graded_all_MnI_graded.csv": "05df5259ad0f",
+         SETS + "mn_theoretical_MnI.csv": "109faafbe62c"}
+
+
+def _built_digest(set_file):
+    blob = subprocess.run(["git", "show", f"{BASE}:{set_file}"], cwd=rm.ROOT, capture_output=True)
+    got = hashlib.sha256(blob.stdout).hexdigest()
+    assert got.startswith(BUILT[set_file])
+    return got
 
 
 @pytest.fixture
@@ -29,8 +42,7 @@ def _state(table, symbol, ion, lo, hi, set_file=None):
             path, "wavelength_air_A", *win, overlay_element=symbol)}]
         return rows + ([{"kind": "line_set", "name": set_file, "digest": set_digest}]
                        if set_file else [])
-    import hashlib
-    old = hashlib.sha256(cr._git_text(BASE, set_file).encode()).hexdigest() if set_file else None
+    old = _built_digest(set_file) if set_file else None
     new = rm._file_fingerprint(rm.ROOT / set_file) if set_file else None
     return cr._staleness({"code_commit": BASE + "-dirty", "inputs": rec(table, old)},
                          rec(rm.ROOT / GF, new), symbol, win, [], (), ion)[0]
@@ -50,8 +62,7 @@ def test_a_set_is_compared_inside_the_cells_band(table):
     assert _state(table, "Mn", "I", 3000, 3780, graded) == "STALE"
     assert _state(table, "Mn", "I", 3000, 3780, theory) == "STALE"
     assert _state(table, "Mn", "I", 13000, 13490, graded) == ""
-    import hashlib
-    digest = hashlib.sha256(cr._git_text(BASE, theory).encode()).hexdigest()
+    digest = _built_digest(theory)
     assert cr._set_moved(theory, BASE, digest, (19442, 24856)) is False
     assert cr._set_moved(theory, BASE, digest, (2990, 3790)) is True
 
