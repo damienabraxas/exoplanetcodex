@@ -54,6 +54,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCIENCE_WINDOW_A = (3000.0, 25000.0)
 #: canonical wavelength <-> artifact wavelength: same tolerance as write_selection.
 MATCH_A = 0.05
+FEATURE_A = 0.5      # derive_band_products.FEATURE_A: lines closer than this are fitted once
 #: "Does canonical_gf hold this NIST transition at all?" NIST prints some wavelengths to
 #: 0.1 A (Li I 19535.0 vs canonical 19535.37) and canonical holds unresolved components as one
 #: centroid row (Li multiplets, the RYA-734 J-pair totals), both well inside 0.5 A.
@@ -318,7 +319,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                                         fit_by.get((ion, band, t), []),
                                         missing_art.get((ion, band)),
                                         nd_cache, cited_3d.get(ion, []), tol, ln.get("ep_eV"),
-                                        fit_by.get((ion, band, "1D-LTE"), []))
+                                        fit_by.get((ion, band, "1D-LTE"), []), sels)
             if st == OWED and ev.startswith(("fitted in 1D LTE", "part of the feature")) and any(
                     _in_named_set(p, f"{symbol} {ion}", w)
                     for p in unlabelled_pool.get((ion, band, t), ())):
@@ -374,12 +375,17 @@ def _in_named_set(pool: str, species: str, w: float) -> bool:
     return any((species, round(w + d, 3)) in _SETS[name] for d in (0.0, -0.001, 0.001))
 
 
-def _feature_waves(sel_hits, species: str, w: float, fits) -> list[tuple[str, float]]:
+def _feature_waves(sel_hits, species: str, w: float, fits, sels=(), comps=()) -> list[tuple[str, float]]:
     """(pool, wavelength) of each fit that measured this line as part of a blended feature.
 
     Lines closer than 0.5 A are fitted once, at the strongest, in a window covering all of them.
     The selection record names that wavelength, except for a line within 0.05 A of it, which it
-    calls "fitted"; there the line must have been in the pool's own set to be credited."""
+    calls "fitted"; there the line must have been in the pool's own set to be credited.
+
+    `sels` + `comps` (RYA-730): derive groups lines by their STRONGEST component. When that lies
+    more than 0.05 A from the centroid, the record says "not in this pool" of a line whose feature
+    was fitted (Mn I 6827.162 with 6827.502). It belongs to the feature of the nearest recorded
+    line within the 0.5 A grouping distance of that component."""
     out = []
     for pool, h in sel_hits:
         m = re.search(r"feature fitted at ([0-9.]+)", str(h.get("detail") or ""))
@@ -389,11 +395,23 @@ def _feature_waves(sel_hits, species: str, w: float, fits) -> list[tuple[str, fl
             for p, rows in fits:
                 if p == pool and (near := _nearest(rows, w, MATCH_A)):
                     out.append((pool, float(near["wavelength_air_A"])))
+        elif h.get("fate") == "not in this pool" and comps and _in_named_set(pool, species, w):
+            near = [(abs(float(r["wavelength_air_A"]) - comps[0]), i, r)
+                    for p, rows in sels if p == pool for i, r in enumerate(rows)
+                    if r.get("fate") in ("fitted", "component") and r.get("species") == species
+                    and abs(float(r["wavelength_air_A"]) - comps[0]) <= FEATURE_A]
+            if near:
+                r = min(near)[2]
+                m = re.search(r"feature fitted at ([0-9.]+)", str(r.get("detail") or ""))
+                x = float(m.group(1)) if m else float(r["wavelength_air_A"])
+                for p, rows in fits:            # the fit's own wavelength, not the centroid
+                    if p == pool and (hit := _nearest(rows, x, 0.25)):
+                        out.append((pool, float(hit["wavelength_air_A"])))
     return out
 
 
 def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cache, cited_3d,
-                       tol: float = MATCH_A, ep: float | None = None, fits_1d=()):
+                       tol: float = MATCH_A, ep: float | None = None, fits_1d=(), sels=()):
     species = f"{symbol} {ion}"
     fit_rows = [(pool, _nearest(rows, w, tol)) for pool, rows in fits]
     fit_rows = [(pool, h) for pool, h in fit_rows if h]
@@ -407,7 +425,7 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
         if fit_rows:
             via = f"fitted at its component {float(fit_rows[0][1]['wavelength_air_A']):.3f}: "
     if not fit_rows:
-        feats = _feature_waves(sel_hits, species, w, fits or fits_1d)
+        feats = _feature_waves(sel_hits, species, w, fits or fits_1d, sels, comps)
         for p, x in feats:
             fit_rows += [(p, h) for q, rows in fits if q == p and (h := _nearest(rows, x, 1.1e-3))]
         if feats:
@@ -431,7 +449,7 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
     if t.startswith("ENGINE-A") and fitted_1d:
         if why := _ion_not_in_grid(symbol, ion):
             return HELD, why
-        if t == "ENGINE-A-3DNLTE" and not any(abs(c - w) <= MATCH_A for c in cited_3d):
+        if t == "ENGINE-A-3DNLTE" and not any(abs(c - w) <= 1.1e-3 for c in cited_3d):
             return HELD, "no cited 3D NLTE correction exists for this line"
         if t == "ENGINE-A":
             if ion not in nd_cache:              # once per ion: it reads the whole gf table

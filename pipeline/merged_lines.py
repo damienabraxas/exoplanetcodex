@@ -66,12 +66,13 @@ def clusters(base: Path, species: str) -> tuple:
     for cl in gr.cluster_physical_lines([0] * len(d), x, e):
         cl = np.asarray(cl)
         out.append((float((x[cl] * f[cl]).sum() / f[cl].sum()), float(e[cl].mean()),
-                    tuple(float(v) for v in x[cl])))
+                    tuple(float(v) for v in x[cl[np.argsort(-f[cl], kind="stable")]])))
     return tuple(out)
 
 
 def components(species: str, w: float, ep: float | None) -> list[float]:
-    """The component wavelengths of the canonical line at `w` (lower level `ep`), or []."""
+    """The component wavelengths of the canonical line at `w` (lower level `ep`), strongest first,
+    or []."""
     from pipeline import gf_resolver as gr
     base = _base_list(species, w)
     if base is None or ep is None or not math.isfinite(ep):

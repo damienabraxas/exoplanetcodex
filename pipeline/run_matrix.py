@@ -1469,6 +1469,8 @@ def load_empty_pools() -> dict:
 
 
 def record_empty_pool(key: str, want_hash: str, why: str) -> None:
+    # RYA-730: log lines came first and filled the record, so the reason itself was cut off
+    why = " | ".join(x for x in why.split(" | ") if "[INFO]" not in x.split("exit 1: ")[-1])  or why
     d = load_empty_pools()
     d[key] = {"inputs_hash": want_hash, "why": why[:300], "at": _utc()}
     _empty_pools_path().write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
