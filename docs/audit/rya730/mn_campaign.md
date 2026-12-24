@@ -180,3 +180,31 @@ counts both lists; no other Mn cell changes.
 minimum. They are kept, with that reason, and give no abundance. The H-band values come from the
 theoretical set only (OpenMULTI3D NLTE, solar_crires_plus_h_rya1232, six lines: 15152.357,
 15159.218, 15217.662, 15262.416, 16707.959, 16913.749 A).
+
+## 8. The per-line coverage gate: faults found and fixed (2026-12-23)
+
+`pipeline/line_coverage.py` decides whether every line was checked in every band and engine. On Mn
+it was wrong in both directions. Finished elements, K and Li included, have not been re-checked.
+
+| Fault | Effect | Fix |
+|---|---|---|
+| A blended line was credited in every treatment once any treatment fitted its feature | hid lines never fitted by an engine | credited only where that treatment has a row for the feature |
+| The registry entry is a dict and was read as a path | the correction table's recorded reasons were lost for every element | reads the entry's `grid` |
+| A merged line sits at its centroid, its fit at the strongest component (up to 0.2 A away) | fitted lines reported as never fitted | `pipeline/merged_lines.py`, the gf step's own clustering, including components made at load time |
+| A pool refused because none of its lines has an NLTE level pair | its lines reported as owed | held, with that reason |
+
+The same centroid offset had a scientific effect. The ENGINE-A lookup searches within 0.06 A of the
+fitted wavelength, so fifteen merged lines with a table value were reported "not served", the lab lines
+Mn I 12976, 13282 and 13319 A among them (+0.041, +0.039, +0.047 dex). The lookup now goes through
+the line's own components. The 11 graded near-UV Mn II lines in the table are applied as well
+(-0.005 to -0.012 dex). The affected `ts-lte` cells were re-run.
+
+## 9. Which code made the results
+
+The cells were fitted before main's K work (#658) was merged into this branch, and are published from
+that code. The merge changes 12 K I log gf values (by 0.02 to 0.07 dex) and adds a fallback to the
+stage script's line matcher. One accepted Mn line lies within 1 A of a changed K line: Mn I 4965.854,
+0.83 A from K I 4965.027. It has not been refitted with the new K value.
+
+Finished cells were carried between the Mac and Sirius with `scripts/transfer_run_cells.py`, which
+checks every file against its recorded digest.
