@@ -225,6 +225,23 @@ The cells were rebuilt from their stored fits (`--patch --reuse-from`); every te
 applied again. Two faults in that reuse path were fixed: a reused fit lost its detection result, and
 a free-continuum note was read as a changed continuum.
 
+A third fault was in the bookkeeping, not the numbers. Cells running side by side recorded each
+other's files: the VIS window contains the violet band, and files were claimed by time stamp. On the
+Mac, 106 cells held 1,351 files of a neighbouring band. `run_matrix.owns_file` now keeps a cell to its
+own band, and the existing records were cleaned the same way. No abundance file was altered.
+
+### What the high theoretical values are
+
+With the attribution test in place, some faint predicted lines still fit at A(Mn) 6.2-6.9. In these
+the Mn line is the only listed absorber, so the share test cannot reject them. In the red-optical
+Kitt Peak cell the well-detected lines lie at 5.35-5.56 and the high values are mostly weak
+detections. An absorber missing from the list is the simplest reading; a wrong theoretical gf is the
+other. They are not separated here (RYA-1426). The Mn II theoretical medians near 6.3 should not be
+read as a manganese abundance.
+
+Other follow-ups: finished elements (RYA-1422), HARPS below 4200 A (RYA-1424), shared line handling
+(RYA-1425).
+
 ## 9. Which code made the results
 
 The cells were fitted before main's K work (#658) was merged into this branch, and are published from
