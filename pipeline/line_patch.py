@@ -34,8 +34,11 @@ import numpy as np
 from pipeline.line_match import MATCH_TOL_A, match
 
 SYNTH_PREFIX = "SYNTHESIS: "
-#: the continuum is placed by the same code on the same flux; any difference is a change
-CONTINUUM_REL_TOL = 1e-9
+#: The continuum is placed by the same code on the same flux, but not always on the same machine.
+#: RYA-730, 787 Mn line/holding pairs fitted on Sirius (x86) and re-placed on the Mac (arm64): the
+#: levels differ by 1.3e-7 (median) and at most 1.4e-6, except one line that really moved (3800.546,
+#: 8.5e-4). 1e-5 of the flux sits between the two and is far below any fit's noise.
+CONTINUUM_REL_TOL = 1e-5
 
 
 class LinePatchError(SystemExit):
