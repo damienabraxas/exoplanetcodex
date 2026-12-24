@@ -42,6 +42,7 @@ import csv
 import json
 import math
 import re
+from functools import lru_cache
 from pathlib import Path
 
 from pipeline import run_matrix as rm
@@ -329,6 +330,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
             "artifacts_digest": _digest(ledger)}
 
 
+@lru_cache(maxsize=None)
 def _ion_not_in_grid(symbol: str, ion: str) -> str:
     """The table's own statement that its model atom has no transition of this ion, or ''."""
     from config.constants import NLTE_CORRECTION_ELEMENTS
@@ -462,7 +464,9 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
         if t == "ENGINE-A-3DNLTE" and not any(abs(c - w) <= MATCH_A for c in cited_3d):
             return HELD, "no cited 3D NLTE correction exists for this line"
         if t == "ENGINE-A":
-            nd = nd_cache.setdefault(ion, _not_derivable(symbol, ion))
+            if ion not in nd_cache:              # once per ion: it reads the whole gf table
+                nd_cache[ion] = _not_derivable(symbol, ion)
+            nd = nd_cache[ion]
             hit = [why for x, why in nd.items()
                    if min(abs(x - w), abs(x - rep_w)) <= MATCH_A]
             if hit:
