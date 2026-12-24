@@ -426,6 +426,10 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
             via = f"fitted at its component {float(fit_rows[0][1]['wavelength_air_A']):.3f}: "
     if not fit_rows:
         feats = _feature_waves(sel_hits, species, w, fits or fits_1d, sels, comps)
+        if not feats and t.startswith("ENGINE-A"):
+            # a correction file holds only corrected lines; a feature that was fitted and not
+            # detected is found in the 1D LTE fits (Mn I 6827.162, 7014.107)
+            feats = _feature_waves(sel_hits, species, w, fits_1d, sels, comps)
         for p, x in feats:
             fit_rows += [(p, h) for q, rows in fits if q == p and (h := _nearest(rows, x, 1.1e-3))]
         if feats:
