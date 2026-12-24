@@ -126,26 +126,6 @@ POLICIES: tuple[BandPolicy, ...] = (
             "with more lines. It must be stated, not absorbed into the scatter."),
     ),
     BandPolicy(
-        # RYA-734: the 3780-4200 strip VIS's GES list never reached. Nested in VIS and
-        # listed BEFORE it, so resolve() gives this policy for 3781.5-4200 and VIS elsewhere.
-        name="violet", lo_A=_SB["violet"].lo_A, hi_A=_SB["violet"].hi_A,
-        # MEASURED 2026-12-22: ispec_violet_3781_4201 (28,298 lines / 419.9 A) and the HARPS
-        # (median 0.609, p95 0.889) / Kitt Peak (0.600, 0.942) atlases in-band.
-        lines_per_A=67.39, median_gap_A=0.003,
-        continuum_p95=0.942, continuum_median=0.600,
-        permitted_methods=("synthesis",),
-        forbidden_methods=("interval-integration", "profile-fit"),
-        continuum_treatment="pseudo-continuum only; the true continuum is not observed",
-        telluric_required=False,
-        justification=(
-            "Median line separation 0.003 A (CN violet, CH, Ca II H&K wings) -- the near-UV "
-            "regime, not VIS: no interval holds one profile and no profile is isolated, so "
-            "only synthesis, modelling every contributor in the window, is valid."),
-        systematic_floor_note=(
-            "Continuum median 0.60: blanketing hides the true continuum, so every abundance "
-            "carries a pseudo-continuum systematic that does not average down with lines."),
-    ),
-    BandPolicy(
         name="VIS", lo_A=_E_NUV_VIS, hi_A=_E_VIS_RED,
         lines_per_A=1.87, median_gap_A=0.277,
         continuum_p95=0.963, continuum_median=0.811,
@@ -298,6 +278,21 @@ def resolve(wavelength_A: float) -> BandPolicy:
         f"{wavelength_A:.3f} A falls outside every declared band "
         f"({POLICIES[0].lo_A:.0f}-{POLICIES[-1].hi_A:.0f} A). A regime with no declared "
         f"policy has no validated method — declare it before measuring in it.")
+
+
+def resolve_window(element: str, lo_A: float, hi_A: float) -> BandPolicy:
+    """The policy of an element's window: `resolve` on its midpoint, except in one of the
+    element's gap bands (RYA-730), which carries its parent regime's rules under its own name
+    and is synthesis-only (the parent's profile-fit cells already cover the wavelengths)."""
+    from dataclasses import replace
+    from config.synth_bands import GAP_SPECS, gap_band_for
+    g = gap_band_for(element, lo_A, hi_A)
+    if g is None:
+        return resolve(0.5 * (lo_A + hi_A))
+    parent = next(p for p in POLICIES if p.name == GAP_SPECS[g]["policy"])
+    return replace(parent, name=g, lo_A=float(GAP_SPECS[g]["lo_A"]), hi_A=float(GAP_SPECS[g]["hi_A"]),
+                   permitted_methods=("synthesis",),
+                   forbidden_methods=("interval-integration", "profile-fit"))
 
 
 def check_intake(wavelength_A: float, method: str, *, instrument: str = "") -> BandPolicy:

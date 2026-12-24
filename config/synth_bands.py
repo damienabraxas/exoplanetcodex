@@ -73,9 +73,6 @@ class SynthBand:
     #: envelope is fitted AND divided out; False = measured and recorded only (the near-UV,
     #: where the true continuum is never observed).
     continuum_apply: bool = True
-    #: RYA-734: a band carved out of ANOTHER band's nominal span (violet inside VIS). The
-    #: outer band's cells never read the nested band's list, so it is not in their identity.
-    nested_in: str = ""
 
     @property
     def linelist(self) -> Path:
@@ -111,8 +108,12 @@ def _load() -> tuple[dict[str, SynthBand], float]:
             f"invented half-width is what `synthesis_route` already refuses to do.")
     data = yaml.safe_load(_YAML.read_text(encoding="utf-8"))
     k = float(data["invariant"]["half_width_in_doppler_sigma"])
+    return _bands(data["bands"]), k
+
+
+def _bands(section: dict) -> dict:
     bands: dict[str, SynthBand] = {}
-    for name, b in data["bands"].items():
+    for name, b in section.items():
         bands[name] = SynthBand(
             lo_A=float(b["lo_A"]), hi_A=float(b["hi_A"]),
             anchor_A=float(b["anchor_A"]),
@@ -123,9 +124,8 @@ def _load() -> tuple[dict[str, SynthBand], float]:
             half_width_note=str(b["half_width_note"]).strip(),
             build_hint=str(b["build_hint"]).strip(),
             use_molecules=bool(b.get("use_molecules", False)),
-            continuum_apply=bool((b.get("continuum") or {}).get("apply", True)),
-            nested_in=str(b.get("nested_in") or ""))
-    return bands, k
+            continuum_apply=bool((b.get("continuum") or {}).get("apply", True)))
+    return bands
 
 
 STELLAR_SIGMA_KMS: float = float(
@@ -137,6 +137,31 @@ STELLAR_SIGMA_KMS: float = float(
 HALF_WIDTH_IN_DOPPLER_SIGMA: float
 
 SYNTH_BANDS, HALF_WIDTH_IN_DOPPLER_SIGMA = _load()
+
+#: RYA-730 gap bands, element-scoped (see the YAML). name -> its raw YAML entry / SynthBand.
+GAP_SPECS: dict = yaml.safe_load(_YAML.read_text(encoding="utf-8")).get("gap_bands") or {}
+GAP_BANDS: dict[str, SynthBand] = _bands(GAP_SPECS)
+
+
+def bands_for_element(element: str | None) -> dict[str, SynthBand]:
+    """The bands this element is synthesised in. Its gap bands come FIRST: `violet` lies inside
+    the VIS edges, whose own list starts at 4200 A. No gap band -> exactly SYNTH_BANDS. A global
+    band a gap band `replaces` is left out, so the element's lines there have one band."""
+    gaps = {n: GAP_BANDS[n] for n, s in GAP_SPECS.items() if element in (s.get("elements") or [])}
+    out = replaced_bands(element)
+    return {**gaps, **{n: b for n, b in SYNTH_BANDS.items() if n not in out}}
+
+
+def replaced_bands(element: str | None) -> set[str]:
+    """Global bands this element does not use, because one of its gap bands replaces them."""
+    return {s["replaces"] for s in GAP_SPECS.values()
+            if s.get("replaces") and element in (s.get("elements") or [])}
+
+
+def gap_band_for(element: str | None, lo_A: float, hi_A: float) -> str | None:
+    """The gap band a window of this element lies in, if any (by containment)."""
+    return next((n for n, b in bands_for_element(element).items()
+                 if n in GAP_BANDS and b.lo_A - 0.01 <= lo_A and hi_A <= b.hi_A + 0.01), None)
 
 
 def derive_half_width_A(centre_A: float) -> float:

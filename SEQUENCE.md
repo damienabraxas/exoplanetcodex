@@ -1,3 +1,15 @@
+## 2026-12-24 — RYA-730 solar Mn published (this branch)
+
+- **RYA-730** — first ORCH publication of solar Mn (feed v1.1099: 818 live products, 28 quarantined; 10,174 lines, theoretical included; cell and line coverage DONE, 0 owed). Graded visible Mn I on HARPS and both Kitt Peak atlases: 1D LTE 5.31-5.34, 1D NLTE 5.34-5.39, cited 3D NLTE 5.41-5.44, mean-3D NLTE 5.46-5.47 (AG26 5.47 +/- 0.08, AGSS21 5.42 +/- 0.06). Asplund mu=1: 12 lines 5.315 in 1D LTE, mean -0.012 from Scott+2015 on the same lines. Resonance lines 0.11 dex low in LTE, 0.07 in mean-3D NLTE. Scatter gate compares measured scatters of one line set and abstains below 3 lines (141 -> 13 Mn quarantines; no new flag on 17 published feeds). IAG near-IR single line 9332.05 (6.73) withdrawn. Record: `docs/audit/rya730/mn_campaign.md`.
+
+## 2026-12-23 — RYA-730 solar Mn (this branch); #658 and #659 landed
+
+> **Current as of `main` e49708f8** (PR #659; #658 landed as 22cf7a3d).
+
+- **RYA-734** — `22cf7a3d` PR #658: first ORCH publication of solar K (feed v1.57, 51 products, coverage DONE), the J-edge band, the per-line coverage gate and the NIST J-component hold. The entry below was written on its branch.
+- **RYA-1420** — `e49708f8` PR #659: Bride G6 steps 2-3 (coupled 3D for O I 777, 6,400-column check); not this branch's work, recorded for the ledger only.
+- **RYA-730** (this branch) — Mn inputs and run: every Mn I-IV line UV to K on every engine, Mn-only gap bands (its J band stands for J-edge), hyperfine overlay, Amarsi 2020 ENGINE-A table, merged-line NLTE lookup, coverage-gate faults fixed. No Mn product yet. Record: `docs/audit/rya730/mn_campaign.md`.
+
 ## 2026-12-16 — RYA-734 solar K (this branch)
 
 - **RYA-734** — first ORCH publication of solar K (v1.57; 51 products: 1D LTE, ENGINE-A 1D NLTE, cited AGSS21 3D NLTE; coverage DONE). Headline K_AGSS21 3-line set on Kitt Peak 1984 molecfit, 3D NLTE 5.217 ± 0.048 (AGSS21 5.07); site PR #120. NIST J-component defect fixed in 12 K I gf rows and wired as a PROCESS step 6 hold (`pipeline/nist_jcomponents.py`); K ENGINE-A grid extended to 67 lines (5 placeholder-zero lines dropped, generator fixed); 7664 excluded (telluric), 8503/8505 and 11690/11772 flagged. Record: `docs/audit/rya734/k_campaign.md`.

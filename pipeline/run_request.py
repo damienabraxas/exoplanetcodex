@@ -41,6 +41,7 @@ class RunRequest:
     force: bool = False
     lines: str = ""                         # RYA-1388: a line-list CSV
     patch: bool = False                     # ...run as a patch of the published products
+    reuse_from: str = ""                    # RYA-730: ...of finished cells copied to this folder
     publish: bool = False
     dry_run: bool = False
     jobs: int = 1
@@ -85,6 +86,8 @@ class RunRequest:
         if self.lines and not self.patch:
             out.append("a line list runs as a patch (lines + patch); a standalone line-list "
                        "product is not wired yet")
+        if self.reuse_from and not self.patch:
+            out.append("reuse_from belongs to a patch (lines + patch)")
         if self.patch and not self.lines:
             out.append("patch needs a line list (lines)")
         if self.patch and tuple(self.routes) != ("synthesis",):
@@ -135,7 +138,8 @@ def execute(req: RunRequest, *, interpreter: str | None = None,
                     methods=sel.get("routes"), pools=sel.get("pools"),
                     dry_run=req.dry_run, interpreter=interpreter, ispec_dir=ispec_dir,
                     jobs=req.jobs, prepare_first=True, force=req.force,
-                    lines=req.lines or None, patch=req.patch)
+                    lines=req.lines or None, patch=req.patch,
+                    **({"reuse_from": req.reuse_from} if req.reuse_from else {}))
     report["request"] = req.to_dict()
     pub = None
     if req.publish and not req.dry_run:

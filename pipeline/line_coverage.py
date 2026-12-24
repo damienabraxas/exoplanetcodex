@@ -41,8 +41,11 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
+from functools import lru_cache
 from pathlib import Path
 
+from pipeline import merged_lines
 from pipeline import run_matrix as rm
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +54,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCIENCE_WINDOW_A = (3000.0, 25000.0)
 #: canonical wavelength <-> artifact wavelength: same tolerance as write_selection.
 MATCH_A = 0.05
+FEATURE_A = 0.5      # derive_band_products.FEATURE_A: lines closer than this are fitted once
 #: "Does canonical_gf hold this NIST transition at all?" NIST prints some wavelengths to
 #: 0.1 A (Li I 19535.0 vs canonical 19535.37) and canonical holds unresolved components as one
 #: centroid row (Li multiplets, the RYA-734 J-pair totals), both well inside 0.5 A.
@@ -59,13 +63,13 @@ POPULATION_MATCH_A = 0.5
 CHECKED, HELD, OWED = "CHECKED", "HELD", "OWED"
 
 
-def _bands() -> list[tuple[str, float, float]]:
-    from config.synth_bands import SYNTH_BANDS
-    return [(n, float(b.lo_A), float(b.hi_A)) for n, b in SYNTH_BANDS.items()]
+def _bands(symbol: str | None = None) -> list[tuple[str, float, float]]:
+    from config.synth_bands import bands_for_element
+    return [(n, float(b.lo_A), float(b.hi_A)) for n, b in bands_for_element(symbol).items()]
 
 
-def band_of(w: float) -> str | None:
-    for n, lo, hi in _bands():
+def band_of(w: float, symbol: str | None = None) -> str | None:
+    for n, lo, hi in _bands(symbol):
         if lo <= w < hi:
             return n
     return None
@@ -78,16 +82,19 @@ def expected_lines(symbol: str) -> list[dict]:
     cg = pd.read_csv(ROOT / "data" / "linelists" / "canonical_gf.csv", low_memory=False)
     sp = cg.species.astype(str)
     sel = cg[sp.str.match(rf"^{symbol} [IVX]+$") &
-             cg.wavelength_air_A.between(*SCIENCE_WINDOW_A)]
+             cg.wavelength_air_A.between(*SCIENCE_WINDOW_A) &
+             # RYA-730: rows of one wide hyperfine pattern are one line, counted at its strongest
+             ~cg.adjudication_status.astype(str).str.contains("hfs_fragment_of_|duplicate_of_")]
     graded = is_gf_graded(cg)
     out = []
     for i, r in sel.sort_values(["species", "wavelength_air_A"]).iterrows():
         tier = str(r.get("gf_tier") or "")
         out.append({"species": r.species, "ion": r.species.split()[1],
                     "wavelength_air_A": float(r.wavelength_air_A),
+                    "ep_eV": float(r.excitation_potential_eV),
                     "log_gf": float(r.log_gf), "gf_tier": tier,
                     "grade_class": ("graded" if bool(graded.loc[i]) else "theoretical"),
-                    "band": band_of(float(r.wavelength_air_A))})
+                    "band": band_of(float(r.wavelength_air_A), symbol)})
     out += _nist_not_ingested(symbol, sel)
     return out
 
@@ -120,7 +127,7 @@ def _nist_not_ingested(symbol: str, canon_sel) -> list[dict]:
                 continue
             out.append({"species": sp, "ion": ion, "wavelength_air_A": round(w, 3),
                         "log_gf": float(r.log_gf), "gf_tier": f"NIST {r.nist_grade}",
-                        "grade_class": "not-in-canonical", "band": band_of(w)})
+                        "grade_class": "not-in-canonical", "band": band_of(w, symbol)})
     return out
 
 
@@ -136,16 +143,46 @@ def _read_csv(path: Path) -> list[dict] | None:
         return list(csv.DictReader(fh))
 
 
-def _nearest(rows: list[dict], w: float) -> dict | None:
-    best, hit = MATCH_A, None
-    for r in rows:
-        try:
-            d = abs(float(r["wavelength_air_A"]) - w)
-        except (KeyError, TypeError, ValueError):
-            continue
-        if d <= best:
-            best, hit = d, r
-    return hit
+def _match_tolerances(lines: list[dict]) -> list[float]:
+    """MATCH_A, but never past half way to the next line of the same species (RYA-730). Mn has
+    thousands of theoretical lines closer than 0.05 A to a neighbour, and a line that was never
+    fitted must not be credited with its neighbour's result."""
+    out = []
+    by: dict = {}
+    for ln in lines:
+        by.setdefault(ln["species"], set()).add(float(ln["wavelength_air_A"]))
+    srt = {k: sorted(v) for k, v in by.items()}
+    from bisect import bisect_left
+    for ln in lines:
+        ws, w = srt[ln["species"]], float(ln["wavelength_air_A"])
+        i = bisect_left(ws, w)
+        near = min([abs(ws[j] - w) for j in (i - 1, i + 1) if 0 <= j < len(ws)], default=9.9)
+        out.append(max(1.1e-3, min(MATCH_A, 0.5 * near)))   # floor: line sets carry 0.001 A
+    return out
+
+
+_INDEX: dict[int, tuple] = {}
+
+
+def _nearest(rows: list[dict], w: float, tol: float = MATCH_A) -> dict | None:
+    """The row nearest `w` within `tol` (the later one on a tie)."""
+    from bisect import bisect_left, bisect_right
+    hit = _INDEX.get(id(rows))
+    if hit is None or hit[0] is not rows or hit[3] != len(rows):
+        pairs = []
+        for i, r in enumerate(rows):
+            try:
+                x = float(r["wavelength_air_A"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if x == x:
+                pairs.append((x, i))
+        pairs.sort()
+        hit = _INDEX[id(rows)] = (rows, [x for x, _ in pairs], [i for _, i in pairs], len(rows))
+    _, xs, idx, _n = hit
+    a, b = bisect_left(xs, w - tol - 1e-9), bisect_right(xs, w + tol + 1e-9)
+    near = [(abs(xs[k] - w), -idx[k]) for k in range(a, b) if abs(xs[k] - w) <= tol]
+    return rows[-min(near)[1]] if near else None
 
 
 def _fit_outcome(row: dict, treatment: str) -> tuple[str, str]:
@@ -162,6 +199,8 @@ def _fit_outcome(row: dict, treatment: str) -> tuple[str, str]:
         return CHECKED, f"aggregated, A={row.get('abundance')}"
     if reason.startswith("NOT-DETECTED"):
         return CHECKED, "not detected: " + reason[:90]
+    if reason.startswith("NO-NLTE-LABEL"):      # recorded, never fitted (RYA-730)
+        return HELD, "the model atom has no level pair for this line, so no NLTE fit exists"
     return CHECKED, "fitted, excluded: " + (reason[:110] or "not aggregated")
 
 
@@ -169,14 +208,33 @@ def _not_derivable(symbol: str, ion: str) -> dict[float, str]:
     """Lines the element's ENGINE-A grid records as not derivable, with the grid's reason."""
     from config.constants import NLTE_CORRECTION_ELEMENTS
     src = NLTE_CORRECTION_ELEMENTS.get(symbol)
+    # the registry entry is a dict naming its table; reading it as a path found no file and
+    # every recorded reason was lost, silently (RYA-730)
+    src = src.get("grid") if isinstance(src, dict) else src
     if not src:
         return {}
     prov = ROOT / "data" / "nlte_grids" / (Path(str(src)).stem + ".prov.json")
     if not prov.exists():
         return {}
-    nd = (json.loads(prov.read_text()).get("not_derivable_by_ion") or {})
+    rec = json.loads(prov.read_text())
+    nd = rec.get("not_derivable_by_ion") or {}
     key = {"I": "1", "II": "2", "III": "3"}.get(ion, ion)
-    return {float(w): why for w, why in (nd.get(key) or {}).items()}
+    out = {float(w): why for w, why in (nd.get(key) or {}).items()}
+    floor = (rec.get("theoretical_min_strength_by_ion") or {}).get(key)
+    if floor is not None:
+        # RYA-730: the ungraded lines the grid was not extended to, because at the Sun's
+        # temperature they are too weak to show (scripts/extend_nlte_grid.py `strength`)
+        import numpy as np
+        import pandas as pd
+        cg = pd.read_csv(ROOT / "data" / "linelists" / "canonical_gf.csv", low_memory=False)
+        cg = cg[(cg.species == f"{symbol} {ion}") & cg.gf_sigma_dex.isna()]
+        w = cg.wavelength_air_A.astype(float)
+        s = (cg.log_gf.astype(float) - 5040.0 / 5777.0 * cg.excitation_potential_eV.astype(float)
+             + np.log10(w / 5000.0))
+        for x, v in zip(w[s < floor], s[s < floor]):
+            out.setdefault(float(x), f"too weak in the Sun for a correction (predicted strength {v:.1f}, "
+                                     f"table goes to {floor:g})")
+    return out
 
 
 def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
@@ -206,6 +264,16 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                     missing_art.setdefault((ion, band), []).append(art["path"])
                 else:
                     fit_by.setdefault((ion, band, t), []).append((pool, rows))
+    # RYA-730: cells derive refused because not one line of their pool has a level pair in the
+    # deck's model atom. That names the outcome of every line of the pool in that treatment.
+    unlabelled_pool: dict[tuple, set[str]] = {}
+    _ep = rm.REPORT_DIR / "empty_pools.json"
+    for key, rec in (json.loads(_ep.read_text()) if _ep.exists() else {}).items():
+        parts = key.split("|")
+        if parts[:2] == [star, symbol] and "NOT ONE of the" in str(rec.get("why")) \
+                and "NLTE label" in str(rec.get("why")):
+            for t in rm.DECK_EMITS.get(parts[6], ()):
+                unlabelled_pool.setdefault((parts[2], parts[3], t), set()).add(parts[-1])
     # treatments per (ion, band), and the ones held for the whole engine
     treat: dict[tuple, dict[str, list[str]]] = {}
     for r in coverage_rows:
@@ -218,7 +286,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                 for ion in {l["ion"] for l in lines}}
 
     out_rows, sections = [], {}
-    for ln in lines:
+    for ln, tol in zip(lines, _match_tolerances(lines)):
         w, ion, band = ln["wavelength_air_A"], ln["ion"], ln["band"]
         base = {k: ln[k] for k in ("species", "wavelength_air_A", "log_gf", "gf_tier",
                                    "grade_class")}
@@ -242,7 +310,7 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                                          f"(ion not dispatched, or no holding serves the band)"})
             continue
         sels = sel_by.get((ion, band), [])
-        sel_hits = [(pool, _nearest(rows, w)) for pool, rows in sels]
+        sel_hits = [(pool, _nearest(rows, w, tol)) for pool, rows in sels]
         sel_hits = [(pool, h) for pool, h in sel_hits if h]
         for t, reasons in ts.items():
             # Evidence first: a held PRODUCT (quarantined, unpublished, empty aggregate) does
@@ -250,8 +318,13 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
             st, ev = _line_in_treatment(symbol, ion, band, t, w, sel_hits,
                                         fit_by.get((ion, band, t), []),
                                         missing_art.get((ion, band)),
-                                        nd_cache, cited_3d.get(ion, []),
-                                        fit_by.get((ion, band, "1D-LTE"), []))
+                                        nd_cache, cited_3d.get(ion, []), tol, ln.get("ep_eV"),
+                                        fit_by.get((ion, band, "1D-LTE"), []), sels)
+            if st == OWED and ev.startswith(("fitted in 1D LTE", "part of the feature")) and any(
+                    _in_named_set(p, f"{symbol} {ion}", w)
+                    for p in unlabelled_pool.get((ion, band, t), ())):
+                st, ev = HELD, ("the model atom has no level pair for any line of this pool, "
+                                "so no NLTE fit exists")
             if st == OWED and reasons and all(reasons) and not fit_by.get((ion, band, t)):
                 # no cell of this treatment produced anything, and every one is held with
                 # a reason (no deck / no model atom for the element, a process hold)
@@ -274,42 +347,134 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
             "artifacts_digest": _digest(ledger)}
 
 
+@lru_cache(maxsize=None)
+def _ion_not_in_grid(symbol: str, ion: str) -> str:
+    """The table's own statement that its model atom has no transition of this ion, or ''."""
+    from config.constants import NLTE_CORRECTION_ELEMENTS
+    src = NLTE_CORRECTION_ELEMENTS.get(symbol)
+    src = src.get("grid") if isinstance(src, dict) else src
+    prov = ROOT / "data" / "nlte_grids" / (Path(str(src)).stem + ".prov.json")
+    if not src or not prov.exists():
+        return ""
+    key = {"I": "1", "II": "2", "III": "3", "IV": "4"}.get(ion, ion)
+    return str((json.loads(prov.read_text()).get("ions_without_transitions") or {}).get(key, ""))
+
+
+_SETS: dict[str, set] = {}
+
+
+def _in_named_set(pool: str, species: str, w: float) -> bool:
+    """Was this line in the pool's named set, by the set's own file?"""
+    if not pool.startswith("SET-"):
+        return False
+    name = pool[len("SET-"):].removesuffix("-FREECONT")
+    if name not in _SETS:
+        _SETS[name] = {(r.get("species"), round(float(r["wavelength_air_A"]), 3))
+                       for f in sorted((ROOT / "data/reference/line_sets").glob("*.csv"))
+                       for r in (_read_csv(f) or []) if r.get("line_set") == name}
+    return any((species, round(w + d, 3)) in _SETS[name] for d in (0.0, -0.001, 0.001))
+
+
+def _feature_waves(sel_hits, species: str, w: float, fits, sels=(), comps=()) -> list[tuple[str, float]]:
+    """(pool, wavelength) of each fit that measured this line as part of a blended feature.
+
+    Lines closer than 0.5 A are fitted once, at the strongest, in a window covering all of them.
+    The selection record names that wavelength, except for a line within 0.05 A of it, which it
+    calls "fitted"; there the line must have been in the pool's own set to be credited.
+
+    `sels` + `comps` (RYA-730): derive groups lines by their STRONGEST component. When that lies
+    more than 0.05 A from the centroid, the record says "not in this pool" of a line whose feature
+    was fitted (Mn I 6827.162 with 6827.502). It belongs to the feature of the nearest recorded
+    line within the 0.5 A grouping distance of that component."""
+    out = []
+    for pool, h in sel_hits:
+        m = re.search(r"feature fitted at ([0-9.]+)", str(h.get("detail") or ""))
+        if h.get("fate") == "component" and m:
+            out.append((pool, float(m.group(1))))
+        elif h.get("fate") == "fitted" and _in_named_set(pool, species, w):
+            for p, rows in fits:
+                if p == pool and (near := _nearest(rows, w, MATCH_A)):
+                    out.append((pool, float(near["wavelength_air_A"])))
+        elif h.get("fate") == "not in this pool" and comps and _in_named_set(pool, species, w):
+            near = [(abs(float(r["wavelength_air_A"]) - comps[0]), i, r)
+                    for p, rows in sels if p == pool for i, r in enumerate(rows)
+                    if r.get("fate") in ("fitted", "component") and r.get("species") == species
+                    and abs(float(r["wavelength_air_A"]) - comps[0]) <= FEATURE_A]
+            if near:
+                r = min(near)[2]
+                m = re.search(r"feature fitted at ([0-9.]+)", str(r.get("detail") or ""))
+                x = float(m.group(1)) if m else float(r["wavelength_air_A"])
+                for p, rows in fits:            # the fit's own wavelength, not the centroid
+                    if p == pool and (hit := _nearest(rows, x, 0.25)):
+                        out.append((pool, float(hit["wavelength_air_A"])))
+    return out
+
+
 def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cache, cited_3d,
-                       fits_1d=()):
-    fit_rows = [(pool, _nearest(rows, w)) for pool, rows in fits]
+                       tol: float = MATCH_A, ep: float | None = None, fits_1d=(), sels=()):
+    species = f"{symbol} {ion}"
+    fit_rows = [(pool, _nearest(rows, w, tol)) for pool, rows in fits]
     fit_rows = [(pool, h) for pool, h in fit_rows if h]
+    via, rep_w, fitted_as_other = "", w, False
+    if not fit_rows:
+        # canonical holds a merged line at its centroid; it was fitted at its strongest component
+        comps = merged_lines.components(species, w, ep)
+        for x in comps:
+            fit_rows += [(p, h) for p, rows in fits if (h := _nearest(rows, x, 1.1e-3))]
+            fitted_as_other |= any(_nearest(rows, x, 1.1e-3) for _, rows in fits_1d)
+        if fit_rows:
+            via = f"fitted at its component {float(fit_rows[0][1]['wavelength_air_A']):.3f}: "
+    if not fit_rows:
+        feats = _feature_waves(sel_hits, species, w, fits or fits_1d, sels, comps)
+        if not feats and t.startswith("ENGINE-A"):
+            # a correction file holds only corrected lines; a feature that was fitted and not
+            # detected is found in the 1D LTE fits (Mn I 6827.162, 7014.107)
+            feats = _feature_waves(sel_hits, species, w, fits_1d, sels, comps)
+        for p, x in feats:
+            fit_rows += [(p, h) for q, rows in fits if q == p and (h := _nearest(rows, x, 1.1e-3))]
+        if feats:
+            rep_w, fitted_as_other = feats[0][1], True
+            via = f"part of the feature fitted at {rep_w:.3f}: "
     best: tuple[str, str] | None = None
+    unlabelled = None
     for pool, row in fit_rows:
         st, ev = _fit_outcome(row, t)
+        if st == HELD:
+            unlabelled = (st, ev)
         if st == CHECKED:
             # prefer an aggregated outcome over an exclusion, for the evidence shown
             if best is None or ev.startswith("aggregated"):
-                best = (CHECKED, f"{pool}: {ev}")
+                best = (CHECKED, f"{pool}: {via}{ev}")
     if best:
         return best
-    fitted_1d = any(h.get("fate") == "fitted" for _, h in sel_hits)
+    if unlabelled:
+        return unlabelled
+    fitted_1d = fitted_as_other or any(h.get("fate") == "fitted" for _, h in sel_hits)
     if t.startswith("ENGINE-A") and fitted_1d:
-        # ENGINE-A is a departure term on the SAME 1D-LTE inversion (RYA-871) and is emitted
-        # only for aggregated lines (derive_band_products._emit_departure). A line the 1D-LTE
-        # fit excluded with a stated reason was checked; it can never carry a delta.
-        rows_1d = [(pool, h) for pool, h in ((p, _nearest(r, w)) for p, r in fits_1d) if h]
-        if rows_1d and not any(str(h.get("in_aggregate")).strip().lower() == "true"
-                               for _, h in rows_1d):
-            pool, h = rows_1d[0]
-            st, ev = _fit_outcome(h, "1D-LTE")
-            if st == CHECKED:
-                return CHECKED, f"{pool}: 1D-LTE {ev} (ENGINE-A rides that inversion, RYA-871)"
-        if t == "ENGINE-A-3DNLTE" and not any(abs(c - w) <= MATCH_A for c in cited_3d):
+        if why := _ion_not_in_grid(symbol, ion):
+            return HELD, why
+        if t == "ENGINE-A-3DNLTE" and not any(abs(c - w) <= 1.1e-3 for c in cited_3d):
             return HELD, "no cited 3D NLTE correction exists for this line"
         if t == "ENGINE-A":
-            nd = nd_cache.setdefault(ion, _not_derivable(symbol, ion))
-            hit = [why for x, why in nd.items() if abs(x - w) <= MATCH_A]
+            if ion not in nd_cache:              # once per ion: it reads the whole gf table
+                nd_cache[ion] = _not_derivable(symbol, ion)
+            nd = nd_cache[ion]
+            hit = [why for x, why in nd.items()
+                   if min(abs(x - w), abs(x - rep_w)) <= MATCH_A]
             if hit:
                 return HELD, "ENGINE-A grid: not derivable: " + hit[0][:110]
+        # the correction is applied to an accepted LTE abundance; a line whose LTE fit was
+        # excluded in every cell has none (RYA-730)
+        want = [w, rep_w] + merged_lines.components(species, w, ep)
+        lte = [h for _, rows in fits_1d for x in want if (h := _nearest(rows, x, max(tol, 1.1e-3)
+                                                                       if x == w else 1.1e-3))]
+        if lte and not any(str(h.get("in_aggregate")).strip().lower() == "true" for h in lte) \
+                and _fit_outcome(lte[0], "1D-LTE")[0] == CHECKED:
+            why = str(lte[0].get("excluded_reason") or "not aggregated")
+            return CHECKED, "no accepted LTE abundance to correct: " + why[:90]
         return OWED, f"fitted in 1D LTE but no {t} value (correction source lacks the line)"
-    for _, h in sel_hits:
-        if h.get("fate") == "component":
-            return CHECKED, h.get("detail", "")
+    if via.startswith("part of"):
+        return OWED, f"{via}no {t} row for that feature"
     terminal = [h for _, h in sel_hits if h.get("fate") == "dropped" and
                 str(h.get("detail", "")).startswith(("telluric quarantine", "curated out"))]
     if terminal:

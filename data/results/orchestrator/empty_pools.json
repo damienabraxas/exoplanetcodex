@@ -674,6 +674,991 @@
     "inputs_hash": "523d57dc49c62ef6270bb908106ef2088b4998d55bc64b77de584c023013b343",
     "why": "derive_products: exit 1: no graded line in this band sits above the EW depth gate"
   },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:19:41Z",
+    "inputs_hash": "ce043e001325ede31c3fd21311a67a1d73dee430d6987dfc07ae7c45e97652a6",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-mean3d|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:19:41Z",
+    "inputs_hash": "ac4f0bcc9baba6a4ed3751af334c8f2e768c4bbadb8867f8ccdba6739484beda",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:19:42Z",
+    "inputs_hash": "e8b1dbc35a71b2484eac16f7196f54a12debd349132a4fcb2114d8c1395b4f92",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:19:45Z",
+    "inputs_hash": "245fde4ec1b9b855a4f9fe235cd02656e526c6f2225e9f8af25731409fc6dbf3",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:41:15Z",
+    "inputs_hash": "148dcce19b680a97a9d43da8ab40a895145c31e36ba12bf6ff892437f1bd8dd9",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:41:21Z",
+    "inputs_hash": "ec1530102a30e7a38a75fb319468e51cb2cdd75d624160bb51098e9ee2442067",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:41:20Z",
+    "inputs_hash": "ac596e3bd137f34744d40004c2e9a87900243439a796fee0156ad0579a433c62",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|gerber-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:41:20Z",
+    "inputs_hash": "c956fcd6563aaa22dcca8765aff8799304e603513c558583092e9269e20c9aae",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:20:08Z",
+    "inputs_hash": "41b1d61fed57e49f44ea621ba692cff0630ccf72382cf3514c23719f83c7eaef",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|openmulti3d-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:20:10Z",
+    "inputs_hash": "f66c11e59e98ea70154c90ac626a1c4c3ecf6928b200972969d365f0df42d508",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:20:10Z",
+    "inputs_hash": "6a8f7280ab0a2bbb1127df8d08cfbf8423954afc6ad72528e1aeccf6190890e3",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:20:10Z",
+    "inputs_hash": "25cc5d6576b64bfabe85d7061f0d1d41ad7805e24313cc296dfd9dc57cfc298a",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 5 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 1 labelled Mn II lines, which is why a window-le"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:12:55Z",
+    "inputs_hash": "29e9cb709e4259d1189a8f5eca6562962efccdb5894f05efbe04424dda31b5e8",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-mean3d|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:12:55Z",
+    "inputs_hash": "225c52daf1ae328f770a3ff5d0748fa22c2e8b74a35499507a6e9422a7884d08",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:12:53Z",
+    "inputs_hash": "ea9968c6718839504ab15c3859654091f228f9f89fffa0ea5827cb3877ccfc88",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:12:57Z",
+    "inputs_hash": "795d2d9dc242d5c01f6392d15f14eb0b9c4d293a60237643b6ab7ef5235dd631",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:38:30Z",
+    "inputs_hash": "a939dfecf57d400a550c7a947a885201fbfaa61a9506ffa20cbabca4a9637b6d",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:38:31Z",
+    "inputs_hash": "2349a5bdc6d2fe79b8cd256b49f5a65687b8808d5ed9a58e7aca9514380399c9",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:38:32Z",
+    "inputs_hash": "f75ea6119d87faa949062688c1ff13bf110d5d036ba8a7cc891b37dc55c43a28",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|gerber-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:38:33Z",
+    "inputs_hash": "6be323d8cec70728ccc672dd7216d8a38654a423b6554d823292e4ceb3681b3d",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:13:23Z",
+    "inputs_hash": "c25fad15fd40e3bbcdc3d3e6d3c91ebb10402c21a84f83c4125ae8ad191567e1",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|openmulti3d-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:13:29Z",
+    "inputs_hash": "0c7f4a537d485d57c94199c56b9dbf0c1076e84bdcb0d71946b552e0d31bd316",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:13:28Z",
+    "inputs_hash": "dbb0b036da9fcd0ecba9ee2f39b408156a5319c6e3621f5703e03b03c0e88134",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|iag_fts_solar_atlas|solar_iag|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:13:28Z",
+    "inputs_hash": "b96321f640e7fb00ff4bd34e2fc8e8cd950e28e4772a8278c04d0224eccb9416",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:15:13Z",
+    "inputs_hash": "85976fe2a378a42c370ad5b7b1e16f3a745d5050a486cbf043513dcb3658dfe5",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:15:02Z",
+    "inputs_hash": "574c5235793f821e341f1582f0b00d657c2210d13be9e8324d91171c467dfd17",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:15:14Z",
+    "inputs_hash": "95bc05526a6a702fb1c5fc829739b9e588cfb2337f0fa83f959ecb99bfa72e6c",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:15:03Z",
+    "inputs_hash": "7ad8153b8875044893e29a24b341778bb542fc855802b3a75a70eb55db9fc235",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:39:19Z",
+    "inputs_hash": "d9e4b91bfc120703f8bdc5e1666e3cfd8db3a0d2ec65932394370fddb0f4ecee",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:39:23Z",
+    "inputs_hash": "ecef1bf8e27bc9ba860c0ffe0a781ca6d68a171cd051589988d49057fa9fe705",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:39:22Z",
+    "inputs_hash": "29f4fd861b0e714db0729665ef678d0c74a2985fc0817ff3d189be7c0f016d95",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:39:22Z",
+    "inputs_hash": "be03b2b6cf7f4990e44aa0d5027487c167b0394bd9706a71cfd0da97c05b1c22",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:15:39Z",
+    "inputs_hash": "b5ae53fe622d155679fb9c3e5ff4982e2b41cfd31018c81d4bdf688e64bc03f4",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:15:39Z",
+    "inputs_hash": "16014935ffef0dccb1edd348f0e63fedf5eee91f973cd7d456c0148ea5baab7a",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:15:39Z",
+    "inputs_hash": "77c9deb54a8b09e76c2850a72e66b286cb38e2e8288e7179348cd74a148d49c9",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:15:39Z",
+    "inputs_hash": "651bc4f07cc265bda13e1822017a9af3924f4725ab21b0c31df40ff0f120cb63",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 88 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:17:25Z",
+    "inputs_hash": "50155141369802cd811d998684584279d7a792cb97acd18bb4b68ab82c16099d",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:17:28Z",
+    "inputs_hash": "885e7a3e2049ae156a493878b3b5fbadffc287f074491912ba45ce966039d7cd",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:17:31Z",
+    "inputs_hash": "63a91e6e414a0881ea87bfa57b2b1a67027935bab9f5ca1dc90bb98dbc75342d",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:17:33Z",
+    "inputs_hash": "6556d0dd9aec9e3a563bf19b89dfe2ab304d50e9e497eba9491c059a3df47b98",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:40:17Z",
+    "inputs_hash": "6d2563f78d88662063fd4057e8e206cc96dfe415c5f8f416e52be92b2195548d",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:40:20Z",
+    "inputs_hash": "696fd98261e00c6b1e589ffe948fc907a1df66c380684e1eb41acdd3760b03ab",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:40:20Z",
+    "inputs_hash": "79f504dedd97fc324cf6d80fccc0a86681613491ff8290dc10b75cb7017c51d0",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:40:20Z",
+    "inputs_hash": "8bc87e783e074d3d34ce36d4f90bfe52473065430245a82c731cc40f3f1aea7e",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:18:08Z",
+    "inputs_hash": "7e64aa815a6dbe2ec6207ec0626281ed558b218d796abce049da1d1e3c17c29c",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:18:08Z",
+    "inputs_hash": "79bb2169ab43f37dd153ec223b45e57cae08876bfb480baff05c2ff7e6bcd033",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:18:07Z",
+    "inputs_hash": "a066f3d569b5954a0b25ef2c925b87f478262461a4fd37133c92c8306d5271f0",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|NIR|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:18:07Z",
+    "inputs_hash": "5b002072de45008e4c9bae136d6d5fb567ab50e4dee4376504ae23a17b65900e",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 8 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 92 labelled Mn II lines, which is why a window-l"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:53:29Z",
+    "inputs_hash": "89e347cfa65d9f6c07cecc6fa6b49b2a15aae427c74b681e2abfc52ee5f93cb6",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3782_6910_harps_solar_harps_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a differe"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:53:41Z",
+    "inputs_hash": "7b06080c7a0768a062672e25a9e0608d480ffd0b279d6318f98097525b161240",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3782_6910_harps_solar_harps_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a differe"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:53:36Z",
+    "inputs_hash": "422bd7755d113d29c0afa59699a0a1cbcc141d39d15a57195db245263e60f6c2",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3782_6910_harps_solar_harps_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a differe"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T03:47:54Z",
+    "inputs_hash": "5b81a435ccabd9bb61aaeb7193ed499b277652c5e9cce02a0977952a9dd41f93",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:47:55Z",
+    "inputs_hash": "190394dd6067496b1c2a2a708af85d1b3ffbcfd602848dc5f3021b7cc6512df7",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:53:45Z",
+    "inputs_hash": "267b076026bb454482b74580ed090f6ccb0ddae2b4502f4a74a84e3c274cb9af",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3782_6910_harps_solar_harps_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a differe"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:56:23Z",
+    "inputs_hash": "ac28368aaaad7dcde85d5e92a93232c3b5ff09064bcc0c494c90d6045e593aaa",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:56:28Z",
+    "inputs_hash": "6bfe86eb1764963844ff3bc0365bfac1e3ca219cf437f3c40c0b9a9dfc997780",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T03:49:25Z",
+    "inputs_hash": "80bff970f29aeffd709215dbbca3cef118897e8c759d44b25119728cb8be1fc1",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:49:42Z",
+    "inputs_hash": "08fb1ef31d8441c0d4bd01e63a150e8d10cb0b602ba5fcf31af7bf4b6d8d118d",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|harps|solar_harps_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:53:51Z",
+    "inputs_hash": "cf626e7adb4ed3a427dfb6a76c21c143fb07d5fab9a6d37be24ebef20e944a2c",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3782_6910_harps_solar_harps_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a differe"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:49:32Z",
+    "inputs_hash": "37cf09afe01e0542b446a1065a64d2565e4c4bb023b723145eaf7d49c5fb5ff3",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:49:43Z",
+    "inputs_hash": "20caca79928476e58e641da4a1875e038bd747bd125485dbd032d562e45ba549",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:49:37Z",
+    "inputs_hash": "05fcbfe668bfa5af728f047065cd33fa1e4e19694057269aab60822f1bb1ee10",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T03:26:04Z",
+    "inputs_hash": "16514660438ffcc235e312d86a1db08562cadea14326ae5e65dc583314ab5801",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:26:04Z",
+    "inputs_hash": "8f724a95a6ddb22799a66302ea229c1e34d83963e06b2313875da4167a455c0f",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:49:49Z",
+    "inputs_hash": "6b37da9ede536f6bb45921462c7f5d64144d4854e2d0010e9e3e034fc94273a2",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:50:37Z",
+    "inputs_hash": "8788b764fa72c62012eb5bcba6ecc271dfaf4a0a9201a30b658400131b173388",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:50:39Z",
+    "inputs_hash": "58b9320a667ad4a3c370dd2a0a2ad6f167c6c9e895284548ce7e95493dff574a",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T03:26:42Z",
+    "inputs_hash": "12d3ee5ca827aec3cc31587bbdcf2b3d85fde094f44e95b954034d53506bc178",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:26:48Z",
+    "inputs_hash": "e38f885ede430d19aa86980b4547b97bf5e1b8feff8742f62e674fb1b4159fd6",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:49:53Z",
+    "inputs_hash": "e542851d863eda4ccc2f0aebc652ee6ee91a8644d7ce85fc02e922b1395911dd",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:52:00Z",
+    "inputs_hash": "7f4b1311b7f01898091c5b8e0b59db83ae788743d49766d7acfccb474105151e",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:52:11Z",
+    "inputs_hash": "837339c502eec7a73f3ca6d3ea6071c6f8f6aa21e3a430b4f2f9d81613d929b8",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:52:05Z",
+    "inputs_hash": "b84bef5f0c8eb160d91a36808f020fdf8c1b92de4334cd01b93b9312388adae3",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T03:36:39Z",
+    "inputs_hash": "29654256e60d5938097ab1904bdcc61527a7f982f83f04e3d7780b802ebeeadf",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:36:43Z",
+    "inputs_hash": "a0ff94c05ebebb5a27c07b889d30cb6b84946e305314dd22665e09b7a8cb1aad",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:52:15Z",
+    "inputs_hash": "fc314dcea89b5592b0da79bd50f72287f87cc6db812f23a7cf3b5e03f2d29e77",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T05:23:59Z",
+    "inputs_hash": "25e014ab6b20b0b5c5056f4a52adf12f4e823bfb5c723b6dbdece7eefc12a4c8",
+    "why": "NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window-level check passes here "
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T05:25:51Z",
+    "inputs_hash": "098b25ee34776b42817b3852ec4da2f77e5e92d3d01a08ef10ab6974777735cf",
+    "why": "NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window-level check passes here "
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T03:39:03Z",
+    "inputs_hash": "701332c3ab3a94c6de16719230571df894b14a86aef3e5f9bfe41f9da51ef17b",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:39:05Z",
+    "inputs_hash": "2cda348adfa8625c79147336ca6e23703f3dcbd8380da1a33bf298416025321e",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 26 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 397 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|VIS|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:52:21Z",
+    "inputs_hash": "05e4b5d94887ad05aba4c4a869dbfc930ee26980a918b6775a34482b0a2b38f2",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T03:07:02Z",
+    "inputs_hash": "ec8e754bfeff8d43fbeb46f5f1a01221185b61d6dbb37fb6aa5c5be37c5ed9ea",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:46:46Z",
+    "inputs_hash": "576e7d82c6a2bb25aca95f4610252dca1325ac342b3cef718c5285977b5d744f",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T03:07:48Z",
+    "inputs_hash": "f566c0be567a06bd58c2bc2c7401ad3e2318920d0092d091c1b217691a8def23",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T03:11:10Z",
+    "inputs_hash": "9b468c255d6e1b9a9ed0752ae39540b4baa8cf0c7ac1efdbc2583c5617be5851",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:47:41Z",
+    "inputs_hash": "6759a4ef78bd49188d7cb84d973baaea6e5bfdf5bf85e3429c0c0a2da491c640",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T03:13:13Z",
+    "inputs_hash": "cd36be507435b4a72f3f148252c0e1e8bfb056210cfe5b7088a262cac350249c",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:21Z",
+    "inputs_hash": "8f91c610920f4e3e574e3046a0ff6c9fc6368597b6394869e86816ccd7dac93d",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different meas"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:26Z",
+    "inputs_hash": "199bfc026084aebf74ae7e7a6eb4ebeb68e15cb3a3b424d593d3e380af3fd7f4",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different meas"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:23Z",
+    "inputs_hash": "2c84d8f6dc204f78ee8656200f24d804a1b5c6fe927cdbaa460c435a0b9fe968",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different meas"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T03:57:20Z",
+    "inputs_hash": "7769b49448b3a3cf48eeb1f9933c8c69e5281dcfe3613285bfc054c7cb1d8643",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:57:20Z",
+    "inputs_hash": "37edbcbd7e5e05dc42fb09db8c0acfabcc2d4b872bbd07f82c29d4295838f9f8",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:29Z",
+    "inputs_hash": "427138c146fab9b627659ec896ad651164d9f7fa756c347d8c460d36f33e5eac",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different meas"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:33:36Z",
+    "inputs_hash": "3df487536addaa404a4bc4fb9a49a1ba1ae70a44c5dbde5e7092e627b8a8582f",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:33:35Z",
+    "inputs_hash": "15936a38a16aad21967c06e8a61bd5a7def98bd1523aaf9498247f15667e74f5",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T03:58:11Z",
+    "inputs_hash": "26ce71415fb674944c78f0df6c8d37f65bc65ae762889037943c29e8576d46f3",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T03:58:31Z",
+    "inputs_hash": "5edd1ba8a3c115538151caae9a8c1d0c6998f0560d32283ca3f65f851cbd65ec",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:32Z",
+    "inputs_hash": "fc4b64b896e1d48e40af675ee078a12d51d7b9d8c5325041bd18e7c540405f9f",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different meas"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:59Z",
+    "inputs_hash": "1c791fd59805fb36d3ec40d33e69646a8ecc8574306930f8a6aebbdf21d7083c",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:04Z",
+    "inputs_hash": "d46cd540d69a37cb0dae7cf575e6ee308bd4c1f47e66ee67bd9362808cea9939",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:00Z",
+    "inputs_hash": "2351e10f6b4d93154695194b0eaff3d116af55fd0e98688b6a399ff04a3efef0",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:03:30Z",
+    "inputs_hash": "43c5c66dced5f053128fef81be7902a315999a313916d173d9fdbfb756d95fec",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:03:30Z",
+    "inputs_hash": "b2c4a094c58c6cfc8428e97f6c0e3580d53ec958e747be3e919ff7cc225f8483",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:06Z",
+    "inputs_hash": "d2bf02405036f6dc4e9b1996d3990a67aa7c9ac7350e31acb96ae21a137c9c07",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:35:16Z",
+    "inputs_hash": "93225123b52386796a854c987a112902893014607a7989a04e48f2cfb3fb5e90",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:35:21Z",
+    "inputs_hash": "9febce7f371000ed4976d6903636c1f4442539a0f235d75684eb85d4e8fe8269",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:04:27Z",
+    "inputs_hash": "b4be3b093d764f4294779883099d51e0cc5f4748772a2ad251e79e79c9e8bb67",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:04:29Z",
+    "inputs_hash": "5917ac22fc05555924aca4e2222b5e68177cdb79c9d71657afde16249dec2b7b",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:09Z",
+    "inputs_hash": "be64fa53922801b288f142b3e807b28676dfc90bde067df92176a79b7077ddbf",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one "
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:37Z",
+    "inputs_hash": "81ea323b99c287e2b288684db8b08b0f33845786a21edc71e4f548fd06e74b5a",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:43Z",
+    "inputs_hash": "db1852d7dfa5095e8d0634270bf00ad39e235cd66ed39179209772ae477fec86",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:37Z",
+    "inputs_hash": "0227668711f4c6e64db44f62ed75023dae8a42707af965eaf2502fcb169f3fac",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:08:53Z",
+    "inputs_hash": "61cc56704a33af03005508b91e5825f9a88ea987ebb031c0e7d0f7a2ee9097b7",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:09:06Z",
+    "inputs_hash": "2dc292d704708f50de2379ca8f9bf4df33098245976ae545d7064d9408da1182",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:42Z",
+    "inputs_hash": "c67e470f5cf421fa867b5cccd95c44cba117ec0fb5c153d3e88490ce558ca862",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:37:11Z",
+    "inputs_hash": "9644a47276c346e4120276373cc31cc4c457a0d00d75a9310d9b788f8b9ef3c5",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:37:25Z",
+    "inputs_hash": "cd250ad1591213e0e0c187fc0c2d2e60180daecd7a050365310107481891d132",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:10:28Z",
+    "inputs_hash": "e651b84f748e627bd05a16f8c19e87f35a3cdf37e3ff37fb751a505d95d89e8e",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:10:28Z",
+    "inputs_hash": "99c449c454c5e68017142e6388b2fbafbff1cab81b6f19ed467643fb7c404bd4",
+    "why": "derive_products: exit 1: NLTE was requested for Mn II but NOT ONE of the 38 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 415 labelled Mn II lines, which is why a window"
+  },
+  "solar|Mn|II|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:47Z",
+    "inputs_hash": "9f10ddffccfae41436ed92f8b0cccc512ef974b7c2c88e8d847a81f3fb05a457",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 1 in-aggregate lines in MnII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-1d-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:44:07Z",
+    "inputs_hash": "be93c247956684737328a8d3a385ea19bf9c64ae5b348f796a6631e80925e2c7",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-1d-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:44:07Z",
+    "inputs_hash": "c3befdd6e74d10da92585965d508d03c3a9ec018f58d5f062f466357ab58df7f",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-1d-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:44:10Z",
+    "inputs_hash": "985ca627586de5ae85b1f8f9c697980802346248e0e479b32645db347c7bb6cc",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-1d-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:44:13Z",
+    "inputs_hash": "67ad7d704aa717e739679ff1b6ab96f8445e02a98d7bd367ca28d236f6dfc0c3",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:26:05Z",
+    "inputs_hash": "5f722bc31846db5a28756c270f7c249ea68d140f27ef3bdd54251a0ab5c50282",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:26:06Z",
+    "inputs_hash": "5c36a28e38a2284f9d7cd578d791c88d1028221f1db22067b3bb05d0fc5a9562",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:26:11Z",
+    "inputs_hash": "6be4ab9bad425080a930d348f80a92a57bd4b874b00fbf9d16d213051ab6b0af",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:26:10Z",
+    "inputs_hash": "6b5d9c67bad12a59356b457cc221cb536d2f90450219a18ef6426453e61ea27b",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:25:53Z",
+    "inputs_hash": "7c6d65820fb4a914e3bc04585df951a2715e2e9ecfa70de63baed1120926616a",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:25:56Z",
+    "inputs_hash": "8d5be762731be842f09d80faf33677e148f21c53fef2d857ac7970b3de16687b",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:25:56Z",
+    "inputs_hash": "1e41a4c164a6630f9f38c2e547987bccdabf174a961a6986bff09d8c76d01e41",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-mean3d|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:25:59Z",
+    "inputs_hash": "cd6f228f6609ef59f49713727eec485196083d55ae294eaf93e71a9fbf7197cd",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:44:18Z",
+    "inputs_hash": "09896a78d1c96efdb7ecfd8f24a4a88435aa725d2b6b6e6b59e61978214f77b7",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:44:20Z",
+    "inputs_hash": "552799a5db9fa5b7a21ac98977779a5f8ccffc34d48c2e25f56fd443e5b56f0f",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-nlte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:44:22Z",
+    "inputs_hash": "12716fe972c6473bbf0478ad55b67748fb7133878b1505be5a761f2e60fd2da9",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|gerber-nlte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:44:22Z",
+    "inputs_hash": "ebebc1b159a315fc7a80134201f03962dd43f8297d8f4de6f6c407f77bf7f383",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-1d-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:26:18Z",
+    "inputs_hash": "a4a089c37c5e7b286e87871424a642caef06d44a325b80e10285f3e719de575f",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-1d-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:26:18Z",
+    "inputs_hash": "4594f25bc95c3ac92f0e0ee7be237da00e07d2659b8711f0da603c7140b61ecc",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-1d-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:26:18Z",
+    "inputs_hash": "4dcb4359c455af4c577963ce199b4e45630b5233a71372a8db95e42c5a68e5e5",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-1d-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:26:18Z",
+    "inputs_hash": "61b2001f6fd891fd8c7474160fa006e771f5123810ecb44679fee5f9f3949d2f",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:26:25Z",
+    "inputs_hash": "bd0fb9b4e468220716ef357a4597c7b2f9228d5c19226d1d223dccbf563bf8b3",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:26:25Z",
+    "inputs_hash": "73476b03370ff996bd2a54008bdbe73c2fa507256392add7d5043658c9c1dbaf",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-nlte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:26:25Z",
+    "inputs_hash": "e4a676d938f432f215356ff148a08aee2ea7773cde1ccc1b5b30a226a52ae3e8",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|openmulti3d-nlte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:26:27Z",
+    "inputs_hash": "99c4641e9aa663842491e0ca3d7c58bd21ad3d45e6d745b6c5a12c48a9b280da",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:26:38Z",
+    "inputs_hash": "97bc800ee036ae32bd9cdb11df0e22cc972c2e92b44f69ce2e98f41cc64696a0",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:26:39Z",
+    "inputs_hash": "abf979ac2891f49abcf061340c2ca5dbd1e0a862fb2599dee053d8e5600ab101",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 1   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:26:39Z",
+    "inputs_hash": "16665c65eb64c54dcf3e2e6566ad3bb39ba1dfe3363add1b5a458fa78e1a8855",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|H-red|crires_plus|solar_crires_plus_h_rya1232|ts-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:26:39Z",
+    "inputs_hash": "b856af984a7fe33d473b6ce80615b72e1cdb548b78d946feeb575d7db6e80e6c",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 17494-17583 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-1d-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:41:21Z",
+    "inputs_hash": "46b06d5806150e0e9397d1a3f54d2dce46016e02245e98d22a148020f5c0c9a9",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-1d-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:41:21Z",
+    "inputs_hash": "02b5eb7d44d027e8ae24ec4c8f0837c586628e204f535a1589f291e3509714f9",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-1d-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:41:22Z",
+    "inputs_hash": "0a962c803b8afd97a19afdd0272e97c78c3f70ae98c804e7b5cffea6072ec92a",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-1d-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:41:25Z",
+    "inputs_hash": "2567c990a1732fc48e1a51e5991b712c15fa5a35edd761f31fa1d2d4576e9638",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:20:28Z",
+    "inputs_hash": "3c72c8c37089661511374fc20a586b44bb17306ff686d6ade6e49eb1829a71b6",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:20:28Z",
+    "inputs_hash": "d2ca10acb68f6f8ce6e9c7c95977ee5bad8c98861a748fe324edbfa113e5dc5c",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:20:28Z",
+    "inputs_hash": "0afb1973b29959b2a67c00590b4926e5f4cf3d55d5559d1cde0e7b2f9b402959",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:20:28Z",
+    "inputs_hash": "c30201f4cd505ebc124dbcb960bd8e336b16da544150b97ec4eb6a300c36db03",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d|SYNTH|GRADED": {
+    "at": "2026-12-24T04:20:16Z",
+    "inputs_hash": "8a884c563a1d885a8169db7036c453161943f6f3d35cbd3e5717d00e2b024e33",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:20:20Z",
+    "inputs_hash": "ba5063030a79481cb13e44c4a5a1000929454e8cf433fa24269a6612f95c5c3d",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:20:20Z",
+    "inputs_hash": "8dea2887a0d30a1b6651ff87812d4c9c96fe9b379c8b96539d4d5a78814cec35",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:20:22Z",
+    "inputs_hash": "c38fa79026b4c4b240dc9651986144474ae3961b6a0281aca4eb123cc8a0c48c",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:20:23Z",
+    "inputs_hash": "a89b4699f6184fff42a78919643820e05efaef4eb10a45df0480a8b600a1130e",
+    "why": "derive_products: exit 1: NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-lev"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-mean3d|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:20:27Z",
+    "inputs_hash": "f8f9dc9edd23ccdfa9944b598588997cbaace11899de2f086c730bac2da8295a",
+    "why": "derive_products: exit 1: NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-lev"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:41:27Z",
+    "inputs_hash": "022447e35314ad63f2188387701b61c540f46a4742a58f3d2056cf173012dadc",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:41:27Z",
+    "inputs_hash": "f58581759aaf252a85acedbbbb14ec6e42fdceeae75adfa6f5318853f007a432",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-nlte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:41:28Z",
+    "inputs_hash": "5026f7a071a7292719140bef5bb4a1842f20fa144de8cef8974995c2da3caf97",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-nlte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:41:31Z",
+    "inputs_hash": "d262fcbbd3902c9cfeb24f4ac2e57fc46de8cb9577e7de229eea73cb2ad843e7",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:41:34Z",
+    "inputs_hash": "af8a6182b8a832a65cd3a82a4107f0567ad18ae7ed0a49e25cf63e84250d18bd",
+    "why": "derive_products: exit 1: NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-lev"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|gerber-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:41:34Z",
+    "inputs_hash": "26c8f389d45ab9fbec178ad475e4dfc479087f03dfdd52d42503e989ecbdd85c",
+    "why": "derive_products: exit 1: NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-lev"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-1d-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:20:34Z",
+    "inputs_hash": "3cf0e31a9a517331ce21fc22206b8538379f7a7db59e0446b790036e28fb90ce",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-1d-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:20:34Z",
+    "inputs_hash": "993de19fc0069f9003cd84bfd1eae7c28d650ced5bad5b7d71f338215839b168",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-1d-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:20:40Z",
+    "inputs_hash": "b1d8eb1be60b5063d8ecd31233d896a3c820d4d981ca47b165137e0ee4ae7e8a",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-1d-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:20:40Z",
+    "inputs_hash": "5af437c7ea96093d5f3e3f42b4dbc2f2805cfd35f9e69e402e0a4d0ed8999e36",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-nlte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:20:48Z",
+    "inputs_hash": "aa6821d669bb0943465542e4dba2101da9d7f2ccc84ecf1641f04bce04f4c680",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-nlte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:20:48Z",
+    "inputs_hash": "34012c5afcdde6e821a7ce1abbec2686a48a8dfdec914cfa3399c0877cd42bf1",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-nlte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:20:51Z",
+    "inputs_hash": "6fa428e16907a431df80b4515fd2a918cb37980c27dd7296fff6748ad993cbb0",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-nlte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:20:53Z",
+    "inputs_hash": "707d37ad3a16af75c57d2ad2f906182d7befd30f71a09db253a2f9b254e3dc7e",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL": {
+    "at": "2026-12-24T04:20:55Z",
+    "inputs_hash": "122e60b6dc2d434da232b91cd0fb2f035f29dc7443f310ddef3f310c6ae08ec3",
+    "why": "derive_products: exit 1: NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-lev"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|openmulti3d-nlte|SYNTH|SET-MN_GRADED_ALL-FREECONT": {
+    "at": "2026-12-24T04:20:55Z",
+    "inputs_hash": "0bf663f48bcb45d8d794718c8de61b6702fa01ab361ab1dfc11af16cb38a8ef3",
+    "why": "derive_products: exit 1: NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-lev"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|GRADED": {
+    "at": "2026-12-24T04:20:58Z",
+    "inputs_hash": "98e3bc4ea3eee29ea2257b840be5a0cdb37a86898a44cc206e6cc4431d211ac3",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|GRADED-FREECONT": {
+    "at": "2026-12-24T04:21:00Z",
+    "inputs_hash": "02fc8d8ccc33f6ff8531fddb7b1e99600452fc56ce92bd9493e231ad4d3ef9b4",
+    "why": "derive_products: exit 1:   LAB-tier lines in band : 1 |   at/below the 0.6 gate : 0   (what 'graded' selects) |   above the 0.6 gate    : 0   (what '--lines-deep-graded' selects) |   The depth gate is calibrated on VIS. Where the population is mostly saturated the deep pool IS this band's graded poo"
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|REFERENCE": {
+    "at": "2026-12-24T04:21:02Z",
+    "inputs_hash": "06633ca13441850b833c85b961c0a1e1402ec4f187fc09ca7e3c01b633db8a85",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|NIR|crires_plus|solar_crires_plus_y_rya794|ts-lte|SYNTH|REFERENCE-FREECONT": {
+    "at": "2026-12-24T04:21:02Z",
+    "inputs_hash": "b8d0a8f77eebf48164fe0974ee30b133f470adf531af94c1a8f3341385478496",
+    "why": "derive_products: exit 1: --lines-tier reference selected 1 Mn 1 line(s) in 10282-10678 A -- refusing: a pool of fewer than 2 lines cannot carry a line-to-line scatter, so its statistical term would be invented rather than measured."
+  },
+  "solar|Mn|I|red-optical|iag_fts_solar_atlas|solar_iag|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:03Z",
+    "inputs_hash": "2bcb8f1a7c68295a8ecfd21853c2f544158d2e8e2950a9cecd090936e7faeec5",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different measu"
+  },
+  "solar|Mn|I|red-optical|iag_fts_solar_atlas|solar_iag|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:10Z",
+    "inputs_hash": "5136f1f17a1edb16a0a140746514c69093ec004c41102f085940eb6c36b04f81",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different measu"
+  },
+  "solar|Mn|I|red-optical|iag_fts_solar_atlas|solar_iag|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:03Z",
+    "inputs_hash": "90804b590efb9337d1a6e761d2493dfd39366da45aba43db27f592ce19e5e361",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different measu"
+  },
+  "solar|Mn|I|red-optical|iag_fts_solar_atlas|solar_iag|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:10Z",
+    "inputs_hash": "0bb694791bfdc9f7512d1d877673b4c1536bed81652331741d7db7fdb7c4a2a1",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different measu"
+  },
+  "solar|Mn|I|red-optical|iag_fts_solar_atlas|solar_iag|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:17Z",
+    "inputs_hash": "e0d51d414e98048a52c81f9623273e344abfb51af8ea1e0bb362030b56674aad",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_iag_fts_solar_atlas_solar_iag_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is a different measu"
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:39Z",
+    "inputs_hash": "e0aa38974063cc697d6e81abf955502a4dcd85e0f1f39079824e59398c35ced8",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one i"
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:44Z",
+    "inputs_hash": "d2ed2d435b262c5ce3e35a11af9d9903c69b0e81db9c7a8897accd3a63b63ac7",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one i"
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:42Z",
+    "inputs_hash": "05f639129bb6c5f1d7c53e61381a93499d22ecbdb4a00f0c547aae0262a6747a",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one i"
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:48Z",
+    "inputs_hash": "5bf37beff4e37fc3a3d656ada353b5cfca72c52bcdcc89579cf4a4170e50a118",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one i"
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:54:51Z",
+    "inputs_hash": "5f78fe1d5d1dc53e0d489800335a315797121aabe974a08a806bedfaef19f205",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 8 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one i"
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-1d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:18Z",
+    "inputs_hash": "14ffc94748b99643a52548c8b5c9676ea6e86c6c149c0ee05790a2c19e7faf29",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 7 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is "
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:24Z",
+    "inputs_hash": "c2c3d334509b0db649c6ada9325b3861953b00532e8168926b332ed2d6e15e40",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 7 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is "
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:20Z",
+    "inputs_hash": "328afb37b02c4099ad48bccce6cf01b063f874d237925b175aad175c1ce86a35",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 7 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is "
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:25Z",
+    "inputs_hash": "12098550fec3e7bc5425cbcab546b9774423406ab0158bde45023b7c21bb7961",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 7 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is "
+  },
+  "solar|Mn|I|red-optical|kpno_solar_atlas|solar_kpno_molecfit_corrected|ts-lte|PROFILEFIT|GRADED": {
+    "at": "2026-12-24T05:55:30Z",
+    "inputs_hash": "ef318ba5d86508d6c3725ea9da424982e5d2bfbf98407b1f0ff7091c47e80acd",
+    "why": "derive_products: exit 1: --lines-tier graded: none of the 7 in-aggregate lines in MnI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is "
+  },
   "solar|Ni|I|red-optical|iag_fts_solar_atlas|solar_iag|openmulti3d-1d-lte|SYNTH|DEEPGRADED": {
     "at": "2026-11-25T09:23:37Z",
     "inputs_hash": "610a8fa37fa949e3e8df7528515231a6c2703692824e40377fb5a5cd03cdb232",

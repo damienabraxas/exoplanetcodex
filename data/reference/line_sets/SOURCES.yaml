@@ -725,3 +725,18 @@ sets:
         reference grade and theoretical grade products". Most lines are expected to be too weak
         to detect; the detection gate (constraint_gate.detection_verdict) decides, never an
         assumption. The published sigma is the Asplund budget, which carries no gf term.
+
+  # RYA-730 (Ryan 2026-12-22, every line): every line WITH a published gf uncertainty, at any
+  # depth. 119 graded Mn lines (strong, or of unknown depth, and not laboratory) were in no pool.
+  # Named elements only, so a finished element gains no cells.
+  - name: "{EL}_GRADED_ALL"
+    auto: every_graded_canonical_line
+    elements: [Mn]
+    species: {column: species}
+    columns: {wavelength: wavelength_air_A, ep: ep_eV, loggf: loggf, band: band, gf_source: gf_source}
+    match: {canonical_id_col: line_id}
+    bib: nist_asd
+    doi: ""
+    citation: "Every canonical_gf line of the element with a published gf uncertainty (laboratory papers and NIST ASD, per line); set selected by the Codex (RYA-730)"
+    gf_basis: "the canonical_gf row's own source per line (loggf_reference)"
+    solar_literature: false

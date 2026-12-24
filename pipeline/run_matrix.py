@@ -484,13 +484,17 @@ def _openmulti3d_hold(d: RunDescriptor) -> str:
     if str(getattr(d, "star", "sun")).lower() not in ("sun", "solar"):
         return (f"ENGINE: the OpenMULTI3D deck is solved on the solar MARCS node only; "
                 f"{d.star} needs its own solve")
+    if d.method == "profile-fit":
+        # derive refuses it (RYA-1371), so a planned cell could only FAIL (RYA-730)
+        return (f"ENGINE: {d.engine_deck} is wired on the synthesis route only; the same lines "
+                f"are fitted by this band's SYNTH cells")
     if d.engine_deck == "openmulti3d-nlte":
         from pipeline.gerber_nlte import atom_ion_reach
         from pipeline.species import parse_ion
 
         atom = omn.DECKS[d.element]["atom"]
         reach = atom_ion_reach(atom)
-        if reach and reach.get(parse_ion(d.ion)) is False:
+        if reach and not reach.get(parse_ion(d.ion), False):
             return f"ENGINE: {atom} has no bound-bound transitions for {d.element} {d.ion}"
     return ""
 
@@ -546,7 +550,9 @@ def _nlte_label_hold(d: RunDescriptor) -> str:
         from config import synth_bands as sb
         from pipeline.species import parse_ion
         mid = 0.5 * (d.lo_A + d.hi_A)
-        band = next((b for b in sb.SYNTH_BANDS.values() if b.lo_A <= mid <= b.hi_A), None)
+        _gap = sb.gap_band_for(d.element, d.lo_A, d.hi_A)
+        band = sb.GAP_BANDS[_gap] if _gap else next(
+            (b for b in sb.SYNTH_BANDS.values() if b.lo_A <= mid <= b.hi_A), None)
         if band is None or band.linelist_spec == sb.ISPEC_GES_V6:
             return ""
         path = band.linelist
@@ -554,17 +560,24 @@ def _nlte_label_hold(d: RunDescriptor) -> str:
         key = (str(path), species, d.lo_A, d.hi_A)
         if key not in _LABEL_COUNTS:
             n_lines = n_lab = 0
-            for f, labelled in ((path, lambda t: _gn_is_label(t.nlte_label_low)
-                                 & _gn_is_label(t.nlte_label_up)),
-                                (path.parent / "nlte_labels.tsv",
-                                 lambda t: t["nlte"].astype(str) == "T")):
+            # RYA-730: the element's overlay rows are synthesised with the band list, so they
+            # count here too. The three Mn II K-band lines exist only there: read as "0 lines",
+            # the cell was dispatched and FAILED inside derive.
+            from pipeline.element_overlay import overlay_for
+            overlay = overlay_for(path)
+            in_list = (lambda t: _gn_is_label(t.nlte_label_low)
+                       & _gn_is_label(t.nlte_label_up))
+            in_sidecar = (lambda t: t["nlte"].astype(str) == "T")
+            for f, labelled in ((path, in_list), (path.parent / "nlte_labels.tsv", in_sidecar),
+                                (overlay, in_list),
+                                (overlay.parent / "nlte_labels.tsv", in_sidecar)):
                 if not f.exists():
                     continue
                 t = pd.read_csv(f, sep="\t", low_memory=False)
                 t = t[(t.element.astype(str).str.strip() == species)
                       & (t.wave_A.astype(float) >= d.lo_A) & (t.wave_A.astype(float) <= d.hi_A)]
-                if f == path:
-                    n_lines = len(t)
+                if f in (path, overlay):
+                    n_lines += len(t)
                 try:
                     n_lab += int(labelled(t).sum())
                 except (AttributeError, KeyError):
@@ -672,6 +685,21 @@ def preparation_hold_for_cell(report: dict, d: RunDescriptor) -> str:
 _RULE_PLAN_ASSUMED: set = set()
 
 
+#: Ryan 2026-11-02/03: no NEW Deep product; an existing one is corrected, never created.
+DEEP_POLICY = "Deep dropped (Ryan 2026-11-03): no new Deep product; existing ones are only corrected"
+
+
+def deep_policy_hold(d: RunDescriptor) -> str:
+    """DEEP_POLICY for a Deep cell of an element with no live Deep product, else ''. The planner
+    ran these cells for every new element and left them UNPUBLISHED (Ni: 35) (RYA-730)."""
+    if d.pool != "deep":
+        return ""
+    live = ROOT / "data" / "products" / d.star / f"{d.element}.json"
+    if live.exists() and "DEEPGRADED" in live.read_text(encoding="utf-8"):
+        return ""
+    return DEEP_POLICY
+
+
 def cell_process_hold(d: RunDescriptor) -> str:
     """'' when steps 4 (continuum), 6 (lines secured) and 7 (graded lines) are complete
     for this cell's holding and window; otherwise the reason, naming the step."""
@@ -775,17 +803,19 @@ def raw_holdings(star: str) -> list[str]:
 EXCLUDED_HOLDING_BANDS = {
     ("iag_fts_solar_atlas", "VIS"): "IAG is the near-IR arm; VIS is HARPS + Kitt Peak "
                                     "(Ryan 2026-10-28, RYA-1310)",
-    ("iag_fts_solar_atlas", "violet"): "violet is carved from VIS (RYA-734); IAG is the near-IR "
-                                       "arm, VIS is HARPS + Kitt Peak (Ryan 2026-10-28, RYA-1310)",
+    ("iag_fts_solar_atlas", "violet"): "3780-4200 A lies inside VIS, where IAG is not used "
+                                       "(Ryan 2026-10-28, RYA-1310)",
 }
 
 
 def excluded_holding_bands(star: str) -> list[dict]:
     """The star's (holding, band) cells excluded by EXCLUDED_HOLDING_BANDS, named in the report."""
+    from config.synth_bands import GAP_BANDS
     return [{"holding": h["holding_id"], "band": band, "reason": why}
             for h in holdings_for(star)
             for (inst, band), why in sorted(EXCLUDED_HOLDING_BANDS.items())
-            if h["instrument_id"] == inst and not is_raw(h)]
+            if h["instrument_id"] == inst and not is_raw(h)
+            and band not in GAP_BANDS]          # violet lies inside VIS, which is named already
 
 
 def unwired_holdings(star: str) -> list[str]:
@@ -817,6 +847,21 @@ def _bands_for(instrument: str) -> list[tuple[str, float, float]]:
             f"({_ADAPTERS.get('preflight_why')}), so the band axis has no source. "
             f"Refusing to substitute one.")
     return p.bands_for(instrument)
+
+
+def _replaced_bands(symbol: str) -> set[str]:
+    from config.synth_bands import replaced_bands
+    return replaced_bands(symbol)
+
+
+def _gap_bands_for(instrument: str, symbol: str) -> list[tuple[str, float, float]]:
+    """RYA-730: the element's gap bands this instrument reaches, as `bands_for` does for the
+    global ones. Empty for every element config/synth_bands.yaml does not name."""
+    from config.synth_bands import GAP_BANDS, bands_for_element
+    p = preflight()
+    lo_i, hi_i = p._instrument_span_A(instrument)
+    return [(n, max(b.lo_A, lo_i), min(b.hi_A, hi_i)) for n, b in bands_for_element(symbol).items()
+            if n in GAP_BANDS and min(b.hi_A, hi_i) > max(b.lo_A, lo_i)]
 
 
 def _clip_to_holding(spec, lo: float, hi: float) -> tuple[float, float]:
@@ -901,7 +946,9 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
         if instruments and inst not in instruments and hid not in instruments:
             continue
         spec = p.holding_spec(hid) if p is not None else None
-        for band, lo, hi in _bands_for(inst):
+        for band, lo, hi in _bands_for(inst) + _gap_bands_for(inst, symbol):
+            if band in _replaced_bands(symbol):     # RYA-730: Mn's J band stands for J-edge
+                continue
             if bands and band not in bands:
                 continue
             if (inst, band) in EXCLUDED_HOLDING_BANDS:
@@ -913,7 +960,7 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
             # product: `route` PROFILEFIT vs SYNTH). A band with no dispatchable method
             # still gets ONE cell, with the policy's choice left to the resolver, so it
             # is BLOCKED with the reason rather than dropped.
-            permitted = permitted_methods(lo, hi)
+            permitted = permitted_methods(lo, hi, symbol)
             want_m = [m for m in permitted if not methods or m in methods]
             if permitted and not want_m:
                 continue                      # filtered out by the caller's --route
@@ -938,7 +985,7 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
                         from pipeline import band_policy, free_continuum as _fc
                         conts = [None]
                         if m == "synthesis" and _fc.applies(
-                                symbol, ion, band_policy.resolve(0.5 * (lo + hi)).name, lo, hi):
+                                symbol, ion, band_policy.resolve_window(symbol, lo, hi).name, lo, hi):
                             conts.append(_fc.FREE)
                         for pool in [p for p in set_pools + lab_pools
                                      if not pools or p in pools
@@ -987,24 +1034,17 @@ def _file_fingerprint(path: Path) -> str:
 GF_SCOPE_PAD_A = 10.0
 
 
-def synthesis_lists_for(lo: float, hi: float) -> list[Path]:
+def synthesis_lists_for(lo: float, hi: float, element: str | None = None) -> list[Path]:
     """The repo's own band synthesis lists overlapping [lo, hi] (the GES list below 9200 A is
     iSpec's, outside the repo, and is fingerprinted by the engine install)."""
-    from config.synth_bands import SYNTH_BANDS
-    # RYA-734: a nested band's list (violet, inside VIS) is read only by cells INSIDE the
-    # nested band; the outer band's cells (and the neighbour's, whose +-GF_SCOPE_PAD_A
-    # identity window reaches into it) never synthesise with it, so it is not their input.
-    # [lo, hi] arrives padded, so "inside" is judged against the span padded the same way.
-    nested = {(ROOT / b.linelist_spec).resolve(): (b.lo_A - GF_SCOPE_PAD_A,
-                                                   b.hi_A + GF_SCOPE_PAD_A)
-              for b in SYNTH_BANDS.values() if b.nested_in}
+    from config.synth_bands import GAP_BANDS, gap_band_for
+    gap = gap_band_for(element, lo, hi)
+    if gap is not None:                      # RYA-730: a gap cell reads its own list only
+        return [GAP_BANDS[gap].linelist]
     out = []
     for f in sorted((ROOT / "data" / "linelists").glob("ispec_*/atomic_lines.tsv")):
         m = re.search(r"_(\d+)_(\d+)$", f.parent.name)
         if m and float(m.group(1)) <= hi and float(m.group(2)) >= lo:
-            span = nested.get(f.resolve())
-            if span is not None and not (span[0] <= lo and hi <= span[1]):
-                continue
             out.append(f)
     return out
 
@@ -1140,10 +1180,25 @@ def input_fingerprints(descriptor: RunDescriptor, resolved, *,
             rows.append({"kind": "nlte_labels",
                          "name": f"{GES_SIDECAR.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                          "digest": _fp})
+    # RYA-730: the element's hyperfine overlay on the GES list, LTE and NLTE cells alike.
+    from pipeline import hfs_overlay
+    _hfs = hfs_overlay.fingerprint(descriptor.element, lo, hi)
+    if _hfs is not None:
+        rows.append({"kind": "hfs_overlay",
+                     "name": f"{hfs_overlay.OVERLAY.relative_to(ROOT)}[{descriptor.element} "
+                             f"{lo:.0f}-{hi:.0f}]", "digest": _hfs})
     # RYA-734: this element's overlay rows (none -> no row, so no other cell's identity moves).
     from pipeline.element_overlay import fingerprints as _overlay_fps
     rows.extend(_overlay_fps(descriptor.element, lo, hi))
-    for _lst in synthesis_lists_for(lo, hi):
+    if descriptor.engine_deck in ("gerber-nlte", "gerber-mean3d"):
+        from pipeline.element_overlay import OVERLAY_ROOT as _ORT
+        from pipeline.nlte_label_sidecar import fingerprint_rows as _ofr
+        for _ol in sorted(_ORT.glob("*/atomic_lines.tsv")):
+            if (_fp := _ofr(_ol, descriptor.element, lo, hi)) is not None:
+                rows.append({"kind": "nlte_labels", "digest": _fp,
+                             "name": f"element_overlays/{_ol.parent.name}/nlte_labels.tsv"
+                                     f"[{lo:.0f}-{hi:.0f}]"})
+    for _lst in synthesis_lists_for(lo, hi, descriptor.element):
         rows.append({"kind": "synthesis_list", "name": f"{_lst.relative_to(ROOT)}[{lo:.0f}-{hi:.0f}]",
                      "digest": _rows_fingerprint(_lst, "wave_A", lo, hi, sep="\t",
                                                  for_element=descriptor.element)})
@@ -1431,6 +1486,8 @@ def load_empty_pools() -> dict:
 
 
 def record_empty_pool(key: str, want_hash: str, why: str) -> None:
+    # RYA-730: log lines came first and filled the record, so the reason itself was cut off
+    why = " | ".join(x for x in why.split(" | ") if "[INFO]" not in x.split("exit 1: ")[-1])  or why
     d = load_empty_pools()
     d[key] = {"inputs_hash": want_hash, "why": why[:300], "at": _utc()}
     _empty_pools_path().write_text(json.dumps(d, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -1476,6 +1533,25 @@ def record_inputs_hash(key: str, want_hash: str, *, product_keys: list[str],
     LEDGER.write_text(json.dumps(led, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def owns_file(d: RunDescriptor, name: str) -> bool:
+    """Is this stage file inside the cell's own window, and in the same (gap) band?
+
+    RYA-730: `artifacts_written` globs lo/hi, so with cells running side by side the Mn VIS
+    cell also recorded the violet cell's files and the violet cell the VIS cell's half-written
+    one. The VIS window (3780-6910) contains the violet band and the stage clips it to 4200,
+    so containment alone is not enough: the file's midpoint must fall in the cell's gap band,
+    or in none when the cell is not one.
+    """
+    from config.synth_bands import gap_band_for
+    m = re.match(rf"{re.escape(d.element + d.ion)}_(\d+)_(\d+)_", name)
+    if not m:
+        return False
+    lo, hi = float(m.group(1)), float(m.group(2))          # the stem truncates both to integers
+    mid = 0.5 * (lo + hi)
+    return (int(d.lo_A) <= lo and hi <= d.hi_A
+            and gap_band_for(d.element, mid, mid) == gap_band_for(d.element, d.lo_A, d.hi_A))
+
+
 def artifacts_written(d: RunDescriptor, since: float) -> list[dict]:
     """Files this cell's derive step wrote, with their digests (RYA-1233).
 
@@ -1497,7 +1573,7 @@ def artifacts_written(d: RunDescriptor, since: float) -> list[dict]:
     # RYA-470: the standard cell's glob also matches the special case's `_FREECONT` stem;
     # each cell takes only its own files.
     hits = [f for f in out.glob(pat) if f.is_file() and f.stat().st_mtime >= since - 1
-            and _fc.is_free_stem(f.name) == free]
+            and _fc.is_free_stem(f.name) == free and owns_file(d, f.name)]
     return [{"path": str(f.relative_to(ARTIFACT_ROOT)), "sha256": _file_fingerprint(f)}
             for f in sorted(hits)]
 
@@ -1738,6 +1814,11 @@ def _run_step(step: dict, star: str, *, timeout: int | None) -> tuple[bool, str]
         cmd += ["--star", star]
     cmd += list(step["args"])
     env = dict(os.environ)
+    # One BLAS thread per cell. `pipeline._runtime` pins this too (RYA-514), but a stage script
+    # that imports numpy first has already started its thread pool. On Sirius the pools of three
+    # processes fought over 4 cores: 11.5 min of setup instead of under 1 (RYA-730).
+    from pipeline._runtime import _BLAS_ENV
+    env.update({v: "1" for v in _BLAS_ENV})
     env.update({k: v for k, v in (step.get("env") or {}).items() if v})
     try:
         out = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT),
@@ -1759,6 +1840,7 @@ def _run_step(step: dict, star: str, *, timeout: int | None) -> tuple[bool, str]
 #: them itself before dispatch.
 GENERATED_LINELISTS = {
     "ispec_nearuv_3000_3780": ["scripts/rya759_nearuv_synth.py", "--step", "linelist"],
+    "gap_bands/violet_3780_4200": ["scripts/rya730_build_gap_lists.py", "--band", "violet"],
 }
 
 
@@ -1780,6 +1862,10 @@ def ensure_generated_linelists(*, dry_run: bool, echo: bool = True) -> dict:
             r = subprocess.run([py, *argv], cwd=root, capture_output=True, text=True)
             out[name] = ("built" if r.returncode == 0 and path.exists() else
                          f"BUILD FAILED rc={r.returncode}: {(r.stderr or r.stdout)[-300:]}")
+            if out[name] != "built" and path.exists():
+                # RYA-730: a build that died half way left an unlabelled list, which the next
+                # run found "present" and used. It did not exist before this call: remove it.
+                path.unlink()
         if echo:
             print(f"line list {name}: {out[name]}")
     return out
@@ -1805,10 +1891,20 @@ def ensure_nlte_labels(element: str, *, dry_run: bool, echo: bool = True) -> dic
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     out, levels = {}, None
-    for name, extracts in gen.LISTS.items():
+    from pipeline.element_overlay import OVERLAY_ROOT, _symbol, overlay_for
+    overlays = {}                                # RYA-730: this element's overlay lists too
+    for _o in sorted(OVERLAY_ROOT.glob("*/atomic_lines.tsv")):
+        _d = pd.read_csv(_o, sep="\t", usecols=["element"])
+        if (_d.element.map(_symbol) == element).any():
+            overlays[f"element_overlays/{_o.parent.name}"] = gen.OVERLAY_EXTRACTS
+    for name, extracts in {**gen.LISTS, **overlays}.items():
         lst = ROOT / "data" / "linelists" / name / "atomic_lines.tsv"
         if (name, element) in gen.SKIP or not lst.exists():
             continue
+        if name.startswith("gap_bands/") and element not in next(
+                (g.get("elements") or [] for g in gen._GAPS.values()
+                 if g["linelist"].startswith(f"data/linelists/{name}/")), []):
+            continue                          # RYA-730: another element's gap band
         side = nls.sidecar_path(lst)
         if side.exists() and (pd.read_csv(side, sep="\t", usecols=["element"]).element
                               .str.split().str[0] == element).any():
@@ -1821,7 +1917,11 @@ def ensure_nlte_labels(element: str, *, dry_run: bool, echo: bool = True) -> dic
                     from pipeline.model_atom import read_gerber_atom
                     levels = read_gerber_atom(Path(str(codex_path("grids.gerber_ts"))) / deck["atom"])
                 raw = Path(str(codex_path("data.vald_raw")))
-                rows, st = nls.label_list(lst, element, levels, [raw / e for e in extracts])
+                # An overlay holds the lines VALD's extracts lack: take their levels' terms from
+                # the levels' other transitions (RYA-730).
+                rows, st = nls.label_list(lst, element, levels, [raw / e for e in extracts],
+                                          level_paths=([raw / e for e in extracts]
+                                                       if name.startswith("element_overlays/") else None))
                 if len(rows):
                     nls.write_sidecar(lst, [rows])
                 out[name] = ", ".join(f"{k} labelled {v['labelled']}/{v['lines']}" for k, v in st.items()) or "no lines"
@@ -1853,8 +1953,19 @@ def _ensure_ges_labels(element: str, deck: dict, gen, *, dry_run: bool) -> str:
     if not graded:
         return "no graded set: GES labels used as they are"
     lab, n = nls.ges_graded_share(element, ges, graded)
-    if not n or lab / n >= nls.GES_MIN_GRADED_SHARE:
+    if not n:
         return f"GES labels {lab}/{n} graded lines: used as they are"
+    if lab / n >= nls.GES_MIN_GRADED_SHARE:
+        from pipeline.model_atom import read_gerber_atom as _rga
+        try:
+            wrong = nls.ges_labels_against_j(
+                element, ges, _rga(Path(str(codex_path("grids.gerber_ts"))) / deck["atom"]))
+        except Exception as exc:                              # noqa: BLE001
+            return (f"GES labels {lab}/{n} graded lines: used as they are "
+                    f"(J check not possible here: {type(exc).__name__})")
+        if not wrong:
+            return f"GES labels {lab}/{n} graded lines: used as they are"
+        print(f"NLTE labels {element} ges_v6: {wrong} GES label(s) contradict the line's own J")
     if (ROOT / "data" / "products" / "solar" / f"{element}.json").exists():
         return f"GES labels only {lab}/{n} graded lines; feed published, NOT relabelled (Ryan's call)"
     if dry_run:
@@ -1932,7 +2043,8 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         methods: list[str] | None = None, pools: list[str] | None = None,
         step_timeout: int | None = None, report_dir: Path | None = None,
         echo: bool = True, jobs: int = 1, prepare_first: bool = False,
-        force: bool = False, lines: str | None = None, patch: bool = False) -> dict:
+        force: bool = False, lines: str | None = None, patch: bool = False,
+        reuse_from: str | None = None) -> dict:
     """Drive the full matrix for one (star, element). Returns the run report.
 
     `force` (RYA-1315) re-runs every selected cell whatever the ledger says: the one-off for a
@@ -1966,6 +2078,15 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         _patch_rec = {"refit_lines": str(_lp),
                       "refit_lines_sha256": hashlib.sha256(_lp.read_bytes()).hexdigest(),
                       "reused_from": str(_stage)}
+        if reuse_from:
+            # RYA-730: finished cells not yet published, from a copy of data/results/band_products
+            _root = Path(reuse_from).resolve()
+            if not _root.is_dir():
+                raise MatrixError(f"--reuse-from {reuse_from}: no such directory")
+            if _root == (ROOT / "data" / "results" / "band_products").resolve():
+                raise MatrixError("--reuse-from needs a COPY of band_products: a run writes there")
+            _patch_rec["reused_from"] = str(_root)
+            _patch_rec["reused_per_deck"] = True
     if force and not any((ions, bands, instruments, engines, methods, pools)):
         raise MatrixError("--force re-runs work the ledger calls current; narrow it "
                           "(--band/--instrument/--engine/--ion/--pool), never the whole element")
@@ -2050,7 +2171,12 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
             if _patch_rec is not None and step["name"] == "derive_products":
                 step = {**step, "args": [*step["args"],
                                          "--refit-lines", _patch_rec["refit_lines"],
-                                         "--reuse-fits-from", _patch_rec["reused_from"]]}
+                                         "--reuse-fits-from",
+                                         _patch_rec["reused_from"] if not
+                                         _patch_rec.get("reused_per_deck") else
+                                         str(Path(_patch_rec["reused_from"]) /
+                                             Path(deck_out_dir(d.engine_deck)).relative_to(
+                                                 deck_out_dir("ts-lte")))]}
             # 🔴 WITHIN ONE RUN, DO NOT RE-DISPATCH AN IDENTICAL COMMAND.
             # The EW step is DECK-INDEPENDENT: `descriptor.key` carries no deck, so
             # all five decks over one (holding, band) invoke `measure_band_profilefit`
@@ -2156,7 +2282,7 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         if _eh:
             cell.status, cell.reason = HELD, _eh
             continue
-        _hold = cell_process_hold(d)
+        _hold = cell_process_hold(d) or deep_policy_hold(d)
         if _hold:
             cell.status, cell.reason = HELD, _hold
             continue
@@ -2375,11 +2501,11 @@ def _band_of(d: RunDescriptor, star: str) -> _Band:
     # By CONTAINMENT, not equality: the window was clipped to the holding's span,
     # so it is a sub-interval of the band it belongs to rather than the band itself.
     from config import synth_bands
+    gap = synth_bands.gap_band_for(d.element, d.lo_A, d.hi_A)
+    if gap is not None:
+        return _Band(gap)                    # RYA-730: its policy carries the same name
     declared = ""
-    # RYA-734: bands may nest (violet inside VIS); the window belongs to the NARROWEST band
-    # containing it. For non-overlapping bands this is the old first-containing answer.
-    for name, b in sorted(synth_bands.SYNTH_BANDS.items(),
-                          key=lambda kv: (kv[1].hi_A - kv[1].lo_A, kv[1].lo_A)):
+    for name, b in sorted(synth_bands.SYNTH_BANDS.items(), key=lambda kv: kv[1].lo_A):
         if b.lo_A <= d.lo_A and d.hi_A <= b.hi_A:
             declared = name
             break

@@ -35,7 +35,7 @@ def test_declared_gap_with_no_graded_lines(monkeypatch):
     """A theory-only ion must get coverage evidence even without graded lines."""
     monkeypatch.setattr(pr, "run_data_audit", lambda holding: None)
     monkeypatch.setattr(pr, "holding_spec", lambda holding_id: None)
-    monkeypatch.setattr(pr, "bands_for", lambda instrument: [])
+    monkeypatch.setattr(pr, "bands_for", lambda *_: [])
     monkeypatch.setattr(pr, "_instrument_span_A", lambda instrument: (9479, 26000))
     monkeypatch.setattr(pr, "graded_lines", lambda element, ion: [])
     monkeypatch.setattr(pr.telluric_policy, "applied_state", lambda holding_id: "unknown")
@@ -154,10 +154,7 @@ def test_no_reader_means_zero_reachable_lines_not_an_empty_pool():
 def test_band_edges_come_from_config_and_are_clipped_to_the_instrument():
     from config import synth_bands
     bands = dict((n, (lo, hi)) for n, lo, hi in pr.bands_for("harps"))
-    # RYA-734: violet (3781.5-4200) is nested in VIS and HARPS reaches it too
-    assert set(bands) == {"violet", "VIS"}, "HARPS reaches 378-691 nm and nothing else"
-    assert bands["violet"] == pytest.approx((synth_bands.SYNTH_BANDS["violet"].lo_A,
-                                             synth_bands.SYNTH_BANDS["violet"].hi_A))
+    assert set(bands) == {"VIS"}, "HARPS reaches 378-691 nm and nothing else"
     assert bands["VIS"][1] == pytest.approx(synth_bands.SYNTH_BANDS["VIS"].hi_A)
     stis = dict((n, (lo, hi)) for n, lo, hi in pr.bands_for("hst_stis"))
     assert stis["NIR"][1] == pytest.approx(10270.0), "clipped to the catalog reach"

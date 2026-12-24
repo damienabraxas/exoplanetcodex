@@ -121,13 +121,19 @@ def fingerprints(element: str, lo: float, hi: float) -> list[dict]:
             for f, r in rows(element, lo, hi)]
 
 
+_HOLDS: dict = {}
+
+
 def holds(species: str, w: float, tol_A: float = 0.02) -> str | None:
     """The overlay file carrying `species` at `w`, if any."""
     import pandas as pd
     el, ion = species.split()
-    tag = f"{el} {1 if ion == 'I' else 2 if ion == 'II' else 3}"
+    tag = f"{el} { {'I': 1, 'II': 2, 'III': 3, 'IV': 4}.get(ion, 0)}"
     for f in sorted(OVERLAY_ROOT.glob("*/atomic_lines.tsv")):
-        d = pd.read_csv(f, sep="\t", usecols=["element", "wave_A"])
-        if ((d.element.str.strip() == tag) & ((d.wave_A - w).abs() < tol_A)).any():
+        key = (str(f), f.stat().st_mtime_ns, tag)
+        if key not in _HOLDS:
+            d = pd.read_csv(f, sep="\t", usecols=["element", "wave_A"])
+            _HOLDS[key] = d.wave_A[d.element.str.strip() == tag].to_numpy(float)
+        if (np.abs(_HOLDS[key] - w) < tol_A).any():
             return str(f.relative_to(ROOT))
     return None

@@ -834,11 +834,15 @@ NLTE_CORRECTION_ELEMENTS = {
     # mismatch). Closes RYA-411. The grid pointer below still serves the (unused-for-Mn, HFS-
     # bypassed) EW-path + other stars; a production repoint to an Amarsi Mn δ-grid is the
     # RYA-527 fan-out follow-on. The +0.107 MPIA value is SUPERSEDED for the solar Mn gold.
-    'Mn': {'ion': 1, 'grid': 'Mn_Bergemann_MPIA.csv',   # SUPERSEDED for solar (RYA-546); EW-path only
-           'ref': 'SOLAR: Amarsi-2020 GALAH ab-initio HFS-resolved triplet δ +0.024 (RYA-546); '
-                  'EW-path grid: Bergemann group MPIA MAFAGS-OS scaled-Drawin (B&Gehren 2008) '
-                  '+0.107 = SUPERSEDED, repoint = RYA-527 fan-out',
-           'mpia_species': '25.01'},
+    # RYA-730: the production repoint is done. Table derived with full hyperfine structure for
+    # every graded line (scripts/extend_nlte_grid.py); the MPIA file stays as the old record.
+    'Mn': {'ion': 1, 'grid': 'Mn_Amarsi2020_PySME.csv',
+           'ref': 'Amarsi et al. 2020 (A&A 642, A62) departure grid via PySME, hyperfine-resolved; '
+                  'Mn I model atom of Bergemann et al. 2019 with ab-initio H collisions; '
+                  'RYA-730 PySME-derived deltas',
+           'flag': 'NLTE_Amarsi2020_PySME_1D',
+           # RYA-730: the table carries the 11 graded near-UV Mn II lines its atom can treat.
+           'nlte_ions': (1, 2)},
     # Si I — RYA-410: re-sourced onto the Amarsi-2020 PySME grid (closes the 55 Cnc
     # clamp). Cross-check PASSED (-0.013 vs MPIA -0.004). Si NLTE negligible in FGK.
     'Si': {'ion': 1, 'grid': 'Si_Amarsi2020_PySME.csv',

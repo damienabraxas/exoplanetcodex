@@ -48,7 +48,7 @@ GRADE_OF_POOL = {"codex": "Codex Grade", "deep": "Deep Grade", "reference": "Ref
 
 #: Ryan 2026-11-02/03 (docs/ORCHESTRATOR_RUNBOOK.md "only Deep is dropped"): no NEW Deep
 #: product; an existing one is corrected, never created. An unbuilt Deep cell owes nothing.
-DEEP_POLICY = "Deep dropped (Ryan 2026-11-03): no new Deep product; existing ones are only corrected"
+DEEP_POLICY = rm.DEEP_POLICY
 #: The canonical_gf fields a fit or its synthesis reads. A source tag or gf sigma edit
 #: (RYA-1311 cited Ca II 5001.48 to Asplund, log gf unchanged) moves none of them.
 GF_PHYSICS = ("physical_id", "species", "wavelength_air_A", "excitation_potential_eV",

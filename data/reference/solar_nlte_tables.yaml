@@ -128,3 +128,16 @@ tables:
         model: "CO5BOLD 3D + Linfor3D/NLTE (Steffen)"
         bibliography_key: harutyunyan2018_li
         citation: "Harutyunyan, Steffen, Mott et al. 2018, A&A 618, A16, Sect. 3.8: solar Delta A(3DNLTE-1DLTE) ~ +0.1 dex by grid (slight extrapolation) and by direct 3D NLTE / 1D LHD profile fits; 1D LTE 0.98 -> 3D NLTE 1.08 on the Kurucz 2005 flux atlas"
+  - element: Mn
+    ions: [I]
+    star: solar
+    source: data/reference/mn_scott2015/mn_scott2015_lines.csv
+    species_column: species
+    wavelength_column: wavelength_air_A
+    canonical_id_column: canonical_line_id
+    match_tol_A: 0.01
+    baseline: A_marcs_lte
+    legs: {3D: A_3d_nlte}
+    model: bergemann
+    bibliography_key: scott2015
+    citation: "Scott et al. 2015, A&A 573 A26, Table 1 (disk-centre EWs): 3D LTE plus the 1D NLTE correction computed for them by Bergemann (S_H = 1), minus MARCS LTE; not a consistent 3D NLTE solution (RYA-730). Bergemann et al. 2019 (A&A 631 A80, consistent 3D NLTE, flux) quote +0.15 for the higher-excitation lines and +0.22 for the resonance lines, with no per-line table"

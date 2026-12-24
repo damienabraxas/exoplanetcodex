@@ -57,8 +57,8 @@ def test_a_near_uv_line_reads_the_near_uv_list(monkeypatch, tmp_path):
     sys.path.insert(0, str(ROOT / "scripts"))
     import extend_nlte_grid as ext
     nuv = tmp_path / "atomic_lines.tsv"
-    nuv.write_text("element\twave_A\tlower_state_eV\twaals\trad\tstark\tupper_state_eV\tlower_j\tupper_j\n"
-                   "Ti 2\t3008.311\t1.5718\t-7.85\t8.32\t-6.44\t5.69\t4.5\t5.5\n")
+    nuv.write_text("element\twave_A\tlower_state_eV\twaals\trad\tstark\tupper_state_eV\tlower_j\tupper_j\tloggf\n"
+                   "Ti 2\t3008.311\t1.5718\t-7.85\t8.32\t-6.44\t5.69\t4.5\t5.5\t0.1\n")
     monkeypatch.setattr(ext, "NEARUV", (3000.0, 3780.0, nuv))
     monkeypatch.setattr(ext, "ELEMENT", "Ti")
     monkeypatch.setattr(ext, "ION", 2)

@@ -33,7 +33,7 @@ NEW = {
     'Na': {'ion': 1, 'grid': 'Na_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},
     'Mg': {'ion': 1, 'grid': 'Mg_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},
     'Ba': {'ion': 2, 'grid': 'Ba_Korotin2015.csv',      'flag': 'NLTE_Korotin2015_1D'},
-    'Mn': {'ion': 1, 'grid': 'Mn_Bergemann_MPIA.csv',   'flag': 'NLTE_MPIA_MAFAGS_1D'},  # gap-fill (stayed MPIA)
+    'Mn': {'ion': 1, 'grid': 'Mn_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},  # RYA-730, HFS-resolved
     'Si': {'ion': 1, 'grid': 'Si_Amarsi2020_PySME.csv', 'flag': 'NLTE_Amarsi2020_PySME_1D'},  # negligible, documented
 }
 
@@ -111,13 +111,14 @@ def test_ba_ii_corrected_and_ba_i_left_alone():
 
 # ── curate-first contract carried over to the new elements ───────────────────
 def test_mn_sizeable_si_clean_solar_nlte():
-    # the gap-fill characterisation: Mn I NLTE is real (~+0.10), Si I is negligible
+    # Mn I NLTE is real and positive (+0.034 on the Amarsi 2020 grid with quantum H collisions,
+    # RYA-730; the superseded scaled-Drawin table gave ~+0.10), Si I is negligible
     # (~−0.004 → registered as 'NLTE-clean & documented', not silently 1D-LTE).
     mn = np.median([N._mpia_element_delta('Mn', float(w), 5772, 4.438, 0.0)
                     for w in N._load_mpia_element_grid('Mn')['waves']])
     si = np.median([N._mpia_element_delta('Si', float(w), 5772, 4.438, 0.0)
                     for w in N._load_mpia_element_grid('Si')['waves']])
-    assert mn > 0.05                                   # Mn NLTE is sizeable
+    assert 0.02 < mn < 0.08                            # Mn NLTE is real
     assert abs(si) < 0.02                              # Si NLTE is negligible (clean)
 
 
