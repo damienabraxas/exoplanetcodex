@@ -1,3 +1,11 @@
+## 2026-12-24 — #658, #660-#661 landed on main (not yet merged into the RYA-1395 branch)
+
+> **Current as of `main` 19d6ff69** (PR #661).
+
+- **RYA-734** — `22cf7a3d` PR #658: solar K (ORCH publication). Record: the RYA-734 PR.
+- **RYA-730** — `c18020f9` PR #660: solar Mn (ORCH publication).
+- **RYA-730** — `19d6ff69` PR #661: Mn headline text (visible 3D NLTE value on Asplund's lines, 5.412 ± 0.047).
+
 ## 2026-12-15 — #655-#656 landed on main (not yet merged into the RYA-1395 branch)
 
 > **Current as of `main` 932cad9b** (PR #656).
