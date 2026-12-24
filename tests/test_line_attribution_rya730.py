@@ -70,3 +70,11 @@ def test_a_reused_fit_keeps_its_detection_result():
            "continuum_method": "x; applied; FREE CONTINUUM scale 1.01 (RYA-470)"}
     r = res_from_row(row, "s")
     assert not detection_verdict(r).ok and r["continuum_scale"] == "1.01"
+
+
+def test_a_free_continuum_note_is_not_a_continuum_change():
+    from pipeline.line_patch import continuum_drift
+    row = {"continuum_level": "1.0012",
+           "continuum_method": "deg 1; applied; FREE CONTINUUM scale 1.01023 (RYA-470)"}
+    assert not continuum_drift(row, 1.0012, "deg 1; applied")
+    assert continuum_drift(row, 1.0012, "deg 1; CONTINUUM_UNCONSTRAINED: 9 selected pixels")
