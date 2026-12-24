@@ -78,3 +78,12 @@ def test_a_free_continuum_note_is_not_a_continuum_change():
            "continuum_method": "deg 1; applied; FREE CONTINUUM scale 1.01023 (RYA-470)"}
     assert not continuum_drift(row, 1.0012, "deg 1; applied")
     assert continuum_drift(row, 1.0012, "deg 1; CONTINUUM_UNCONSTRAINED: 9 selected pixels")
+
+
+def test_a_stored_fit_survives_another_machine_but_not_a_moved_continuum():
+    """The two real cases that set the tolerance: arithmetic noise, and Mn I 3800.546."""
+    from pipeline.line_patch import continuum_drift
+    row = {"continuum_level": "0.8417328153666873", "continuum_method": "x; applied"}
+    assert continuum_drift(row, 0.8417328644520581, "x; applied") == ""
+    assert continuum_drift(row, 0.8417328153666873 * (1 + 8.5e-4), "x; applied")
+    assert continuum_drift(row, 0.8417328153666873, "x; not applied")
