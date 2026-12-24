@@ -971,7 +971,24 @@ def _cand_from_ew_artifact(linelist, ew_csv: Path, *, lo_A: float, hi_A: float,
             linelist["loggf"][hits[0]] = row.loggf_published
         print(f"  [{source_label}] applied Clear et al. (2026) log gf to {len(keep)} transitions")
     else:
-        keep, missing = _match_into_list(want.values, w_sorted, idx_sorted, tol_A=tol)
+        # RYA-730: a named set states each line's lower level, so it is matched with it. The
+        # Asplund line Mn I 4452.999 (EP 2.94, lab gf) was taken for a Kurucz line 0.001 A away
+        # (EP 3.77, 1000x weaker) and carried that line's identity and corrections.
+        _set_ep = (ew.loc[want.index, "ep_eV"].to_numpy(float)
+                   if source_label.startswith("lines-from-set") and "ep_eV" in ew.columns else None)
+        _ep_all = np.asarray(linelist["lower_state_eV"], dtype=float)
+        keep, missing = [], []
+        for _n, _w in enumerate(want.values):
+            _e = None if _set_ep is None else _set_ep[_n:_n + 1]
+            _k, _m = _match_into_list(np.array([_w]), w_sorted, idx_sorted, tol_A=tol,
+                                      want_ep=_e, ep_all=None if _e is None else _ep_all)
+            if _k and _e is not None and np.isfinite(_e[0]) \
+                    and abs(float(_ep_all[_k[0]]) - float(_e[0])) > _GRADED_MASK_EP_TOL_EV:
+                # only another transition is that near: look for the line's own components below
+                _m = [(float(_w), abs(float(w_A[_k[0]]) - float(_w)))]
+                _k = []
+            keep += _k
+            missing += _m
     if (missing and "ep_eV" in ew.columns and source_label.startswith("lines-from-set")
             and source_label != "lines-from-set:NI_CLEAR2026"
             and {"lower_state_cm1", "upper_state_cm1"} <= set(linelist.dtype.names)):

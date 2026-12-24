@@ -96,15 +96,18 @@ class Attribution:
         if not np.any(inside & (self.cls != "") & (self.cls != cls)):
             return 1.0                     # no other line of the element near: nothing to share
         from pipeline import abundances_derive as ad
+        from pipeline.synth_cache import CHUNK_STEP_A
         c = self.ctx
         x = np.arange(wave_A - half_A, wave_A + half_A + STEP_A / 2, STEP_A) / 10.0
         mol = {"use_molecules": True} if use_molecules else {}
+        # the cache's abundance node nearest the solar value: one synthesis, not four
+        trial = round(round(float(c["solar_A"]) / CHUNK_STEP_A) * CHUNK_STEP_A, 3)
 
         def flux(kind):
             return np.asarray(ad._synth_flux_at_abund(
                 x, c["atmosphere"], c["teff"], c["logg"], c["feh"], c["vturb"],
                 self._list(kind, cls), c["isotopes"], c["solar_abund"], self.element,
-                int(c["atom_code"]), float(c["solar_A"]), R=float(c["resolving_power"]),
+                int(c["atom_code"]), trial, R=float(c["resolving_power"]),
                 macroturbulence=float(c["macroturbulence"]), vsini=float(c["vsini"]),
                 tmp_dir=tmp_dir, **mol), float)
         none = flux("none")
