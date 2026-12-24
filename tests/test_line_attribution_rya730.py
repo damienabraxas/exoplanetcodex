@@ -87,3 +87,23 @@ def test_a_stored_fit_survives_another_machine_but_not_a_moved_continuum():
     assert continuum_drift(row, 0.8417328644520581, "x; applied") == ""
     assert continuum_drift(row, 0.8417328153666873 * (1 + 8.5e-4), "x; applied")
     assert continuum_drift(row, 0.8417328153666873, "x; not applied")
+
+
+@pytest.mark.parametrize("accepted,want", [("False", "CHECKED"), ("True", "OWED")])
+def test_a_merged_lines_undetected_feature_owes_no_correction(monkeypatch, accepted, want):
+    """Mn I 6827.162 sits in the feature fitted at 6827.502, which ENGINE-A's file lacks."""
+    from pipeline import line_coverage as lc
+    monkeypatch.setattr(lc.merged_lines, "components", lambda sp, w, ep=None: [6827.4])
+    monkeypatch.setattr(lc, "_ion_not_in_grid", lambda *a: "")
+    monkeypatch.setattr(lc, "_in_named_set", lambda *a: True)
+    pool = "SET-MN_THEORETICAL"
+    sel = [{"species": "Mn I", "wavelength_air_A": "6827.162", "fate": "not in this pool", "detail": ""},
+           {"species": "Mn I", "wavelength_air_A": "6827.502", "fate": "fitted", "detail": ""}]
+    lte = {"wavelength_air_A": "6827.502", "abundance": "5.7", "in_aggregate": accepted,
+           "excluded_reason": "" if accepted == "True" else "NOT-DETECTED: z = 0.8"}
+    other = {"wavelength_air_A": "5000.0", "abundance": "5.4", "in_aggregate": "True",
+             "nlte_delta_dex": "0.05"}
+    st, why = lc._line_in_treatment("Mn", "I", "VIS", "ENGINE-A", 6827.162, [(pool, sel[0])],
+                                    [(pool, [other])], [], {"I": {}}, [], ep=5.0,
+                                    fits_1d=[(pool, [lte])], sels=[(pool, sel)])
+    assert st == want, why
