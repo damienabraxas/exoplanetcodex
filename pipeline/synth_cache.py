@@ -294,6 +294,8 @@ def _chunk_flux(orig, w, trial, kw, extra):
 
     nodes = [A_ABSENT] if absent else (
         chunk_nodes(trial) if label is None else chunk_nodes(trial, dep[2], dep[3]))
+    if round(trial, 3) in nodes and abs(trial - round(trial, 3)) < 1e-9:
+        nodes = [round(trial, 3)]       # ON a node the other three carry weight exactly 0
     i0 = max(int((w.min() - PAD_NM - lo) / FINE_NM), 0)
     i1 = min(int((w.max() + PAD_NM - lo) / FINE_NM) + 2, grid.size)
     fl = [node(a_) for a_ in nodes]
