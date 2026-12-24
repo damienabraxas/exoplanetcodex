@@ -34,8 +34,11 @@ import numpy as np
 from pipeline.line_match import MATCH_TOL_A, match
 
 SYNTH_PREFIX = "SYNTHESIS: "
-#: the continuum is placed by the same code on the same flux; any difference is a change
-CONTINUUM_REL_TOL = 1e-9
+#: The continuum is placed by the same code on the same flux, but not always on the same machine.
+#: RYA-730, 787 Mn line/holding pairs fitted on Sirius (x86) and re-placed on the Mac (arm64): the
+#: levels differ by 1.3e-7 (median) and at most 1.4e-6, except one line that really moved (3800.546,
+#: 8.5e-4). 1e-5 of the flux sits between the two and is far below any fit's noise.
+CONTINUUM_REL_TOL = 1e-5
 
 
 class LinePatchError(SystemExit):
@@ -79,12 +82,25 @@ def res_from_row(row: dict, obs_source: str) -> dict:
             "sigma_A": _num(row.get("sigma_A")),
             "frac_rise_weaker": _num(row.get("frac_rise_weaker")),
             "edge_distance_dex": _num(row.get("edge_distance_dex")),
-            "red_chi2": _num(row.get("red_chi2"))}
+            "red_chi2": _num(row.get("red_chi2")),
+            # RYA-730: without these a reused NOT-DETECTED line skipped the detection test
+            # and entered the aggregate
+            "detection_z": _num(row.get("detection_z")), "a_upper": _num(row.get("a_upper")),
+            **_continuum_scale(row)}
+
+
+def _continuum_scale(row: dict) -> dict:
+    """The free-continuum scale (RYA-470), kept in the row's continuum_method text."""
+    import re
+    m = re.search(r"FREE CONTINUUM scale (\S+) \(RYA-470\)", row.get("continuum_method") or "")
+    return {"continuum_scale": m.group(1)} if m else {}
 
 
 def continuum_applied(method: str) -> bool:
     """Whether the recorded continuum was divided out: the loop writes `<method>; <reason>`
-    and the reason of an applied level is `applied`."""
+    and the reason of an applied level is `applied`. The free-continuum note (RYA-470) that may
+    follow is not part of it (RYA-730)."""
+    method = (method or "").split("; FREE CONTINUUM scale ", 1)[0]
     return bool(method) and method.rsplit("; ", 1)[-1].startswith("applied")
 
 

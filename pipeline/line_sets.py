@@ -44,6 +44,11 @@ STAR_ID = {"Sun": "solar"}
 #: Those lines are in no graded pool, so before this they were never fitted at all (K: ~150
 #: K I/II/III lines). Their product is Theoretical Codex grade, never Reference or Codex.
 AUTO_UNGRADED = "every_ungraded_canonical_line"
+#: RYA-730: `auto: every_graded_canonical_line` is the other half: every line WITH a published gf
+#: uncertainty, at any depth. The GRADED pool stops at depth 0.60 and drops a line of unknown
+#: depth, REFERENCE takes laboratory gf only, and no new Deep product is made, so 119 graded Mn
+#: lines were selected by nothing. Expanded only for the elements the template names.
+AUTO_GRADED = "every_graded_canonical_line"
 AUTO_WINDOW_A = (3000.0, 25000.0)
 _SOURCES_CACHE: dict = {}
 
@@ -54,7 +59,7 @@ def load_sources() -> list[dict]:
         return _SOURCES_CACHE["specs"]
     specs = []
     for spec in yaml.safe_load(SOURCES.read_text())["sets"]:
-        if spec.get("auto") == AUTO_UNGRADED:
+        if spec.get("auto") in (AUTO_UNGRADED, AUTO_GRADED):
             specs += _expand_auto(spec)
         else:
             specs.append(spec)
@@ -62,30 +67,40 @@ def load_sources() -> list[dict]:
     return specs
 
 
+def _auto_mask(canon: pd.DataFrame, kind: str) -> pd.Series:
+    """The canonical rows an automatic set holds. A wide hyperfine pattern is one line, listed
+    at its strongest row, so its other rows are left out (RYA-730)."""
+    from pipeline.gf_grades import is_gf_graded
+    g = is_gf_graded(canon)
+    return ((g if kind == AUTO_GRADED else ~g) & canon.wavelength_air_A.between(*AUTO_WINDOW_A)
+            & canon.species.astype(str).str.match(r"^[A-Z][a-z]? [IVX]+$")
+            & ~canon.adjudication_status.astype(str).str.contains("hfs_fragment_of_|duplicate_of_"))
+
+
 def _expand_auto(tpl: dict) -> list[dict]:
-    """One spec per element with at least one ungraded canonical line in the window."""
+    """One spec per element with at least one such canonical line in the window."""
     canon = pd.read_csv(CANONICAL, low_memory=False, usecols=["species", "wavelength_air_A",
                                                              "gf_tier", "nist_grade", "gf_sigma_dex",
                                                              "lab_source_tag", "adjudication_status",
                                                              "log_gf", "line_id",
                                                              "excitation_potential_eV"])
-    from pipeline.gf_grades import is_gf_graded
-    ung = canon[~is_gf_graded(canon) & canon.wavelength_air_A.between(*AUTO_WINDOW_A)
-                & canon.species.astype(str).str.match(r"^[A-Z][a-z]? [IVX]+$")]
+    ung = canon[_auto_mask(canon, tpl["auto"])]
+    named = tpl.get("elements")
     out = []
     for el in sorted({str(sp).split()[0] for sp in ung.species}):
-        spec = {k: v for k, v in tpl.items() if k != "auto"}
+        if named and el not in named:
+            continue
+        spec = {k: v for k, v in tpl.items() if k not in ("auto", "elements")}
         spec["name"] = tpl["name"].replace("{EL}", el.upper())
         spec["element"] = el
-        spec["_auto"] = AUTO_UNGRADED
+        spec["_auto"] = tpl["auto"]
         out.append(spec)
     return out
 
 
 def _auto_rows(spec: dict) -> list[dict]:
-    from pipeline.gf_grades import is_gf_graded
     canon = pd.read_csv(CANONICAL, low_memory=False)
-    m = (~is_gf_graded(canon) & canon.wavelength_air_A.between(*AUTO_WINDOW_A)
+    m = (_auto_mask(canon, spec["_auto"])
          & canon.species.astype(str).str.match(rf"^{spec['element']} [IVX]+$"))
     rows = []
     for _, r in canon[m].sort_values(["species", "wavelength_air_A"]).iterrows():
@@ -93,14 +108,14 @@ def _auto_rows(spec: dict) -> list[dict]:
         rows.append({"species": r.species, "line_id": str(r.line_id),
                      "wavelength_air_A": f"{w:.4f}".rstrip("0").rstrip("."),
                      "ep_eV": f"{float(r.excitation_potential_eV):.4f}",
-                     "loggf": f"{float(r.log_gf):.3f}", "band": _band_name(w),
+                     "loggf": f"{float(r.log_gf):.3f}", "band": _band_name(w, spec["element"]),
                      "gf_source": str(r.get("gf_tier") or "")})
     return rows
 
 
-def _band_name(w: float) -> str:
-    from config.synth_bands import SYNTH_BANDS
-    return next((n for n, b in SYNTH_BANDS.items() if b.lo_A <= w < b.hi_A), "none")
+def _band_name(w: float, element: str | None = None) -> str:
+    from config.synth_bands import bands_for_element
+    return next((n for n, b in bands_for_element(element).items() if b.lo_A <= w < b.hi_A), "none")
 
 
 THEORETICAL_CODEX = "THEORETICAL_CODEX"
@@ -146,7 +161,7 @@ def _tol(text: str) -> float:
 
 
 def _source_rows(spec: dict) -> list[dict]:
-    if spec.get("_auto") == AUTO_UNGRADED:
+    if spec.get("_auto"):
         return _auto_rows(spec)
     with (ROOT / spec["source"]).open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(l for l in fh if not l.startswith("#")))

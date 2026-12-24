@@ -106,6 +106,20 @@ DECKS = {
                       atmosphere_family="<3D> STAGGER (Magic et al. 2013)",
                       node_coords="Teff 5777 / logg 4.44 — STAGGER, NOT MARCS 5750/4.5",
                       read_via="direct"),
+    # RYA-730 -- Mn, the Bergemann et al. 2019 atom (198 Mn I + 81 Mn II levels). 1D staged and
+    # gated in RYA-534 (Mn_gerber2023.prov.json, PASS on 6013/6021). The vendor spells the 1D
+    # files MN; the abundance axis (4.3 and up in 0.1 steps) is read from the aux.
+    "Mn": dict(Z=25, atom="atom.mn281kbc",
+               aux="auxData_MN_MARCS_Mar-15-2023.dat",
+               grid="NLTEgrid4TS_MN_MARCS_Mar-15-2023.bin"),
+    "Mn@mean3D": dict(Z=25, atom="atom.mn281kbc",
+                      aux="auxData_Mn_STAGGERmean3D_May-17-2021_marcs_names.txt",
+                      grid="NLTEgrid4TS_Mn_STAGGERmean3D_May-17-2021.bin",
+                      atmos=str(ROOT / "data" / "atmospheres" / "stagger_avg3d_rya442"
+                                / "sun_avg3d_stagger.mod"),
+                      atmosphere_family="<3D> STAGGER (Magic et al. 2013)",
+                      node_coords="Teff 5777 / logg 4.44 — STAGGER, NOT MARCS 5750/4.5",
+                      read_via="direct"),
     "Fe": dict(Z=26, atom="atom.fe607a",
                aux="auxData_Fe_MARCS_May-07-2021.dat",
                grid="NLTEgrid4TS_Fe_MARCS_May-07-2021.bin"),
@@ -382,9 +396,9 @@ def nlte_ion_capability(element: str, ion) -> tuple:
         stage = int(parse_ion(ion))
     except (KeyError, ValueError, TypeError):
         return (None, "")
-    ok = reach.get(stage)
-    if ok is None:
-        return (None, "")
+    # A stage a MEASURED atom does not contain (Mn IV in atom.mn281kbc) has no levels to depart:
+    # that is a no, not an unknown (RYA-730: Mn IV cells would have run and returned LTE).
+    ok = reach.get(stage, False)
     if ok:
         return (True, "")
     note = FE_II_NLTE_LIMIT if (element == "Fe" and stage == 2) else (
@@ -759,6 +773,32 @@ _NODE_TOL_LOGG = 0.05
 _NODE_TOL_FEH = 0.01
 
 
+def _row_whose_record_is_the_node(element: str, rows: list[dict], tol_teff: float,
+                                  tol_feh: float) -> dict:
+    """The ONE of several aux rows claiming the same node and A(X) whose binary record
+    names that node (RYA-730). None, or more than one, is refused: a choice between them
+    would be a guess about which star the departures belong to."""
+    binf = f"{GT}/{DECKS[element]['grid']}"
+    if not os.path.exists(binf):
+        raise GerberDeckError(f"missing Gerber deck binary (Sirius-only): {binf}")
+    good, names = [], []
+    with open(binf, "rb") as fh:
+        for r in rows:
+            fh.seek(r["pointer"] - 1)
+            name = fh.read(_DECK_ID_BYTES).decode("ascii", "replace").strip()
+            names.append(name)
+            n = _node_from_model_name(name)
+            if (n is not None and abs(n[0] - r["teff"]) <= tol_teff
+                    and abs(n[1] - r["logg"]) <= 0.06 and abs(n[2] - r["feh"]) <= tol_feh):
+                good.append(r)
+    if len(good) != 1:
+        raise GerberDeckError(
+            f"{element}: {len(rows)} aux rows claim the same node and A(X)="
+            f"{rows[0]['abundance']:.2f}, and {len(good)} of their records name it "
+            f"(records: {names}). Refusing to choose between them.")
+    return good[0]
+
+
 def read_deck_node(element: str, teff: float, logg: float, feh: float,
                    abundance: float, *, tol_teff: float = _NODE_TOL_TEFF,
                    tol_logg: float = _NODE_TOL_LOGG,
@@ -789,6 +829,12 @@ def read_deck_node(element: str, teff: float, logg: float, feh: float,
             f"for a different star.")
 
     hit = min(node_rows, key=lambda r: abs(r["abundance"] - abundance))
+    # RYA-730. The Mn <3D> aux calls all seven of its Teff 5777 models solar ([Fe/H] 0.0 in
+    # the column AND in the alias), so seven rows claim this node at every A(X). The records
+    # name themselves; the row whose record IS this node is the one to read.
+    same = [r for r in node_rows if abs(r["abundance"] - hit["abundance"]) <= 1e-6]
+    if len(same) > 1:
+        hit = _row_whose_record_is_the_node(element, same, tol_teff, tol_feh)
     if hit["feh_from_name"]:
         # RYA-1035. Reached only if a caller asks for one of the rows whose metallicity
         # column disagreed with its own model name -- which means the row was written
@@ -963,6 +1009,73 @@ def _interpolate(element: str, node: str, teff: float, logg: float, feh: float,
 _CACHE: dict[tuple, dict] = {}
 
 
+#: RYA-730: folder of departure files extracted from a deck on the host that holds it, for a host
+#: without room for the binary (Mn: 37 GB for 37 files of 0.2 MB). Written by
+#: scripts/extract_gerber_departures.py.
+EXTRACT_ENV = "CODEX_GERBER_EXTRACT"
+
+
+def _sha256(path) -> str:
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _from_extract(element: str, teff: float, logg: float, feh: float, abundance: float) -> str:
+    """The interpolator's own file for this node, from a checksummed extract. Refuses anything the
+    extract does not hold: a missing node is an error, never a neighbour and never LTE."""
+    import json
+    d = Path(os.environ[EXTRACT_ENV])
+    man = json.loads((d / f"{element}.json").read_text(encoding="utf-8"))
+    cfg = DECKS[element]
+    if man["grid"] != cfg["grid"]:
+        raise GerberDeckError(f"{element}: extract is of {man['grid']}, the deck is {cfg['grid']}")
+    if man["atmosphere_sha256"] != _sha256(deck_atmosphere(element)):
+        raise GerberDeckError(f"{element}: extract was made on another model atmosphere")
+    node = f"{teff:.0f}/{logg:+.2f}/{feh:+.2f}/{abundance:.2f}"
+    rec = man["nodes"].get(node)
+    if rec is None:
+        raise GerberDeckError(f"{element}: extract {d} holds no departures at {node}")
+    p = d / rec["file"]
+    if _sha256(p) != rec["sha256"]:
+        raise GerberDeckError(f"{element}: {p} does not match its checksum")
+    return str(p)
+
+
+def _interpolate_once(element: str, node: str, teff: float, logg: float, feh: float,
+                      abundance: float, workdir: str) -> str:
+    """`_interpolate`, kept on disk: one vendor run per deck node per machine, not per process.
+
+    The same few dozen abundance nodes were recomputed by every cell, 5 s each (RYA-730). The
+    key holds everything the interpolator is given -- the printed node values and the identity
+    (path, size, mtime) of the binary, the grid, its index and the atmosphere -- so a restaged
+    deck is a new key. The file is the interpolator's own output, byte for byte."""
+    if os.environ.get("CODEX_SYNTH_CACHE", "1") == "0":
+        return _interpolate(element, node, teff, logg, feh, abundance, workdir)
+    import hashlib
+    import shutil
+    import tempfile
+    from pipeline.synth_cache import cache_dir
+    cfg = DECKS[element]
+    if os.environ.get(EXTRACT_ENV) and not os.path.exists(f"{GT}/{cfg['grid']}"):
+        return _from_extract(element, teff, logg, feh, abundance)
+    ident = [element, f"{teff:.0f}", f"{logg:+.2f}", f"{feh:+.2f}", f"{abundance:.2f}"]
+    for p in (INTERP, f"{GT}/{cfg['grid']}", f"{GT}/{cfg['aux']}", deck_atmosphere(element)):
+        if not os.path.exists(p):
+            return _interpolate(element, node, teff, logg, feh, abundance, workdir)
+        st = os.stat(p)
+        ident.append(f"{os.path.realpath(p)}:{st.st_size}:{st.st_mtime_ns}")
+    d = cache_dir() / "departures"
+    d.mkdir(exist_ok=True)
+    out = d / f"{element}_{abundance:.2f}_{hashlib.sha256('|'.join(ident).encode()).hexdigest()[:24]}.dat"
+    if not out.exists():
+        src = _interpolate(element, node, teff, logg, feh, abundance, workdir)
+        fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+        os.close(fd)
+        shutil.copyfile(src, tmp)
+        os.replace(tmp, out)
+    return str(out)
+
+
 def departures_at_abundance(element: str, teff: float, logg: float, feh: float,
                             abundance: float) -> dict:
     """Departures at an ARBITRARY A(X), interpolated along the deck's abundance axis.
@@ -1126,7 +1239,7 @@ def for_node(element: str, teff: float, logg: float, feh: float,
         _CACHE[key] = parsed
         return parsed
 
-    dep_path = _interpolate(element, node, teff, logg, feh, a_deck, workdir or default_workdir())
+    dep_path = _interpolate_once(element, node, teff, logg, feh, a_deck, workdir or default_workdir())
     parsed = read_departure_file(dep_path)
 
     # Verify against the file's OWN footer, not against our intent.

@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline.species import parse_ion, _INT2ROMAN
 from pipeline import pysme_nlte as pn                     # noqa: E402
+from pipeline.element_overlay import overlay_for           # noqa: E402
 from pipeline.element_prepare import (SYNTH_LISTS, OUT, engine_a_table,  # noqa: E402
                                       engine_a_provenance)
 
@@ -50,30 +51,79 @@ ELEMENT = ""
 ION = 1
 
 
+def _gap_list(wl: float):
+    """The list of the element's gap band holding this line (RYA-730), else None."""
+    from config.synth_bands import GAP_BANDS, gap_band_for
+    g = gap_band_for(ELEMENT, wl, wl)
+    return GAP_BANDS[g].linelist if g else None
+
+
 def _synth_rows(wl: float) -> pd.DataFrame:
     path = NEARUV[2] if NEARUV[0] <= wl < NEARUV[1] else GES
     for lo, f in SYNTH_LISTS:
         if wl >= lo:
             path = f
+    path = _gap_list(wl) or path
     key = (path, ELEMENT, ION)
     if key not in _LL:
-        d = pd.read_csv(path, sep="\t", low_memory=False,
-                        usecols=["element", "wave_A", "lower_state_eV", "waals", "rad", "stark", "upper_state_eV", "lower_j", "upper_j"])
+        cols = ["element", "wave_A", "lower_state_eV", "waals", "rad", "stark", "upper_state_eV", "lower_j", "upper_j", "loggf"]
+        d = pd.read_csv(path, sep="\t", low_memory=False, usecols=cols)
+        ov = overlay_for(path)                   # RYA-734: the element's own added lines
+        if ov.exists():
+            d = pd.concat([d, pd.read_csv(ov, sep="\t", low_memory=False, usecols=cols)], ignore_index=True)
         _LL[key] = d[d.element == f"{ELEMENT} {ION}"]
     return _LL[key]
 
 
+def _canonical() -> pd.DataFrame:
+    """This element's canonical_gf rows, read once per process."""
+    if ("canonical", ELEMENT) not in _LL:
+        cg = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False,
+                         usecols=["species", "wavelength_air_A", "excitation_potential_eV", "log_gf",
+                                  "gf_sigma_dex", "line_id", "adjudication_status"])
+        _LL["canonical", ELEMENT] = cg[cg.species.astype(str).str.startswith(ELEMENT + " ")]
+    return _LL["canonical", ELEMENT]
+
+
+def strength(loggf, ep, wl):
+    """Predicted weak-line strength at the solar temperature: log gf - 5040/5777 EP + log(wl/5000)."""
+    return loggf - 5040.0 / 5777.0 * ep + np.log10(wl / 5000.0)
+
+
+def theoretical_lines(smin: float) -> list:
+    """RYA-730: the ungraded lines of this ion strong enough to show in the Sun, by `strength`.
+    Weaker ones give no measurement for a departure term to correct (docs/audit/rya730)."""
+    c = _canonical()
+    c = c[(c.species == f"{ELEMENT} {_INT2ROMAN[ION]}") & c.gf_sigma_dex.isna()
+          & c.wavelength_air_A.between(3000, 24846)
+          & ~c.adjudication_status.astype(str).str.contains("hfs_fragment_of_|duplicate_of_")]
+    s = strength(c.log_gf.astype(float), c.excitation_potential_eV.astype(float), c.wavelength_air_A.astype(float))
+    return sorted(round(float(w), 3) for w in c.wavelength_air_A[s >= smin])
+
+
 def atomic(wl: float):
     """(log gf, EP, E_up, vdW) -- gf/EP from canonical_gf, vdW from the synthesis list."""
-    cg = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False,
-                     usecols=["species", "wavelength_air_A", "excitation_potential_eV", "log_gf"])
-    m = cg[(cg.species == f"{ELEMENT} {_INT2ROMAN[ION]}") & ((cg.wavelength_air_A - wl).abs() < 0.01)]
+    cg = _canonical()
+    frag = cg.adjudication_status.astype(str).str.extract(r"hfs_fragment_of_([^;,\s]+)")[0]
+    m = cg[frag.isna() & (cg.species == f"{ELEMENT} {_INT2ROMAN[ION]}") & ((cg.wavelength_air_A - wl).abs() < 0.01)]
+    if len(m) > 1 and m.gf_sigma_dex.notna().sum() == 1:
+        m = m[m.gf_sigma_dex.notna()]            # the graded line; prepare only asks for those
     if len(m) != 1:
         raise ValueError(f"{ELEMENT} {_INT2ROMAN[ION]} {wl}: {len(m)} canonical rows within 0.01 A")
-    loggf, ep = float(m.log_gf.iloc[0]), float(m.excitation_potential_eV.iloc[0])
+    # RYA-730: a wide IR hyperfine pattern is several canonical rows; the line's gf is their sum
+    loggf = float(m.log_gf.iloc[0])
+    parts = cg.log_gf[frag == str(m.line_id.iloc[0])].astype(float)
+    if len(parts):
+        loggf = float(np.log10(10 ** loggf + (10 ** parts).sum()))
+    ep = float(m.excitation_potential_eV.iloc[0])
     ll = _synth_rows(wl)
     s = ll[((ll.wave_A - wl).abs() < 0.05) & ((ll.lower_state_eV - ep).abs() < 0.03)]
     if ION != 1:
+        # RYA-730: the hyperfine components of ONE transition are one identified line
+        if len(s) > 1 and len(s[["lower_j", "upper_j"]].drop_duplicates()) == 1 \
+                and not s.duplicated().any() \
+                and s.upper_state_eV.max() - s.upper_state_eV.min() < 0.0015:
+            s = s.sort_values("loggf", ascending=False).head(1)
         if len(s) != 1:
             raise ValueError(f"{ELEMENT} {ION} {wl}: need one identified synthesis component, got {len(s)}")
         row = s.iloc[0]
@@ -86,18 +136,92 @@ def atomic(wl: float):
     return loggf, ep, ep + 12398.42 / wl, (vw if vw > 0 else 0.0)
 
 
+def hfs_components(wl: float, ep: float, loggf: float, jl: float, ju: float):
+    """[(wave, log gf)] the synthesis uses for this line, scaled to its canonical total; None
+    when it is one component. Only for an element in the hyperfine overlay (RYA-730), so other
+    elements' tables are derived as they were."""
+    from pipeline import hfs_overlay
+    d = hfs_overlay.read(ELEMENT)
+    if d.empty:
+        return None
+    d = d[(d.element == f"{ELEMENT} {ION}") & ((d.parent_wave_A - wl).abs() <= 0.02)
+          & ((d.lower_state_eV - ep).abs() <= 0.01)]
+    if len(d):
+        w, f = d.wave_A.to_numpy(float), d.gf_fraction.to_numpy(float)
+    else:
+        path = NEARUV[2] if NEARUV[0] <= wl < NEARUV[1] else GES
+        for lo, f_ in SYNTH_LISTS:
+            if wl >= lo:
+                path = f_
+        ll = _synth_rows(wl)
+        s = ll[(ll.element == f"{ELEMENT} {ION}") & ((ll.wave_A - wl).abs() < (0.5 if wl < 9200 else 2.6))
+               & ((ll.lower_state_eV - ep).abs() <= 0.005) & (ll.lower_j == jl) & (ll.upper_j == ju)]
+        if len(s) < 2:
+            return None
+        g = 10 ** s.loggf.to_numpy(float)
+        w, f = s.wave_A.to_numpy(float), g / g.sum()
+    return [(float(a), loggf + float(np.log10(b))) for a, b in zip(w, f)]
+
+
 #: wavelength -> why its levels could not be resolved (RYA-1315). One unlabelled line used
 #: to abort every other line in the batch; it is now held, printed, and written to provenance.
 UNLABELLED: dict = {}
 
 
-def build_lines(waves):
+#: RYA-730: how far a grid level may sit from the line list's own level energy, J being equal
+STRICT_TOL_EV = 0.01
+
+
+def strict_labels(wl: float, ep: float):
+    """(term_lo, term_up, J_lo, J_up, E_up) of the line's OWN two levels, or ValueError.
+
+    `labels_by_selection_rules` takes the nearest allowed level within 0.06 eV and never compares
+    its J with the line's. Among thousands of ungraded lines that picks a neighbour: Mn I 3100.28
+    (a4P 1/2 - 7.3805 eV, J 3/2) got a collapsed 6P level at J "0". The list gives both levels'
+    energy and J, so the grid level must agree with them; a level the grid holds only in a
+    J-averaged group is not this level, and the line is held."""
+    ll = _synth_rows(wl)
+    s = ll[((ll.wave_A - wl).abs() < 0.12) & ((ll.lower_state_eV - ep).abs() < 0.01)]
+    if not len(s):
+        raise ValueError(f"{ELEMENT} {ION} {wl}: no synthesis row")
+    # the transition that carries the line: most gf, components of one J pair summed
+    s = s.assign(gf=10 ** s.loggf.astype(float), e=s.upper_state_eV.round(3))
+    jl, ju, _ = s.groupby(["lower_j", "upper_j", "e"]).gf.sum().idxmax()
+    eup = float(s[(s.lower_j == jl) & (s.upper_j == ju)].upper_state_eV.iloc[0])
+    if ELEMENT in pn._LABEL_TABLE:
+        g = pn._label_levels(ELEMENT)
+    else:
+        from pipeline.nlte_bfactor_synth import read_amarsi_grid
+        g = read_amarsi_grid(ELEMENT)
+    E, J = np.asarray(g.get("energy"), float), np.asarray(g.get("J"), float)
+    conf, term = g.get("conf"), g.get("term")
+    idx = np.asarray(pn._ion_level_indices(g, ELEMENT, ION))
+
+    def level(e, j, end):
+        c = [i for i in idx if abs(E[i] - e) <= STRICT_TOL_EV and abs(J[i] - j) < 0.01]
+        if not c:
+            raise ValueError(f"{ELEMENT}: the grid has no {end} level at {e:.3f} eV with J={j:g}")
+        i = min(c, key=lambda k: abs(E[k] - e))
+        return i, f"{pn.decode_grid_label(conf[i])} {pn.decode_grid_label(term[i])}"
+
+    il, tl = level(ep, jl, "lower")
+    iu, tu = level(eup, ju, "upper")
+    if ("*" in tl.split()[-1]) == ("*" in tu.split()[-1]):
+        raise ValueError(f"{ELEMENT}: {tl} and {tu} have the same parity")
+    return tl, tu, float(jl), float(ju), eup
+
+
+def build_lines(waves, strict: bool = False):
     out = []
     for wl in waves:
         try:
             data = atomic(wl)
             loggf, ep, eup, vw = data[:4]
-            tl, tu, jl, ju, note = pn.labels_by_selection_rules(ELEMENT, ep, eup, ion=ION)
+            if strict:
+                tl, tu, jl, ju, eup = strict_labels(wl, ep)
+                note = ""
+            else:
+                tl, tu, jl, ju, note = pn.labels_by_selection_rules(ELEMENT, ep, eup, ion=ION)
         except ValueError as exc:
             UNLABELLED[wl] = str(exc)
             print(f"  {wl:10.3f} HELD: {exc}", flush=True)
@@ -107,7 +231,11 @@ def build_lines(waves):
             print(f"  {wl:10.3f} HELD: {UNLABELLED[wl]}", flush=True)
             continue
         line = (wl, loggf, ep, jl, eup, ju, tl, tu, vw)
-        out.append(line + (None, data[4]) if ION != 1 else line)
+        # RYA-730: a hyperfine-split line is derived component by component, as it is measured.
+        comps = hfs_components(wl, ep, loggf, jl, ju)
+        out.append(line + (comps, data[4]) if ION != 1 else line + (comps,) if comps else line)
+        if comps:
+            print(f"  {'':10s} {len(comps)} hyperfine components", flush=True)
         print(f"  {wl:10.3f} loggf={loggf:+.3f} EP={ep:.3f} {tl} -> {tu} "
               f"(J{jl:.1f}->{ju:.1f}) vdW={vw:.1f}" + (f"  [{note}]" if note else ""), flush=True)
     return out
@@ -151,6 +279,11 @@ def main(argv=None) -> int:
     ap.add_argument("--solar-only", action="store_true")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--theoretical-min-strength", type=float, metavar="S",
+                    help="RYA-730: extend to the ungraded lines whose predicted strength is at least S, "
+                         "instead of the graded lines prepare lists")
+    ap.add_argument("--rederive", default="", metavar="W,W,...",
+                    help="RYA-730: replace these banked lines' rows, labels by strict_labels")
     ap.add_argument("--from-line-coverage", action="store_true",
                     help="RYA-734: take the lines from the per-line gate (ENGINE-A rows owed "
                          "because an AGGREGATED line has no delta), every grade, not only the "
@@ -175,15 +308,29 @@ def main(argv=None) -> int:
                 & (lc.species == f"{ELEMENT} {_INT2ROMAN[ION]}")
                 & lc.evidence.astype(str).str.startswith("fitted in 1D LTE but no ENGINE-A")]
         new = sorted({round(float(w), 3) for w in lc.wavelength_air_A})
-        why = f"line coverage: {len(new)} aggregated {ELEMENT} {_INT2ROMAN[ION]} lines had no ENGINE-A row"
+        what = f"line coverage: {len(new)} aggregated {ELEMENT} {_INT2ROMAN[ION]} lines had no ENGINE-A row"
     else:
         new = sorted({round(m["wavelength_A"], 3) for m in rep["nlte_missing"]
                       if m["species"] == f"{ELEMENT} {_INT2ROMAN[ION]}"})
-        why = f"prepare check D: {len(new)} gf-graded {ELEMENT} {_INT2ROMAN[ION]} lines had no ENGINE-A row"
-    print(f"{len(banked)} banked lines, {len(new)} lines prepare says the table lacks")
+        what = f"prepare check D: {len(new)} gf-graded {ELEMENT} {_INT2ROMAN[ION]} lines had no ENGINE-A row"
+    if a.theoretical_min_strength is not None:
+        new = [w for w in theoretical_lines(a.theoretical_min_strength)
+               if not any(abs(w - b) < 0.01 for b in banked)]
+        what = (f"RYA-730: {len(new)} ungraded {ELEMENT} {_INT2ROMAN[ION]} lines with predicted "
+                f"strength >= {a.theoretical_min_strength}")
+    redo = sorted(float(x) for x in a.rederive.split(",") if x)
+    if redo:
+        lost = [w for w in redo if w not in banked]
+        if lost:
+            raise SystemExit(f"--rederive names lines the table does not hold: {lost}")
+        old = old[~((old.ion.map(parse_ion) == ION) & old.wave_A.isin(redo))]
+        new = sorted({*new, *redo})
+        what += f"; {len(redo)} banked lines re-derived with their own upper/lower J: {redo}"
+    strict = bool(redo) or a.theoretical_min_strength is not None
+    print(f"{len(banked)} banked lines, {len(new)} lines the table lacks")
     if not new:
         return 0
-    new_lines = build_lines(new)
+    new_lines = build_lines(new, strict=True) if strict else build_lines(new)
 
     if a.solar_only:
         print("\nNON-REGRESSION -- the banked lines, re-derived by this atomic-data path:")
@@ -229,14 +376,18 @@ def main(argv=None) -> int:
         prov.setdefault("created", {"ticket": "RYA-1311", "date": str(date.today()),
                                     "grid": "Amarsi 2020 GALAH PySME departure grid (pysme_nlte)",
                                     "note": "new table; no banked rows to regress against"})
+    if a.theoretical_min_strength is not None:
+        # the coverage gate reads this: weaker ungraded lines are HELD with that reason, not owed
+        prov.setdefault("theoretical_min_strength_by_ion", {})[str(ION)] = a.theoretical_min_strength
     prov.setdefault("extensions", []).append({
         "ticket": os.environ.get("CODEX_TICKET", "RYA-1233"), "date": str(date.today()),
         "ion": ION, "added_waves": sorted({r["wave_A"] for r in rows}),
-        "why": why,
+        "why": what,
         "atomic_data": ("log gf + EP from canonical_gf (the values the measurement used); vdW "
                         "from the covering synthesis list (RYA-410 rule); labels by "
-                        "pysme_nlte.labels_by_selection_rules"),
-        "existing_rows": "untouched", "script": "scripts/extend_nlte_grid.py"})
+                        + ("pysme_nlte.labels_by_selection_rules" if not strict
+                           else "strict_labels (both levels' energy and J)")),
+        "existing_rows": f"re-derived: {redo}" if redo else "untouched", "script": "scripts/extend_nlte_grid.py"})
     nd = {round(w, 3) for w in zero} | {round(w, 3) for w in new
                                         if not any(abs(r["wave_A"] - w) < 0.01 for r in rows)}
     if nd:

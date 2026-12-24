@@ -37,7 +37,8 @@ def _row(wave, tol=0.02):
 def test_den_hartog_triplet_adjudicated_and_clears_gf_firewall():
     for wave, gf in ((6013.51, -0.354), (6016.67, -0.181), (6021.82, -0.054)):
         r = _row(wave)
-        assert r['adjudication_status'] == 'adjudicated_rya468'
+        # RYA-730 re-read the values from Den Hartog's own table, so the status now names that
+        assert r['adjudication_status'] in ('adjudicated_rya468', 'adopted_rya730_lab_table')
         assert abs(float(r['log_gf']) - gf) < 1e-3
         assert 'Den Hartog' in r['loggf_reference'] and 'ApJS 194' in r['loggf_reference']
         assert 'VALD3' not in r['loggf_reference'] and 'K0' not in r['loggf_reference']

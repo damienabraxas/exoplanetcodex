@@ -259,3 +259,75 @@ bands:
       (scripts/rya1214_build_k_band.py). 3,958 lines; C I 43, O I 3, N I 0. The builder
       excludes 1,586 molecular VALD rows (CO 787, CN 750, OH 49) by design — molecules
       enter as .bsyn lists (RYA-1207).
+
+# ── GAP BANDS (RYA-730) ──────────────────────────────────────────────────────────────────
+# Wavelengths between the bands above that a wired holding reaches and no synthesis list
+# covered: 3780-4200 A (GES v6 starts at 4200) and the edges of the CRIRES+ J and H products.
+# "Every line, UV to IR" (Ryan 2026-12-22) needs them. They are ELEMENT-SCOPED: an element not
+# named in `elements` never sees them, so no finished element gains an owed cell or a changed
+# identity. Add an element here to run it in the gaps.
+#   policy   the regime whose rules apply (pipeline/band_policy.py); synthesis route only
+#   raw      the VALD extract the list is built from (scripts/rya730_build_gap_lists.py)
+# Half-widths are derived: 20.51 sigma_D at the band centre (the invariant above).
+gap_bands:
+  violet:
+    policy: VIS
+    elements: [Mn]
+    lo_A: 3780.0
+    hi_A: 4200.0
+    anchor_A: 3990.0
+    linelist: data/linelists/gap_bands/violet_3780_4200/atomic_lines.tsv
+    raw: vald_solar_raw.txt
+    half_width_A: 0.46
+    min_sep_A: 4.0
+    n_lines: 40
+    use_molecules: true
+    # The local upper envelope is a pseudo-continuum here (Ca II H and K wings, CN 3883), the
+    # near-UV case (RYA-1189): measured per line, never divided out.
+    continuum:
+      apply: false
+    half_width_note: 20.51 sigma_D at the 3990 A band centre (0.4641 -> 0.46), RYA-967's rule.
+    build_hint: build it with `scripts/rya730_build_gap_lists.py`
+  J:
+    policy: NIR
+    elements: [Mn]
+    replaces: J-edge      # the same CRIRES+ J pixels, from NIR's own edge: one line, one band
+    lo_A: 13000.0
+    hi_A: 13489.5
+    anchor_A: 13244.75
+    linelist: data/linelists/gap_bands/j_13000_13490/atomic_lines.tsv
+    raw: vald_solar_ir_9500_17000_hfson_raw.txt
+    half_width_A: 1.54
+    min_sep_A: 4.0
+    n_lines: 40
+    use_molecules: true
+    half_width_note: 20.51 sigma_D at the 13244.75 A band centre (1.5404 -> 1.54), RYA-967's rule.
+    build_hint: build it with `scripts/rya730_build_gap_lists.py`
+  H-blue:
+    policy: H
+    elements: [Mn]
+    lo_A: 14943.0
+    hi_A: 15007.11
+    anchor_A: 14975.0
+    linelist: data/linelists/gap_bands/hblue_14943_15008/atomic_lines.tsv
+    raw: vald_solar_ir_9500_17000_hfson_raw.txt
+    half_width_A: 1.74
+    min_sep_A: 4.0
+    n_lines: 40
+    use_molecules: true
+    half_width_note: 20.51 sigma_D at the 14975 A band centre (1.7416 -> 1.74), RYA-967's rule.
+    build_hint: build it with `scripts/rya730_build_gap_lists.py`
+  H-red:
+    policy: H
+    elements: [Mn]
+    lo_A: 17493.69
+    hi_A: 17585.2
+    anchor_A: 17539.4
+    linelist: data/linelists/gap_bands/hred_17493_17586/atomic_lines.tsv
+    raw: vald_solar_ir_17000_25000_hfson_raw.txt
+    half_width_A: 2.04
+    min_sep_A: 4.0
+    n_lines: 40
+    use_molecules: true
+    half_width_note: 20.51 sigma_D at the 17539.4 A band centre (2.0399 -> 2.04), RYA-967's rule.
+    build_hint: build it with `scripts/rya730_build_gap_lists.py`

@@ -167,6 +167,10 @@ def _in_synthesis_list(species: str, w: float) -> str | None:
     for lo, f in SYNTH_LISTS:
         if w >= lo:
             path = f
+    from config.synth_bands import GAP_BANDS, gap_band_for
+    _gap = gap_band_for(species.split()[0], w, w)
+    if _gap is not None:
+        path = GAP_BANDS[_gap].linelist
     if path is None:
         from config.constants import ISPEC_DIR
         path = ISPEC_DIR / \
@@ -179,10 +183,12 @@ def _in_synthesis_list(species: str, w: float) -> str | None:
         return None
     if path not in _SYN:
         _SYN[path] = pd.read_csv(path, sep="\t", usecols=["element", "wave_A"], low_memory=False)
-    d = _SYN[path]
     el, ion = species.split()
-    tag = f"{el} {1 if ion == 'I' else 2}"
-    hit = d[(d.element == tag) & ((d.wave_A - w).abs() < 0.02)]
+    tag = f"{el} { {'I': 1, 'II': 2, 'III': 3, 'IV': 4}.get(ion, 0)}"
+    if (path, tag) not in _SYN:                  # one species' rows: a set can hold thousands of lines
+        _SYN[(path, tag)] = _SYN[path][_SYN[path].element == tag]
+    d = _SYN[(path, tag)]
+    hit = d[(d.wave_A - w).abs() < 0.02]
     return str(path.relative_to(ROOT)) if len(hit) and path.is_relative_to(ROOT) else (
         str(path) if len(hit) else None)
 
@@ -297,10 +303,10 @@ def prepare(star: str, element: str) -> dict:
         mt = spec.get("match") or {}
         if "canonical_id_col" in mt and str(r.get(mt["canonical_id_col"], "")).strip():
             # the set's OWN join (RYA-1169 / RYA-1058), not a wavelength window
-            hit = canon[canon.line_id.astype(str) == str(r[mt["canonical_id_col"]]).strip()]
+            hit = sp_all[sp_all.line_id.astype(str) == str(r[mt["canonical_id_col"]]).strip()]
         else:
             tol = float(mt.get("canonical_tol_A", 0.012))
-            hit = canon[(canon.species == sp) & ((canon.wavelength_air_A - w).abs() <= tol)]
+            hit = sp_all[(sp_all.species == sp) & ((sp_all.wavelength_air_A - w).abs() <= tol)]
         a_gf = float(r[c["loggf"]]) if str(r.get(c["loggf"], "")).strip() not in ("", "nan") else None
         a_sig = (float(r[c["loggf_sigma"]]) if "loggf_sigma" in c
                  and str(r.get(c["loggf_sigma"], "")).strip() not in ("", "nan") else None)
@@ -319,8 +325,8 @@ def prepare(star: str, element: str) -> dict:
             # same physical line. Adding a second row beside it is never read -- the resolver
             # takes the nearest -- so the authors' gf silently never reaches the synthesis.
             from pipeline.gf_resolver import WTOL, EPTOL
-            near = canon[(canon.species == sp) & ((canon.wavelength_air_A - w).abs() <= WTOL)
-                         & ((canon.excitation_potential_eV - ep).abs() <= EPTOL)]
+            near = sp_all[(sp_all.species == sp) & ((sp_all.wavelength_air_A - w).abs() <= WTOL)
+                         & ((sp_all.excitation_potential_eV - ep).abs() <= EPTOL)]
             if len(hit) == 0 and len(near):
                 row["canonical"] = f"NEAR {','.join(near.line_id.astype(str))} -- join explicitly"
                 row["add_refused"] = ("canonical row within the resolver tolerance; set "
@@ -398,12 +404,14 @@ def prepare(star: str, element: str) -> dict:
     # 13000-15000 and 17500-19400 A) has no cell, and an NLTE row for it is wasted compute.
     windows = sorted({(d.lo_A, d.hi_A) for d in rm.expand(star, element, engines=["ts-lte"],
                                                           methods=["synthesis"], pools=["codex"])})
+    from pipeline import solar_nlte_tables           # one read per species, not one per line
+    _cited = {sp: solar_nlte_tables.deltas(element, sp.split()[1], sorted(set(map(float, q))), "1D", star=star)
+              for sp, q in graded.groupby(graded.species.astype(str)).wavelength_air_A}
     for _, g in graded.iterrows():
         sp, w = str(g.species), float(g.wavelength_air_A)
         if not any(lo <= w <= hi for lo, hi in windows):
             continue
-        from pipeline import solar_nlte_tables
-        cited = solar_nlte_tables.deltas(element, sp.split()[1], [w], "1D", star=star)
+        cited = w in _cited[sp]
         if not is_culled(sp, w) and not cited and not nlte_has_line(table, provenance, sp, w):
             rep["nlte_missing"].append({"species": sp, "wavelength_A": w})
     rep["nlte_table"] = str(nlte.relative_to(ROOT)) if nlte.exists() else None

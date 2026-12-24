@@ -138,6 +138,128 @@ def test_engine_a_line_the_grid_records_as_not_derivable_is_held(tmp_path, monke
     assert "not derivable" in st["ENGINE-A"]["evidence"]
 
 
+def test_the_grid_file_named_in_the_registry_is_read():
+    """RYA-730: the registry entry is a dict; read as a path it found nothing for any element."""
+    nd = lc._not_derivable("Mn", "I")
+    assert len(nd) > 258 and any("too weak" in v for v in nd.values())
+    assert "Mn III" in lc._ion_not_in_grid("Mn", "III") and not lc._ion_not_in_grid("Mn", "II")
+
+
+def _set_cell(tmp_path, monkeypatch, sel, fits, lines, in_set):
+    """One cell of the named set MY_SET, with its selection and per-treatment line files."""
+    arts = [_csv(tmp_path / "KI_x_SYNTH_SET-MY_SET_selection.csv",
+                 [{"species": "K I", "wavelength_air_A": w, "log_gf": -1, "gf_tier": "K",
+                   "gf_graded": False, "fate": f, "detail": d} for w, f, d in sel])]
+    for t, rows in fits.items():
+        arts.append(_csv(tmp_path / f"KI_x_SYNTH_SET-MY_SET_{t}_lines.csv",
+                         [{"wavelength_air_A": w, "abundance": 5.1, "in_aggregate": "True",
+                           "excluded_reason": "", "nlte_delta_dex": ""} for w in rows]))
+    _setup(tmp_path, monkeypatch, lines, arts)
+    rep = lc.rm.REPORT_DIR / "inputs_hashes.json"
+    d = json.loads(rep.read_text())
+    rep.write_text(json.dumps({k.replace("|GRADED", "|SET-MY_SET"): v for k, v in d.items()}))
+    monkeypatch.setattr(lc, "_SETS", {"MY_SET": {("K I", w) for w in in_set}})
+    monkeypatch.setattr(lc.merged_lines, "components", lambda *a: [])
+
+
+def test_a_blend_is_checked_only_in_the_treatments_that_fitted_it(tmp_path, monkeypatch):
+    """RYA-730: 8000.30 was fitted inside the feature at 8000.00 in LTE. It is checked there, and
+    owed in the treatment that has no row for that feature (it used to be checked everywhere)."""
+    lines = [_line(8000.0, "red-optical"), _line(8000.3, "red-optical")]
+    _set_cell(tmp_path, monkeypatch,
+              [(8000.0, "fitted", ""), (8000.3, "component", "component of the feature fitted at 8000.000")],
+              {"1D-LTE": [8000.0], "ENGINE-B-NLTE": [8100.0]}, lines, [8000.0, 8000.3])
+    cov = lc.line_coverage("solar", "K", coverage_rows=_rows("1D-LTE", "ENGINE-B-NLTE"))
+    st = {(r["wavelength_air_A"], r["treatment"]): r for r in cov["rows"]}
+    assert st[8000.3, "1D-LTE"]["status"] == lc.CHECKED
+    assert "feature fitted at 8000.000" in st[8000.3, "1D-LTE"]["evidence"]
+    assert st[8000.3, "ENGINE-B-NLTE"]["status"] == lc.OWED
+
+
+def test_a_pool_with_no_nlte_level_pair_holds_its_own_lines_only(tmp_path, monkeypatch):
+    lines = [_line(8000.0, "red-optical"), _line(8010.0, "red-optical")]
+    _set_cell(tmp_path, monkeypatch, [(8000.0, "fitted", ""), (8010.0, "fitted", "")],
+              {"1D-LTE": [8000.0, 8010.0], "ENGINE-B-NLTE": [8100.0]}, lines, [8000.0])
+    (lc.rm.REPORT_DIR / "empty_pools.json").write_text(json.dumps({
+        "solar|K|I|red-optical|kpno|solar_kpno|gerber-nlte|SYNTH|SET-MY_SET": {
+            "why": "NLTE was requested for K I but NOT ONE of the 1 pooled lines carries an "
+                   "NLTE label, so ..."}}))
+    cov = lc.line_coverage("solar", "K", coverage_rows=_rows("ENGINE-B-NLTE"))
+    st = {r["wavelength_air_A"]: r["status"] for r in cov["rows"]}
+    assert st == {8000.0: lc.HELD, 8010.0: lc.OWED}
+
+
+def test_a_line_grouped_by_its_strongest_component_belongs_to_that_feature(tmp_path, monkeypatch):
+    """8000.00's strongest component is 8000.10, grouped with 8000.50; the record says "not in this
+    pool" of its centroid. 8005.00 has no fitted neighbour and stays owed."""
+    lines = [_line(w, "red-optical") for w in (8000.0, 8000.5, 8005.0)]
+    _set_cell(tmp_path, monkeypatch, [(8000.0, "not in this pool", ""), (8000.5, "fitted", ""),
+                                      (8005.0, "not in this pool", "")],
+              {"1D-LTE": [8000.5]}, lines, [8000.0, 8000.5, 8005.0])
+    monkeypatch.setattr(lc.merged_lines, "components", lambda s, w, ep: [w + .1, w - .1])
+    st = {r["wavelength_air_A"]: r["status"]
+          for r in lc.line_coverage("solar", "K", coverage_rows=_rows("1D-LTE"))["rows"]}
+    assert st == {8000.0: lc.CHECKED, 8000.5: lc.CHECKED, 8005.0: lc.OWED}
+
+
+def test_a_correction_needs_an_accepted_lte_abundance(tmp_path, monkeypatch):
+    lines = [_line(8000.0, "red-optical"), _line(8010.0, "red-optical")]
+    arts = [_sel(tmp_path, [(8000.0, "fitted", ""), (8010.0, "fitted", "")]),
+            _fit(tmp_path, "1D-LTE", [(8000.0, "False", "SYNTHESIS: edge_pinned", ""),
+                                      (8010.0, "True", "", "")])]
+    _setup(tmp_path, monkeypatch, lines, arts)
+    cov = lc.line_coverage("solar", "K", coverage_rows=_rows("ENGINE-A"))
+    st = {r["wavelength_air_A"]: r["status"] for r in cov["rows"]}
+    assert st == {8000.0: lc.CHECKED, 8010.0: lc.OWED}
+
+
+def test_a_close_neighbour_is_credited_only_if_it_was_in_the_pool(tmp_path, monkeypatch):
+    lines = [_line(8000.0, "red-optical"), _line(8000.03, "red-optical")]
+    for n, (in_set, want) in enumerate((([8000.0, 8000.03], lc.CHECKED), ([8000.0], lc.OWED))):
+        d = tmp_path / str(n)
+        d.mkdir()
+        with monkeypatch.context() as mp:
+            _set_cell(d, mp, [(8000.0, "fitted", ""), (8000.03, "fitted", "")],
+                      {"1D-LTE": [8000.0]}, lines, in_set)
+            cov = lc.line_coverage("solar", "K", coverage_rows=_rows("1D-LTE"))
+        st = {r["wavelength_air_A"]: r["status"] for r in cov["rows"]}
+        assert st == {8000.0: lc.CHECKED, 8000.03: want}
+
+
+def test_a_merged_line_is_found_at_its_own_component_and_no_other(tmp_path, monkeypatch):
+    """The J-band lab line 13281.490 is fitted at its strongest component, 13281.621."""
+    lst = ROOT / "data/linelists/gap_bands/j_13000_13490/atomic_lines.tsv"
+    if not lst.exists():
+        import pytest
+        pytest.skip("J list not on this host")
+    comps = lc.merged_lines.components("Mn I", 13281.48998275273, 2.9197)
+    assert any(abs(x - 13281.621) < 2e-3 for x in comps)
+    assert lc.merged_lines.components("Mn I", 13281.48998275273, 3.5) == []      # another lower level
+
+
+def test_the_indexed_nearest_row_equals_a_full_scan():
+    import random
+    rnd = random.Random(1)
+    rows = [{"wavelength_air_A": str(round(5000 + rnd.random() * 3, 2))} for _ in range(400)]
+    rows += [{"wavelength_air_A": ""}, {}]
+
+    def scan(w, tol):
+        best, hit = tol, None
+        for r in rows:
+            try:
+                d = abs(float(r["wavelength_air_A"]) - w)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if d <= best:
+                best, hit = d, r
+        return hit
+    for _ in range(3000):
+        w, tol = 5000 + rnd.random() * 3, rnd.choice((0.0011, 0.005, 0.05))
+        assert lc._nearest(rows, w, tol) is scan(w, tol)
+    assert lc._nearest(rows, float(rows[7]["wavelength_air_A"]), 0.01) is scan(
+        float(rows[7]["wavelength_air_A"]), 0.01)
+
+
 def test_a_line_in_a_band_gap_is_owed(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch, [_line(13397.06, None)], [])   # on CRIRES+ J pixels
     cov = lc.line_coverage("solar", "K", coverage_rows=[])

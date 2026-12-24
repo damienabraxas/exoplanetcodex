@@ -153,6 +153,8 @@ LINELIST_MATCH_TOL_EPKEY_A = 0.020
 #: not a physical one. Nothing depends on where inside it the cut sits: distinct
 #: transitions at one wavelength differ by ~1 eV, which is 200x this.
 EP_MATCH_TOL_EV = 0.005
+#: Largest gap between neighbouring components of one hyperfine cluster (`gf_resolver`, RYA-730).
+CLUSTER_GAP_A = 0.10
 
 _ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6}
 
@@ -278,10 +280,29 @@ def resolve_lines(element: str, ion: str, wavelengths, linelist,
             f"{len(ws)} wavelengths but {len(eps)} excitation potentials — these are "
             f"per-line parallel arrays and a length mismatch would silently key a line "
             f"on its neighbour's EP (RYA-871)")
+    # RYA-730: an Mn pattern is wider than the EP-keyed window, so a windowed sum loses components
+    # and reads as a gf mismatch (6013.51: -0.783 for a line of -0.354). For an element in the
+    # hyperfine overlay the line gf is the sum over its whole cluster: the rows of one lower level
+    # with no gap above CLUSTER_GAP_A, which is the cluster `gf_resolver` puts one canonical gf on.
+    from pipeline import hfs_overlay
+    wide = len(hfs_overlay.read(element)) > 0
+    lgf = ll.log_gf.to_numpy()
     rows = []
     for i, w in enumerate(ws):
         ep = eps[i]
         tol = LINELIST_MATCH_TOL_A if ep is None else LINELIST_MATCH_TOL_EPKEY_A
+        if ep is not None and wide:
+            same = np.flatnonzero(np.abs(lep - ep) <= EP_MATCH_TOL_EV)
+            same = same[np.argsort(lw[same])]
+            part = np.split(same, np.flatnonzero(np.diff(lw[same]) > CLUSTER_GAP_A) + 1)
+            part = [c for c in part if len(c) > 1
+                    and np.abs(lw[c] - w).min() <= tol]
+            if len(part) == 1:
+                c = part[0]
+                rows.append({"wavelength_air_A": w, "ep_eV": float(lep[c].mean()),
+                             "log_gf": float(np.log10(np.sum(10.0 ** lgf[c]))),
+                             "resolved": True, "unresolved_why": ""})
+                continue
         m = np.abs(lw - w) <= tol
         if ep is not None:
             m = m & (np.abs(lep - ep) <= EP_MATCH_TOL_EV)

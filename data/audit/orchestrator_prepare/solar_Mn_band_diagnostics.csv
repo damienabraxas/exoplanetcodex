@@ -1,0 +1,22 @@
+ion,band,holding,wavelength_air_A,A_1d_lte,in_aggregate,note
+I,H,solar_crires_plus_h_rya1232,15159.05,5.39,True,"ungraded gf (Kurucz 2007 theory); 3 lines, 1D LTE, median 5.390, scatter 0.049. Sirius 2026-12-22, derive_band_products --lines-tier all"
+I,H,solar_crires_plus_h_rya1232,15217.423,5.348,True,ungraded gf (Kurucz 2007 theory)
+I,H,solar_crires_plus_h_rya1232,15261.882,5.445,True,ungraded gf (Kurucz 2007 theory)
+I,K,solar_crires_plus_k_rya1219,,,False,not measured: none of the 115 Mn I rows reaches the selection floor (theoretical depth 0.15). Sirius 2026-12-22
+II,NIR,solar_kpno_molecfit_corrected,9199.8413,,False,not measured: the only Mn II row sits on the band edge (EP 13.44 eV) and the 9203-12976 A synthesis list holds no Mn II line. Checked 2026-12-22
+III,VIS,,,,False,"strength estimate (Saha-Boltzmann at the line-forming layer, list gf): all 476 lines have central depth below 1e-6, about a thousand times under the noise of our best atlas. The theoretical-gf cells test each one against the spectrum. 2026-12-22"
+III,red-optical,,,,False,"strength estimate (Saha-Boltzmann at the line-forming layer, list gf): all 278 lines have central depth below 1e-6, about a thousand times under the noise of our best atlas. The theoretical-gf cells test each one against the spectrum. 2026-12-22"
+IV,VIS,,,,False,"strength estimate (Saha-Boltzmann at the line-forming layer, list gf): all 10 lines have central depth below 1e-6, about a thousand times under the noise of our best atlas. The theoretical-gf cells test each one against the spectrum. 2026-12-22"
+II,violet,solar_kpno_kurucz2005_corrected,,,False,"theoretical gf only: measured line by line in the theoretical-gf cells of this run, results in the line coverage table. 2026-12-22"
+I,H-blue,solar_crires_plus_h_rya1232,,,False,"theoretical gf only: measured line by line in the theoretical-gf cells of this run, results in the line coverage table. 2026-12-22"
+II,H,solar_crires_plus_h_rya1094,15382.625,,False,"theoretical gf (Kurucz), 1D LTE: not detected, A < 8.35. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,H,solar_crires_plus_h_rya1094,15407.898,,False,"theoretical gf (Kurucz), 1D LTE: no chi2 minimum. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,H,solar_crires_plus_h_rya1094,15596.066,,False,"theoretical gf (Kurucz), 1D LTE: not detected, A < 8.43. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,H,solar_crires_plus_h_rya1094,15615.701,,False,"theoretical gf (Kurucz), 1D LTE: not detected, A < 8.01. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,H,solar_crires_plus_h_rya1094,15732.464,,False,"theoretical gf (Kurucz), 1D LTE: no chi2 minimum. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,H,solar_crires_plus_h_rya1094,15741.828,,False,"theoretical gf (Kurucz), 1D LTE: not detected, A < 9.36. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,H,solar_crires_plus_h_rya1094,17370.78,,False,"theoretical gf (Kurucz), 1D LTE: not detected, A < 8.02. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,H-red,solar_crires_plus_h_rya1232,17582.712,,False,"theoretical gf (Kurucz), 1D LTE: not detected, A < 8.63. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,K,solar_crires_plus_k_rya1219,20860.773,,False,"theoretical gf (Kurucz), 1D LTE: no usable fit (ran to A = 7.86). Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,K,solar_crires_plus_k_rya1219,20889.931,,False,"theoretical gf (Kurucz), 1D LTE: not detected, A < 7.75. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"
+II,K,solar_crires_plus_k_rya1219,20996.724,,False,"theoretical gf (Kurucz), 1D LTE: no chi2 minimum. Sirius 2026-12-22, derive_band_products MN_THEORETICAL"

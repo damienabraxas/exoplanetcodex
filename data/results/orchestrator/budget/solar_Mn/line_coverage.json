@@ -1,0 +1,1720 @@
+{
+ "star": "solar",
+ "element": "Mn",
+ "n_lines": 10174,
+ "n_owed_line_rows": 0,
+ "done": true,
+ "sections": [
+  {
+   "species": "Mn I",
+   "band": "(none)",
+   "treatment": "(none)",
+   "status": "HELD",
+   "checked": 0,
+   "held": 91,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 85,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 24,
+   "held": 61,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 85,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 51,
+   "held": 34,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 85,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 85,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 51,
+   "held": 34,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 85,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 51,
+   "held": 34,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 3,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-blue",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 2,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 1,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 2,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 2,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 2,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 2,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 2,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 2,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "H-red",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 2,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 22,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 6,
+   "held": 16,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 22,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 21,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 22,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 22,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 21,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 22,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "J",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 21,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 65,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 13,
+   "held": 52,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 65,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 63,
+   "held": 2,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 65,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 65,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 63,
+   "held": 2,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 65,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "K",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 63,
+   "held": 2,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 162,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 19,
+   "held": 143,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 162,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 104,
+   "held": 58,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 162,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 162,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 104,
+   "held": 58,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 162,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "NIR",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 104,
+   "held": 58,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 2267,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 168,
+   "held": 2099,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 14,
+   "held": 2253,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 984,
+   "held": 1283,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 2267,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 2267,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 979,
+   "held": 1288,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 2267,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "VIS",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 979,
+   "held": 1288,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 1142,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 175,
+   "held": 967,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1142,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 268,
+   "held": 874,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 1142,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1142,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 270,
+   "held": 872,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1142,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "near-UV",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 270,
+   "held": 872,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 1694,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 48,
+   "held": 1646,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1694,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 702,
+   "held": 992,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 1694,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1694,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 702,
+   "held": 992,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1694,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 702,
+   "held": 992,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 513,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 134,
+   "held": 379,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 512,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 182,
+   "held": 331,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 513,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 513,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 182,
+   "held": 331,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 513,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn I",
+   "band": "violet",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 182,
+   "held": 331,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 7,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 7,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 7,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 7,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 7,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 7,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1,
+   "held": 6,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "H-red",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 3,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 3,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 3,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 3,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 3,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "K",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 3,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 35,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 35,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 35,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 21,
+   "held": 14,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 35,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 35,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 21,
+   "held": 14,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 35,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "NIR",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 21,
+   "held": 14,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 1466,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1466,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1466,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 88,
+   "held": 1378,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 1466,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1466,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 88,
+   "held": 1378,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1466,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "VIS",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 88,
+   "held": 1378,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 702,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "ENGINE-A",
+   "status": "DONE",
+   "checked": 11,
+   "held": 691,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 702,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 12,
+   "held": 690,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 702,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 702,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 12,
+   "held": 690,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 702,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "near-UV",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 12,
+   "held": 690,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 1043,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1043,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 1043,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 131,
+   "held": 912,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 1043,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 1043,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 131,
+   "held": 912,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 1043,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 131,
+   "held": 912,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 107,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 107,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 107,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "DONE",
+   "checked": 2,
+   "held": 105,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 107,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 107,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "DONE",
+   "checked": 2,
+   "held": 105,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 107,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn II",
+   "band": "violet",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 2,
+   "held": 105,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 476,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 476,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 476,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 476,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 476,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 476,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 476,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 476,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "VIS",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 476,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 278,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 278,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 278,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 278,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 278,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 278,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 278,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 278,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn III",
+   "band": "red-optical",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 278,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "1D-LTE",
+   "status": "DONE",
+   "checked": 10,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "ENGINE-A",
+   "status": "HELD",
+   "checked": 0,
+   "held": 10,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "ENGINE-A-3DNLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 10,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "ENGINE-B-NLTE",
+   "status": "HELD",
+   "checked": 0,
+   "held": 10,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-gerber",
+   "status": "DONE",
+   "checked": 10,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "synth-1D-LTE-openmulti3d",
+   "status": "DONE",
+   "checked": 10,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "synth-1D-NLTE-openmulti3d",
+   "status": "HELD",
+   "checked": 0,
+   "held": 10,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "synth-mean3D-LTE-gerber-stagger",
+   "status": "DONE",
+   "checked": 10,
+   "held": 0,
+   "owed": 0
+  },
+  {
+   "species": "Mn IV",
+   "band": "VIS",
+   "treatment": "synth-mean3D-NLTE-gerber-stagger",
+   "status": "HELD",
+   "checked": 0,
+   "held": 10,
+   "owed": 0
+  }
+ ],
+ "artifacts_digest": "d15bc0376390cc401b69ea3a5f2966b179502f20fd00bb8dd08f163ed46b7b82"
+}

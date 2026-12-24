@@ -278,6 +278,9 @@ class LineMeasurement:
     #: on routes with no chi2 surface (EW inversion) and on decks with an abundance axis.
     detection_z: float | None = None
     a_upper: float | None = None
+    #: RYA-730 -- share of the element's absorption in the fit window that belongs to this line's
+    #: ion and gf class (pipeline.line_attribution). None where it was not measured.
+    own_share: float | None = None
     #: RYA-959 — the OBSERVED core depth and the width the integrated EW implies against
     #: it, as COLUMNS. Both are computed at measurement time to decide the width verdict,
     #: and writing them only into `excluded_reason` would repeat exactly the RYA-911

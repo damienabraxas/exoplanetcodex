@@ -63,6 +63,7 @@ CITE = {"wood2013_ti2": "Wood et al. 2013 (ApJS 208, 27)", "lawler2014_v1": "Law
         "lawler2001_eu2": "Lawler et al. 2001 (ApJ 563, 1075)",
         # parsed from the paper's own PDF (rya1268_parse_lab_pdfs.py); Ca I keys carry ":<ExptRef>"
         "bw2006_ti1": "Blackwell-Whitehead et al. 2006 (MNRAS 373, 1603)",
+        "bwb2007_mn": "Blackwell-Whitehead & Bergemann 2007 (A&A 472, L43)",
         "bw2011_mn1": "Blackwell-Whitehead et al. 2011 (A&A 525, A44)",
         "denhartog2021_ca1": "Den Hartog et al. 2021 (ApJS 255, 27)",
         "lawler2018_co2": "Lawler et al. 2018 (ApJS 238, 7)",

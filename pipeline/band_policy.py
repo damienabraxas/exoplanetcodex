@@ -280,6 +280,21 @@ def resolve(wavelength_A: float) -> BandPolicy:
         f"policy has no validated method — declare it before measuring in it.")
 
 
+def resolve_window(element: str, lo_A: float, hi_A: float) -> BandPolicy:
+    """The policy of an element's window: `resolve` on its midpoint, except in one of the
+    element's gap bands (RYA-730), which carries its parent regime's rules under its own name
+    and is synthesis-only (the parent's profile-fit cells already cover the wavelengths)."""
+    from dataclasses import replace
+    from config.synth_bands import GAP_SPECS, gap_band_for
+    g = gap_band_for(element, lo_A, hi_A)
+    if g is None:
+        return resolve(0.5 * (lo_A + hi_A))
+    parent = next(p for p in POLICIES if p.name == GAP_SPECS[g]["policy"])
+    return replace(parent, name=g, lo_A=float(GAP_SPECS[g]["lo_A"]), hi_A=float(GAP_SPECS[g]["hi_A"]),
+                   permitted_methods=("synthesis",),
+                   forbidden_methods=("interval-integration", "profile-fit"))
+
+
 def check_intake(wavelength_A: float, method: str, *, instrument: str = "") -> BandPolicy:
     """Gate a measurement request. Loud, never silently downgraded.
 

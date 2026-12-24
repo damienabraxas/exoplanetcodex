@@ -146,12 +146,12 @@ elements:
   Mn:
     ion: "I"
     dimensionality: {regime: "3D-NLTE (Asplund2021)", solar_corr_dex: "see Asplund2021", cite: "Asplund2021"}
-    departure: {regime: "NLTE (sizeable +)", solar_corr_dex: "~+0.10 (repo median)", cite: "Bergemann&Gehren2008 (A&A 492,823); MAFAGS (repo)"}
-    grid: {status: HAVE, source: "Mn_Bergemann_MPIA.csv (RYA-165)"}
+    departure: {regime: "NLTE (sizeable +)", solar_corr_dex: "+0.034 (repo median, 136 lines)", cite: "Amarsi+2020 (A&A 642,A62); model atom Bergemann+2019 (A&A 631,A80)"}
+    grid: {status: HAVE, source: "Mn_Amarsi2020_PySME.csv (RYA-730)"}
     indicators: {lines: "Mn I optical (9 measured); HFS strong", in_data: true}
     hazards: "HFS-heavy (VALD HFS-on); NLTE+HFS both matter"
     verdict: LOCKED
-    verified_in_repo: {registry: "NLTE_CORRECTION_ELEMENTS[Mn]", grid_file: "Mn_Bergemann_MPIA.csv"}
+    verified_in_repo: {registry: "NLTE_CORRECTION_ELEMENTS[Mn]", grid_file: "Mn_Amarsi2020_PySME.csv"}
 
 # ── GET-GRID round-2 (RYA-401) — PROBED live; all 6 are DOCUMENTED GAPS (no grid ────
 # vendored, none fabricated). Empirical source reality (RYA-401, 2026-06-21):

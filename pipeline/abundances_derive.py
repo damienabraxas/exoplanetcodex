@@ -742,6 +742,18 @@ def _load_synth_resources(linelist_file: str = None,
             ll, _n_lab = apply_sidecar(ll, path, element=nlte_label_element)
             if _n_lab:
                 print(f"  [synth] NLTE level labels merged from the sidecar: {_n_lab} lines")
+        if _n_ov:                            # RYA-730: the overlay lines' own NLTE labels
+            from pipeline.element_overlay import overlay_for as _ov_for
+            from pipeline.nlte_label_sidecar import apply_sidecar as _ov_labels
+            ll, _n_ol = _ov_labels(ll, _ov_for(path), element=nlte_label_element)
+            print(f"  [synth] element overlay NLTE labels: {_n_ol} lines")
+        # RYA-730: hyperfine components for this element's lines that GES carries unsplit. After
+        # the labels (components inherit them), before canonical gf (the total stays canonical).
+        from pipeline.hfs_overlay import apply as _hfs_overlay
+        ll, _n_hfs = _hfs_overlay(ll, path, nlte_label_element)
+        if _n_hfs:
+            print(f"  [synth] hyperfine overlay: {_n_hfs} {nlte_label_element} lines split "
+                  f"into measured components")
         if apply_canonical_gf:
             # RYA-353 single-source gf: overwrite GES loggf from canonical (the shared
             # ispec/ tsv is read-only, so we rescale after read — branching preserved).
@@ -1451,6 +1463,28 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
         if not _dep_per_abundance:
             _dep = _gn.for_node(_deck_key, teff, logg, feh)
 
+    # RYA-730 chunk mode (pipeline/synth_cache.py): every-line passes share one synthesis per
+    # 60 A block. The bracket is the physical range every accepted fit must lie in anyway
+    # (fit_validity), and each abundance node carries its own departures.
+    from pipeline import synth_cache as _sc
+    _chunk = _sc.chunks_on()
+    if _chunk:
+        from pipeline.fit_validity import VALIDITY_HALF_WIDTH_DEX, solar_reference
+        _ref = solar_reference(element)
+        a_lo, a_hi = max(a_lo, _ref - VALIDITY_HALF_WIDTH_DEX), min(a_hi, _ref + VALIDITY_HALF_WIDTH_DEX)
+    if _gn is None or not (_chunk or _dep_per_abundance):
+        _sc.set_departures(element)
+    else:
+        _nd_at = (lambda A: _gn.as_ispec_tuple(
+            _gn.for_node(_deck_key, teff, logg, feh, abundance=float(A))
+            if _dep_per_abundance else _dep, float(A)))
+        # the label is taken at a fixed A (the middle of the axis), so every line, window and
+        # holding of one deck shares it
+        _dlab = _sc.departures_label(nlte_deck, _deck_key, _nd_at(
+            0.5 * (_ax[0] + _ax[-1]) if _dep_per_abundance else 0.5 * (a_lo + a_hi)))
+        _sc.set_departures(element, _dlab, _nd_at,
+                           *((_ax[0], _ax[-1]) if _dep_per_abundance else (-99.0, 99.0)))
+
     n_eval = [0]
     fail   = [None]
 
@@ -1467,7 +1501,17 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
             # Al was the only element that worked, because it is the one that assigns.
             # Bind the outer value to a DIFFERENT name; nothing else changes.
             dep = _dep
-            if _dep_per_abundance:
+            if _chunk and float(a_x) < _sc._CHUNKS["a_floor"]:
+                dep = None                  # the line-absent probe: no departures to apply
+            elif _dep_per_abundance and float(a_x) < _ax[0]:
+                # RYA-730: the search itself never leaves the axis, so a trial below it is
+                # measure_detection's line-absent probe (a_best - 6 dex). With a millionth of
+                # the opacity left the departures cannot matter, and the deck has none there.
+                dep = None
+            elif _dep_per_abundance and _sc.serves(element):
+                # answered from the axis nodes, each with its own departures
+                _nd = {element: _sc.ProviderDepartures()}
+            elif _dep_per_abundance:
                 # Per-trial, because the departures really do depend on A(X) here.
                 # `for_node` caches on (deck, node, abundance), so the 31 axis nodes are
                 # each read at most once across the whole fit.
@@ -1522,11 +1566,12 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
                             red_chi2=float(red_chi2), a_lo=a_lo, a_hi=a_hi)
     edge_pinned = cm.edge_distance_dex < 1e-2
     # RYA-740 -- is the line there at all? Measured on the same objective; the decision is
-    # constraint_gate.detection_verdict's. Lowering A never needs a deck node outside the
-    # axis for LTE; a deck with an abundance axis clips, so its probe is skipped (NaN).
+    # constraint_gate.detection_verdict's. The line-absent probe is synthesised without
+    # departures when it falls below a deck's abundance axis (RYA-730: it used to be skipped,
+    # so a line LTE rejected as NOT-DETECTED still entered the NLTE product of the same cell).
     from pipeline.fit_constraint import measure_detection, pixels_per_resel
     from pipeline.constraint_gate import DETECTION_Z
-    if edge_pinned or _dep_per_abundance:
+    if edge_pinned:
         det = None
     else:
         det = measure_detection(
