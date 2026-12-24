@@ -95,7 +95,9 @@ def _continuum_scale(row: dict) -> dict:
 
 def continuum_applied(method: str) -> bool:
     """Whether the recorded continuum was divided out: the loop writes `<method>; <reason>`
-    and the reason of an applied level is `applied`."""
+    and the reason of an applied level is `applied`. The free-continuum note (RYA-470) that may
+    follow is not part of it (RYA-730)."""
+    method = (method or "").split("; FREE CONTINUUM scale ", 1)[0]
     return bool(method) and method.rsplit("; ", 1)[-1].startswith("applied")
 
 
