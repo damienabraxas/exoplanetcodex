@@ -1,7 +1,7 @@
 {
  "star": "solar",
  "element": "K",
- "generated": "2026-12-22",
+ "generated": "2026-12-24",
  "sets": [
   {
    "set": "K_AGSS21",
@@ -3119,6 +3119,30 @@
    "ok": true
   },
   {
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "band": "violet",
+   "lo_A": 3780.0,
+   "hi_A": 4200.0,
+   "graded_lines": 2,
+   "served": 2,
+   "tested": 2,
+   "off_rest": [
+    {
+     "wavelength_A": 4047.213,
+     "dv_kms": 4.0
+    }
+   ],
+   "not_served": [],
+   "dv_kms": [
+    -0.34,
+    3.97
+   ],
+   "frame_median_dv_kms": 0.5,
+   "frame_n_lines": 20,
+   "frame_ok": true,
+   "ok": true
+  },
+  {
    "holding": "solar_kpno_molecfit_corrected",
    "band": "VIS",
    "lo_A": 3780.0,
@@ -3154,33 +3178,9 @@
    "ok": true
   },
   {
-   "holding": "solar_kpno_kurucz2005_corrected",
-   "band": "violet",
-   "lo_A": 3781.5,
-   "hi_A": 4200.0,
-   "graded_lines": 2,
-   "served": 2,
-   "tested": 2,
-   "off_rest": [
-    {
-     "wavelength_A": 4047.213,
-     "dv_kms": 4.0
-    }
-   ],
-   "not_served": [],
-   "dv_kms": [
-    -0.34,
-    3.97
-   ],
-   "frame_median_dv_kms": 0.5,
-   "frame_n_lines": 20,
-   "frame_ok": true,
-   "ok": true
-  },
-  {
    "holding": "solar_kpno_molecfit_corrected",
    "band": "violet",
-   "lo_A": 3781.5,
+   "lo_A": 3780.0,
    "hi_A": 4200.0,
    "graded_lines": 2,
    "served": 2,

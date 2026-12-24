@@ -1,7 +1,7 @@
 {
  "star": "solar",
  "element": "Li",
- "generated": "2026-12-22",
+ "generated": "2026-12-24",
  "sets": [
   {
    "set": "LI_AGSS21",
@@ -550,33 +550,9 @@
    "ok": true
   },
   {
-   "holding": "solar_kpno_molecfit_corrected",
-   "band": "VIS",
-   "lo_A": 3780.0,
-   "hi_A": 6910.0,
-   "graded_lines": 13,
-   "served": 5,
-   "tested": 5,
-   "off_rest": [
-    {
-     "wavelength_A": 4602.8699,
-     "dv_kms": 4.3
-    }
-   ],
-   "not_served": [],
-   "dv_kms": [
-    4.27,
-    -2.3
-   ],
-   "frame_median_dv_kms": 0.59,
-   "frame_n_lines": 20,
-   "frame_ok": true,
-   "ok": true
-  },
-  {
    "holding": "solar_kpno_kurucz2005_corrected",
    "band": "violet",
-   "lo_A": 3781.5,
+   "lo_A": 3780.0,
    "hi_A": 4200.0,
    "graded_lines": 5,
    "served": 5,
@@ -618,8 +594,32 @@
   },
   {
    "holding": "solar_kpno_molecfit_corrected",
+   "band": "VIS",
+   "lo_A": 3780.0,
+   "hi_A": 6910.0,
+   "graded_lines": 13,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 4602.8699,
+     "dv_kms": 4.3
+    }
+   ],
+   "not_served": [],
+   "dv_kms": [
+    4.27,
+    -2.3
+   ],
+   "frame_median_dv_kms": 0.59,
+   "frame_n_lines": 20,
+   "frame_ok": true,
+   "ok": true
+  },
+  {
+   "holding": "solar_kpno_molecfit_corrected",
    "band": "violet",
-   "lo_A": 3781.5,
+   "lo_A": 3780.0,
    "hi_A": 4200.0,
    "graded_lines": 5,
    "served": 5,
