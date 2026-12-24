@@ -303,6 +303,10 @@ def main() -> None:
     m.add_argument('--patch', action='store_true',
                    help='RYA-1388: run --lines as a patch of the published products (needs '
                         '--route synthesis and a narrowing filter).')
+    m.add_argument('--reuse-from', metavar='DIR',
+                   help='RYA-730: with --lines --patch, reuse the fits of a COPY of '
+                        'data/results/band_products (finished, unpublished cells) instead of the '
+                        'published stage. Every gate after the fit is applied again.')
     m.add_argument('--publish', action='store_true',
                    help='RYA-1233: after the run, governing-process steps 11-16 -- RYA-587 '
                         'budget legs, assemble, publish through publish_product, literature '
@@ -445,7 +449,7 @@ def main() -> None:
                 mode="select" if any(sel.values()) else "full", **sel,
                 force=args.force, publish=args.publish and not args.dry_run,
                 dry_run=args.dry_run, jobs=args.jobs,
-                lines=args.lines or "", patch=args.patch))
+                lines=args.lines or "", patch=args.patch, reuse_from=args.reuse_from or ""))
         try:
             out = run_request.execute(req, interpreter=interp or None,
                                       ispec_dir=ispec or None)

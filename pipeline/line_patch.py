@@ -79,7 +79,18 @@ def res_from_row(row: dict, obs_source: str) -> dict:
             "sigma_A": _num(row.get("sigma_A")),
             "frac_rise_weaker": _num(row.get("frac_rise_weaker")),
             "edge_distance_dex": _num(row.get("edge_distance_dex")),
-            "red_chi2": _num(row.get("red_chi2"))}
+            "red_chi2": _num(row.get("red_chi2")),
+            # RYA-730: without these a reused NOT-DETECTED line skipped the detection test
+            # and entered the aggregate
+            "detection_z": _num(row.get("detection_z")), "a_upper": _num(row.get("a_upper")),
+            **_continuum_scale(row)}
+
+
+def _continuum_scale(row: dict) -> dict:
+    """The free-continuum scale (RYA-470), kept in the row's continuum_method text."""
+    import re
+    m = re.search(r"FREE CONTINUUM scale (\S+) \(RYA-470\)", row.get("continuum_method") or "")
+    return {"continuum_scale": m.group(1)} if m else {}
 
 
 def continuum_applied(method: str) -> bool:
