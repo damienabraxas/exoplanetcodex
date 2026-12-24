@@ -2024,7 +2024,8 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         methods: list[str] | None = None, pools: list[str] | None = None,
         step_timeout: int | None = None, report_dir: Path | None = None,
         echo: bool = True, jobs: int = 1, prepare_first: bool = False,
-        force: bool = False, lines: str | None = None, patch: bool = False) -> dict:
+        force: bool = False, lines: str | None = None, patch: bool = False,
+        reuse_from: str | None = None) -> dict:
     """Drive the full matrix for one (star, element). Returns the run report.
 
     `force` (RYA-1315) re-runs every selected cell whatever the ledger says: the one-off for a
@@ -2058,6 +2059,15 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         _patch_rec = {"refit_lines": str(_lp),
                       "refit_lines_sha256": hashlib.sha256(_lp.read_bytes()).hexdigest(),
                       "reused_from": str(_stage)}
+        if reuse_from:
+            # RYA-730: finished cells not yet published, from a copy of data/results/band_products
+            _root = Path(reuse_from).resolve()
+            if not _root.is_dir():
+                raise MatrixError(f"--reuse-from {reuse_from}: no such directory")
+            if _root == (ROOT / "data" / "results" / "band_products").resolve():
+                raise MatrixError("--reuse-from needs a COPY of band_products: a run writes there")
+            _patch_rec["reused_from"] = str(_root)
+            _patch_rec["reused_per_deck"] = True
     if force and not any((ions, bands, instruments, engines, methods, pools)):
         raise MatrixError("--force re-runs work the ledger calls current; narrow it "
                           "(--band/--instrument/--engine/--ion/--pool), never the whole element")
@@ -2142,7 +2152,12 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
             if _patch_rec is not None and step["name"] == "derive_products":
                 step = {**step, "args": [*step["args"],
                                          "--refit-lines", _patch_rec["refit_lines"],
-                                         "--reuse-fits-from", _patch_rec["reused_from"]]}
+                                         "--reuse-fits-from",
+                                         _patch_rec["reused_from"] if not
+                                         _patch_rec.get("reused_per_deck") else
+                                         str(Path(_patch_rec["reused_from"]) /
+                                             Path(deck_out_dir(d.engine_deck)).relative_to(
+                                                 deck_out_dir("ts-lte")))]}
             # 🔴 WITHIN ONE RUN, DO NOT RE-DISPATCH AN IDENTICAL COMMAND.
             # The EW step is DECK-INDEPENDENT: `descriptor.key` carries no deck, so
             # all five decks over one (holding, band) invoke `measure_band_profilefit`

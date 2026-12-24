@@ -1897,6 +1897,9 @@ def synthesis_route(a, pol) -> None:
     # defects); here there is a sharper one -- the two legs are DIFFERENCED against each
     # other, so any drift between them lands directly in the reported NLTE effect rather
     # than in one product's value. A copy could not be wrong in a way that cancels.
+    from pipeline.line_attribution import Attribution, rejection as _not_this_line
+    _attribution = Attribution(ctx, a.element)
+
     def _fit_lines(treatment: str, **fit_kw) -> list[LineMeasurement]:
         lines: list[LineMeasurement] = []
         for r in cand.itertuples():
@@ -2039,6 +2042,16 @@ def synthesis_route(a, pol) -> None:
                 if lm.in_aggregate and not _dv.ok:
                     lm.in_aggregate = False
                     lm.excluded_reason = _dv.reason
+                # RYA-730 -- AND THE ABSORPTION MUST BE THIS LINE'S. The detection test asks
+                # whether the element is seen in the window, not whether this line is.
+                if lm.in_aggregate:
+                    lm.own_share = _attribution.share(
+                        w, float(r.ep_eV), hw + _fhw.get(w, 0.0), a.ion, tmp,
+                        use_molecules=bool(cfg.use_molecules))
+                    _why = _not_this_line(lm.own_share, a.element)
+                    if _why:
+                        lm.in_aggregate = False
+                        lm.excluded_reason = _why
             # 🔴 RYA-1191 — AND A FIT THAT RETURNED AN IMPOSSIBLE ABUNDANCE IS NOT ONE
             # EITHER. The two guards above ask whether the OPTIMISER reported success and
             # whether the window CONSTRAINED the abundance. Neither asks whether the answer
@@ -3075,6 +3088,7 @@ def asdict_line(l: LineMeasurement) -> dict:
                 edge_distance_dex=l.edge_distance_dex, red_chi2=l.red_chi2,
                 # RYA-740: and the detection test, for the same reason.
                 detection_z=l.detection_z, a_upper=l.a_upper,
+                own_share=l.own_share,       # RYA-730: whose absorption the fit measured
                 # RYA-880 — and it must be added HERE too: this hand-written
                 # projection is the lossy one of the object's two serialisers, and
                 # RYA-847 already lost `red_chi2` to exactly this omission.
