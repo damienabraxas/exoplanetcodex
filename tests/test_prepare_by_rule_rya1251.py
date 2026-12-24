@@ -377,7 +377,7 @@ def test_a_deep_hfs_split_line_is_modelled_when_its_components_are_synthesised(t
     pd.DataFrame({"element": ["Na 1"] * 3 + ["Na 1"], "wave_A": [5688.20, 5688.21, 5688.22, 6154.23],
                   "lower_state_eV": [2.104] * 3 + [2.102], "theoretical_depth": [0.55, 0.40, 0.20, 0.30]}
                  ).to_csv(ll, sep="\t", index=False)
-    monkeypatch.setattr(cb, "_synthesis_list_for", lambda w: ll)
+    monkeypatch.setattr(cb, "_synthesis_list_for", lambda w, element=None: ll)
     row = lambda w, ep: {"wavelength_air_A": w, "species": "Na I", "excitation_potential_eV": ep,
                          "hfs_n_components": 3}
     ev = cb._hfs_modelled_evidence(pd.DataFrame([row(5688.21, 2.104)]))

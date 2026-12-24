@@ -423,12 +423,15 @@ def _features(acc: pd.DataFrame) -> list:
     return out
 
 
-def _synthesis_list_for(w: float) -> Path | None:
-    """The line list the synthesis of a line at `w` reads: the band's own list in
-    config/synth_bands.yaml, else iSpec's GESv6 HFS/ISO list (VIS and red-optical)."""
+def _synthesis_list_for(w: float, element: str | None = None) -> Path | None:
+    """The line list the synthesis of a line at `w` reads: the element's gap band there
+    (RYA-730), else the band's own list in config/synth_bands.yaml, else iSpec's GESv6 HFS/ISO
+    list (VIS and red-optical)."""
     import yaml
     from config.constants import ISPEC_DIR
-    from config.synth_bands import ISPEC_GES_V6
+    from config.synth_bands import GAP_BANDS, ISPEC_GES_V6, gap_band_for
+    if gap := gap_band_for(element, w, w):
+        return ROOT / str(GAP_BANDS[gap].linelist)
     ges = ISPEC_DIR / "input/linelists/transitions/GESv6_atom_hfs_iso.420_920nm/atomic_lines.tsv"
     for b in yaml.safe_load((ROOT / "config/synth_bands.yaml").read_text())["bands"].values():
         if b.get("linelist") and float(b["lo_A"]) <= w <= float(b["hi_A"]):
@@ -445,14 +448,14 @@ def _hfs_modelled_evidence(rows: pd.DataFrame) -> dict | None:
     out, lists = {}, {}
     for _, r in rows.iterrows():
         w = float(r.wavelength_air_A)
-        path = _synthesis_list_for(w)
+        path = _synthesis_list_for(w, r.species.split()[0])
         if path is None or not path.exists():
             return None
         if path not in lists:
             lists[path] = pd.read_csv(path, sep="\t", usecols=["element", "wave_A", "lower_state_eV",
                                                                "theoretical_depth"], low_memory=False)
         ll = lists[path]
-        tag = f"{r.species.split()[0]} {1 if r.species.split()[1] == 'I' else 2}"
+        tag = f"{r.species.split()[0]} {('I', 'II', 'III', 'IV').index(r.species.split()[1]) + 1}"
         c = ll[(ll.element == tag) & ((ll.wave_A - w).abs() <= 0.1)
                & ((ll.lower_state_eV - float(r.excitation_potential_eV)).abs() <= 0.01)]
         # RYA-730: GES carries some lines unsplit; the element's cells synthesise the overlay's
@@ -595,7 +598,8 @@ def _mean3d_atmosphere(lines_stem, nominal_dir: Path, acc, n, aggregation, diges
 
 
 def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
-    from config.synth_bands import SYNTH_BANDS
+    from config.synth_bands import GAP_BANDS, SYNTH_BANDS
+    bands = {**SYNTH_BANDS, **GAP_BANDS}                     # RYA-730: gap bands too
     from pipeline.band_policy import resolve as band_of
     from publish_product import normalise
 
@@ -642,7 +646,7 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
         _csv = {round(float(w), 3): float(v) for w, v in zip(_cs["wavelength_air_A"], _cs["abundance"])
                 if pd.notna(v)}
         _band = str(prod["band"].iloc[0])
-        _hw = float(_arg(unit_args, "--half-width-A", SYNTH_BANDS[_band].half_width_A))
+        _hw = float(_arg(unit_args, "--half-width-A", bands[_band].half_width_A))
         for w, v in zip(acc["wavelength_air_A"], acc["abundance"].astype(float)):
             dv = _csv.get(round(float(w), 3))
             if dv is None or abs(dv - v) <= LEG_FLIP_DEX:
@@ -730,7 +734,7 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
         if "sigma_stat" in row and restat.get("stat_dex") is not None:
             row["sigma_stat"] = restat["stat_dex"]
     band = row["band"]
-    hw = float(_arg(unit_args, "--half-width-A", SYNTH_BANDS[band].half_width_A))
+    hw = float(_arg(unit_args, "--half-width-A", bands[band].half_width_A))
     lo, hi = float(_arg(unit_args, "--lo")), float(_arg(unit_args, "--hi"))
     notes, comps = [], []
     # RYA-1232 (Ryan: "we do what other scientists do") -- a SINGLE-line pool is priced the
