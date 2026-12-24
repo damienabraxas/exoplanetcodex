@@ -840,7 +840,9 @@ NLTE_CORRECTION_ELEMENTS = {
            'ref': 'Amarsi et al. 2020 (A&A 642, A62) departure grid via PySME, hyperfine-resolved; '
                   'Mn I model atom of Bergemann et al. 2019 with ab-initio H collisions; '
                   'RYA-730 PySME-derived deltas',
-           'flag': 'NLTE_Amarsi2020_PySME_1D'},
+           'flag': 'NLTE_Amarsi2020_PySME_1D',
+           # RYA-730: the table carries the 11 graded near-UV Mn II lines its atom can treat.
+           'nlte_ions': (1, 2)},
     # Si I — RYA-410: re-sourced onto the Amarsi-2020 PySME grid (closes the 55 Cnc
     # clamp). Cross-check PASSED (-0.013 vs MPIA -0.004). Si NLTE negligible in FGK.
     'Si': {'ion': 1, 'grid': 'Si_Amarsi2020_PySME.csv',

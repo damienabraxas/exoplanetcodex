@@ -45,6 +45,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from pipeline import merged_lines
 from pipeline import run_matrix as rm
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -262,6 +263,16 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                     missing_art.setdefault((ion, band), []).append(art["path"])
                 else:
                     fit_by.setdefault((ion, band, t), []).append((pool, rows))
+    # RYA-730: cells derive refused because not one line of their pool has a level pair in the
+    # deck's model atom. That names the outcome of every line of the pool in that treatment.
+    unlabelled_pool: dict[tuple, set[str]] = {}
+    _ep = rm.REPORT_DIR / "empty_pools.json"
+    for key, rec in (json.loads(_ep.read_text()) if _ep.exists() else {}).items():
+        parts = key.split("|")
+        if parts[:2] == [star, symbol] and "NOT ONE of the" in str(rec.get("why")) \
+                and "NLTE label" in str(rec.get("why")):
+            for t in rm.DECK_EMITS.get(parts[6], ()):
+                unlabelled_pool.setdefault((parts[2], parts[3], t), set()).add(parts[-1])
     # treatments per (ion, band), and the ones held for the whole engine
     treat: dict[tuple, dict[str, list[str]]] = {}
     for r in coverage_rows:
@@ -308,6 +319,11 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                                         missing_art.get((ion, band)),
                                         nd_cache, cited_3d.get(ion, []), tol, ln.get("ep_eV"),
                                         fit_by.get((ion, band, "1D-LTE"), []))
+            if st == OWED and ev.startswith(("fitted in 1D LTE", "part of the feature")) and any(
+                    _in_named_set(p, f"{symbol} {ion}", w)
+                    for p in unlabelled_pool.get((ion, band, t), ())):
+                st, ev = HELD, ("the model atom has no level pair for any line of this pool, "
+                                "so no NLTE fit exists")
             if st == OWED and reasons and all(reasons) and not fit_by.get((ion, band, t)):
                 # no cell of this treatment produced anything, and every one is held with
                 # a reason (no deck / no model atom for the element, a process hold)
@@ -341,53 +357,6 @@ def _ion_not_in_grid(symbol: str, ion: str) -> str:
         return ""
     key = {"I": "1", "II": "2", "III": "3", "IV": "4"}.get(ion, ion)
     return str((json.loads(prov.read_text()).get("ions_without_transitions") or {}).get(key, ""))
-
-
-_CLUSTERS: dict = {}
-
-
-def _merged_components(species: str, w: float, ep: float | None) -> list[float]:
-    """Wavelengths of the list rows that make up this canonical line (RYA-730).
-
-    canonical_gf holds a physical line at the gf-weighted centroid of its components; the fitter
-    finds it by the gf step's clustering and reports it at its strongest component, up to ~0.2 A
-    away. The same clustering and tolerances are used here, on the same list, so a line is
-    credited with a fit only when the fitted row is one of its OWN components."""
-    from pipeline import element_overlay as eo
-    from pipeline import gf_resolver as gr
-    if ep is None or not math.isfinite(ep):
-        return []
-    from config import synth_bands as sb
-    gap = sb.gap_band_for(species.split()[0], w, w)
-    try:
-        base = Path(str(sb.GAP_BANDS[gap].linelist if gap else eo.base_list_for(w)))
-    except (ValueError, ImportError):            # no list serves it here: nothing is verified
-        return []
-    key = (str(base), species)
-    if key not in _CLUSTERS:
-        import numpy as np
-        import pandas as pd
-        num = {"I": 1, "II": 2, "III": 3, "IV": 4}
-        el, ion = species.split()
-        want, parts = f"{el} {num.get(ion, ion)}", []
-        for f in (base, eo.overlay_for(base)):
-            if f.exists():
-                d = pd.read_csv(f, sep="\t", low_memory=False,
-                                usecols=["element", "wave_A", "lower_state_eV", "loggf"])
-                parts.append(d[d.element.astype(str).str.strip() == want])
-        out = []
-        if base.exists() and parts:              # no base list here -> nothing is verified
-            d = pd.concat(parts, ignore_index=True)
-            x, e = d.wave_A.astype(float).to_numpy(), d.lower_state_eV.astype(float).to_numpy()
-            g = 10.0 ** d.loggf.astype(float).to_numpy()
-            for cl in gr.cluster_physical_lines([0] * len(d), x, e):
-                cl = np.asarray(cl)
-                out.append((float((x[cl] * g[cl]).sum() / g[cl].sum()), float(e[cl].mean()),
-                            [float(v) for v in x[cl]]))
-        _CLUSTERS[key] = out
-    hits = sorted((abs(c - w), comp) for c, e, comp in _CLUSTERS[key]
-                  if abs(c - w) <= gr.WTOL and abs(e - ep) <= gr.EPTOL)
-    return hits[0][1] if hits else []
 
 
 _SETS: dict[str, set] = {}
@@ -430,7 +399,8 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
     fit_rows = [(pool, h) for pool, h in fit_rows if h]
     via, rep_w, fitted_as_other = "", w, False
     if not fit_rows:
-        comps = _merged_components(species, w, ep)
+        # canonical holds a merged line at its centroid; it was fitted at its strongest component
+        comps = merged_lines.components(species, w, ep)
         for x in comps:
             fit_rows += [(p, h) for p, rows in fits if (h := _nearest(rows, x, 1.1e-3))]
             fitted_as_other |= any(_nearest(rows, x, 1.1e-3) for _, rows in fits_1d)
@@ -471,6 +441,14 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
                    if min(abs(x - w), abs(x - rep_w)) <= MATCH_A]
             if hit:
                 return HELD, "ENGINE-A grid: not derivable: " + hit[0][:110]
+        # the correction is applied to an accepted LTE abundance; a line whose LTE fit was
+        # excluded in every cell has none (RYA-730)
+        want = [w, rep_w] + merged_lines.components(species, w, ep)
+        lte = [h for _, rows in fits_1d for x in want if (h := _nearest(rows, x, max(tol, 1.1e-3)
+                                                                       if x == w else 1.1e-3))]
+        if lte and not any(str(h.get("in_aggregate")).strip().lower() == "true" for h in lte):
+            why = str(lte[0].get("excluded_reason") or "not aggregated")
+            return CHECKED, "no accepted LTE abundance to correct: " + why[:90]
         return OWED, f"fitted in 1D LTE but no {t} value (correction source lacks the line)"
     if via.startswith("part of"):
         return OWED, f"{via}no {t} row for that feature"

@@ -759,7 +759,20 @@ def extension_element_delta(element: str, wave_A: float, teff: float, logg: floa
                             feh: float, tol: float = 0.06, ion=None) -> float:
     """delta_nlte from `engine_a_extension_table`, interpolated exactly as the registered
     grid is; NaN when there is no such table, no line within `tol`, no stage, or out of
-    hull. Called only for a line the registered grid does not serve."""
+    hull. Called only for a line the registered grid does not serve.
+
+    RYA-730: first, the registered grid is asked again at the line's own centroid. Tables are
+    keyed on canonical_gf's wavelength, a merged line is fitted at its strongest component, and
+    for Mn the two differ by up to 0.2 A: the lab lines 12976, 13282 and 13319 A had a
+    correction and were reported "not served"."""
+    if ion is not None and int(parse_ion(ion)) in nlte_ions(element):
+        from pipeline import gf_resolver, merged_lines
+        roman = {1: "I", 2: "II", 3: "III"}.get(int(parse_ion(ion)))
+        home = merged_lines.centroid_of(f"{element} {roman}", float(wave_A)) if roman else None
+        if home is not None and abs(home - wave_A) > 1e-3:
+            d = _mpia_element_delta(element, home, teff, logg, feh, tol=gf_resolver.WTOL, ion=ion)
+            if d is not None and np.isfinite(d):
+                return d
     table = engine_a_extension_table(element)
     if table is None:
         return np.nan
