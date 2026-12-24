@@ -48,6 +48,7 @@ SCHEMA = 'rya1395.forbidden-v102'
 BUDGET = 259200
 KEEP_2J1 = (1, 3, 5)
 OPERATORS = 'M1,E2'
+SAME_J = 'n\nn\n'   # getrmp: 'M1/E2 only between levels with different J?' -> no (1D2 -> 3P2 is same J)
 NUM = r'[\d.D+\-E]+'
 RECORD = re.compile(rf'^\s*f([12])\s+(\d+)\s+(\d+)\s+\+\s+f([12])\s+(\d+)\s+(\d+)\s+\+\s+({NUM})\s+([CM])\s+({NUM})\s+({NUM})\s+({NUM})', re.M)
 BABUSHKIN = re.compile(rf'\s+B\s+({NUM})\s+({NUM})\s+({NUM})')
@@ -180,7 +181,7 @@ def transition(a, receipt, name, src, ext, trimmed):
     ci = 'y' if ext == 'cm' else 'n'
     steps = {}
     for exe, stdin in (('rbiotransform', f'y\n{ci}\nlower\nupper\ny\n'),
-                       ('rtransition', f'y\n{ci}\nlower\nupper\n{OPERATORS}\n')):
+                       ('rtransition', f'y\n{ci}\nlower\nupper\n{OPERATORS}\n{SAME_J}')):
         steps[exe] = timed(a.grasp_bin / exe, stdin, out, BUDGET, MEM_CAP_BYTES)
         save(a, receipt)
     if 'Normal orbital ordering' not in (out / 'rbiotransform.stdout').read_text():
