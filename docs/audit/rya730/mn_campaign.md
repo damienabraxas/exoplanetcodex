@@ -199,6 +199,32 @@ Mn I 12976, 13282 and 13319 A among them (+0.041, +0.039, +0.047 dex). The looku
 the line's own components. The 11 graded near-UV Mn II lines in the table are applied as well
 (-0.005 to -0.012 dex). The affected `ts-lte` cells were re-run.
 
+## 8b. Whose absorption was measured (2026-12-23)
+
+The fit scales one Mn abundance for every Mn line in its window, and the detection test asked only
+whether Mn is seen there. A line too weak to exist in the Sun was therefore accepted with the
+abundance of whichever stronger Mn I line shared its window. Test cells in VIS, 1D LTE:
+
+| Cell | Accepted before | Median | Accepted after | Median |
+|---|---|---|---|---|
+| Mn III theoretical, HARPS | 9 | 5.587 | 0 | - |
+| Mn II theoretical, Kitt Peak | 55 | 5.360 | 10 | 6.322 |
+| Mn I graded, Kitt Peak | 54 | 5.311 | 52 | 5.311 |
+
+`pipeline/line_attribution.py` now synthesises each accepted fit's window three times: with no Mn,
+with only the lines of the fitted line's ion and gf class, and with only the other Mn lines. When the
+first group makes less than half of the summed absorption, the fit is kept in the per-line file with
+its share (`own_share`) and left out of the aggregate. The test is for every element; only Mn has
+been re-assembled with it.
+
+It also exposed a matching fault. A named set's lines were matched to the synthesis list by
+wavelength alone, so three Mn I lines were taken for a neighbour: 4452.999 (Asplund set, EP 2.94,
+taken for a Kurucz line at EP 3.77), 4079.24 and 4041.332. They are now matched by lower level too.
+
+The cells were rebuilt from their stored fits (`--patch --reuse-from`); every test after the fit was
+applied again. Two faults in that reuse path were fixed: a reused fit lost its detection result, and
+a free-continuum note was read as a changed continuum.
+
 ## 9. Which code made the results
 
 The cells were fitted before main's K work (#658) was merged into this branch, and are published from
