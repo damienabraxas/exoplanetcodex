@@ -284,6 +284,10 @@ def main(argv=None) -> int:
                          "instead of the graded lines prepare lists")
     ap.add_argument("--rederive", default="", metavar="W,W,...",
                     help="RYA-730: replace these banked lines' rows, labels by strict_labels")
+    ap.add_argument("--from-line-coverage", action="store_true",
+                    help="RYA-734: take the lines from the per-line gate (ENGINE-A rows owed "
+                         "because an AGGREGATED line has no delta), every grade, not only the "
+                         "graded lines prepare check D lists")
     a = ap.parse_args(argv)
     ELEMENT, ION = a.element, a.ion
     csv_path = engine_a_table(ELEMENT, root=ROOT)
@@ -297,9 +301,18 @@ def main(argv=None) -> int:
     old = (pd.DataFrame(columns=["element", "ion", "wave_A", "teff_K", "logg", "feh", "delta_nlte"])
            if created else pd.read_csv(csv_path))
     banked = sorted(old.loc[old.ion.map(parse_ion) == ION, "wave_A"].unique())
-    new = sorted({round(m["wavelength_A"], 3) for m in rep["nlte_missing"]
-                  if m["species"] == f"{ELEMENT} {_INT2ROMAN[ION]}"})
-    what = f"{len(new)} gf-graded {ELEMENT} {_INT2ROMAN[ION]} lines had no ENGINE-A row"
+    if a.from_line_coverage:
+        lc = pd.read_csv(ROOT / "data/results/orchestrator/budget" / f"{a.star}_{ELEMENT}"
+                         / "line_coverage.csv")
+        lc = lc[(lc.status == "OWED") & (lc.treatment == "ENGINE-A")
+                & (lc.species == f"{ELEMENT} {_INT2ROMAN[ION]}")
+                & lc.evidence.astype(str).str.startswith("fitted in 1D LTE but no ENGINE-A")]
+        new = sorted({round(float(w), 3) for w in lc.wavelength_air_A})
+        what = f"line coverage: {len(new)} aggregated {ELEMENT} {_INT2ROMAN[ION]} lines had no ENGINE-A row"
+    else:
+        new = sorted({round(m["wavelength_A"], 3) for m in rep["nlte_missing"]
+                      if m["species"] == f"{ELEMENT} {_INT2ROMAN[ION]}"})
+        what = f"prepare check D: {len(new)} gf-graded {ELEMENT} {_INT2ROMAN[ION]} lines had no ENGINE-A row"
     if a.theoretical_min_strength is not None:
         new = [w for w in theoretical_lines(a.theoretical_min_strength)
                if not any(abs(w - b) < 0.01 for b in banked)]
@@ -345,8 +358,12 @@ def main(argv=None) -> int:
     # The synthesis now confirms departure application explicitly. An exactly zero
     # delta is not evidence that the levels are absent. Preserve the existing no-zero
     # admission policy (RYA-413), recording the observed result without inventing a cause.
+    # RYA-734: judge the zero on the STORED value. K I 15982/16961/20685 came back ~1e-6 at every
+    # node, passed `== 0.0`, were written as round(.., 4) = 0.0 and tripped RYA-413's
+    # PLACEHOLDER_ZERO guard at measurement time on every ENGINE-A cell.
     zero = sorted(w for w in results[0]
-                  if all(np.isfinite(dd.get(w, np.nan)) and dd[w] == 0.0 for dd in results))
+                  if all(np.isfinite(dd.get(w, np.nan)) and round(float(dd[w]), 4) == 0.0
+                         for dd in results))
     rows = [dict(element=ELEMENT, ion=ION, wave_A=round(w, 3), teff_K=te, logg=lg, feh=fe,
                  delta_nlte=round(float(d[w]), 4))
             for (te, lg, fe), d in zip(NODES, results) for w in sorted(d)
@@ -365,7 +382,7 @@ def main(argv=None) -> int:
     prov.setdefault("extensions", []).append({
         "ticket": os.environ.get("CODEX_TICKET", "RYA-1233"), "date": str(date.today()),
         "ion": ION, "added_waves": sorted({r["wave_A"] for r in rows}),
-        "why": what if strict else f"prepare check D: {what}",
+        "why": what,
         "atomic_data": ("log gf + EP from canonical_gf (the values the measurement used); vdW "
                         "from the covering synthesis list (RYA-410 rule); labels by "
                         + ("pysme_nlte.labels_by_selection_rules" if not strict

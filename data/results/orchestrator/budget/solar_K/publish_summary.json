@@ -1,0 +1,370 @@
+{
+ "star": "solar",
+ "element": "K",
+ "units": [
+  "I near-UV solar_kpno_kurucz2005_corrected ts-lte codex",
+  "I near-UV solar_kpno_molecfit_corrected ts-lte codex",
+  "I VIS solar_kpno_kurucz2005_corrected ts-lte codex",
+  "I VIS solar_kpno_molecfit_corrected ts-lte codex",
+  "I VIS solar_harps_molecfit_corrected ts-lte codex",
+  "I red-optical solar_iag ts-lte codex",
+  "I red-optical solar_iag ts-lte set:K_AGSS21",
+  "I red-optical solar_kpno_kurucz2005_corrected ts-lte codex",
+  "I red-optical solar_kpno_kurucz2005_corrected ts-lte set:K_AGSS21",
+  "I red-optical solar_kpno_molecfit_corrected ts-lte codex",
+  "I red-optical solar_kpno_molecfit_corrected ts-lte set:K_AGSS21",
+  "I NIR solar_kpno_molecfit_corrected ts-lte codex",
+  "I NIR solar_kpno_molecfit_corrected ts-lte codex",
+  "I NIR solar_kpno_molecfit_corrected ts-lte set:K_AGSS21",
+  "I NIR solar_kpno_molecfit_corrected ts-lte set:K_AGSS21",
+  "I NIR solar_crires_plus_j_rya1219 ts-lte codex",
+  "I NIR solar_crires_plus_j_rya1219 ts-lte codex",
+  "I NIR solar_crires_plus_j_rya1219 ts-lte set:K_AGSS21",
+  "I NIR solar_crires_plus_j_rya1219 ts-lte set:K_AGSS21",
+  "I H solar_crires_plus_h_rya1094 ts-lte codex",
+  "I H solar_crires_plus_h_rya1094 ts-lte codex",
+  "I H solar_crires_plus_h_rya1232 ts-lte codex",
+  "I H solar_crires_plus_h_rya1232 ts-lte codex",
+  "I K solar_crires_plus_k_rya1219 ts-lte codex",
+  "I K solar_crires_plus_k_rya1219 ts-lte codex"
+ ],
+ "dropped": [
+  {
+   "product": "near-UV solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "near-UV solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "VIS solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "VIS solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "VIS solar_harps_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_iag GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_iag SET-K_AGSS21 ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_kurucz2005_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_kurucz2005_corrected SET-K_AGSS21 ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected SET-K_AGSS21 ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "red-optical solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_kpno_molecfit_corrected GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_kpno_molecfit_corrected GRADED-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_kpno_molecfit_corrected SET-K_AGSS21 ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_kpno_molecfit_corrected SET-K_AGSS21-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 GRADED-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21 ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "H solar_crires_plus_h_rya1094 GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "H solar_crires_plus_h_rya1094 GRADED-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "H solar_crires_plus_h_rya1232 GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "H solar_crires_plus_h_rya1232 GRADED-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED-FREECONT ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  }
+ ],
+ "published": [
+  "VIS solar_kpno_kurucz2005_corrected GRADED 1D-LTE A=4.937",
+  "VIS solar_kpno_kurucz2005_corrected GRADED ENGINE-A A=4.904",
+  "red-optical solar_kpno_kurucz2005_corrected GRADED 1D-LTE A=5.454",
+  "red-optical solar_kpno_kurucz2005_corrected GRADED ENGINE-A-3DNLTE A=5.115",
+  "red-optical solar_kpno_kurucz2005_corrected GRADED ENGINE-A A=5.301",
+  "VIS solar_kpno_molecfit_corrected GRADED 1D-LTE A=4.941",
+  "VIS solar_kpno_molecfit_corrected GRADED ENGINE-A A=4.908",
+  "red-optical solar_kpno_molecfit_corrected GRADED 1D-LTE A=5.412",
+  "red-optical solar_kpno_molecfit_corrected GRADED ENGINE-A-3DNLTE A=5.096",
+  "red-optical solar_kpno_molecfit_corrected GRADED ENGINE-A A=5.1",
+  "NIR solar_kpno_molecfit_corrected GRADED 1D-LTE A=5.293",
+  "NIR solar_kpno_molecfit_corrected GRADED ENGINE-A-3DNLTE A=5.271",
+  "NIR solar_kpno_molecfit_corrected GRADED ENGINE-A A=5.202",
+  "red-optical solar_iag GRADED 1D-LTE A=5.421",
+  "red-optical solar_iag GRADED ENGINE-A-3DNLTE A=5.125",
+  "red-optical solar_iag GRADED ENGINE-A A=5.292",
+  "red-optical solar_iag SET-K_AGSS21 1D-LTE A=5.126",
+  "red-optical solar_iag SET-K_AGSS21 ENGINE-A-3DNLTE A=5.125",
+  "red-optical solar_iag SET-K_AGSS21 ENGINE-A A=5.09",
+  "red-optical solar_kpno_kurucz2005_corrected SET-K_AGSS21 1D-LTE A=5.116",
+  "red-optical solar_kpno_kurucz2005_corrected SET-K_AGSS21 ENGINE-A-3DNLTE A=5.115",
+  "red-optical solar_kpno_kurucz2005_corrected SET-K_AGSS21 ENGINE-A A=5.08",
+  "red-optical solar_kpno_molecfit_corrected SET-K_AGSS21 1D-LTE A=5.097",
+  "red-optical solar_kpno_molecfit_corrected SET-K_AGSS21 ENGINE-A-3DNLTE A=5.096",
+  "red-optical solar_kpno_molecfit_corrected SET-K_AGSS21 ENGINE-A A=5.061",
+  "NIR solar_kpno_molecfit_corrected GRADED-FREECONT 1D-LTE A=5.304",
+  "NIR solar_kpno_molecfit_corrected GRADED-FREECONT ENGINE-A-3DNLTE A=5.243",
+  "NIR solar_kpno_molecfit_corrected GRADED-FREECONT ENGINE-A A=5.217",
+  "NIR solar_kpno_molecfit_corrected SET-K_AGSS21 1D-LTE A=5.29",
+  "NIR solar_kpno_molecfit_corrected SET-K_AGSS21 ENGINE-A-3DNLTE A=5.271",
+  "NIR solar_kpno_molecfit_corrected SET-K_AGSS21 ENGINE-A A=5.211",
+  "NIR solar_kpno_molecfit_corrected SET-K_AGSS21-FREECONT 1D-LTE A=5.261",
+  "NIR solar_kpno_molecfit_corrected SET-K_AGSS21-FREECONT ENGINE-A-3DNLTE A=5.243",
+  "NIR solar_kpno_molecfit_corrected SET-K_AGSS21-FREECONT ENGINE-A A=5.183",
+  "NIR solar_crires_plus_j_rya1219 GRADED 1D-LTE A=5.254",
+  "NIR solar_crires_plus_j_rya1219 GRADED ENGINE-A-3DNLTE A=5.216",
+  "NIR solar_crires_plus_j_rya1219 GRADED ENGINE-A A=5.141",
+  "NIR solar_crires_plus_j_rya1219 GRADED-FREECONT 1D-LTE A=5.238",
+  "NIR solar_crires_plus_j_rya1219 GRADED-FREECONT ENGINE-A-3DNLTE A=5.202",
+  "NIR solar_crires_plus_j_rya1219 GRADED-FREECONT ENGINE-A A=5.146",
+  "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21 1D-LTE A=5.234",
+  "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21 ENGINE-A-3DNLTE A=5.216",
+  "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21 ENGINE-A A=5.155",
+  "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21-FREECONT 1D-LTE A=5.22",
+  "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21-FREECONT ENGINE-A-3DNLTE A=5.202",
+  "NIR solar_crires_plus_j_rya1219 SET-K_AGSS21-FREECONT ENGINE-A A=5.141",
+  "H solar_crires_plus_h_rya1094 GRADED 1D-LTE A=5.441",
+  "H solar_crires_plus_h_rya1094 GRADED ENGINE-A A=5.449",
+  "H solar_crires_plus_h_rya1094 GRADED-FREECONT 1D-LTE A=5.306",
+  "H solar_crires_plus_h_rya1094 GRADED-FREECONT ENGINE-A A=5.313",
+  "H solar_crires_plus_h_rya1232 GRADED 1D-LTE A=5.005",
+  "H solar_crires_plus_h_rya1232 GRADED ENGINE-A A=5.012",
+  "H solar_crires_plus_h_rya1232 GRADED-FREECONT 1D-LTE A=4.987",
+  "H solar_crires_plus_h_rya1232 GRADED-FREECONT ENGINE-A A=4.995"
+ ],
+ "held": [
+  {
+   "product": "near-UV solar_kpno_kurucz2005_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "near-UV solar_kpno_molecfit_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "VIS solar_harps_molecfit_corrected GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  },
+  {
+   "product": "K solar_crires_plus_k_rya1219 GRADED-FREECONT 1D-LTE",
+   "why": "product has no value (no line in the aggregate)"
+  }
+ ],
+ "legs_incomplete": [],
+ "withdrawn": [],
+ "preserved": [],
+ "packaging": null,
+ "verdict": {
+  "element_verdict": "REVIEW",
+  "benchmark": true,
+  "benchmark_basis": "system_catalog: is_gbs=false role=calibration_anchor",
+  "n_products_judged": 51,
+  "counts": {
+   "IN_BAND": 7,
+   "OUT_OF_BAND": 44,
+   "NO_REFERENCE": 0,
+   "REPORTED": 0
+  },
+  "n_scale_mismatch": 51
+ },
+ "coverage": {
+  "counts": {
+   "PUBLISHED": 51,
+   "CODE_DRIFT": 0,
+   "HELD": 606,
+   "NOT_RUN": 0,
+   "STALE": 0
+  },
+  "done": true,
+  "checklist": [
+   {
+    "item": "treatment synth-1D-LTE-gerber",
+    "done": 0,
+    "held": 73,
+    "owed": 0,
+    "unverified": 0,
+    "ok": false
+   },
+   {
+    "item": "treatment synth-mean3D-NLTE-gerber-stagger",
+    "done": 0,
+    "held": 73,
+    "owed": 0,
+    "unverified": 0,
+    "ok": false
+   },
+   {
+    "item": "treatment synth-mean3D-LTE-gerber-stagger",
+    "done": 0,
+    "held": 73,
+    "owed": 0,
+    "unverified": 0,
+    "ok": false
+   },
+   {
+    "item": "treatment ENGINE-B-NLTE",
+    "done": 0,
+    "held": 73,
+    "owed": 0,
+    "unverified": 0,
+    "ok": false
+   },
+   {
+    "item": "treatment synth-1D-LTE-openmulti3d",
+    "done": 0,
+    "held": 73,
+    "owed": 0,
+    "unverified": 0,
+    "ok": false
+   },
+   {
+    "item": "treatment synth-1D-NLTE-openmulti3d",
+    "done": 0,
+    "held": 73,
+    "owed": 0,
+    "unverified": 0,
+    "ok": false
+   },
+   {
+    "item": "treatment 1D-LTE",
+    "done": 19,
+    "held": 54,
+    "owed": 0,
+    "unverified": 0,
+    "ok": true
+   },
+   {
+    "item": "treatment ENGINE-A",
+    "done": 19,
+    "held": 54,
+    "owed": 0,
+    "unverified": 0,
+    "ok": true
+   },
+   {
+    "item": "treatment ENGINE-A-3DNLTE",
+    "done": 13,
+    "held": 60,
+    "owed": 0,
+    "unverified": 0,
+    "ok": true
+   },
+   {
+    "item": "instrument CRIRES+",
+    "done": 20,
+    "held": 268,
+    "owed": 0,
+    "unverified": 0,
+    "ok": true
+   },
+   {
+    "item": "instrument HARPS",
+    "done": 0,
+    "held": 27,
+    "owed": 0,
+    "unverified": 0,
+    "ok": false
+   },
+   {
+    "item": "instrument Kitt Peak",
+    "done": 25,
+    "held": 254,
+    "owed": 0,
+    "unverified": 0,
+    "ok": true
+   },
+   {
+    "item": "instrument IAG",
+    "done": 6,
+    "held": 57,
+    "owed": 0,
+    "unverified": 0,
+    "ok": true
+   }
+  ],
+  "owed": [],
+  "disagreements": []
+ }
+}

@@ -168,6 +168,35 @@ bands:
       0.40 A scaled by lambda from the near-UV anchor (12000/3400). Anchor 12000 A.
     build_hint: RYA-762's VALD extract; see data/linelists/ispec_ir_9200_13000/
 
+  J-edge:
+    # RYA-734 (Ryan 2026-12-22: "separate band, don't touch finished elements"). The CRIRES+ J
+    # holding (RYA-1219) reaches 13472.8 / 13494.8 A (J1226/J1228 order 1, measured on Sirius
+    # 2026-12-22) but NIR stops at 13000 -- Kitt Peak's atlas limit. This band takes the
+    # J pixels past NIR WITHOUT moving NIR: a widened NIR would re-key every element's
+    # finished NIR cell. lo is set so the band's list starts above NIR's +10 A identity
+    # scope (13010): every NIR cell keeps its inputs_hash. 13000-13012.6 stays in no band.
+    lo_A: 13012.6
+    hi_A: 13494.8
+    anchor_A: 13253.7
+    linelist: data/linelists/ispec_j_13011_13495/atomic_lines.tsv
+    half_width_A: 1.54
+    min_sep_A: 4.0
+    n_lines: 40
+    use_molecules: true
+    continuum:
+      apply: true
+    half_width_note: >-
+      DERIVED: 20.51 Doppler sigma at the band midpoint 13253.7 A. sigma_D = 13253.7 * 1.7
+      km/s / c = 0.075158 A; 20.51 * 0.075158 = 1.5415 -> 1.54.
+    bounds_note: >-
+      lo 13012.6 = the list's first row (13011.0 cut, first line 13011.25) + one half-width;
+      hi 13494.8 = the CRIRES+ J1228 order-1 edge. CRIRES+ J1226/J1228 in-band continuum:
+      median 0.998, p95 1.06-1.07, 0.12% of points below 0.5 (telluric-corrected, molecfit).
+    build_hint: >-
+      RYA-734. pipeline.nearuv_linelist.build() from the hfs-ON SOLAR VALD extract
+      vald_solar_ir_9500_17000_hfson_raw.txt, 13011.0-13494.8 A: 684 lines / 26 species
+      (K I 13377.79 x9 hfs, 13397.06 x6); 45 CN rows go to the .bsyn lists by design.
+
   H:
     lo_A: 15007.11
     hi_A: 17493.69
@@ -262,6 +291,7 @@ gap_bands:
   J:
     policy: NIR
     elements: [Mn]
+    replaces: J-edge      # the same CRIRES+ J pixels, from NIR's own edge: one line, one band
     lo_A: 13000.0
     hi_A: 13489.5
     anchor_A: 13244.75

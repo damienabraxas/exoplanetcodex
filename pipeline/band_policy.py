@@ -227,6 +227,25 @@ POLICIES: tuple[BandPolicy, ...] = (
             "between observations of the SAME star and cannot be calibrated once."),
     ),
     BandPolicy(
+        # RYA-734: the CRIRES+ J pixels past NIR's 13000 edge. Edges from synth_bands.yaml;
+        # listed before NIR so NIR's 24000 fallback ceiling does not claim it.
+        name="J-edge", lo_A=_SB["J-edge"].lo_A, hi_A=_SB["J-edge"].hi_A,
+        # MEASURED 2026-12-22: ispec_j_13011_13495 (684 lines / 482.2 A) and the CRIRES+
+        # J1226/J1228 molecfit products in-band (median 0.998, p95 1.059-1.068).
+        lines_per_A=1.418, median_gap_A=0.227,
+        continuum_p95=1.063, continuum_median=0.998,
+        permitted_methods=("synthesis",),
+        forbidden_methods=("interval-integration", "profile-fit"),
+        continuum_treatment="telluric-corrected; continuum only meaningful after correction",
+        telluric_required=True,
+        justification=(
+            "Same route as NIR, H and K: telluric. The J arm edge sits against the 1.35 um "
+            "water band; the clean continuum is the molecfit correction's, not the sky's."),
+        systematic_floor_note=(
+            "Telluric residuals are epoch- and airmass-dependent, so this systematic varies "
+            "between observations of the SAME star and cannot be calibrated once."),
+    ),
+    BandPolicy(
         name="NIR", lo_A=_E_RED_NIR, hi_A=24000.0,
         lines_per_A=0.14, median_gap_A=3.989,
         continuum_p95=0.956, continuum_median=0.862,

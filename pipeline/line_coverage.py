@@ -446,7 +446,8 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
         want = [w, rep_w] + merged_lines.components(species, w, ep)
         lte = [h for _, rows in fits_1d for x in want if (h := _nearest(rows, x, max(tol, 1.1e-3)
                                                                        if x == w else 1.1e-3))]
-        if lte and not any(str(h.get("in_aggregate")).strip().lower() == "true" for h in lte):
+        if lte and not any(str(h.get("in_aggregate")).strip().lower() == "true" for h in lte) \
+                and _fit_outcome(lte[0], "1D-LTE")[0] == CHECKED:
             why = str(lte[0].get("excluded_reason") or "not aggregated")
             return CHECKED, "no accepted LTE abundance to correct: " + why[:90]
         return OWED, f"fitted in 1D LTE but no {t} value (correction source lacks the line)"

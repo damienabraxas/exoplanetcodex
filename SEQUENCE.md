@@ -1,3 +1,15 @@
+## 2026-12-23 — RYA-730 solar Mn (this branch); #658 and #659 landed
+
+> **Current as of `main` e49708f8** (PR #659; #658 landed as 22cf7a3d).
+
+- **RYA-734** — `22cf7a3d` PR #658: first ORCH publication of solar K (feed v1.57, 51 products, coverage DONE), the J-edge band, the per-line coverage gate and the NIST J-component hold. The entry below was written on its branch.
+- **RYA-1420** — `e49708f8` PR #659: Bride G6 steps 2-3 (coupled 3D for O I 777, 6,400-column check); not this branch's work, recorded for the ledger only.
+- **RYA-730** (this branch) — Mn inputs and run: every Mn I-IV line UV to K on every engine, Mn-only gap bands (its J band stands for J-edge), hyperfine overlay, Amarsi 2020 ENGINE-A table, merged-line NLTE lookup, coverage-gate faults fixed. No Mn product yet. Record: `docs/audit/rya730/mn_campaign.md`.
+
+## 2026-12-16 — RYA-734 solar K (this branch)
+
+- **RYA-734** — first ORCH publication of solar K (v1.57; 51 products: 1D LTE, ENGINE-A 1D NLTE, cited AGSS21 3D NLTE; coverage DONE). Headline K_AGSS21 3-line set on Kitt Peak 1984 molecfit, 3D NLTE 5.217 ± 0.048 (AGSS21 5.07); site PR #120. NIST J-component defect fixed in 12 K I gf rows and wired as a PROCESS step 6 hold (`pipeline/nist_jcomponents.py`); K ENGINE-A grid extended to 67 lines (5 placeholder-zero lines dropped, generator fixed); 7664 excluded (telluric), 8503/8505 and 11690/11772 flagged. Record: `docs/audit/rya734/k_campaign.md`.
+
 ## 2026-12-15 — RYA-740 Li 7Li only (this branch); #655 and #656 landed
 
 > **Current as of `main` 932cad9b** (PR #656; #655 landed as 07a82ddf).

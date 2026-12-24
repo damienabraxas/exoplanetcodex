@@ -150,7 +150,7 @@ def build(symbol: str, ion: str = "I", *, ticket: str = "RYA-734", exclude=None,
             lst = base_list_for(cen)
         except ValueError:
             report["not_synthesisable"].append({**base, "why": (
-                "between declared synthesis bands (13000-15007, 17494-19452 A): "
+                "between declared synthesis bands: "
                 "no holding has a cell there")})
             continue
         ov = overlay_for(lst)

@@ -75,6 +75,10 @@ literature_sweep:
       searched: [AGSS21, AG26, Scott+2015b, Caffau+2011, Zhang+2006, NIST ASD]
       result: '11769.64 and 12522.13 (NIST AA) are AGSS21 headline lines (3D NLTE 5.082, 5.093); 12432.27 is used by Caffau+2011 and Zhang+2006. Zhang names a CN blend on 11769 and C2 on 12522. 11690.22 and 11772.84 are strong (11690 saturated) and used by no study. HFS components verified against the NIST totals (k_campaign.md Sect. 4).'
     - ion: I
+      band: J-edge
+      searched: [AGSS21, AG26, Scott+2015b, Caffau+2011, Zhang+2006, Lodders+2025, Sansonetti 2008, NIST ASD]
+      result: 'No published solar analysis uses a J-edge (13012.6-13494.8 A) K I line. Sansonetti 2008 (JPCRD 37, 7) Table lists 13377.86 (3d 2D5/2-6p 2P3/2, A 3.7e5 s-1) and 13397.09 (3d 2D3/2-6p 2P1/2, A 4.1e5 s-1), both from 56RIS; NIST adds 13381.92 (NIST A, added to the K J-edge overlay, RYA-734). Measured on CRIRES+ J1226/J1228 (telluric-corrected), never a headline.'
+    - ion: I
       band: H
       searched: [AGSS21, AG26, Scott+2015b, Caffau+2011, Zhang+2006, NIST ASD]
       result: 'No published solar analysis uses an H-band K I line. 15163.07/15168.38 (3d-4f, NIST A/B+) and the 4d-nf lines are graded by NIST; 15163 corrected to the NIST two-component total (RYA-734).'

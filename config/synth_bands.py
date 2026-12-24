@@ -145,9 +145,17 @@ GAP_BANDS: dict[str, SynthBand] = _bands(GAP_SPECS)
 
 def bands_for_element(element: str | None) -> dict[str, SynthBand]:
     """The bands this element is synthesised in. Its gap bands come FIRST: `violet` lies inside
-    the VIS edges, whose own list starts at 4200 A. No gap band -> exactly SYNTH_BANDS."""
+    the VIS edges, whose own list starts at 4200 A. No gap band -> exactly SYNTH_BANDS. A global
+    band a gap band `replaces` is left out, so the element's lines there have one band."""
     gaps = {n: GAP_BANDS[n] for n, s in GAP_SPECS.items() if element in (s.get("elements") or [])}
-    return {**gaps, **SYNTH_BANDS}
+    out = replaced_bands(element)
+    return {**gaps, **{n: b for n, b in SYNTH_BANDS.items() if n not in out}}
+
+
+def replaced_bands(element: str | None) -> set[str]:
+    """Global bands this element does not use, because one of its gap bands replaces them."""
+    return {s["replaces"] for s in GAP_SPECS.values()
+            if s.get("replaces") and element in (s.get("elements") or [])}
 
 
 def gap_band_for(element: str | None, lo_A: float, hi_A: float) -> str | None:

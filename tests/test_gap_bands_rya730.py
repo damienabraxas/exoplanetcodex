@@ -13,6 +13,8 @@ from pipeline import band_policy, line_coverage as lc, run_matrix as rm, synth_c
 
 def test_an_element_not_named_sees_exactly_the_global_bands():
     assert sb.bands_for_element("Ni") == sb.SYNTH_BANDS
+    # Mn's own J band covers the pixels of the global J-edge band: one line, one band
+    assert "J-edge" in sb.bands_for_element("Ni") and "J-edge" not in sb.bands_for_element("Mn")
     assert not any(d.band in sb.GAP_BANDS for d in rm.expand("solar", "Ni"))
     assert band_policy.resolve_window("Ni", 3780.0, 4200.0).name == "VIS"
 
@@ -21,6 +23,8 @@ def test_gap_bands_do_not_overlap_the_wavelengths_another_list_serves():
     # violet sits inside the VIS EDGES, below the start of the VIS list (GES, 4200 A).
     for n, g in sb.GAP_BANDS.items():
         for m, b in sb.SYNTH_BANDS.items():
+            if m == sb.GAP_SPECS[n].get("replaces"):    # not a band of this element
+                continue
             lo = 4200.0 if m == "VIS" else b.lo_A
             assert g.hi_A <= lo + 1e-6 or g.lo_A >= b.hi_A - 1e-6, (n, m)
 
@@ -33,6 +37,7 @@ def test_half_widths_follow_the_invariant():
 def test_a_gap_cell_is_synthesis_only_and_named_by_its_band():
     cells = [d for d in rm.expand("solar", "Mn") if d.band in sb.GAP_BANDS]
     assert {d.band for d in cells} == set(sb.GAP_BANDS)
+    assert not any(d.band == "J-edge" for d in rm.expand("solar", "Mn"))
     assert {d.method for d in cells} == {"synthesis"}
     vis = [d for d in rm.expand("solar", "Mn") if d.band == "VIS"]
     assert vis and all(rm._band_of(d, "solar") == "VIS" or d.band == "VIS" for d in vis)
@@ -46,7 +51,7 @@ def test_finished_elements_never_fingerprint_a_gap_list():
 
 def test_every_mn_line_lies_in_a_band_or_where_we_hold_no_spectrum():
     assert lc.band_of(4082.945, "Mn") == "violet" and lc.band_of(4082.945, "K") == "VIS"
-    assert lc.band_of(13281.49, "Mn") == "J" and lc.band_of(13281.49) is None
+    assert lc.band_of(13281.49, "Mn") == "J" and lc.band_of(13281.49) == "J-edge"
 
 
 def test_chunk_nodes_bracket_the_trial_and_stay_on_a_deck_axis():

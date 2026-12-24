@@ -29,7 +29,7 @@ FLAG = "--free-continuum"
 SELECTOR_SUFFIX = "-FREECONT"
 STEM_TAG = "_FREECONT"
 #: band_policy names that are infrared. VIS / red-optical / near-UV never trigger.
-IR_BANDS = frozenset({"NIR", "H", "K", "J", "H-blue", "H-red"})
+IR_BANDS = frozenset({"NIR", "J-edge", "H", "K", "J", "H-blue", "H-red"})   # J-edge: RYA-734
 
 _CANONICAL = Path(__file__).resolve().parents[1] / "data" / "linelists" / "canonical_gf.csv"
 

@@ -738,6 +738,16 @@ def cell_process_hold(d: RunDescriptor) -> str:
     if not inwin.any():
         return (f"PROCESS step 6 (lines secured): canonical_gf.csv holds no "
                 f"{d.element} {d.ion} line in {d.lo_A:g}-{d.hi_A:g} A")
+    # RYA-734: a NIST-adopted gf must be the TOTAL of the NIST components it stands for
+    # (RYA-1268 kept the first J component of an unresolved pair). Fix canonical_gf, then run.
+    from pipeline.nist_jcomponents import defects_in_window
+    _jd = defects_in_window(d.element, d.ion, d.lo_A, d.hi_A)
+    if _jd:
+        return (f"PROCESS step 6 (lines secured): {len(_jd)} NIST-adopted {d.element} {d.ion} "
+                f"canonical gf in {d.lo_A:g}-{d.hi_A:g} A hold one J component, not the NIST "
+                f"total (" + ", ".join(f"{x['wave_A']:.3f}: {x['canonical']:+.3f} -> "
+                                       f"{x['nist_total']:+.3f}" for x in _jd[:4])
+                + "); correct canonical_gf.csv (RYA-734)")
     if not (inwin & graded).any():
         return (f"PROCESS step 7 (graded lines): none of the {int(inwin.sum())} "
                 f"{d.element} {d.ion} lines in {d.lo_A:g}-{d.hi_A:g} A carries a "
@@ -839,6 +849,11 @@ def _bands_for(instrument: str) -> list[tuple[str, float, float]]:
     return p.bands_for(instrument)
 
 
+def _replaced_bands(symbol: str) -> set[str]:
+    from config.synth_bands import replaced_bands
+    return replaced_bands(symbol)
+
+
 def _gap_bands_for(instrument: str, symbol: str) -> list[tuple[str, float, float]]:
     """RYA-730: the element's gap bands this instrument reaches, as `bands_for` does for the
     global ones. Empty for every element config/synth_bands.yaml does not name."""
@@ -932,6 +947,8 @@ def expand(star: str, element: str, *, ions: list[str] | None = None,
             continue
         spec = p.holding_spec(hid) if p is not None else None
         for band, lo, hi in _bands_for(inst) + _gap_bands_for(inst, symbol):
+            if band in _replaced_bands(symbol):     # RYA-730: Mn's J band stands for J-edge
+                continue
             if bands and band not in bands:
                 continue
             if (inst, band) in EXCLUDED_HOLDING_BANDS:

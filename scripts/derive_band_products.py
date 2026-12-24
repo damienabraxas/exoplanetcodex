@@ -385,6 +385,18 @@ def _match_hfs_centroids(want, eps, linelist, species: str, tol_A: float) -> tup
             c = float(np.sum(w_A[g] * gf[g]) / np.sum(gf[g]))
             if abs(c - w) <= tol_A and abs(float(ep[g[0]]) - float(e)) <= _GRADED_MASK_EP_TOL_EV:
                 hits.append((abs(c - w), int(g[np.argmax(gf[g])])))
+        if not hits and len(near):
+            # RYA-734: canonical_gf's row is a PHYSICAL line, clustered by
+            # gf_resolver.cluster_physical_lines (same lower level, gaps <= HFS_GAP) -- which
+            # also merges fine-structure components with different upper levels (K I
+            # 7541.397 = GES 7541.336 + 7541.411). Match on that same definition.
+            from pipeline.gf_resolver import cluster_physical_lines
+            for g in cluster_physical_lines([species] * len(near), list(w_A[near]),
+                                            list(ep[near])):
+                g = near[np.asarray(g)]
+                c = float(np.sum(w_A[g] * gf[g]) / np.sum(gf[g]))
+                if abs(c - w) <= tol_A and abs(float(ep[g[0]]) - float(e)) <= _GRADED_MASK_EP_TOL_EV:
+                    hits.append((abs(c - w), int(g[np.argmax(gf[g])])))
         if len(hits) == 1:
             keep.append(hits[0][1])
         else:
