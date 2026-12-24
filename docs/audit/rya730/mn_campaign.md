@@ -269,6 +269,10 @@ called "21.78 times" its peers. And every named set shares one tier, so theoreti
 Asplund lines were compared with each other. The gate now compares measured scatters of the same
 line set only. On the 17 published feeds it flags no product it did not flag before.
 
+A third fault showed in the next build: two lines were treated as a scatter. Two 1D LTE decks gave the
+same 5.534 from the same two Kitt Peak near-IR lines, and one was set aside while the other went live.
+The gate now needs three lines. Every flag on three or more lines, in every published feed, is unchanged.
+
 ## 9. Which code made the results
 
 The cells were fitted before main's K work (#658) was merged into this branch, and are published from
@@ -278,3 +282,88 @@ stage script's line matcher. One accepted Mn line lies within 1 A of a changed K
 
 Finished cells were carried between the Mac and Sirius with `scripts/transfer_run_cells.py`, which
 checks every file against its recorded digest.
+
+## 10. Results
+
+Numbers come from `figures/mn_comparisons.json`, written by `scripts/rya730_mn_figures.py` from the feed.
+
+### Graded visible Mn I (4200-6910 A, 48 to 57 lines; 11 or 12 for the cited 3D NLTE)
+
+| Analysis | HARPS | Kitt Peak 2005 | Kitt Peak 1984 |
+|---|---|---|---|
+| 1D LTE, Turbospectrum | 5.332 +/- 0.040 | 5.315 +/- 0.038 | 5.314 +/- 0.037 |
+| 1D LTE, Gerber setup | 5.340 +/- 0.040 | 5.318 +/- 0.038 | 5.327 +/- 0.037 |
+| 1D LTE, OpenMULTI3D | 5.340 +/- 0.040 | 5.317 +/- 0.038 | 5.327 +/- 0.037 |
+| 1D NLTE, Amarsi grid | 5.359 +/- 0.050 | 5.338 +/- 0.048 | 5.344 +/- 0.048 |
+| 1D NLTE, Gerber | 5.387 +/- 0.039 | 5.367 +/- 0.037 | 5.373 +/- 0.037 |
+| 1D NLTE, OpenMULTI3D | 5.373 +/- 0.039 | 5.351 +/- 0.038 | 5.356 +/- 0.037 |
+| 3D NLTE, cited corrections | 5.436 +/- 0.057 | 5.412 +/- 0.055 | 5.432 +/- 0.056 |
+| mean-3D LTE | 5.441 +/- 0.040 | 5.416 +/- 0.038 | 5.423 +/- 0.037 |
+| mean-3D NLTE | 5.472 +/- 0.039 | 5.461 +/- 0.037 | 5.470 +/- 0.036 |
+
+The three spectra agree within 0.03 dex in every row. Literature: Asplund+2021 5.42 +/- 0.06, AG26 5.47 +/- 0.08,
+Lodders+2025 5.52 +/- 0.05, Bergemann+2019 5.34 (1D LTE), 5.41 (1D NLTE), 5.52 (3D NLTE). Our 1D LTE agrees
+with theirs to 0.03 dex. Our 3D NLTE from cited corrections is 0.08 to 0.11 dex below Bergemann's.
+
+![Engines](figures/mn_engines_visible.png)
+
+### Asplund's lines measured Asplund's way
+
+Disk-centre intensity (Liege atlas), 1D LTE, `asplund_mu1.json`: 12 lines give 5.315, and the mean
+difference from Scott+2015's own 1D MARCS LTE values on the same lines is -0.012 dex. The line data and
+the fit therefore reproduce the published analysis. 5388.50 A was measured (5.037) but is not averaged.
+4082.94 A lies in the violet band and is not part of this run.
+
+### Which number is the headline
+
+The website's rule takes the Asplund set on one spectrum and weights each band's value by its uncertainty. For
+Mn on Kitt Peak 2005 that is 5.412 +/- 0.055 (12 visible lines) and 5.631 +/- 0.074 (one violet line,
+4082.94 A), giving 5.49. One line of 13 carries 36% of the weight only because it falls below
+the 4200 A band edge. Line by line, the same 13 lines give a median of 5.418 and a mean of 5.436. For
+4082.94 A itself Scott+2015 found 5.396 against our 5.631. The rule's 5.49 is closer to the
+literature than the line-by-line value, but for the wrong reason. Decision: Ryan.
+
+### Other bands, graded Mn I, mean-3D NLTE
+
+| Band | Result | Reading |
+|---|---|---|
+| near-UV | 5.69 (KP 1984, 12 lines), 6.02 (KP 2005, 13) | crowded; the two atlases differ by 0.33 |
+| violet | 5.54 and 5.58 (Kitt Peak, 21 lines), 5.94 (HARPS, 13) | HARPS is unreliable below 4200 A (RYA-1424) |
+| red-optical | 5.33 +/- 0.24 (KP 2005, 3), 5.46 (KP 1984, 1) | few lines |
+| near-IR | 5.61 (CRIRES+, 2), 5.66 (KP 1984, 2) | two lines |
+| J | 5.53 +/- 0.06 (CRIRES+, 4) | graded gf |
+
+H and K have no graded Mn line that gives a value; their products are theoretical.
+
+![Bands](figures/mn_bands.png)
+
+### Resonance against excited lines (Kitt Peak 1984, visible, medians)
+
+| Lower level | 1D LTE | mean-3D NLTE |
+|---|---|---|
+| 0 eV (2 lines) | 5.22 | 5.40 |
+| 2 eV (6) | 5.33 | 5.47 |
+| 3 eV (38 to 41) | 5.34 | 5.48 |
+| above 3.5 eV (9) | 5.28 | 5.41 |
+
+The resonance lines read about 0.11 dex low in LTE and 0.07 in mean-3D NLTE. Non-LTE in a mean 3D
+atmosphere removes part of the difference, not all of it. There are only two such lines in this range.
+
+![Excitation](figures/mn_excitation.png)
+
+### Not manganese abundances
+
+- **Theoretical Mn II** mostly reads 6.1 to 6.4 (5.2 to 5.7 in the violet and red). The spread follows the calculated
+  gf values and blends. No ionization balance is claimed. Graded Mn II is no better placed: 5.5 to 6.4 in the near-UV
+  and 6.1 to 6.7 in the visible.
+- **IAG near-IR graded, 6.73 to 6.78.** One line, 9332.05 A, detected at 3.5 sigma with reduced chi-squared 8.8 in
+  a water-vapour region. Its sister line 9243.36 A in the same spectrum limits A(Mn) to below 5.83.
+  Withdrawn to quarantine, following the Ni I ruling of 2026-11-29. Moved, not deleted.
+
+### Reproduce
+
+    python run_pipeline.py --star solar --element Mn --dry-run          # what is owed
+    python run_pipeline.py --star solar --element Mn --jobs 3 --publish # run and publish
+    python run_pipeline.py --star solar --element Mn --asplund-mu1      # disk-centre comparison
+    python run_pipeline.py --star solar --element Mn --coverage         # exits 3 if anything is owed
+    python scripts/rya730_mn_figures.py --feed data/products/solar/Mn.json --stage data/results/orchestrator/budget/solar_Mn/stage
