@@ -325,10 +325,11 @@ the fit therefore reproduce the published analysis. 5388.50 A was measured (5.03
 ### Which number is the headline
 
 The website's rule takes the Asplund set on one spectrum and weights each band's value by its uncertainty. For
-Mn on Kitt Peak 2005 that is 5.412 +/- 0.055 (12 visible lines) and 5.631 +/- 0.074 (one violet line,
-4082.94 A), giving 5.49. One line of 13 carries 36% of the weight only because it falls below
+Mn on Kitt Peak 2005 that is 5.412 +/- 0.047 (12 visible lines) and 5.631 +/- 0.072 (one violet line,
+4082.94 A; both errors as the site quotes them), giving 5.477 +/- 0.051. (With the feed's `sigma_reported`, 0.055 and
+0.074, it would be 5.49.) One line of 13 carries 30% of the weight only because it falls below
 the 4200 A band edge. Line by line, the same 13 lines give a median of 5.418 and a mean of 5.436. For
-4082.94 A itself Scott+2015 found 5.396 against our 5.631. The rule's 5.49 is closer to the
+4082.94 A itself Scott+2015 found 5.396 against our 5.631. The rule's 5.477 is closer to the
 literature than the line-by-line value, but for the wrong reason. Decision: Ryan.
 
 ### Other bands, graded Mn I, mean-3D NLTE
