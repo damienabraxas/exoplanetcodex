@@ -242,6 +242,33 @@ read as a manganese abundance.
 Other follow-ups: finished elements (RYA-1422), HARPS below 4200 A (RYA-1424), shared line handling
 (RYA-1425).
 
+## 8c. Rebuild and publish stage: faults found and fixed (2026-12-24)
+
+**Reusing a fit on the other machine.** The Mac refused 114 Gerber cells fitted on Sirius because the
+continuum level had "changed". Over 787 paired levels the two processors differ by about 1e-7, and the
+allowance was 1e-9. It is now 1e-5, set from those pairs. For 84 lines the level had really moved (by up
+to about 0.2%, a different choice of continuum pixels); those were refitted. On 114 per-line files
+built on both machines no abundance and no line membership differs.
+
+**The uncertainty step** (`scripts/rya1230_cno_budget.py`) held 423 of 1,301 products for bookkeeping:
+
+| Fault | Fix |
+|---|---|
+| It did not know the gap bands (violet, J, H-blue, H-red) | reads the element's own bands |
+| gf rows were matched by wavelength, so a merged line, or a row with a recorded duplicate, had no match | merged lines join at their centroid; duplicates are dropped |
+| Hyperfine components counted by the wrong list | counted from the merged line |
+| NLTE products had no 3D-atmosphere term | take it from their LTE partner |
+
+No abundance changed. Some uncertainties grew: the CRIRES+ near-IR graded value went from 0.039 to
+0.056 when the laboratory gf error of 12976 A was found.
+
+**The scatter gate** (`pipeline/product_eligibility.py`) sets aside a product whose line-to-line
+scatter is more than 3 times that of its peers. Two faults put 141 Mn products there. A one-line pool has no scatter and
+carries a 0.01 dex stand-in, which was read as a real scatter: the violet graded pool, 20 lines, was
+called "21.78 times" its peers. And every named set shares one tier, so theoretical, graded and
+Asplund lines were compared with each other. The gate now compares measured scatters of the same
+line set only. On the 17 published feeds it flags no product it did not flag before.
+
 ## 9. Which code made the results
 
 The cells were fitted before main's K work (#658) was merged into this branch, and are published from
