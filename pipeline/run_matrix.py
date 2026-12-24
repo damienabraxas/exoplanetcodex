@@ -1516,6 +1516,25 @@ def record_inputs_hash(key: str, want_hash: str, *, product_keys: list[str],
     LEDGER.write_text(json.dumps(led, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def owns_file(d: RunDescriptor, name: str) -> bool:
+    """Is this stage file inside the cell's own window, and in the same (gap) band?
+
+    RYA-730: `artifacts_written` globs lo/hi, so with cells running side by side the Mn VIS
+    cell also recorded the violet cell's files and the violet cell the VIS cell's half-written
+    one. The VIS window (3780-6910) contains the violet band and the stage clips it to 4200,
+    so containment alone is not enough: the file's midpoint must fall in the cell's gap band,
+    or in none when the cell is not one.
+    """
+    from config.synth_bands import gap_band_for
+    m = re.match(rf"{re.escape(d.element + d.ion)}_(\d+)_(\d+)_", name)
+    if not m:
+        return False
+    lo, hi = float(m.group(1)), float(m.group(2))          # the stem truncates both to integers
+    mid = 0.5 * (lo + hi)
+    return (int(d.lo_A) <= lo and hi <= d.hi_A
+            and gap_band_for(d.element, mid, mid) == gap_band_for(d.element, d.lo_A, d.hi_A))
+
+
 def artifacts_written(d: RunDescriptor, since: float) -> list[dict]:
     """Files this cell's derive step wrote, with their digests (RYA-1233).
 
@@ -1537,7 +1556,7 @@ def artifacts_written(d: RunDescriptor, since: float) -> list[dict]:
     # RYA-470: the standard cell's glob also matches the special case's `_FREECONT` stem;
     # each cell takes only its own files.
     hits = [f for f in out.glob(pat) if f.is_file() and f.stat().st_mtime >= since - 1
-            and _fc.is_free_stem(f.name) == free]
+            and _fc.is_free_stem(f.name) == free and owns_file(d, f.name)]
     return [{"path": str(f.relative_to(ARTIFACT_ROOT)), "sha256": _file_fingerprint(f)}
             for f in sorted(hits)]
 
