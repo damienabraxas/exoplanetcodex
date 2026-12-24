@@ -187,6 +187,13 @@ ANOMALY_RATIO = 3.0
 #: abstains rather than letting one product declare the other anomalous.
 ANOMALY_MIN_PEERS = 3
 
+#: Below this many lines the check abstains (RYA-730). Two lines give one difference, which
+#: is no more a scatter than one line is: two Mn I NIR decks gave the SAME 5.534 with the
+#: SAME 0.0757 dex from the same two lines, and one was quarantined (4.46x its peers' median
+#: when it was published) while the other went live. Every flag on 3+ lines in the
+#: published feeds is unchanged.
+ANOMALY_MIN_LINES = 3
+
 #: The basis the feed as a whole publishes, and therefore the one a product must share to
 #: be readable beside the others. 59 of 63 live products are on the band route.
 _MAJORITY_STAT_BASIS = "standard_error"
@@ -465,8 +472,8 @@ def evaluate(product: dict, *, peers: list | None = None, require_uncertainty: b
             out.append(Ineligible(
                 "ANOMALOUS_SCATTER",
                 f"line-to-line scatter {raw_scatter(product):.4f} dex is {r:.2f}x the "
-                f"median of the other treatments of the same lines (species/band/"
-                f"holding/line set, {len(peers)} products) -- grossly inconsistent with them (threshold {ANOMALY_RATIO})."))
+                f"median of the other treatments of the same line set (species/band/"
+                f"holding, {len(peers)} products) -- grossly inconsistent with them (threshold {ANOMALY_RATIO})."))
 
     return tuple(out)
 
@@ -479,6 +486,8 @@ def scatter_ratio(product: dict, peers: list) -> float | None:
     """
     mine = raw_scatter(product)
     if mine is None or not scatter_is_measured(product):
+        return None
+    if float(product["n_lines"]) < ANOMALY_MIN_LINES:
         return None
     # Only peers whose statistic means the same thing. Mixing bases here would compare a
     # scatter with a standard error and call the difference an anomaly.
