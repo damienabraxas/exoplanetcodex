@@ -1,13 +1,13 @@
 {
  "element": "K",
- "n_rows": 231,
+ "n_rows": 288,
  "held_reason": {
   "UNGRADED_GF": 156,
-  "GRADED_NOT_LAB": 74,
+  "GRADED_NOT_LAB": 131,
   "REGISTRY_EXCLUDED": 1
  },
  "flags": {
-  "UNRATED_GF": 231,
+  "UNRATED_GF": 288,
   "MISSING_GF": 0,
   "PROVENANCE_GAP": 1,
   "GF_DISCREPANCY": 10,
@@ -16,14 +16,14 @@
  "priority": {
   "1": 74,
   "2": 10,
-  "3": 100,
+  "3": 157,
   "4": 47
  },
  "no_graded_route": [
   "K II VIS",
   "K II red-optical"
  ],
- "with_codex_fit_evidence": 49,
+ "with_codex_fit_evidence": 248,
  "candidate_for": "theoretical grade (RYA-1351) or laboratory measurement",
  "gf_source": "data/linelists/canonical_gf.csv, joined by line_id"
 }
