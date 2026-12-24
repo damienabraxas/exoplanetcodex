@@ -19,3 +19,21 @@ def test_an_element_without_gap_bands_is_unchanged():
     import rya1230_cno_budget as b
     assert b._synthesis_list_for(4030.753, "Fe") == b._synthesis_list_for(4030.753)
     assert b._synthesis_list_for(5000.0, "Mn") == b._synthesis_list_for(5000.0)
+
+
+def test_a_merged_line_is_joined_at_its_centroid():
+    from pipeline import merged_lines
+    import pandas as pd
+    cg = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False)
+    cg = cg[cg.species == "Mn I"]
+    row = cg[(cg.wavelength_air_A - 4018.129).abs() < 0.3].sort_values("log_gf").iloc[-1]
+    c = merged_lines.centroid_of("Mn I", 4018.129, float(row.excitation_potential_eV))
+    assert c is not None and abs(c - row.wavelength_air_A) < 0.01
+    assert merged_lines.centroid_of("Mn I", 4018.129, 9.99) is None
+
+
+def test_every_nlte_treatment_has_an_lte_partner():
+    import rya1230_cno_budget as b
+    from pipeline.run_matrix import DECK_EMITS
+    nlte = {t for ts in DECK_EMITS.values() for t in ts if t.startswith("ENGINE-A") or "NLTE" in t}
+    assert nlte <= set(b.NLTE_LTE_PARTNER)

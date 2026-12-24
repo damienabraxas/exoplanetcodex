@@ -82,12 +82,13 @@ def components(species: str, w: float, ep: float | None) -> list[float]:
     return list(hits[0][1]) if hits else []
 
 
-def centroid_of(species: str, w: float) -> float | None:
-    """The centroid of the ONE merged line that has a component at `w`; None when no merged line
-    does, or when lines of different lower levels both do (nothing separates them)."""
+def centroid_of(species: str, w: float, ep: float | None = None) -> float | None:
+    """The centroid of the ONE merged line that has a component at `w` (and, when given, the lower
+    level `ep`); None when no merged line does, or when more than one does."""
+    from pipeline.gf_resolver import EPTOL
     base = _base_list(species, w)
     if base is None:
         return None
-    hits = [c for c, _e, comp in clusters(base, species)
-            if any(abs(x - w) <= ROW_TOL_A for x in comp)]
+    hits = [c for c, e, comp in clusters(base, species)
+            if any(abs(x - w) <= ROW_TOL_A for x in comp) and (ep is None or abs(e - ep) <= EPTOL)]
     return hits[0] if len(hits) == 1 else None
