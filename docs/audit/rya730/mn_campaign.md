@@ -368,6 +368,16 @@ atmosphere removes part of the difference, not all of it. There are only two suc
   a water-vapour region. Its sister line 9243.36 A in the same spectrum limits A(Mn) to below 5.83.
   Withdrawn to quarantine, following the Ni I ruling of 2026-11-29. Moved, not deleted.
 
+### Left for a later patch
+
+- **Blackwell-Whitehead+2005** (MNRAS 361, 1281; VALD code BXPNL) is a laboratory source, and nine of our lines carry
+  its gf without a grade: 4607.59, 4626.87, 4661.85, 5364.47, 5402.59, 5426.19 and 15673.61, 15981.76, 16707.96 A.
+  The paper is not held, so its uncertainties are not transcribed. No visible abundance would change: of the six
+  visible lines, three have no fit in the theoretical pool and three pin at the edge of the fit on every spectrum.
+  In H, only 16707.96 A gives a value, on one spectrum (5.905 in 1D LTE at 3.1 sigma).
+- 6016.67 and 6021.82 A are second catalogue rows of the graded lines 6016.64 and 6021.79 A and sit in the theoretical
+  pool as well, with the same log gf.
+
 ### Reproduce
 
     python run_pipeline.py --star solar --element Mn --dry-run          # what is owed
