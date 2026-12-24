@@ -41,7 +41,7 @@ literature_sweep:
   bands:
     - ion: I
       band: near-UV
-      searched: [Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007, Blackwell-Whitehead+2005 (via Den Hartog+2011), Booth+1984 (via NIST), Bergemann & Gehren 2007, NIST ASD, VALD gf references]
+      searched: [Den Hartog+2011, Blackwell-Whitehead & Bergemann 2007, Blackwell-Whitehead+2005 (read 2026-12-24; 12 more near-UV lines graded), Booth+1984 (via NIST), Bergemann & Gehren 2007, NIST ASD, VALD gf references]
       result: 9 Den Hartog lab lines (3531-3570 A) and 20 NIST lines. 3696.55 and 3728.89 are on the Booth 3 eV scale and lowered 0.13 dex. No published solar abundance uses a line here.
     - ion: I
       band: VIS
