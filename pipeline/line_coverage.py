@@ -158,16 +158,28 @@ def _match_tolerances(lines: list[dict]) -> list[float]:
     return out
 
 
+_INDEX: dict[int, tuple] = {}
+
+
 def _nearest(rows: list[dict], w: float, tol: float = MATCH_A) -> dict | None:
-    best, hit = tol, None
-    for r in rows:
-        try:
-            d = abs(float(r["wavelength_air_A"]) - w)
-        except (KeyError, TypeError, ValueError):
-            continue
-        if d <= best:
-            best, hit = d, r
-    return hit
+    """The row nearest `w` within `tol` (the later one on a tie)."""
+    from bisect import bisect_left, bisect_right
+    hit = _INDEX.get(id(rows))
+    if hit is None or hit[0] is not rows or hit[3] != len(rows):
+        pairs = []
+        for i, r in enumerate(rows):
+            try:
+                x = float(r["wavelength_air_A"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if x == x:
+                pairs.append((x, i))
+        pairs.sort()
+        hit = _INDEX[id(rows)] = (rows, [x for x, _ in pairs], [i for _, i in pairs], len(rows))
+    _, xs, idx, _n = hit
+    a, b = bisect_left(xs, w - tol - 1e-9), bisect_right(xs, w + tol + 1e-9)
+    near = [(abs(xs[k] - w), -idx[k]) for k in range(a, b) if abs(xs[k] - w) <= tol]
+    return rows[-min(near)[1]] if near else None
 
 
 def _fit_outcome(row: dict, treatment: str) -> tuple[str, str]:

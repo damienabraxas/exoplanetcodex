@@ -186,6 +186,29 @@ def test_a_merged_line_is_found_at_its_own_component_and_no_other(tmp_path, monk
     assert lc._merged_components("Mn I", 13281.48998275273, 3.5) == []      # another lower level
 
 
+def test_the_indexed_nearest_row_equals_a_full_scan():
+    import random
+    rnd = random.Random(1)
+    rows = [{"wavelength_air_A": str(round(5000 + rnd.random() * 3, 2))} for _ in range(400)]
+    rows += [{"wavelength_air_A": ""}, {}]
+
+    def scan(w, tol):
+        best, hit = tol, None
+        for r in rows:
+            try:
+                d = abs(float(r["wavelength_air_A"]) - w)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if d <= best:
+                best, hit = d, r
+        return hit
+    for _ in range(3000):
+        w, tol = 5000 + rnd.random() * 3, rnd.choice((0.0011, 0.005, 0.05))
+        assert lc._nearest(rows, w, tol) is scan(w, tol)
+    assert lc._nearest(rows, float(rows[7]["wavelength_air_A"]), 0.01) is scan(
+        float(rows[7]["wavelength_air_A"]), 0.01)
+
+
 def test_a_line_in_a_band_gap_is_owed(tmp_path, monkeypatch):
     _setup(tmp_path, monkeypatch, [_line(13397.06, None)], [])   # on CRIRES+ J pixels
     cov = lc.line_coverage("solar", "K", coverage_rows=[])
