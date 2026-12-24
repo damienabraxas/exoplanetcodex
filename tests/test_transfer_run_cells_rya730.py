@@ -79,3 +79,14 @@ def test_a_file_of_a_kept_cell_is_never_overwritten(tmp_path):
 def test_a_path_outside_the_worktree_is_refused(tmp_path):
     with pytest.raises(SystemExit, match="leaves the worktree"):
         t.intact(tmp_path, {"artifacts": [{"path": "../x", "sha256": "0"}]})
+
+
+def test_a_rebuild_at_the_same_inputs_is_taken_only_when_asked_and_later(tmp_path):
+    a, b = tmp_path / "a", tmp_path / "b"
+    _put(a, "ts", "fixed", at="2026-12-23T12:00:00Z")
+    f = _put(b, "ts", "before the fix", at="2026-12-23T10:00:00Z")
+    _pack(a, tmp_path / "p")
+    assert t.merge(b, [tmp_path / "p"], apply=True)["taken"] == []
+    assert t.merge(b, [tmp_path / "p"], apply=True, rebuilt=True)["taken"] == [KEY.format("ts")]
+    assert f.read_text() == "fixed"
+    assert t.merge(b, [tmp_path / "p"], apply=True, rebuilt=True)["taken"] == []
