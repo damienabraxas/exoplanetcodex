@@ -343,9 +343,26 @@ def peer_group_of(product: dict) -> tuple:
     DEEPGRADED pool at 2.79x its group median -- within touching distance of
     ANOMALY_RATIO -- purely because the surviving GRADED pools in that band are small and
     unsaturated. With tier in, the whole null tops out at 1.84x on 27 comparable products.
+
+    🔴 AND THE LINE SET, FOR THE SAME REASON (RYA-730). Every `SET-*` product carries tier
+    "ALL", so tier alone put a 60-line theoretical pool, a 20-line graded pool and a
+    1-line Asplund set in ONE group. A free-continuum variant fits the same lines, so it
+    stays with its parent.
     """
     return (product.get("element"), product.get("ion"),
-            product.get("band"), product.get("holding"), product.get("tier"))
+            product.get("band"), product.get("holding"), product.get("tier"),
+            str(product.get("selector") or "").replace("-FREECONT", ""))
+
+
+def scatter_is_measured(product: dict) -> bool:
+    """False when `sigma_stat` is the quantiser floor STANDING IN for a scatter.
+
+    🔴 A one-line pool has no line-to-line scatter; `error_budget.stat_basis()` says so
+    ("UNMEASURED") and publishes the 0.01 dex floor. Read as a scatter, that floor made
+    sound 20-line Mn I violet pools "21.78x the median of their peers" (RYA-730): the
+    median WAS the floor. Neither side of the ratio may be a stand-in.
+    """
+    return "UNMEASURED" not in str(product.get("stat_basis") or "")
 
 
 def _artifact_mtime(product: dict) -> str | None:
@@ -448,8 +465,8 @@ def evaluate(product: dict, *, peers: list | None = None, require_uncertainty: b
             out.append(Ineligible(
                 "ANOMALOUS_SCATTER",
                 f"line-to-line scatter {raw_scatter(product):.4f} dex is {r:.2f}x the "
-                f"median of the {len(peers)} other pools on the same species/band/"
-                f"holding -- grossly inconsistent with them (threshold {ANOMALY_RATIO})."))
+                f"median of the other treatments of the same lines (species/band/"
+                f"holding/line set, {len(peers)} products) -- grossly inconsistent with them (threshold {ANOMALY_RATIO})."))
 
     return tuple(out)
 
@@ -461,12 +478,13 @@ def scatter_ratio(product: dict, peers: list) -> float | None:
     median because one bad pool in the group must not drag the baseline up to meet it.
     """
     mine = raw_scatter(product)
-    if mine is None:
+    if mine is None or not scatter_is_measured(product):
         return None
     # Only peers whose statistic means the same thing. Mixing bases here would compare a
     # scatter with a standard error and call the difference an anomaly.
     mine_basis = stat_basis_of(product)
-    others = [raw_scatter(p) for p in peers if stat_basis_of(p) == mine_basis]
+    others = [raw_scatter(p) for p in peers
+              if stat_basis_of(p) == mine_basis and scatter_is_measured(p)]
     others = [x for x in others if x is not None and x > 0]
     if len(others) < ANOMALY_MIN_PEERS:
         return None
