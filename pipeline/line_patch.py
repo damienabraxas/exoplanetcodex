@@ -212,7 +212,7 @@ class LinePatch:
                 f"patch refused: {len(self.drift)} reused line(s) no longer place the "
                 f"continuum they were fitted on, so their stored fits are not current. Add "
                 f"them to the refit list: "
-                + "; ".join(f"{t} {w:.3f} ({d})" for t, w, d in self.drift[:20]))
+                + "; ".join(f"{t} {w:.3f} ({d})" for t, w, d in self.drift))
 
     def write(self, out_dir: Path) -> Path:
         p = Path(out_dir) / f"{self.stem}_patch.json"

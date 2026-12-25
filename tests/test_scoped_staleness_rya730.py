@@ -69,3 +69,12 @@ def test_a_set_is_compared_inside_the_cells_band(table):
 
 def test_an_unproven_set_file_stays_stale():
     assert cr._set_moved(SETS + "mn_theoretical_MnI.csv", BASE, "0" * 64, (13000, 13490)) is None
+
+
+def test_a_graded_set_never_changes_its_fitting_mode_with_its_size():
+    from pipeline.run_descriptor import _set_lines_in, line_set, synth_chunks
+    graded, theory = (line_set(n, "Mn", "I") for n in ("MN_GRADED_ALL", "MN_THEORETICAL"))
+    assert _set_lines_in(graded["graded_csv"], 3780, 6910) == 106
+    assert not synth_chunks(graded, "solar", 3780, 6910)
+    assert synth_chunks(theory, "solar", 3780, 6910)
+    assert not synth_chunks(theory, "solar", 15007, 17494)

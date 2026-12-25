@@ -226,9 +226,16 @@ def star_graded_csv(row: dict, star: str) -> str:
     return base
 
 
-#: RYA-730: a set cell with at least this many lines is fitted in chunk mode
-#: (pipeline.synth_cache). Below it the per-line cache is as fast; K's sets (<= 82) stay on it.
+#: RYA-730: an UNGRADED every-line set cell with at least this many lines is fitted in chunk mode
+#: (pipeline.synth_cache). A graded set never is: the two modes place the continuum differently
+#: (typically 1e-4 of the flux, 6e-3 at worst), and 20 Mn I lines that gained a laboratory gf took
+#: MN_GRADED_ALL from 99 to 106 VIS lines and would have changed the method of all of them.
 CHUNK_MIN_LINES = 100
+
+
+def synth_chunks(row: dict, star: str, lo: float, hi: float) -> bool:
+    return (int(row.get("n_graded", 0) or 0) == 0
+            and _set_lines_in(set_derivation_csv(row, star), lo, hi) >= CHUNK_MIN_LINES)
 
 
 def _set_lines_in(rel: str, lo: float, hi: float) -> int:
@@ -468,8 +475,7 @@ def resolve(descriptor: RunDescriptor, *, interpreter: str | None = None,
             pool_args = ["--lines-from-set",
                          f"{_name}={set_derivation_csv(_row, descriptor.star)}"]
             # RYA-730: an every-line pass over hundreds of neighbours shares its syntheses.
-            if _set_lines_in(set_derivation_csv(_row, descriptor.star),
-                             descriptor.lo_A, descriptor.hi_A) >= CHUNK_MIN_LINES:
+            if synth_chunks(_row, descriptor.star, descriptor.lo_A, descriptor.hi_A):
                 pool_args.append("--synth-chunks")
     elif descriptor.pool is not None:
         spec = POOLS.get(descriptor.pool)
