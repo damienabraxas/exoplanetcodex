@@ -2,16 +2,16 @@ PREPARE solar Mn  -> READY to measure
   F literature: litscan yes; set bibliography keys ['kurucz_online', 'nist_asd', 'scott2015']
   F3 literature sweep: 20 ion x band recorded, 0 owed (owed cells are HELD until the search is recorded in the litscan)
   I line inventory (in list / set / reference / codex / ungraded / lab table):
-      Mn I   H              100 /  85 /    0 /   11 /    89 /    0
+      Mn I   H              100 /  85 /    1 /   12 /    88 /    1  lab not adopted [15673.7701]
       Mn I   H-blue           6 /   3 /    0 /    0 /     6 /    0
       Mn I   H-red            9 /   2 /    1 /    1 /     8 /    1  lab not adopted [17496.0867]
       Mn I   J               23 /  22 /    4 /    4 /    19 /    4
       Mn I   K              126 /  65 /    0 /    0 /   126 /    0
       Mn I   NIR            169 / 162 /    7 /    7 /   162 /    8  lab ABSENT from list [10434.2077, 10691.8212]
-      Mn I   VIS           2780 / 2794 /   65 /   99 /  2681 /   94  lab not adopted [4370.8646, 5294.4249, 5481.3864, 6519.355]
-      Mn I   near-UV       1142 / 1142 /   17 /   32 /  1110 /   18
+      Mn I   VIS           2780 / 2794 /   72 /  106 /  2674 /  109  lab not adopted [4370.8646, 5294.4249, 5481.3864, 6519.355]
+      Mn I   near-UV       1142 / 1142 /   29 /   44 /  1098 /   30
       Mn I   red-optical   1694 / 1694 /   11 /   11 /  1683 /   15  lab not adopted [7002.5103, 7005.5028, 7088.2968, 7174.4107]
-      Mn I   violet         513 / 514 /   16 /   29 /   484 /   22
+      Mn I   violet         513 / 514 /   17 /   30 /   483 /   31
       Mn II  H                7 /   7 /    0 /    0 /     7 /    0
       Mn II  H-blue           0 /   0 /    0 /    0 /     0 /    0
       Mn II  H-red            1 /   1 /    0 /    0 /     1 /    0
@@ -26,6 +26,7 @@ PREPARE solar Mn  -> READY to measure
   B gf source NIST_ASD: 159 graded lines, classified
   B gf source bwb2007_mn: 58 graded lines, classified
   B gf source denhartog2011: 48 graded lines, classified
+  B gf source bw2005_mn1: 20 graded lines, classified
   B gf source bw2011_mn1: 13 graded lines, classified
   B gf source MN_BOOTH84_3EV_RESCALED: 7 graded lines, classified
   B gf source MN_AGSS21: 5 graded lines, classified
@@ -35,7 +36,7 @@ PREPARE solar Mn  -> READY to measure
   F2 literature need: 1 Mn II lines in the H-red band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_h_rya1232]
   F2 literature need: 126 Mn I lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
   F2 literature need: 3 Mn II lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
-  C saturated, not a solar-literature line (measured, reported, NOT culled): 120
+  C saturated, not a solar-literature line (measured, reported, NOT culled): 134
       Mn I 3790.209: rew -3.98 depth 0.815
       Mn I 3799.2541: rew -3.933 depth 0.631
       Mn I 3806.7143: rew -4.025 depth 0.926
@@ -59,6 +60,7 @@ PREPARE solar Mn  -> READY to measure
       Mn I 4055.54: rew -4.331 depth 0.886
       Mn I 4058.93: rew -4.181 depth 0.844
       Mn I 4063.53: rew -3.85 depth 0.914
+      Mn I 4068.013: rew -4.257 depth 0.884
       Mn I 4070.28: rew -4.473 depth 0.722
       Mn I 4079.24: rew -4.192 depth 0.845
       Mn I 4079.41: rew -4.167 depth 0.836
@@ -74,6 +76,7 @@ PREPARE solar Mn  -> READY to measure
       Mn I 4464.672: rew -4.269 depth 0.727
       Mn I 4472.788: rew -4.413 depth 0.583
       Mn I 4490.073: rew -4.371 depth 0.758
+      Mn I 4607.588: rew -4.48 depth 0.668
       Mn I 4727.46: rew -4.382 depth 0.718
       Mn I 4754.0405: rew -4.471 depth 0.839
       Mn I 4761.5097: rew -4.634 depth 0.656
@@ -109,6 +112,9 @@ PREPARE solar Mn  -> READY to measure
       Mn II 3204.877: rew -4.246 depth 0.57
       Mn I 3216.95: rew -3.841 depth 0.883
       Mn I 3224.76: rew -3.949 depth 0.897
+      Mn I 3296.027: rew -4.248 depth 0.313
+      Mn I 3308.784: rew -4.121 depth 0.928
+      Mn I 3316.324: rew -4.247 depth 0.422
       Mn II 3330.778: rew -4.201 depth 0.418
       Mn II 3438.974: rew -4.101 depth 0.876
       Mn II 3441.985: rew -3.89 depth 0.939
@@ -132,6 +138,15 @@ PREPARE solar Mn  -> READY to measure
       Mn I 3569.495: rew -3.853 depth 0.918
       Mn I 3569.808: rew -3.79 depth 0.891
       Mn I 3570.03: rew -3.763 depth 0.921
+      Mn I 3577.868: rew -4.088 depth 0.888
+      Mn I 3586.538: rew -3.949 depth 0.863
+      Mn I 3595.109: rew -4.096 depth 0.776
+      Mn I 3607.527: rew -4.238 depth 0.835
+      Mn I 3608.484: rew -3.854 depth 0.855
+      Mn I 3610.292: rew -3.853 depth 0.858
+      Mn I 3619.269: rew -3.803 depth 0.845
+      Mn I 3623.781: rew -3.962 depth 0.88
+      Mn I 3629.731: rew -4.233 depth 0.681
       Mn I 3653.509: rew -4.129 depth 0.915
       Mn I 3669.191: rew -3.953 depth 0.836
       Mn I 3669.39: rew -3.968 depth 0.498

@@ -129,7 +129,7 @@ atom has 44 Mn II transitions, so none of the near-UV theoretical Mn II lines ha
   absorption the line lists do not hold; Cr and Ti run high in the same band.
 - **The two Kitt Peak atlases differ in the near-UV.** For the laboratory lines of Mn I in 1D LTE the 1984 atlas gives
   5.53 +/- 0.14 and the 2005 atlas 5.75 +/- 0.16 (statistical). Both are published as measured. Neither atlas is
-  renormalised.
+  renormalised. With the lines added on 2026-12-26 (Sect. 10) these are 5.37 +/- 0.12 and 5.45 +/- 0.10.
 - **Mn II in H and K.** The 11 theoretical Mn II lines in H, H-red and K were test-fitted. None is detected.
 
 ## 6. Merged physical lines (found 2026-12-22)
@@ -337,8 +337,8 @@ give 5.477 +/- 0.051, with 30% of the weight on that one line. (The site's rule:
 
 | Band | Result | Reading |
 |---|---|---|
-| near-UV | 5.69 (KP 1984, 12 lines), 6.02 (KP 2005, 13) | crowded; the two atlases differ by 0.33 |
-| violet | 5.54 and 5.58 (Kitt Peak, 21 lines), 5.94 (HARPS, 13) | HARPS is unreliable below 4200 A (RYA-1424) |
+| near-UV | 5.57 (KP 1984, 20 lines), 5.73 (KP 2005, 21) | crowded; the two atlases differ by 0.16 |
+| violet | 5.54 and 5.61 (Kitt Peak, 22 lines), 5.94 (HARPS, 13) | HARPS is unreliable below 4200 A (RYA-1424) |
 | red-optical | 5.33 +/- 0.24 (KP 2005, 3), 5.46 (KP 1984, 1) | few lines |
 | near-IR | 5.61 (CRIRES+, 2), 5.66 (KP 1984, 2) | two lines |
 | J | 5.53 +/- 0.06 (CRIRES+, 4) | graded gf |
@@ -370,13 +370,42 @@ atmosphere removes part of the difference, not all of it. There are only two suc
   a water-vapour region. Its sister line 9243.36 A in the same spectrum limits A(Mn) to below 5.83.
   Withdrawn to quarantine, following the Ni I ruling of 2026-11-29. Moved, not deleted.
 
+### Patch, 2026-12-26: Blackwell-Whitehead+2005 lines graded (feed v1.1408)
+
+The paper (MNRAS 361, 1281) is now held. Its Table 3 is transcribed in full (38 rows). Twenty Mn I lines that sat in the
+theoretical set now carry its laboratory uncertainty and are graded. No log gf changed. Only the affected lines were
+refitted; every other stored fit was reused after its continuum was checked.
+
+| Graded Mn I, near-UV | KP 2005 | KP 1984 |
+|---|---|---|
+| 1D LTE | 5.933 (14 lines) -> 5.655 (21) | 5.579 (14) -> 5.443 (22) |
+| 1D NLTE, Gerber | 5.726 (10) -> 5.572 (17) | 5.546 (12) -> 5.436 (19) |
+| 1D NLTE, OpenMULTI3D | 5.902 (13) -> 5.662 (20) | 5.621 (14) -> 5.489 (21) |
+| mean-3D NLTE | 6.024 (13) -> 5.734 (21) | 5.694 (12) -> 5.571 (20) |
+
+- **Unchanged:** the headline, 5.412 +/- 0.047, and every graded visible value (0.001 dex at most).
+- **Violet:** 4068.01 A joins. The full graded set moves by 0.04 dex at most. The small Codex Grade pool goes from one line to two and
+  moves by about 0.2 dex.
+- **Theoretical sets:** they lose the 20 lines. Near-UV moves by up to 0.11 dex, visible by up to 0.035.
+- **Six visible lines** (4607.59, 4626.87, 4661.85, 5364.47, 5402.59, 5426.19) are graded but give no accepted value on any spectrum.
+- **3623.78 A** gives 6.89 on Kitt Peak 1984 and passes the line gates there; Kitt Peak 2005 rejects it at 6.98. The product is
+  a median, so one such line has little weight. It is not a manganese abundance.
+
+**Strong lines next door (found here, not fixed).** Each line is synthesised in a window about 1.6 A wide. Opacity from the wings of a
+strong line outside that window is left out. At Mn I 3577.87, beside Fe I 3581, the model flux is 0.607 in the narrow
+window and 0.566 with 60 A, and the line reads about 0.33 dex high. 3586.54 reads 0.07-0.08 high; most other new near-UV lines agree to 0.01-0.02.
+On the 13 visible Asplund lines the difference is 3.3% of the absorption at 4265.92, 2.5% at 5388.50, 1.0% at 5420.35 and below
+0.6% on the other ten. This is how every element's lines are fitted, not something Mn or this patch introduced, so it needs its own decision.
+
+**Pipeline faults fixed with the patch**
+- A cell was called stale when the same element's inputs moved for lines it does not use. The first dry run wanted 850 cells.
+  The check now compares the cell's own pool, set and line inputs in its band.
+- A graded set of 100 lines or more switched to block synthesis, which places the continuum slightly differently. Graded sets
+  now always use the per-line fit.
+- An NLTE table is still compared by wavelength, not by ion: three new Mn I rows marked the visible Mn II, III and IV cells. They were re-run.
+
 ### Left for a later patch
 
-- **Blackwell-Whitehead+2005** (MNRAS 361, 1281; VALD code BXPNL) is a laboratory source, and nine of our lines carry
-  its gf without a grade: 4607.59, 4626.87, 4661.85, 5364.47, 5402.59, 5426.19 and 15673.61, 15981.76, 16707.96 A.
-  The paper is not held, so its uncertainties are not transcribed. No visible abundance would change: of the six
-  visible lines, three have no fit in the theoretical pool and three pin at the edge of the fit on every spectrum.
-  In H, only 16707.96 A gives a value, on one spectrum (5.905 in 1D LTE at 3.1 sigma).
 - 6016.67 and 6021.82 A are second catalogue rows of the graded lines 6016.64 and 6021.79 A and sit in the theoretical
   pool as well, with the same log gf.
 

@@ -1617,9 +1617,9 @@ def _moved_out_of_reach(d, resolved, rec: dict, published: list[dict], symbol: s
         from pipeline import coverage_report as cr
         now = input_fingerprints(d, resolved, manifest_path=manifest_path)
         window = (float(d.lo_A) - GF_SCOPE_PAD_A, float(d.hi_A) + GF_SCOPE_PAD_A)
-        for p in published:
+        for p in published or [{}]:
             status, what = cr._staleness(rec, now, symbol, window, cr._pool_waves(p),
-                                         tuple(t for t in [p.get("treatment")] if t))
+                                         tuple(t for t in [p.get("treatment")] if t), d.ion)
             if status:
                 return False, f"{why}; {status}: {what}"
     except Exception as exc:                                   # noqa: BLE001
@@ -2343,10 +2343,13 @@ def run(star: str, element: str, *, ions: list[str] | None = None,
         lkey = ledger_key(star, d, cell.band)
         current, why = is_current(published, want, ledger.get(lkey))
         _rec = ledger.get(lkey) or {}
-        if not current and not force and published and _rec.get("inputs") \
+        if not current and not force and _rec.get("inputs") \
                 and str(why).startswith("recorded inputs_hash"):
             current, why = _moved_out_of_reach(d, resolved, _rec, published, symbol,
                                                manifests.get(d.holding), why)
+            if current and not published:
+                # RYA-730: built with nothing to publish; current while its artifacts are intact
+                current, why = is_current(published, _rec["inputs_hash"], _rec)
         if force:
             current, why = False, ("FORCED (--force, RYA-1315): re-run on request; the ledger "
                                    "said: " + why)

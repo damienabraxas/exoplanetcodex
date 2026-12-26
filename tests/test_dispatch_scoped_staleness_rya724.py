@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from pipeline import coverage_report as cr
 from pipeline import run_matrix as rm
 
-D = SimpleNamespace(lo_A=4200.0, hi_A=6910.0)
+D = SimpleNamespace(ion="I", lo_A=4200.0, hi_A=6910.0)
 PUB = [{"treatment": "1D-LTE", "uncertainty_indicator_ids": []}]
 REC = {"inputs_hash": "old", "inputs": [{"kind": "registry_scoped", "name": "x", "digest": "a"}]}
 
