@@ -87,6 +87,16 @@ DECKS = {
     "Na": dict(Z=11, atom="atom.na_qmh",
                aux="auxData_Na_MARCS_Jul-14-2023.dat",
                grid="NLTEgrid4TS_Na_MARCS_Jul-14-2023.bin"),
+    # RYA-1251 -- Na's <3D> deck, the Ca pattern (solar member p5777_g+4.4_m0.0_..._z+0.00, with an
+    # abundance axis). Staged in RYA-1311 (mean3d_staged_rya1311.json); aux md5 re-checked 2026-12-28.
+    "Na@mean3D": dict(Z=11, atom="atom.na_qmh",
+                      aux="auxData_Na_STAGGERmean3D_Aug-04-2023_marcs_names.txt",
+                      grid="NLTEgrid4TS_Na_STAGGERmean3D_Aug-04-2023.bin",
+                      atmos=str(ROOT / "data" / "atmospheres" / "stagger_avg3d_rya442"
+                                / "sun_avg3d_stagger.mod"),
+                      atmosphere_family="<3D> STAGGER (Magic et al. 2013)",
+                      node_coords="Teff 5777 / logg 4.44 — STAGGER, NOT MARCS 5750/4.5",
+                      read_via="direct"),
     # RYA-1311. Staged and gated in RYA-534 (Ca_gerber2023.prov.json: md5-pinned, gate PASS on
     # Ca I 6122/6162). The abundance-axis shape is read from this deck's own aux.
     "Ca": dict(Z=20, atom="atom.ca105b",
