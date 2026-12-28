@@ -1,29 +1,29 @@
 {
  "element": "Mn",
- "n_rows": 9385,
+ "n_rows": 9365,
  "held_reason": {
-  "UNGRADED_GF": 9214,
+  "UNGRADED_GF": 9194,
   "GRADED_NOT_LAB": 171
  },
  "flags": {
-  "UNRATED_GF": 9385,
+  "UNRATED_GF": 9365,
   "MISSING_GF": 0,
-  "PROVENANCE_GAP": 1818,
+  "PROVENANCE_GAP": 1805,
   "GF_DISCREPANCY": 2,
   "SOLAR_DISCREPANCY": 0
  },
  "priority": {
   "1": 136,
   "2": 2,
-  "3": 7262,
-  "4": 1985
+  "3": 7256,
+  "4": 1971
  },
  "no_graded_route": [
   "Mn I K",
   "Mn II H",
   "Mn II K"
  ],
- "with_codex_fit_evidence": 5443,
+ "with_codex_fit_evidence": 5430,
  "candidate_for": "theoretical grade (RYA-1351) or laboratory measurement",
  "gf_source": "data/linelists/canonical_gf.csv, joined by line_id"
 }

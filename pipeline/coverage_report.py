@@ -118,7 +118,9 @@ def _built_table(kind: str, rel: str, commit: str | None, digest: str | None,
                 (Path(tmp) / SCOPED_ADDITIONS).write_text(side, encoding="utf-8")
             got = rm._rows_fingerprint(f, "wave_A", lo, hi, sep="\t", for_element=element)
         elif kind == "ledger_scoped":
-            got = rm._rows_fingerprint(f, "wavelength_air_A", lo, hi)
+            # RYA-730: computed as run_matrix.input_fingerprints does. Without the element, no
+            # build since RYA-734's overlays could be proven and every moved gf read STALE.
+            got = rm._rows_fingerprint(f, "wavelength_air_A", lo, hi, overlay_element=element)
         else:
             got = rm.registry_fingerprint(round(lo), round(hi), f)
     if got != digest:
@@ -149,8 +151,47 @@ def _registry_moved(rel: str, commit: str | None, digest: str | None,
     return any(old.get(t) != new.get(t) for t in tokens)
 
 
+def _set_moved(rel: str, commit: str | None, digest: str | None,
+               window: tuple[float, float]) -> bool | None:
+    """RYA-730: whether a published set gained, lost or changed a line inside the cell's window.
+    The ledger hashes the whole file, so 20 near-UV lines moved every infrared cell of the set.
+    None unless the build commit's file re-hashes to the recorded digest."""
+    import hashlib
+    import subprocess
+    import pandas as pd
+    if not commit or not digest:
+        return None
+    # the bytes, not `_git_text`: text mode drops the CR of these CRLF files, and the ledger
+    # hashed the file as it lies on disk
+    built = subprocess.run(["git", "show", f"{commit.removesuffix('-dirty')}:{rel}"],
+                           cwd=rm.ROOT, capture_output=True)
+    if built.returncode or hashlib.sha256(built.stdout).hexdigest() != digest:
+        return None
+    old, new = _git_table(commit.removesuffix("-dirty"), rel), _git_table(None, rel)
+    if old is None or new is None or list(old.columns) != list(new.columns):
+        return None
+
+    def rows(t):
+        w = pd.to_numeric(t["wavelength_air_A"], errors="coerce")
+        return set(map(tuple, t[(w >= window[0]) & (w <= window[1])].values.tolist()))
+    return rows(old) != rows(new)
+
+
+def _pool_membership(table, species: set[str], window: tuple[float, float]) -> set[tuple]:
+    """(line, graded, laboratory) for the cell's own species: what the GRADED and REFERENCE
+    pools select on. A gf sigma edit that changes neither moves nothing (RYA-1311)."""
+    import pandas as pd
+    from pipeline.gf_grades import is_gf_graded
+    w = pd.to_numeric(table["wavelength_air_A"], errors="coerce")
+    t = table[(w >= window[0]) & (w <= window[1]) & table["species"].isin(species)].copy()
+    t["gf_sigma_dex"] = pd.to_numeric(t["gf_sigma_dex"], errors="coerce")
+    return set(zip(t["line_id"], is_gf_graded(t).astype(bool),
+                   t["gf_tier"].astype(str).str.contains("LAB")))
+
+
 def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, symbol: str,
-                 window: tuple[float, float], waves: list[float] = ()) -> bool | None:
+                 window: tuple[float, float], waves: list[float] = (),
+                 pool_species: set[str] = frozenset()) -> bool | None:
     """Whether a scoped ledger input changed in a way the cell can see, between the build and
     now. True/False; None when it cannot be told (then the cell is STALE).
 
@@ -182,6 +223,12 @@ def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, s
             moved = {r for r in moved if any(abs(float(r[wi]) - w) <= span for w in waves)}
         return bool(moved)
     if kind == "ledger_scoped":
+        # RYA-730: a line that gains (or loses) its laboratory gf joins (or leaves) the pool
+        # with its log gf unchanged. A named set's members come from its own file.
+        if pool_species and (_pool_membership(old, pool_species, window)
+                             != _pool_membership(new, pool_species, window)):
+            return True
+
         def rows(t):
             w = pd.to_numeric(t["wavelength_air_A"], errors="coerce")
             return set(map(tuple, t[(w >= lo) & (w <= hi)][list(GF_PHYSICS)].values.tolist()))
@@ -225,13 +272,17 @@ def _cited_declarations_moved(symbol: str, commit: str | None, digest: str | Non
 
 
 def _staleness(rec: dict, now: list[dict], symbol: str, window: tuple[float, float],
-               waves: list[float] = (), tokens: tuple[str, ...] = ()) -> tuple[str, str]:
+               waves: list[float] = (), tokens: tuple[str, ...] = (),
+               ion: str | None = None) -> tuple[str, str]:
     """('', '') current | ('STALE', what moved) | ('CODE_DRIFT', which code)."""
     old = {(r["kind"], r["name"]): r.get("digest") for r in rec.get("inputs") or []}
     if not old:
         return "STALE", "the build record lists no inputs"
     cur = {(r["kind"], r["name"]): r.get("digest") for r in now}
     data, code = [], []
+    # a cell without a named set picks its lines from canonical_gf by grade
+    pool_species = (frozenset() if ion is None or any(k == "line_set" for k, _ in old)
+                    else {f"{symbol} {ion}"})
     for key in sorted(set(old) | set(cur)):
         if old.get(key) == cur.get(key):
             continue
@@ -254,10 +305,13 @@ def _staleness(rec: dict, now: list[dict], symbol: str, window: tuple[float, flo
             if _registry_moved(name.rsplit("[", 1)[0], rec.get("code_commit"), old[key],
                                tokens) is not False:
                 data.append(name)
+        elif kind == "line_set" and key in old and key in cur:
+            if _set_moved(name, rec.get("code_commit"), old[key], window) is not False:
+                data.append(name)
         elif kind in ("ledger_scoped", "registry_scoped", "synthesis_list") \
                 and key in old and key in cur:
             moved = _input_moved(kind, name, rec.get("code_commit"), old[key], symbol,
-                                 window, waves)
+                                 window, waves, pool_species)
             if moved is not False:
                 data.append(name)
         else:
@@ -326,7 +380,7 @@ def unchanged_for_its_lines(d, products: list[dict], rec: dict | None, now: list
         return False, "the cell's own line wavelengths are unknown"
     window = (float(d.lo_A) - rm.GF_SCOPE_PAD_A, float(d.hi_A) + rm.GF_SCOPE_PAD_A)
     tokens = tuple(sorted({str(p.get("treatment")) for p in products if p.get("treatment")}))
-    out, why = _staleness(rec, now, symbol, window, waves, tokens)
+    out, why = _staleness(rec, now, symbol, window, waves, tokens, d.ion)
     return out == "", why
 
 
@@ -464,7 +518,7 @@ def coverage(star: str, element: str, *, report_dir: Path | None = None) -> dict
         # and on any code edit; neither is work owed.
         window = (float(d.lo_A) - rm.GF_SCOPE_PAD_A, float(d.hi_A) + rm.GF_SCOPE_PAD_A)
         return _staleness(rec, now, symbol, window, _pool_waves(product),
-                          tuple(t for t in [product.get("treatment")] if t))
+                          tuple(t for t in [product.get("treatment")] if t), d.ion)
 
     quarantine_rec = {(q.get("band"), q.get("holding"), str(q.get("ion")), q.get("selector") or "",
                        q.get("treatment")): q for q in feed.get("quarantine", [])}

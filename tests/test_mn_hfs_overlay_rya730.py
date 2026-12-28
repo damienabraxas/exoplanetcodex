@@ -106,3 +106,16 @@ def test_mn_litscan_parses_and_covers_every_ion_and_band():
     rows = {(b["ion"], b["band"]) for b in bands}
     assert cells and cells <= rows, sorted(cells - rows)
     assert all((ROOT / b["diagnostic"]).exists() for b in bands if "diagnostic" in b)
+
+
+def test_bw2005_lines_are_graded_and_its_inconsistent_rows_are_not():
+    lab = pd.read_csv(ROOT / "data/reference/lab_gf_tables/transcribed/bw2005_mn1.csv")
+    assert len(lab) == 38
+    c = pd.read_csv(ROOT / "data/linelists/canonical_gf.csv", low_memory=False)
+    mn = c[c.species == "Mn I"]
+    got = mn[mn.lab_source_tag == "bw2005_mn1"]
+    assert len(got) == 20 and got.gf_sigma_dex.between(0.04, 0.11).all() and (got.gf_tier == "LAB").all()
+    for w in (3290.971, 3320.694, 15981.757, 16707.959):   # w6P 7/2 and 5/2
+        r = mn[(mn.wavelength_air_A - w).abs() < 0.002]
+        assert len(r) == 1 and r.gf_sigma_dex.isna().all()
+        assert not ((lab.wavelength_air_A - w).abs() < 0.02).any()
