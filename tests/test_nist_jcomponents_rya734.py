@@ -48,3 +48,12 @@ def test_two_transitions_from_neighbouring_levels_are_not_one_lines_components()
 
 def test_potassium_is_clean_after_rya734():
     assert defects_in_window("K", "I", 3000.0, 25000.0) == []
+
+
+def test_a_waived_defect_does_not_hold_and_an_unwaived_one_still_does():
+    # Ryan 2026-12-22: Li I's three one-component rows are waived (canonical untouched, finished
+    # elements not re-keyed); the waiver is per line, so Na I's defects still hold.
+    from pipeline.nist_jcomponents import waived_waves
+    assert {round(w, 2) for w in waived_waves("Li I")} == {4602.87, 6103.65, 6873.07}
+    assert defects_in_window("Li", "I", 3000.0, 25000.0) == []
+    assert defects_in_window("Na", "I", 3000.0, 25000.0) != []

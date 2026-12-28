@@ -63,9 +63,13 @@ literature_sweep:
       searched: [AGSS21, AG26, Scott+2015b, Reggiani+2019, Caffau+2011, Zhang+2006, Lodders+2025, Sansonetti 2008, NIST ASD]
       result: 'No published solar analysis uses a near-UV K I line. The 4s-np resonance series 3101.8 / 3217.2 / 3446.4 / 3447.4 (NIST B+/C+) is saturated in the synthesis (depth 0.38-0.81), in the near-UV line forest: measured and reported, never a headline.'
     - ion: I
+      band: violet
+      searched: [AGSS21, AG26, Scott+2015b, Reggiani+2019, Caffau+2011, Zhang+2006, Lodders+2025, Sansonetti 2008, NIST ASD]
+      result: 'The 4s-5p doublet 4044.14 (NIST A, -1.945) / 4047.21 (NIST B+, -2.279) is the only K I in 3781.5-4200 A. Scott+2015b uses 4044.14 (A=4.962, gf -1.944; NLTE -0.04) but AGSS21, Reggiani+2019 and Caffau+2011 exclude it as blended (Caffau: "uncertain f"); 4047.21 is used by no study. Before RYA-734 neither could be fitted (VIS list GES v6 starts at 4200 A); the violet band (hfs-on VALD, K I 4044 x6 / 4047 x4 hfs) synthesises them. Blended in a pseudo-continuum regime (median flux 0.60): measured and reported, never a headline.'
+    - ion: I
       band: VIS
       searched: [AGSS21, AG26, Scott+2015b, Reggiani+2019, Caffau+2011, Zhang+2006, Lodders+2025, NIST ASD]
-      result: '5801.75 (NIST AA) is used by Scott+2015b, Reggiani+2019, Caffau+2011 and Zhang+2006, and excluded by AGSS21 as blended (Zhang: terrestrial blends). 4044.14/4047.21 (4s-5p) are excluded by every study as blended; they lie in 3780-4200 A where no synthesis list exists, so they are recorded, not measured. The weak 4p-nd lines 4757-5112 and 5812.15 are used by no study.'
+      result: '5801.75 (NIST AA) is used by Scott+2015b, Reggiani+2019, Caffau+2011 and Zhang+2006, and excluded by AGSS21 as blended (Zhang: terrestrial blends). 4044.14/4047.21 (4s-5p) are in the violet band since RYA-734 (see its entry). The weak 4p-nd lines 4757-5112 and 5812.15 are used by no study.'
     - ion: I
       band: red-optical
       searched: [AGSS21, AG26, Scott+2015b, Reggiani+2019, Caffau+2011, Zhang+2006, Takeda+1996, Canocchi+2024, NIST ASD]

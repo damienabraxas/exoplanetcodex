@@ -272,7 +272,7 @@ bands:
 gap_bands:
   violet:
     policy: VIS
-    elements: [Mn]
+    elements: [Mn, K, Li]   # K, Li: RYA-734 (K I 4044/4047, Li I 3795-4133)
     lo_A: 3780.0
     hi_A: 4200.0
     anchor_A: 3990.0

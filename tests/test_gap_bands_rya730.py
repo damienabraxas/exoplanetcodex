@@ -50,7 +50,7 @@ def test_finished_elements_never_fingerprint_a_gap_list():
 
 
 def test_every_mn_line_lies_in_a_band_or_where_we_hold_no_spectrum():
-    assert lc.band_of(4082.945, "Mn") == "violet" and lc.band_of(4082.945, "K") == "VIS"
+    assert lc.band_of(4082.945, "Mn") == "violet" and lc.band_of(4082.945, "Fe") == "VIS"  # K, Li joined violet (RYA-734)
     assert lc.band_of(13281.49, "Mn") == "J" and lc.band_of(13281.49) == "J-edge"
 
 

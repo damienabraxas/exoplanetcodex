@@ -75,7 +75,26 @@ def _species_defects(symbol: str, ion: str) -> tuple:
                      usecols=["species", "wavelength_air_A", "excitation_potential_eV",
                               "log_gf", "adjudication_status"])
     cg = cg[cg.species.astype(str) == f"{symbol} {roman}"]
-    return tuple(tuple(sorted(d.items())) for d in total_defects(cg, pd.read_csv(cache, sep="\t")))
+    waived = waived_waves(f"{symbol} {roman}")
+    return tuple(tuple(sorted(d.items())) for d in total_defects(cg, pd.read_csv(cache, sep="\t"))
+                 if not any(abs(d["wave_A"] - w) <= 0.01 for w in waived))
+
+
+#: Ryan 2026-12-22 (RYA-740 Li): "no touchy elements already ran". A defect whose fix would
+#: re-key finished elements' cells may be WAIVED, never silently: a row in
+#: data/reference/gf_hold_releases.csv with release_source WAIVE_SOURCE and its reason. The
+#: canonical gf stays as it is and the line is listed for the finished-element re-audit.
+RELEASES = ROOT / "data" / "reference" / "gf_hold_releases.csv"
+WAIVE_SOURCE = "nist_jcomponent_total_waived"
+
+
+def waived_waves(species: str) -> tuple:
+    import pandas as pd
+    if not RELEASES.exists():
+        return ()
+    r = pd.read_csv(RELEASES)
+    r = r[(r.release_source == WAIVE_SOURCE) & (r.species.astype(str) == species)]
+    return tuple(float(w) for w in r.wavelength_air_A)
 
 
 def defects_in_window(symbol: str, ion: str, lo_A: float, hi_A: float) -> list[dict]:
