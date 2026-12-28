@@ -33,7 +33,7 @@ def table(tmp_path):
     return f
 
 
-def _state(table, symbol, ion, lo, hi, set_file=None):
+def _state(table, symbol, ion, lo, hi, set_file=None, waves=()):
     win = (lo - 10.0, hi + 10.0)
     name = f"{GF}[{win[0]:.0f}-{win[1]:.0f}]"
 
@@ -45,7 +45,7 @@ def _state(table, symbol, ion, lo, hi, set_file=None):
     old = _built_digest(set_file) if set_file else None
     new = rm._file_fingerprint(rm.ROOT / set_file) if set_file else None
     return cr._staleness({"code_commit": BASE + "-dirty", "inputs": rec(table, old)},
-                         rec(rm.ROOT / GF, new), symbol, win, [], (), ion)[0]
+                         rec(rm.ROOT / GF, new), symbol, win, list(waves), (), ion)[0]
 
 
 def test_a_line_that_joins_the_graded_pool_restales_its_cell(table):
@@ -53,7 +53,9 @@ def test_a_line_that_joins_the_graded_pool_restales_its_cell(table):
 
 
 def test_another_ion_is_not_restaled(table):
-    assert _state(table, "Mn", "II", 3000, 3780) == ""
+    # the pool's own lines, as the ORCH passes them: another element's gf edit elsewhere in the
+    # near-UV (Zn I 3282-3346, RYA-1268) is not an input of these fits
+    assert _state(table, "Mn", "II", 3000, 3780, waves=(3441.985, 3460.312, 3488.675)) == ""
 
 
 def test_a_set_is_compared_inside_the_cells_band(table):
@@ -78,3 +80,16 @@ def test_a_graded_set_never_changes_its_fitting_mode_with_its_size():
     assert not synth_chunks(graded, "solar", 3780, 6910)
     assert synth_chunks(theory, "solar", 3780, 6910)
     assert not synth_chunks(theory, "solar", 15007, 17494)
+
+
+def test_a_line_in_another_elements_overlay_restales_nobody_else(table):
+    """RYA-1251: Na II 3631-3711 (EP 33 eV, overlay-only) sit among the near-UV Mn II lines."""
+    import pandas as pd
+    d = pd.read_csv(rm.ROOT / GF, dtype=str, keep_default_na=False)
+    w = d.wavelength_air_A.astype(float)
+    na = w[(d.species == "Na II") & (w > 3010) & (w < 3770)
+           & d.adjudication_status.str.startswith("element_overlay")]
+    zn = w[(d.species == "Zn I") & (w > 3000) & (w < 3780)]
+    far = [x for x in na if (abs(zn - x) > 60).all()]
+    assert far
+    assert _state(table, "Mn", "II", 3000, 3780, waves=far[-1:]) == ""

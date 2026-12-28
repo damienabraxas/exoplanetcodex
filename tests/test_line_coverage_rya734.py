@@ -401,7 +401,7 @@ def test_k_and_li_are_synthesised_in_the_violet_gap_band_and_finished_elements_a
     for el, w in (("K", 4044.142), ("K", 4047.213), ("Li", 3795.057), ("Li", 4132.594)):
         assert "violet" in bands_for_element(el)
         assert gap_band_for(el, w - v.half_width_A, w + v.half_width_A) == "violet"
-    for el in ("Fe", "Na", "Ca"):
+    for el in ("Fe", "Mg", "Ca"):         # Na and Zn joined it for their own campaign (RYA-1251/1268)
         assert "violet" not in bands_for_element(el)
         assert gap_band_for(el, 4044.0, 4045.0) is None
 
