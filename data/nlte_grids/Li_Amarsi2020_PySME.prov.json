@@ -50,5 +50,19 @@
     "delta_nlte_6103": 0.0345,
     "delta_nlte_8126": 0.0183
   },
-  "supersedes": "RYA-540 STOP (2026-07): the derivation then used the double-counted gf and an anchor read as Lind 2009 'small positive' without weighing Wang+2021."
+  "supersedes": "RYA-540 STOP (2026-07): the derivation then used the double-counted gf and an anchor read as Lind 2009 'small positive' without weighing Wang+2021.",
+  "extensions": [
+    {
+      "ticket": "RYA-1233",
+      "date": "2026-12-22",
+      "ion": 1,
+      "added_waves": [
+        6708.073
+      ],
+      "why": "line coverage: 1 aggregated Li I lines had no ENGINE-A row",
+      "atomic_data": "log gf + EP from canonical_gf (the values the measurement used); vdW from the covering synthesis list (RYA-410 rule); labels by pysme_nlte.labels_by_selection_rules",
+      "existing_rows": "untouched",
+      "script": "scripts/extend_nlte_grid.py"
+    }
+  ]
 }

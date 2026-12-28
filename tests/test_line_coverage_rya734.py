@@ -389,3 +389,41 @@ def test_a_fine_structure_pair_matches_as_the_canonical_physical_line():
     # a neighbouring transition at another EP never joins
     keep, missing = _match_hfs_centroids([7541.3967], [3.5], ll, "K 1", 0.01)
     assert keep == [] and missing == [7541.3967]
+
+
+
+def test_k_and_li_are_synthesised_in_the_violet_gap_band_and_finished_elements_are_not():
+    # Ryan 2026-12-22: 3780-4200 had no synthesis list (GES starts at 4200), so K I 4044/4047
+    # and Li I 3795-4133 could never be fitted. RYA-730's element-scoped violet gap band takes
+    # the strip; K and Li are named in it, finished elements are not (their re-audit is owed).
+    from config.synth_bands import GAP_BANDS, bands_for_element, gap_band_for
+    v = GAP_BANDS["violet"]
+    for el, w in (("K", 4044.142), ("K", 4047.213), ("Li", 3795.057), ("Li", 4132.594)):
+        assert "violet" in bands_for_element(el)
+        assert gap_band_for(el, w - v.half_width_A, w + v.half_width_A) == "violet"
+    for el in ("Fe", "Na", "Ca"):
+        assert "violet" not in bands_for_element(el)
+        assert gap_band_for(el, 4044.0, 4045.0) is None
+
+
+def test_a_tier_pool_finds_a_canonical_centroid_line_through_its_components():
+    # Li I 3795.057 (canonical) = 3795.025 + 3795.074 x2 in the violet overlay: no row within
+    # 0.005 A, so the graded/deep/reference selectors would drop it; RYA-730's physical-line
+    # match (the gf step's clustering) finds both Li lines through their components.
+    import sys
+    import numpy as np
+    from pipeline import nearuv_linelist as nl
+    from pipeline.element_overlay import OVERLAY_ROOT, read
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import derive_band_products as dbp
+    nl._ensure_ispec_on_path()
+    import ispec
+    base = ispec.read_atomic_linelist(str(ROOT / "data/linelists/ispec_nearuv_3000_3780/atomic_lines.tsv"))
+    ll = read(OVERLAY_ROOT / "violet_3780_4200" / "atomic_lines.tsv", base.dtype)
+    ll = ll[np.asarray([str(e).strip() for e in ll["element"]]) == "Li 1"]
+    w = np.asarray(ll["wave_A"], dtype=float)
+    want = [3795.057, 4132.594]
+    assert all(np.min(np.abs(w - x)) > 0.005 for x in want)
+    found, still = dbp._match_physical_lines([(x, None) for x in want],
+                                             {x: 1.848 for x in want}, [], ll, "Li 1")
+    assert len(found) == 2 and not still
