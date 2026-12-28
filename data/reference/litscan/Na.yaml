@@ -36,4 +36,81 @@ range:
   derivation: best-external-plus-sigma
   is_statistical_spread: false
 verification_owed:
-  - Minimum anchor only; the element's literature sweep adds per-band references.
+  - Per-band references recorded 2026-12-28 (literature_sweep below).
+literature_sweep:
+  # RYA-1251 (2026-12-28). Read in the local papers: AGSS21 (Sect. 2.4, Table A.1), AG26, Scott+2015a (Sect. 4.1, Table 2, Sect. 6.1),
+  # Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026 (A&A 709 A90), Kelleher & Podobedova 2008, Melendez & Barbuy 1999,
+  # Smith+2021, Nandakumar+2022. NIST ASD Na II fetched 2026-12-28.
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No published solar analysis uses a near-UV Na I line. The 3s-4p resonance pair 3302.37 / 3302.98 (NIST A / B+) is saturated in the synthesis (depth 0.95, 0.93): measured and reported, never a headline.'
+    - ion: I
+      band: violet
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No published solar analysis uses a Na I line in 3780-4200 A. NIST grades the high 3p-ns and 3p-nd series members (4130.8-4196.0) and lines from inner-shell excited levels at 32.7-33.3 eV: added to the Na NIST set and measured with the detection gate.'
+    - ion: I
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: '4751.82, 5148.84, 6154.23 and 6160.75 are AGSS21 lines (the same five weak lines as Scott+2015a, the fifth being 10746). Canocchi+2026 measure nine lines in the Sun (3D NLTE 6.17 +/- 0.05, weighted mean of the lines weaker than REW -4.52) and prefer 6154/6160 at solar metallicity. 4982, 5682, 5688 and the D lines 5890/5896 are saturated in the Sun: measured and reported, never a headline.'
+    - ion: I
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: '8183.26 / 8194.82 are used by Canocchi+2026 and Lind+2011, excluded by AGSS21 and Scott+2015a as too strong; Canocchi+2026 warn of telluric contamination. Their 3D NLTE corrections are -0.21 and -0.18 dex. Measured on telluric-corrected holdings, never a headline.'
+    - ion: I
+      band: NIR
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: '10746.45 is an AGSS21 line. 10834.9, 11403.8 and 12679.2 are in the Melendez & Barbuy 1999 solar J/H list, whose gf are fitted to the solar spectrum (not adopted; ours are NIST). No solar abundance study read here adopts them.'
+    - ion: I
+      band: J-edge
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: 'No published solar analysis uses a Na I line in 13012.6-13494.8 A. The four NIST-graded lines there are measured on CRIRES+ J.'
+    - ion: I
+      band: H
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: 'No solar abundance study adopts an H-band Na I line. 16373.9 / 16388.9 are the APOGEE Na lines (Smith+2021) and are in the Melendez & Barbuy 1999 solar list: measured, corroborating.'
+    - ion: I
+      band: K
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: 'No solar abundance study adopts a K-band Na I line. 22056.4 / 22083.7 are used in giants (Nandakumar+2022): strong in the Sun, measured and reported.'
+    - ion: II
+      band: near-UV
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades Na II lines here from levels at 32.8 eV and above: added to the Na NIST set and measured with the detection gate.'
+    - ion: II
+      band: violet
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades Na II lines here from levels at 32.8 eV and above: added to the Na NIST set and measured with the detection gate.'
+    - ion: II
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades Na II lines here from levels at 32.8 eV and above: added to the Na NIST set and measured with the detection gate.'
+    - ion: II
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades no Na II line in this band.'
+    - ion: II
+      band: NIR
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades no Na II line in this band.'
+    - ion: II
+      band: J-edge
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades no Na II line in this band.'
+    - ion: II
+      band: H
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades Na II lines here from levels at 32.8 eV and above: added to the Na NIST set and measured with the detection gate.'
+    - ion: II
+      band: K
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2026, Melendez & Barbuy 1999, Smith+2021, Nandakumar+2022, NIST ASD]
+      result: 'No solar study measures Na II. Scott+2015a (arXiv 1405.0279): photospheric Na is essentially all Na II, yet "No line of Na ii is available in the solar spectrum". NIST grades no Na II line in this band.'
+    - ion: III
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No solar study measures Na III, a trace ion in the photosphere. The Kurucz lines in canonical_gf (no gf uncertainty) are measured by the Na theoretical set with the detection gate.'
+    - ion: III
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015a, Lodders+2025, Lind+2011, Canocchi+2024, Canocchi+2026, Kelleher & Podobedova 2008, NIST ASD]
+      result: 'No solar study measures Na III, a trace ion in the photosphere. The Kurucz lines in canonical_gf (no gf uncertainty) are measured by the Na theoretical set with the detection gate.'

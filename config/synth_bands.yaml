@@ -272,7 +272,7 @@ bands:
 gap_bands:
   violet:
     policy: VIS
-    elements: [Mn, K, Li]   # K, Li: RYA-734 (K I 4044/4047, Li I 3795-4133)
+    elements: [Mn, K, Li, Na, Zn]   # K, Li: RYA-734 (K I 4044/4047, Li I 3795-4133); Na, Zn: RYA-1251/1268
     lo_A: 3780.0
     hi_A: 4200.0
     anchor_A: 3990.0
@@ -290,7 +290,7 @@ gap_bands:
     build_hint: build it with `scripts/rya730_build_gap_lists.py`
   J:
     policy: NIR
-    elements: [Mn]
+    elements: [Mn, Zn]     # Zn: RYA-1268 (Zn I 13053.627, an Asplund line, and 13150/13197)
     replaces: J-edge      # the same CRIRES+ J pixels, from NIR's own edge: one line, one band
     lo_A: 13000.0
     hi_A: 13489.5
