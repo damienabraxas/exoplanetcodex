@@ -1,0 +1,20 @@
+v102b E2 (v91c; lower = J0 block, upper = J2 block), rescaled to NIST energies: A_E2(Babushkin) ~ sigma^5;
+Coulomb gauge additionally x (sigma_model/sigma_NIST)^2 (same energy scaling as the E1 audit). NIST ASD 2026-12-28.
+Control: v97 n3 J0xJ2 cut reproduced all 84 channels of v102's full n3 run, max relative difference 0.
+
+line    channel      B@NIST      C@NIST      NIST (acc)     B/NIST  C/NIST  C/B
+557.7   1S0->1D2     1.3363e+00  4.3906e-01  1.260e+00 B+   1.061   0.348   0.329
+295.9   1S0->3P2     4.9429e-04  1.0645e-04  2.420e-04 C+   2.043   0.440   0.215
+639.2   1D2->3P0     1.1551e-06  1.0085e-05  8.600e-07 B+   1.343  11.73    8.73
+44 um   3P0->3P2     1.5227e-10  1.8995e-10  1.340e-10 C+   1.136   1.418   1.247
+
+With v102 M1 297.2 (6.8646e-02 at NIST energy, 0.910 x NIST):
+A(557.7)/A(297.2): ours (B) 19.5; NIST 16.7; nightglow 9.8 +- 1.0 (Slanger et al. 2006).
+1S0 radiative lifetime: ours (B) 0.712 s; NIST 0.749 s.
+1D2 lifetime (v102 M1 + NIST's small E2 parts): ours 127 s; NIST 134 s.
+
+Reading: in the Babushkin gauge (length form, the usual choice for E2), 557.7 is within 6 % of NIST (B+).
+The Coulomb gauge is 3x lower: the E2 gauge gap is large in the v91c RCI (the November VV-SD n5 ladder had C/B = 0.78
+on 557.7), so 557.7 is graded on its gauge gap, not on its agreement with NIST.
+Our model does not resolve the airglow-vs-theory tension: the ratio moves away from the measurement (19.5 vs 9.8),
+because our 297.2 M1 is 9 % below NIST and 557.7 6 % above.
