@@ -815,6 +815,21 @@ def main() -> int:
     #: record moves to `archive` where superseded values live, and it still names why it
     #: was withdrawn in the first place.
     q_by_key = {key_of(r): i for i, r in enumerate(doc["quarantine"])}
+    # 🔴 RYA-730 -- A WITHDRAWAL MADE BY HAND STANDS UNTIL THE PRODUCT IS RE-MEASURED. A full
+    # republish passes one --reason for every cell, so 15 Mn I IAG products withdrawn on
+    # 2026-12-26 came back live on 2026-12-28 from byte-identical artifacts. The same bytes
+    # are not a fresh run: the row stays in quarantine. (A gate quarantine carries
+    # `quarantine_codes` and is re-judged by the gate below, so it is not covered here.)
+    def _sha(r):
+        return (r.get("provenance") or {}).get("sha256")
+    stands = [r for r in pending if key_of(r) in q_by_key
+              for q in [doc["quarantine"][q_by_key[key_of(r)]]]
+              if not q.get("quarantine_codes") and _sha(q) and _sha(q) == _sha(r)]
+    if stands:
+        pending = [r for r in pending if not any(r is s for s in stands)]
+        print(f"STILL WITHDRAWN {len(stands)} row(s): same artifact as the one withdrawn")
+        for r in stands:
+            print(f"    ! {key_of(r)}")
     revived = []
     for row in pending:
         k = key_of(row)

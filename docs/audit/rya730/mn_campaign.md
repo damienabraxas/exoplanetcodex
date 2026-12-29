@@ -337,7 +337,7 @@ give 5.477 +/- 0.051, with 30% of the weight on that one line. (The site's rule:
 
 | Band | Result | Reading |
 |---|---|---|
-| near-UV | 5.57 (KP 1984, 20 lines), 5.73 (KP 2005, 21) | crowded; the two atlases differ by 0.16 |
+| near-UV | 5.55 (KP 1984, 19 lines), 5.73 (KP 2005, 20) | crowded; the two atlases differ by 0.18 |
 | violet | 5.54 and 5.61 (Kitt Peak, 22 lines), 5.94 (HARPS, 13) | HARPS is unreliable below 4200 A (RYA-1424) |
 | red-optical | 5.33 +/- 0.24 (KP 2005, 3), 5.46 (KP 1984, 1) | few lines |
 | near-IR | 5.61 (CRIRES+, 2), 5.66 (KP 1984, 2) | two lines |
@@ -403,6 +403,27 @@ On the 13 visible Asplund lines the difference is 3.3% of the absorption at 4265
 - A graded set of 100 lines or more switched to block synthesis, which places the continuum slightly differently. Graded sets
   now always use the per-line fit.
 - An NLTE table is still compared by wavelength, not by ion: three new Mn I rows marked the visible Mn II, III and IV cells. They were re-run.
+
+### Patch, 2026-12-28: Mn I 3577.868 quarantined (feed v1.1498)
+
+3577.868 A sits in the wing of Fe I 3581.19, one of the strongest lines in the solar spectrum. The fit window leaves that wing
+out, so the line reads about 0.33 dex high (see above). Reduced chi-squared is about 100 on both atlases. Its gf is sound. No solar
+abundance paper with searchable text in the reference library uses it. It is excluded from every aggregate and stays measured
+and tabled.
+
+| Graded Mn I, near-UV | KP 2005 | KP 1984 |
+|---|---|---|
+| 1D LTE | 5.655 (21 lines) -> 5.591 (20) | 5.443 (22) -> 5.400 (21) |
+| 1D NLTE, Gerber | 5.572 (17) -> 5.536 (16) | 5.436 (19) -> 5.424 (18) |
+| 1D NLTE, OpenMULTI3D | 5.662 (20) -> 5.579 (19) | 5.489 (21) -> 5.455 (20) |
+| mean-3D NLTE | 5.734 (21) -> 5.731 (20) | 5.571 (20) -> 5.551 (19) |
+
+- **Unchanged:** the headline, 5.412 +/- 0.047, and every product outside the near-UV.
+- **Near-UV Mn II** was refitted as well. No abundance moved; error bars moved by at most 0.01 dex.
+- **Publisher fault, found and fixed.** The full republish put the 15 withdrawn IAG near-IR products (9332.05 A, 6.73 to 6.78) back
+  live, from files identical to the ones withdrawn. They are withdrawn again. A withdrawal made by hand now stands until the
+  product is re-measured.
+- **Shared problem-line list:** three merge-conflict marker lines, left by the 28 December merge, are removed.
 
 ### Left for a later patch
 
