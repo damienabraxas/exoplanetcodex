@@ -2712,7 +2712,7 @@
   {
    "lab_source_tag": "ZN_NIST_ALL",
    "n_graded_lines": 11,
-   "classified": false
+   "classified": true
   },
   {
    "lab_source_tag": "rl2012_zn1",
@@ -2752,17 +2752,6 @@
   },
   {
    "species": "Zn I",
-   "wavelength_A": 3282.328,
-   "problem_class": "SATURATION_COG",
-   "holding": "solar_kpno_molecfit_corrected",
-   "depth": 0.923,
-   "ew_mA": 285.0,
-   "rew": -4.061,
-   "saturated": true,
-   "core_dv_kms": 0.55
-  },
-  {
-   "species": "Zn I",
    "wavelength_A": 3302.584,
    "problem_class": "SATURATION_COG",
    "holding": "solar_kpno_molecfit_corrected",
@@ -2793,17 +2782,6 @@
    "rew": -4.136,
    "saturated": true,
    "core_dv_kms": 0.24
-  },
-  {
-   "species": "Zn I",
-   "wavelength_A": 3345.57,
-   "problem_class": "SATURATION_COG",
-   "holding": "solar_kpno_molecfit_corrected",
-   "depth": 0.709,
-   "ew_mA": 197.8,
-   "rew": -4.228,
-   "saturated": true,
-   "core_dv_kms": 0.41
   },
   {
    "species": "Zn II",
@@ -2839,10 +2817,6 @@
   },
   {
    "species": "Zn I",
-   "wavelength_A": 3282.328
-  },
-  {
-   "species": "Zn I",
    "wavelength_A": 3302.584
   },
   {
@@ -2852,10 +2826,6 @@
   {
    "species": "Zn I",
    "wavelength_A": 3345.015
-  },
-  {
-   "species": "Zn I",
-   "wavelength_A": 3345.57
   },
   {
    "species": "Zn I",
@@ -3405,29 +3375,8 @@
   }
  ],
  "literature_sweep": {
-  "recorded": 12,
-  "owed": [
-   {
-    "ion": "I",
-    "band": "J",
-    "why": "lines but no graded gf: no measured diagnostic"
-   },
-   {
-    "ion": "I",
-    "band": "K",
-    "why": "lines but no graded gf: no measured diagnostic"
-   },
-   {
-    "ion": "I",
-    "band": "red-optical",
-    "why": "lines but no graded gf: no measured diagnostic"
-   },
-   {
-    "ion": "I",
-    "band": "violet",
-    "why": "lines but no graded gf: no measured diagnostic"
-   }
-  ]
+  "recorded": 16,
+  "owed": []
  },
  "line_inventory": [
   {
@@ -3518,9 +3467,9 @@
    "band": "near-UV",
    "in_list": 10,
    "set": 3,
-   "reference": 6,
-   "codex": 7,
-   "ungraded": 3,
+   "reference": 4,
+   "codex": 5,
+   "ungraded": 5,
    "lab_table": 6,
    "lab_unadopted": [],
    "lab_absent": [],
@@ -3704,12 +3653,12 @@
   "missing_solar_literature_lines": 0,
   "holdings_frame": 0,
   "literature": 0,
-  "literature_sweep": 4
+  "literature_sweep": 0
  },
  "pending_rule_plan": {
   "adopt": 0,
   "sigma_only": 0,
   "add_lines": 0
  },
- "ready": false
+ "ready": true
 }

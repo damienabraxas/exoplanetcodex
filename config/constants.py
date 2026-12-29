@@ -66,6 +66,7 @@ SOLAR_ASPLUND2021 = {
     'Co' :  4.94,
     'Ni' :  6.20,
     'Cu' :  4.18,   # Asplund et al. 2021, Table 2 — added RYA-201
+    'Zn' :  4.56,   # Asplund et al. 2021, Table 2 — added RYA-1268: without it fit_validity passes any A(Zn)
     'Ba' :  2.27,
     'Sr' :  2.83,   # Asplund et al. 2021, Table 2 — added RYA-201
     'Y'  :  2.21,
