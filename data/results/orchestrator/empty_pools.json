@@ -1080,33 +1080,33 @@
     "why": "derive_products: exit 1: --lines-tier graded: none of the 0 in-aggregate lines in MnII_3780_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_PROFILEFIT_ew.csv carry a primary laboratory gf. Refusing to emit a 'graded' product with no graded line in it -- the pool IS the claim, and an empty one is"
   },
   "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-mean3d|SYNTH|GRADED": {
-    "at": "2026-12-26T01:40:27Z",
-    "inputs_hash": "89d467fd501c7b4461c6b04a2ae6c294ee89bdcd1d552721b171281828357d46",
+    "at": "2026-12-29T00:16:31Z",
+    "inputs_hash": "a714adae0b868753928b47e2a5d9715e2c6e286226afcd8dfb223d1ee619b27f",
     "why": "NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here "
   },
   "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|gerber-nlte|SYNTH|GRADED": {
-    "at": "2026-12-26T01:40:29Z",
-    "inputs_hash": "e15500d0be7b12cd04a5b0788f7baf19eeaeafa0ccb370b279bdc83254ac04d1",
+    "at": "2026-12-29T01:53:50Z",
+    "inputs_hash": "2d9ae52ee0393f1788e1a69c6d374a4dfc48ec3f9a928d6c6b4e1e1e84eae0bd",
     "why": "NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here "
   },
   "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_kurucz2005_corrected|openmulti3d-nlte|SYNTH|GRADED": {
-    "at": "2026-12-26T01:40:27Z",
-    "inputs_hash": "53f1a720f62a75d5f8750f8af4e983e0a441d4f941252ee1bd1f9e82f2b62703",
+    "at": "2026-12-29T02:19:05Z",
+    "inputs_hash": "3b63dd84dd708ef12fef1d993de17a8be328d1019e76b587ccd22e3d0b2c0861",
     "why": "NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here "
   },
   "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-mean3d|SYNTH|GRADED": {
-    "at": "2026-12-26T01:57:44Z",
-    "inputs_hash": "a26de0304e78f8bf09e136631bd7dc6aacdd80323b94c739c890e185c5306509",
+    "at": "2026-12-29T03:18:42Z",
+    "inputs_hash": "0e7d6a953b72eb24952aac903e7647a18b7e89e6862f538550708498a56e3242",
     "why": "NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here "
   },
   "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|gerber-nlte|SYNTH|GRADED": {
-    "at": "2026-12-26T01:57:46Z",
-    "inputs_hash": "c2e81e55ee474393feeb349f537647feb9f5bb6c5da43e6abb70cec87a51ec4b",
+    "at": "2026-12-29T03:56:46Z",
+    "inputs_hash": "556ba6d30f3d1fe7fb1ba2cb4b04e8be2d236652b613043ab3f13e2dd01c85c0",
     "why": "NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here "
   },
   "solar|Mn|II|near-UV|kpno_solar_atlas|solar_kpno_molecfit_corrected|openmulti3d-nlte|SYNTH|GRADED": {
-    "at": "2026-12-26T01:57:42Z",
-    "inputs_hash": "28781b693a1cff453485faae3c40bcdf8c9e8e0c0c4fd11c7093bbde94c6f605",
+    "at": "2026-12-29T04:23:00Z",
+    "inputs_hash": "5b5e58e6f3e31e58864728eb6e95107a126fec141dae0704594addfbf0cdd85c",
     "why": "NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here "
   },
   "solar|Mn|II|red-optical|iag_fts_solar_atlas|solar_iag|gerber-1d-lte|PROFILEFIT|GRADED": {

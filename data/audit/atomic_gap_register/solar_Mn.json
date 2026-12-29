@@ -1,9 +1,10 @@
 {
  "element": "Mn",
- "n_rows": 9365,
+ "n_rows": 9366,
  "held_reason": {
   "UNGRADED_GF": 9194,
-  "GRADED_NOT_LAB": 171
+  "GRADED_NOT_LAB": 171,
+  "REGISTRY_EXCLUDED": 1
  },
  "flags": {
   "UNRATED_GF": 9365,
@@ -16,14 +17,14 @@
   "1": 136,
   "2": 2,
   "3": 7256,
-  "4": 1971
+  "4": 1972
  },
  "no_graded_route": [
   "Mn I K",
   "Mn II H",
   "Mn II K"
  ],
- "with_codex_fit_evidence": 5430,
+ "with_codex_fit_evidence": 5431,
  "candidate_for": "theoretical grade (RYA-1351) or laboratory measurement",
  "gf_source": "data/linelists/canonical_gf.csv, joined by line_id"
 }

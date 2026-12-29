@@ -250,7 +250,7 @@
   {
    "unit": 1,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -260,15 +260,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.10577722274008648,
+   "sigma_reported": 0.11018318693530312,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09743114956855432
+     0.10257391605066199
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -332,7 +332,7 @@
   {
    "unit": 1,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.489,
+   "A": 5.466,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -342,15 +342,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.10997959114756733,
+   "sigma_reported": 0.11434883582035907,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09746547350026165
+     0.10274594796983352
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -414,7 +414,7 @@
   {
    "unit": 1,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-LTE-gerber_lines.csv",
-   "A": 5.481,
+   "A": 5.456,
    "key_treatment": "synth-1D-LTE-gerber",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -424,15 +424,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-LTE-gerber_products.csv",
-   "sigma_reported": 0.10472517738198966,
+   "sigma_reported": 0.10882925647165075,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09628795788328535
+     0.10111815185672965
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -496,7 +496,7 @@
   {
    "unit": 2,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -506,15 +506,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11717788338622304,
+   "sigma_reported": 0.12225639754489417,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11050999995793571
+     0.11607526823030322
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -578,7 +578,7 @@
   {
    "unit": 2,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.674,
+   "A": 5.618,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -588,15 +588,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.12134940382888365,
+   "sigma_reported": 0.12632415302407118,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11093908934840392
+     0.1165531329108342
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -660,7 +660,7 @@
   {
    "unit": 2,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-gerber_lines.csv",
-   "A": 5.746,
+   "A": 5.646,
    "key_treatment": "synth-1D-LTE-gerber",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -670,15 +670,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-gerber_products.csv",
-   "sigma_reported": 0.11624937960968733,
+   "sigma_reported": 0.12122782935067451,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10952498343056187
+     0.1149914247374903
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -1234,7 +1234,7 @@
   {
    "unit": 5,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -1244,15 +1244,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.10575131631657926,
+   "sigma_reported": 0.11015549507817742,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09740302335314514
+     0.10254416934505185
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -1316,7 +1316,7 @@
   {
    "unit": 5,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.489,
+   "A": 5.466,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -1326,15 +1326,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.10995438137870783,
+   "sigma_reported": 0.11432179996765154,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09743702602203368
+     0.1027158581650956
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -1398,7 +1398,7 @@
   {
    "unit": 5,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-mean3D-NLTE-gerber-stagger_lines.csv",
-   "A": 5.716,
+   "A": 5.676,
    "key_treatment": "synth-mean3D-NLTE-gerber-stagger",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -1408,15 +1408,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.08613901843305624,
+   "sigma_reported": 0.08791076932678213,
    "components": {
     "measurement": [
      "MEASURED",
-     0.0752377488906432
+     0.0777426426717238
     ],
     "transition_data": [
      "MEASURED",
-     0.026919497442570387
+     0.02549181394340152
     ],
     "stellar.logg": [
      "DEFINED",
@@ -1480,7 +1480,7 @@
   {
    "unit": 6,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -1490,15 +1490,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11716520937056392,
+   "sigma_reported": 0.12224317397204834,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11049656113506766
+     0.11606134040602026
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -1562,7 +1562,7 @@
   {
    "unit": 6,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.674,
+   "A": 5.618,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -1572,15 +1572,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.12133708273172228,
+   "sigma_reported": 0.12631124103534927,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11092561192832107
+     0.11653913834404189
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -1644,7 +1644,7 @@
   {
    "unit": 6,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-NLTE-gerber-stagger_lines.csv",
-   "A": 5.734,
+   "A": 5.731,
    "key_treatment": "synth-mean3D-NLTE-gerber-stagger",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -1654,15 +1654,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.07903568946843297,
+   "sigma_reported": 0.08078703508622921,
    "components": {
     "measurement": [
      "MEASURED",
-     0.06826444179516479
+     0.07064719981786442
     ],
     "transition_data": [
      "MEASURED",
-     0.02349582729394216
+     0.022382267534814253
     ],
     "stellar.logg": [
      "DEFINED",
@@ -2218,7 +2218,7 @@
   {
    "unit": 9,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -2228,15 +2228,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.10575131631657926,
+   "sigma_reported": 0.11015549507817742,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09740302335314514
+     0.10254416934505185
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -2300,7 +2300,7 @@
   {
    "unit": 9,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.489,
+   "A": 5.466,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -2310,15 +2310,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.10995438137870783,
+   "sigma_reported": 0.11432179996765154,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09743702602203368
+     0.1027158581650956
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -2382,7 +2382,7 @@
   {
    "unit": 9,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-mean3D-LTE-gerber-stagger_lines.csv",
-   "A": 5.701,
+   "A": 5.694,
    "key_treatment": "synth-mean3D-LTE-gerber-stagger",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -2392,15 +2392,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.09016210964502519,
+   "sigma_reported": 0.09236309254040108,
    "components": {
     "measurement": [
      "MEASURED",
-     0.07981224453154181
+     0.08274391814256397
     ],
     "transition_data": [
      "MEASURED",
-     0.026919497442570387
+     0.02549181394340152
     ],
     "stellar.logg": [
      "DEFINED",
@@ -2464,7 +2464,7 @@
   {
    "unit": 10,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -2474,15 +2474,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11716520937056392,
+   "sigma_reported": 0.12224317397204834,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11049656113506766
+     0.11606134040602026
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -2546,7 +2546,7 @@
   {
    "unit": 10,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.674,
+   "A": 5.618,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -2556,15 +2556,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.12133708273172228,
+   "sigma_reported": 0.12631124103534927,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11092561192832107
+     0.11653913834404189
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -2628,7 +2628,7 @@
   {
    "unit": 10,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-LTE-gerber-stagger_lines.csv",
-   "A": 5.828,
+   "A": 5.825,
    "key_treatment": "synth-mean3D-LTE-gerber-stagger",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -2638,15 +2638,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.1015682884089426,
+   "sigma_reported": 0.1052550508049597,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09358441220519689
+     0.0978118977780248
     ],
     "transition_data": [
      "MEASURED",
-     0.02288061858017764
+     0.0218381793448425
     ],
     "stellar.logg": [
      "DEFINED",
@@ -3202,7 +3202,7 @@
   {
    "unit": 13,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -3212,15 +3212,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.10577722274008648,
+   "sigma_reported": 0.11018318693530312,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09743114956855432
+     0.10257391605066199
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -3284,7 +3284,7 @@
   {
    "unit": 13,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.489,
+   "A": 5.466,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -3294,15 +3294,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.10997959114756733,
+   "sigma_reported": 0.11434883582035907,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09746547350026165
+     0.10274594796983352
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -3366,7 +3366,7 @@
   {
    "unit": 13,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-B-NLTE_lines.csv",
-   "A": 5.496,
+   "A": 5.492,
    "key_treatment": "ENGINE-B-NLTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -3376,15 +3376,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-B-NLTE_products.csv",
-   "sigma_reported": 0.08812558856701372,
+   "sigma_reported": 0.08946630258309973,
    "components": {
     "measurement": [
      "MEASURED",
-     0.07692095679966844
+     0.07904872040228524
     ],
     "transition_data": [
      "MEASURED",
-     0.028543536385454323
+     0.02685082502892095
     ],
     "stellar.logg": [
      "DEFINED",
@@ -3448,7 +3448,7 @@
   {
    "unit": 14,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -3458,15 +3458,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11717788338622304,
+   "sigma_reported": 0.12225639754489417,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11050999995793571
+     0.11607526823030322
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -3530,7 +3530,7 @@
   {
    "unit": 14,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.674,
+   "A": 5.618,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -3540,15 +3540,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.12134940382888365,
+   "sigma_reported": 0.12632415302407118,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11093908934840392
+     0.1165531329108342
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -3612,7 +3612,7 @@
   {
    "unit": 14,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B-NLTE_lines.csv",
-   "A": 5.572,
+   "A": 5.536,
    "key_treatment": "ENGINE-B-NLTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -3622,15 +3622,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B-NLTE_products.csv",
-   "sigma_reported": 0.08077523620397309,
+   "sigma_reported": 0.08247404392242672,
    "components": {
     "measurement": [
      "MEASURED",
-     0.06965827674462774
+     0.07207784962282106
     ],
     "transition_data": [
      "MEASURED",
-     0.0252549196961331
+     0.02392068600082364
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4186,7 +4186,7 @@
   {
    "unit": 17,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -4196,15 +4196,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.10575131631657926,
+   "sigma_reported": 0.11015549507817742,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09740302335314514
+     0.10254416934505185
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4268,7 +4268,7 @@
   {
    "unit": 17,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.489,
+   "A": 5.466,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -4278,15 +4278,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.10995438137870783,
+   "sigma_reported": 0.11432179996765154,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09743702602203368
+     0.1027158581650956
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4350,7 +4350,7 @@
   {
    "unit": 17,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_lines.csv",
-   "A": 5.481,
+   "A": 5.456,
    "key_treatment": "synth-1D-LTE-openmulti3d",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -4360,15 +4360,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.10473157165156011,
+   "sigma_reported": 0.10883707680011696,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09629491241104071
+     0.10112656850275728
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4432,7 +4432,7 @@
   {
    "unit": 18,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -4442,15 +4442,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11716520937056392,
+   "sigma_reported": 0.12224317397204834,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11049656113506766
+     0.11606134040602026
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4514,7 +4514,7 @@
   {
    "unit": 18,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.674,
+   "A": 5.618,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -4524,15 +4524,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.12133708273172228,
+   "sigma_reported": 0.12631124103534927,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11092561192832107
+     0.11653913834404189
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -4596,7 +4596,7 @@
   {
    "unit": 18,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-openmulti3d_lines.csv",
-   "A": 5.746,
+   "A": 5.646,
    "key_treatment": "synth-1D-LTE-openmulti3d",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -4606,15 +4606,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.11624945470820347,
+   "sigma_reported": 0.12122803177493077,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10952506313982346
+     0.11499163813993285
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -5170,7 +5170,7 @@
   {
    "unit": 21,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -5180,15 +5180,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.10575131631657926,
+   "sigma_reported": 0.11015549507817742,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09740302335314514
+     0.10254416934505185
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -5252,7 +5252,7 @@
   {
    "unit": 21,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.489,
+   "A": 5.466,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -5262,15 +5262,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.10995438137870783,
+   "sigma_reported": 0.11432179996765154,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09743702602203368
+     0.1027158581650956
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -5334,7 +5334,7 @@
   {
    "unit": 21,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_lines.csv",
-   "A": 5.524,
+   "A": 5.488,
    "key_treatment": "synth-1D-NLTE-openmulti3d",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -5344,15 +5344,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.10026395381162262,
+   "sigma_reported": 0.1042600811647957,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09141590938990504
+     0.09618335664364229
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -5416,7 +5416,7 @@
   {
    "unit": 22,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -5426,15 +5426,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11716520937056392,
+   "sigma_reported": 0.12224317397204834,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11049656113506766
+     0.11606134040602026
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -5498,7 +5498,7 @@
   {
    "unit": 22,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.674,
+   "A": 5.618,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -5508,15 +5508,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.12133708273172228,
+   "sigma_reported": 0.12631124103534927,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11092561192832107
+     0.11653913834404189
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -5580,7 +5580,7 @@
   {
    "unit": 22,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-NLTE-openmulti3d_lines.csv",
-   "A": 5.662,
+   "A": 5.579,
    "key_treatment": "synth-1D-NLTE-openmulti3d",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -5590,15 +5590,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.09037133196966277,
+   "sigma_reported": 0.09353689713865708,
    "components": {
     "measurement": [
      "MEASURED",
-     0.08138814975813509
+     0.08518282079053952
     ],
     "transition_data": [
      "MEASURED",
-     0.022547603531195948
+     0.021412283217260537
     ],
     "stellar.logg": [
      "DEFINED",
@@ -6154,7 +6154,7 @@
   {
    "unit": 25,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -6164,15 +6164,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.10575131631657926,
+   "sigma_reported": 0.11015549507817742,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09740302335314514
+     0.10254416934505185
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -6236,7 +6236,7 @@
   {
    "unit": 25,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.489,
+   "A": 5.466,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -6246,15 +6246,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.10995438137870783,
+   "sigma_reported": 0.11432179996765154,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09743702602203368
+     0.1027158581650956
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -6318,7 +6318,7 @@
   {
    "unit": 25,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-B_lines.csv",
-   "A": 5.454,
+   "A": 5.438,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "REFERENCE",
@@ -6328,15 +6328,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-B_products.csv",
-   "sigma_reported": 0.10575131631657926,
+   "sigma_reported": 0.11015549507817742,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09740302335314514
+     0.10254416934505185
     ],
     "transition_data": [
      "MEASURED",
-     0.02571846901426094
+     0.02417383158155391
     ],
     "stellar.logg": [
      "DEFINED",
@@ -6400,7 +6400,7 @@
   {
    "unit": 26,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -6410,15 +6410,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11716520937056392,
+   "sigma_reported": 0.12224317397204834,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11049656113506766
+     0.11606134040602026
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -6482,7 +6482,7 @@
   {
    "unit": 26,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.674,
+   "A": 5.618,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -6492,15 +6492,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.12133708273172228,
+   "sigma_reported": 0.12631124103534927,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11092561192832107
+     0.11653913834404189
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -6564,7 +6564,7 @@
   {
    "unit": 26,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B_lines.csv",
-   "A": 5.655,
+   "A": 5.591,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_kurucz2005_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -6574,15 +6574,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B_products.csv",
-   "sigma_reported": 0.11716520937056392,
+   "sigma_reported": 0.12224317397204834,
    "components": {
     "measurement": [
      "MEASURED",
-     0.11049656113506766
+     0.11606134040602026
     ],
     "transition_data": [
      "MEASURED",
-     0.021991906880804317
+     0.02094293556309621
     ],
     "stellar.logg": [
      "DEFINED",
@@ -7722,15 +7722,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.16800388702176433,
+   "sigma_reported": 0.16758705789167946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16735924129326857
+     0.16694192236276925
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -7804,15 +7804,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.17071993769337204,
+   "sigma_reported": 0.1702976297335096,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1674189556706933
+     0.1669894193122405
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -7886,15 +7886,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.15776165302971018,
+   "sigma_reported": 0.1585357907364909,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12652764300517277
+     0.12638576308711003
     ],
     "transition_data": [
      "MEASURED",
-     0.012903283389208431
+     0.012883548941705982
     ],
     "stellar.logg": [
      "DEFINED",
@@ -7910,7 +7910,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.09334345183246653
+     0.09483801980218692
     ],
     "telluric": [
      "N/A",
@@ -7968,15 +7968,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.1681274645533002,
+   "sigma_reported": 0.1680038477906823,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16717026945572286
+     0.16704632515405643
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8050,15 +8050,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.2365779315612042,
+   "sigma_reported": 0.23639844778109229,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2339889351321507
+     0.23380807604916007
     ],
     "transition_data": [
      "MEASURED",
-     0.014046207228287642
+     0.014036013946274063
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8132,15 +8132,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.24892245445787592,
+   "sigma_reported": 0.24985269326812015,
    "components": {
     "measurement": [
      "MEASURED",
-     0.22886901882469318
+     0.22882147335131522
     ],
     "transition_data": [
      "MEASURED",
-     0.01658645699224387
+     0.016571109397583092
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8156,7 +8156,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.09646890690787369
+     0.0989570613953345
     ],
     "telluric": [
      "N/A",
@@ -8471,15 +8471,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.16800388702176433,
+   "sigma_reported": 0.16758705789167946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16735924129326857
+     0.16694192236276925
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8553,15 +8553,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.17071993769337204,
+   "sigma_reported": 0.1702976297335096,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1674189556706933
+     0.1669894193122405
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8635,15 +8635,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.16444147357431618,
+   "sigma_reported": 0.1739452574376031,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14636446912802734
+     0.14626050750090325
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8659,7 +8659,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.07393409227142779
+     0.09334345183246653
     ],
     "telluric": [
      "N/A",
@@ -8717,15 +8717,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.1681274645533002,
+   "sigma_reported": 0.1680038477906823,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16717026945572286
+     0.16704632515405643
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8799,15 +8799,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.2365779315612042,
+   "sigma_reported": 0.23639844778109229,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2339889351321507
+     0.23380807604916007
     ],
     "transition_data": [
      "MEASURED",
-     0.014046207228287642
+     0.014036013946274063
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8881,15 +8881,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.1722177687331486,
+   "sigma_reported": 0.17431560782113148,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1489891422896381
+     0.14895821731294487
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -8905,7 +8905,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.08503234678638477
+     0.08925700252641246
     ],
     "telluric": [
      "N/A",
@@ -9876,15 +9876,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.16800388702176433,
+   "sigma_reported": 0.16758705789167946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16735924129326857
+     0.16694192236276925
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -9958,15 +9958,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.17071993769337204,
+   "sigma_reported": 0.1702976297335096,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1674189556706933
+     0.1669894193122405
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10040,15 +10040,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.16246288932603434,
+   "sigma_reported": 0.16225551005811076,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1617961680634001
+     0.16158909002035204
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10122,15 +10122,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.1681274645533002,
+   "sigma_reported": 0.1680038477906823,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16717026945572286
+     0.16704632515405643
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10204,15 +10204,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.2365779315612042,
+   "sigma_reported": 0.23639844778109229,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2339889351321507
+     0.23380807604916007
     ],
     "transition_data": [
      "MEASURED",
-     0.014046207228287642
+     0.014036013946274063
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10286,15 +10286,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.16754398907903306,
+   "sigma_reported": 0.16748491547861494,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16658344134184805
+     0.1665244089852259
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10450,11 +10450,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_THEORETICAL_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.10269807585627151,
+   "sigma_reported": 0.10270764046764407,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10269320710047232
+     0.10270277216526746
     ],
     "transition_data": [
      "N/A",
@@ -10532,15 +10532,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.16800388702176433,
+   "sigma_reported": 0.16758705789167946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16735924129326857
+     0.16694192236276925
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10614,15 +10614,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.17071993769337204,
+   "sigma_reported": 0.1702976297335096,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1674189556706933
+     0.1669894193122405
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10696,15 +10696,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.1410498345739312,
+   "sigma_reported": 0.14076368001409706,
    "components": {
     "measurement": [
      "MEASURED",
-     0.13916738522768593
+     0.13887918410538627
     ],
     "transition_data": [
      "MEASURED",
-     0.012903283389208431
+     0.012883548941705982
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10778,15 +10778,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.1681274645533002,
+   "sigma_reported": 0.1680038477906823,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16717026945572286
+     0.16704632515405643
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10860,15 +10860,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.2365779315612042,
+   "sigma_reported": 0.23639844778109229,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2339889351321507
+     0.23380807604916007
     ],
     "transition_data": [
      "MEASURED",
-     0.014046207228287642
+     0.014036013946274063
     ],
     "stellar.logg": [
      "DEFINED",
@@ -10942,15 +10942,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.2330499823765587,
+   "sigma_reported": 0.23284078674662886,
    "components": {
     "measurement": [
      "MEASURED",
-     0.23193850346105782
+     0.23172911114571026
     ],
     "transition_data": [
      "MEASURED",
-     0.015093869548899104
+     0.015081479383938542
     ],
     "stellar.logg": [
      "DEFINED",
@@ -11281,15 +11281,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.16800388702176433,
+   "sigma_reported": 0.16758705789167946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16735924129326857
+     0.16694192236276925
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -11363,15 +11363,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.17071993769337204,
+   "sigma_reported": 0.1702976297335096,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1674189556706933
+     0.1669894193122405
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -11445,15 +11445,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_REFERENCE_ENGINE-B_products.csv",
-   "sigma_reported": 0.16800388702176433,
+   "sigma_reported": 0.16758705789167946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16735924129326857
+     0.16694192236276925
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -11527,15 +11527,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.1681274645533002,
+   "sigma_reported": 0.1680038477906823,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16717026945572286
+     0.16704632515405643
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -11609,15 +11609,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.2365779315612042,
+   "sigma_reported": 0.23639844778109229,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2339889351321507
+     0.23380807604916007
     ],
     "transition_data": [
      "MEASURED",
-     0.014046207228287642
+     0.014036013946274063
     ],
     "stellar.logg": [
      "DEFINED",
@@ -11691,15 +11691,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B_products.csv",
-   "sigma_reported": 0.1681274645533002,
+   "sigma_reported": 0.1680038477906823,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16717026945572286
+     0.16704632515405643
     ],
     "transition_data": [
      "MEASURED",
-     0.015188658506340257
+     0.015184469862329736
     ],
     "stellar.logg": [
      "DEFINED",
@@ -12173,7 +12173,7 @@
   {
    "unit": 54,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -12183,175 +12183,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.1304952355454812,
+   "sigma_reported": 0.13724113612308766,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12352360105381095
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 54,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.397,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.13405326885824947,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.12369055100860592
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 54,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-gerber_lines.csv",
-   "A": 5.374,
-   "key_treatment": "synth-1D-LTE-gerber",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-gerber_products.csv",
-   "sigma_reported": 0.0970836423452609,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.08791610584339293
+     0.1309165287501926
     ],
     "transition_data": [
      "MEASURED",
@@ -12417,9 +12253,173 @@
    "telluric_per_line": []
   },
   {
+   "unit": 54,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
+   "A": 5.382,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
+   "sigma_reported": 0.14071005670492934,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.13116145818626965
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02571846901426094
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 54,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-gerber_lines.csv",
+   "A": 5.361,
+   "key_treatment": "synth-1D-LTE-gerber",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-gerber_products.csv",
+   "sigma_reported": 0.10002903110683584,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.09157991392723971
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02417383158155391
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
    "unit": 55,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -12429,15 +12429,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11552571387055137,
+   "sigma_reported": 0.12020497839551306,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10854600609328574
+     0.11372011331482046
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -12501,7 +12501,7 @@
   {
    "unit": 55,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.481,
+   "A": 5.444,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -12511,15 +12511,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.11964171610847983,
+   "sigma_reported": 0.1242182811325026,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10885855550614847
+     0.11407545182370875
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -12583,7 +12583,7 @@
   {
    "unit": 55,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-gerber_lines.csv",
-   "A": 5.433,
+   "A": 5.41,
    "key_treatment": "synth-1D-LTE-gerber",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -12593,15 +12593,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-gerber_products.csv",
-   "sigma_reported": 0.09841168494421836,
+   "sigma_reported": 0.10196794493664456,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09037636347425103
+     0.09447566868609193
     ],
     "transition_data": [
      "MEASURED",
-     0.021964069814398957
+     0.020910703598874907
     ],
     "stellar.logg": [
      "DEFINED",
@@ -13157,7 +13157,7 @@
   {
    "unit": 58,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -13167,15 +13167,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.13050522505442685,
+   "sigma_reported": 0.1372522541427737,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12353415432072631
+     0.13092818383723448
     ],
     "transition_data": [
      "MEASURED",
-     0.027136215411350403
+     0.02571846901426094
     ],
     "stellar.logg": [
      "DEFINED",
@@ -13239,7 +13239,7 @@
   {
    "unit": 58,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.397,
+   "A": 5.382,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -13249,15 +13249,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.13406271419789392,
+   "sigma_reported": 0.14072057921609052,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1237007876100092
+     0.13117274667611462
     ],
     "transition_data": [
      "MEASURED",
-     0.027136215411350403
+     0.02571846901426094
     ],
     "stellar.logg": [
      "DEFINED",
@@ -13321,7 +13321,7 @@
   {
    "unit": 58,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-mean3D-NLTE-gerber-stagger_lines.csv",
-   "A": 5.551,
+   "A": 5.55,
    "key_treatment": "synth-mean3D-NLTE-gerber-stagger",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -13331,15 +13331,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.0732601962982786,
+   "sigma_reported": 0.07316408840665412,
    "components": {
     "measurement": [
      "MEASURED",
-     0.0600653371187026
+     0.06056896035374335
     ],
     "transition_data": [
      "MEASURED",
-     0.026919497442570387
+     0.02549181394340152
     ],
     "stellar.logg": [
      "DEFINED",
@@ -13403,7 +13403,7 @@
   {
    "unit": 59,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -13413,15 +13413,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11553086235293501,
+   "sigma_reported": 0.12021052152006904,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10855148561634677
+     0.11372597251901971
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -13485,7 +13485,7 @@
   {
    "unit": 59,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.481,
+   "A": 5.444,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -13495,15 +13495,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.11964647575471012,
+   "sigma_reported": 0.12422340953151902,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10886378660521394
+     0.1140810361843954
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -13567,7 +13567,7 @@
   {
    "unit": 59,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-NLTE-gerber-stagger_lines.csv",
-   "A": 5.571,
+   "A": 5.551,
    "key_treatment": "synth-mean3D-NLTE-gerber-stagger",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -13577,15 +13577,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.06666627263050397,
+   "sigma_reported": 0.06661368199047653,
    "components": {
     "measurement": [
      "MEASURED",
-     0.05314766420574206
+     0.053607401192408845
     ],
     "transition_data": [
      "MEASURED",
-     0.024190192227429696
+     0.023001671022038685
     ],
     "stellar.logg": [
      "DEFINED",
@@ -14141,7 +14141,7 @@
   {
    "unit": 62,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -14151,15 +14151,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.13050522505442685,
+   "sigma_reported": 0.1372522541427737,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12353415432072631
+     0.13092818383723448
     ],
     "transition_data": [
      "MEASURED",
-     0.027136215411350403
+     0.02571846901426094
     ],
     "stellar.logg": [
      "DEFINED",
@@ -14223,7 +14223,7 @@
   {
    "unit": 62,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.397,
+   "A": 5.382,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -14233,15 +14233,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.13406271419789392,
+   "sigma_reported": 0.14072057921609052,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1237007876100092
+     0.13117274667611462
     ],
     "transition_data": [
      "MEASURED",
-     0.027136215411350403
+     0.02571846901426094
     ],
     "stellar.logg": [
      "DEFINED",
@@ -14305,7 +14305,7 @@
   {
    "unit": 62,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-mean3D-LTE-gerber-stagger_lines.csv",
-   "A": 5.538,
+   "A": 5.527,
    "key_treatment": "synth-mean3D-LTE-gerber-stagger",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -14315,15 +14315,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.07676919444890375,
+   "sigma_reported": 0.07659842170290912,
    "components": {
     "measurement": [
      "MEASURED",
-     0.06429850369841178
+     0.06467560075742114
     ],
     "transition_data": [
      "MEASURED",
-     0.026919497442570387
+     0.02549181394340152
     ],
     "stellar.logg": [
      "DEFINED",
@@ -14387,7 +14387,7 @@
   {
    "unit": 63,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -14397,15 +14397,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11553086235293501,
+   "sigma_reported": 0.12021052152006904,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10855148561634677
+     0.11372597251901971
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -14469,7 +14469,7 @@
   {
    "unit": 63,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.481,
+   "A": 5.444,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -14479,15 +14479,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.11964647575471012,
+   "sigma_reported": 0.12422340953151902,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10886378660521394
+     0.1140810361843954
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -14551,7 +14551,7 @@
   {
    "unit": 63,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-LTE-gerber-stagger_lines.csv",
-   "A": 5.594,
+   "A": 5.568,
    "key_treatment": "synth-mean3D-LTE-gerber-stagger",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -14561,15 +14561,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.0820638654474173,
+   "sigma_reported": 0.08390016516920275,
    "components": {
     "measurement": [
      "MEASURED",
-     0.07195497138027426
+     0.07435726560226516
     ],
     "transition_data": [
      "MEASURED",
-     0.02285624225277102
+     0.021810146071389088
     ],
     "stellar.logg": [
      "DEFINED",
@@ -15125,7 +15125,7 @@
   {
    "unit": 66,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -15135,175 +15135,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.1304952355454812,
+   "sigma_reported": 0.13724113612308766,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12352360105381095
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 66,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.397,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.13405326885824947,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.12369055100860592
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 66,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-B-NLTE_lines.csv",
-   "A": 5.424,
-   "key_treatment": "ENGINE-B-NLTE",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-B-NLTE_products.csv",
-   "sigma_reported": 0.0866375067124849,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.0762237864777131
+     0.1309165287501926
     ],
     "transition_data": [
      "MEASURED",
@@ -15369,9 +15205,173 @@
    "telluric_per_line": []
   },
   {
+   "unit": 66,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
+   "A": 5.382,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
+   "sigma_reported": 0.14071005670492934,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.13116145818626965
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02571846901426094
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 66,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-B-NLTE_lines.csv",
+   "A": 5.412,
+   "key_treatment": "ENGINE-B-NLTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-B-NLTE_products.csv",
+   "sigma_reported": 0.08931404953939058,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.07973752576969652
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02417383158155391
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
    "unit": 67,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -15381,15 +15381,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11552571387055137,
+   "sigma_reported": 0.12020497839551306,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10854600609328574
+     0.11372011331482046
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -15453,7 +15453,7 @@
   {
    "unit": 67,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.481,
+   "A": 5.444,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -15463,15 +15463,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.11964171610847983,
+   "sigma_reported": 0.1242182811325026,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10885855550614847
+     0.11407545182370875
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -15535,7 +15535,7 @@
   {
    "unit": 67,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B-NLTE_lines.csv",
-   "A": 5.436,
+   "A": 5.424,
    "key_treatment": "ENGINE-B-NLTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -15545,15 +15545,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B-NLTE_products.csv",
-   "sigma_reported": 0.07742305993127906,
+   "sigma_reported": 0.07932853933163415,
    "components": {
     "measurement": [
      "MEASURED",
-     0.06650165404534228
+     0.06911296048636278
     ],
     "transition_data": [
      "MEASURED",
-     0.023179903417349976
+     0.021951390602481566
     ],
     "stellar.logg": [
      "DEFINED",
@@ -16109,7 +16109,7 @@
   {
    "unit": 70,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -16119,175 +16119,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.13050522505442685,
+   "sigma_reported": 0.1372522541427737,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12353415432072631
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 70,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.397,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.13406271419789392,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.1237007876100092
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 70,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_lines.csv",
-   "A": 5.374,
-   "key_treatment": "synth-1D-LTE-openmulti3d",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.09706496973989057,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.08789548569892543
+     0.13092818383723448
     ],
     "transition_data": [
      "MEASURED",
@@ -16353,9 +16189,173 @@
    "telluric_per_line": []
   },
   {
+   "unit": 70,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
+   "A": 5.382,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
+   "sigma_reported": 0.14072057921609052,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.13117274667611462
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02571846901426094
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 70,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_lines.csv",
+   "A": 5.361,
+   "key_treatment": "synth-1D-LTE-openmulti3d",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_products.csv",
+   "sigma_reported": 0.10000737790583708,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.09155626251846026
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02417383158155391
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
    "unit": 71,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -16365,15 +16365,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11553086235293501,
+   "sigma_reported": 0.12021052152006904,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10855148561634677
+     0.11372597251901971
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -16437,7 +16437,7 @@
   {
    "unit": 71,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.481,
+   "A": 5.444,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -16447,15 +16447,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.11964647575471012,
+   "sigma_reported": 0.12422340953151902,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10886378660521394
+     0.1140810361843954
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -16519,7 +16519,7 @@
   {
    "unit": 71,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-openmulti3d_lines.csv",
-   "A": 5.433,
+   "A": 5.41,
    "key_treatment": "synth-1D-LTE-openmulti3d",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -16529,15 +16529,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.09842196677106134,
+   "sigma_reported": 0.10197891270604842,
    "components": {
     "measurement": [
      "MEASURED",
-     0.09038755934504342
+     0.09448750613594095
     ],
     "transition_data": [
      "MEASURED",
-     0.021964069814398957
+     0.020910703598874907
     ],
     "stellar.logg": [
      "DEFINED",
@@ -17093,7 +17093,7 @@
   {
    "unit": 74,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -17103,175 +17103,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.13050522505442685,
+   "sigma_reported": 0.1372522541427737,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12353415432072631
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "N/A",
-     null
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 74,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.397,
-   "key_treatment": "ENGINE-A",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.13406271419789392,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.1237007876100092
-    ],
-    "transition_data": [
-     "MEASURED",
-     0.027136215411350403
-    ],
-    "stellar.logg": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.metallicity": [
-     "DEFINED",
-     0.0
-    ],
-    "stellar.teff": [
-     "DEFINED",
-     0.0
-    ],
-    "model_atmosphere": [
-     "MEASURED",
-     0.032164457028191325
-    ],
-    "telluric": [
-     "N/A",
-     null
-    ],
-    "blends": [
-     "N/A",
-     null
-    ],
-    "nlte": [
-     "MEASURED",
-     0.03
-    ],
-    "pseudo_continuum": [
-     "N/A",
-     null
-    ],
-    "hfs_isotopes": [
-     "DEFINED",
-     0.0
-    ],
-    "molecular_coupling": [
-     "N/A",
-     null
-    ],
-    "holding_instrument": [
-     "MEASURED",
-     0.0
-    ],
-    "stellar.xi": [
-     "N/A",
-     null
-    ],
-    "continuum": [
-     "N/A",
-     null
-    ],
-    "profile_ew": [
-     "N/A",
-     null
-    ]
-   },
-   "telluric_per_line": []
-  },
-  {
-   "unit": 74,
-   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_lines.csv",
-   "A": 5.409,
-   "key_treatment": "synth-1D-NLTE-openmulti3d",
-   "holding": "solar_kpno_molecfit_corrected",
-   "selector": "REFERENCE",
-   "element": "Mn",
-   "band": "near-UV",
-   "holds": [],
-   "verdict": null,
-   "notes": [],
-   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.09166437459207294,
-   "components": {
-    "measurement": [
-     "MEASURED",
-     0.08189240273065629
+     0.13092818383723448
     ],
     "transition_data": [
      "MEASURED",
@@ -17337,9 +17173,173 @@
    "telluric_per_line": []
   },
   {
+   "unit": 74,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
+   "A": 5.382,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
+   "sigma_reported": 0.14072057921609052,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.13117274667611462
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02571846901426094
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 74,
+   "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_lines.csv",
+   "A": 5.397,
+   "key_treatment": "synth-1D-NLTE-openmulti3d",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "REFERENCE",
+   "element": "Mn",
+   "band": "near-UV",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_products.csv",
+   "sigma_reported": 0.09450046485506369,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.08550679171019943
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.02417383158155391
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.032164457028191325
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "DEFINED",
+     0.0
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
    "unit": 75,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -17349,15 +17349,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11553086235293501,
+   "sigma_reported": 0.12021052152006904,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10855148561634677
+     0.11372597251901971
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -17421,7 +17421,7 @@
   {
    "unit": 75,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.481,
+   "A": 5.444,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -17431,15 +17431,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.11964647575471012,
+   "sigma_reported": 0.12422340953151902,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10886378660521394
+     0.1140810361843954
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -17503,7 +17503,7 @@
   {
    "unit": 75,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-NLTE-openmulti3d_lines.csv",
-   "A": 5.489,
+   "A": 5.455,
    "key_treatment": "synth-1D-NLTE-openmulti3d",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -17513,15 +17513,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.09451953021979385,
+   "sigma_reported": 0.0979594563279945,
    "components": {
     "measurement": [
      "MEASURED",
-     0.08612182611998173
+     0.09013459526262875
     ],
     "transition_data": [
      "MEASURED",
-     0.021964069814398957
+     0.020910703598874907
     ],
     "stellar.logg": [
      "DEFINED",
@@ -18077,7 +18077,7 @@
   {
    "unit": 78,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_1D-LTE_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -18087,15 +18087,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.13050522505442685,
+   "sigma_reported": 0.1372522541427737,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12353415432072631
+     0.13092818383723448
     ],
     "transition_data": [
      "MEASURED",
-     0.027136215411350403
+     0.02571846901426094
     ],
     "stellar.logg": [
      "DEFINED",
@@ -18159,7 +18159,7 @@
   {
    "unit": 78,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_lines.csv",
-   "A": 5.397,
+   "A": 5.382,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -18169,15 +18169,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.13406271419789392,
+   "sigma_reported": 0.14072057921609052,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1237007876100092
+     0.13117274667611462
     ],
     "transition_data": [
      "MEASURED",
-     0.027136215411350403
+     0.02571846901426094
     ],
     "stellar.logg": [
      "DEFINED",
@@ -18241,7 +18241,7 @@
   {
    "unit": 78,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-B_lines.csv",
-   "A": 5.369,
+   "A": 5.353,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "REFERENCE",
@@ -18251,15 +18251,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-B_products.csv",
-   "sigma_reported": 0.13050522505442685,
+   "sigma_reported": 0.1372522541427737,
    "components": {
     "measurement": [
      "MEASURED",
-     0.12353415432072631
+     0.13092818383723448
     ],
     "transition_data": [
      "MEASURED",
-     0.027136215411350403
+     0.02571846901426094
     ],
     "stellar.logg": [
      "DEFINED",
@@ -18323,7 +18323,7 @@
   {
    "unit": 79,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_1D-LTE_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "1D-LTE",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -18333,15 +18333,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.11553086235293501,
+   "sigma_reported": 0.12021052152006904,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10855148561634677
+     0.11372597251901971
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -18405,7 +18405,7 @@
   {
    "unit": 79,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_lines.csv",
-   "A": 5.481,
+   "A": 5.444,
    "key_treatment": "ENGINE-A",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -18415,15 +18415,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.11964647575471012,
+   "sigma_reported": 0.12422340953151902,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10886378660521394
+     0.1140810361843954
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -18487,7 +18487,7 @@
   {
    "unit": 79,
    "stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B_lines.csv",
-   "A": 5.443,
+   "A": 5.4,
    "key_treatment": "ENGINE-B",
    "holding": "solar_kpno_molecfit_corrected",
    "selector": "SET-MN_GRADED_ALL",
@@ -18497,15 +18497,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B_products.csv",
-   "sigma_reported": 0.11553086235293501,
+   "sigma_reported": 0.12021052152006904,
    "components": {
     "measurement": [
      "MEASURED",
-     0.10855148561634677
+     0.11372597251901971
     ],
     "transition_data": [
      "MEASURED",
-     0.02300875551998657
+     0.021964069814398954
     ],
     "stellar.logg": [
      "DEFINED",
@@ -19645,15 +19645,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.21375265276131653,
+   "sigma_reported": 0.21358479319447946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2123817685796028
+     0.21221349909095924
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -19727,15 +19727,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.21586251264715361,
+   "sigma_reported": 0.2156874962769194,
    "components": {
     "measurement": [
      "MEASURED",
-     0.21239690070441838
+     0.21221970069413001
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -19809,15 +19809,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.16086284789637834,
+   "sigma_reported": 0.16641488815607813,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14616125037475264
+     0.14585220830233137
     ],
     "transition_data": [
      "MEASURED",
-     0.012903283389208431
+     0.012883548941705982
     ],
     "stellar.logg": [
      "DEFINED",
@@ -19833,7 +19833,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.06593367879922976
+     0.07908895308448582
     ],
     "telluric": [
      "N/A",
@@ -19891,15 +19891,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.17873833193183594,
+   "sigma_reported": 0.17867406901634053,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1776126444803127
+     0.1775482794023577
     ],
     "transition_data": [
      "MEASURED",
-     0.015236135418314157
+     0.015232577592723538
     ],
     "stellar.logg": [
      "DEFINED",
@@ -19973,15 +19973,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.24683286917448727,
+   "sigma_reported": 0.24673106958530636,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2442406852716119
+     0.24413826801340635
     ],
     "transition_data": [
      "MEASURED",
-     0.013302366818087785
+     0.013293862874403994
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20055,15 +20055,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-NLTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.2237544427788313,
+   "sigma_reported": 0.2269782167617715,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2108297020471881
+     0.21070989503093004
     ],
     "transition_data": [
      "MEASURED",
-     0.015093869548899104
+     0.015081479383938542
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20079,7 +20079,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.0734102343001301
+     0.08302409288875127
     ],
     "telluric": [
      "N/A",
@@ -20137,11 +20137,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_THEORETICAL_products.csv",
-   "sigma_reported": 0.14661766918402103,
+   "sigma_reported": 0.1466292829768242,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14661425891418278
+     0.14662587297710314
     ],
     "transition_data": [
      "N/A",
@@ -20394,15 +20394,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.21375265276131653,
+   "sigma_reported": 0.21358479319447946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2123817685796028
+     0.21221349909095924
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20476,15 +20476,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.21586251264715361,
+   "sigma_reported": 0.2156874962769194,
    "components": {
     "measurement": [
      "MEASURED",
-     0.21239690070441838
+     0.21221970069413001
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20558,15 +20558,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.1802793937085389,
+   "sigma_reported": 0.18219924019943576,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1696215475337821
+     0.1694033547443481
     ],
     "transition_data": [
      "MEASURED",
-     0.012336547659830334
+     0.012321385093090992
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20582,7 +20582,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.05980802621722272
+     0.06593367879922976
     ],
     "telluric": [
      "N/A",
@@ -20640,15 +20640,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.17873833193183594,
+   "sigma_reported": 0.17867406901634053,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1776126444803127
+     0.1775482794023577
     ],
     "transition_data": [
      "MEASURED",
-     0.015236135418314157
+     0.015232577592723538
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20722,15 +20722,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.24683286917448727,
+   "sigma_reported": 0.24673106958530636,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2442406852716119
+     0.24413826801340635
     ],
     "transition_data": [
      "MEASURED",
-     0.013302366818087785
+     0.013293862874403994
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20804,15 +20804,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.1606437123191951,
+   "sigma_reported": 0.16462768314650303,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14664240206311488
+     0.14658158730106655
     ],
     "transition_data": [
      "MEASURED",
-     0.015071769134778805
+     0.015068172499849049
     ],
     "stellar.logg": [
      "DEFINED",
@@ -20828,7 +20828,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.06383768479511143
+     0.0734102343001301
     ],
     "telluric": [
      "N/A",
@@ -20886,11 +20886,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_THEORETICAL_products.csv",
-   "sigma_reported": 0.14661766918402103,
+   "sigma_reported": 0.1466292829768242,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14661425891418278
+     0.14662587297710314
     ],
     "transition_data": [
      "N/A",
@@ -20968,11 +20968,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_THEORETICAL_synth-mean3D-LTE-gerber-stagger_products.csv",
-   "sigma_reported": 0.11173927594840447,
+   "sigma_reported": 0.11174867183951107,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1022725074957766
+     0.10228277302603178
     ],
     "transition_data": [
      "N/A",
@@ -21799,15 +21799,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.21375265276131653,
+   "sigma_reported": 0.21358479319447946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2123817685796028
+     0.21221349909095924
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -21881,15 +21881,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.21586251264715361,
+   "sigma_reported": 0.2156874962769194,
    "components": {
     "measurement": [
      "MEASURED",
-     0.21239690070441838
+     0.21221970069413001
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -21963,15 +21963,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.21071104145504904,
+   "sigma_reported": 0.210457732543853,
    "components": {
     "measurement": [
      "MEASURED",
-     0.20932023804107286
+     0.2090659285966988
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22045,15 +22045,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.17873833193183594,
+   "sigma_reported": 0.17867406901634053,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1776126444803127
+     0.1775482794023577
     ],
     "transition_data": [
      "MEASURED",
-     0.015236135418314157
+     0.015232577592723538
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22127,15 +22127,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.24683286917448727,
+   "sigma_reported": 0.24673106958530636,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2442406852716119
+     0.24413826801340635
     ],
     "transition_data": [
      "MEASURED",
-     0.013302366818087785
+     0.013293862874403994
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22209,15 +22209,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-LTE-openmulti3d_products.csv",
-   "sigma_reported": 0.17882293419713194,
+   "sigma_reported": 0.17872846654478877,
    "components": {
     "measurement": [
      "MEASURED",
-     0.17769778268843586
+     0.17760302174606526
     ],
     "transition_data": [
      "MEASURED",
-     0.015236135418314157
+     0.015232577592723538
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22291,11 +22291,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_THEORETICAL_products.csv",
-   "sigma_reported": 0.14661766918402103,
+   "sigma_reported": 0.1466292829768242,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14661425891418278
+     0.14662587297710314
     ],
     "transition_data": [
      "N/A",
@@ -22455,15 +22455,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.21375265276131653,
+   "sigma_reported": 0.21358479319447946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2123817685796028
+     0.21221349909095924
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22537,15 +22537,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.21586251264715361,
+   "sigma_reported": 0.2156874962769194,
    "components": {
     "measurement": [
      "MEASURED",
-     0.21239690070441838
+     0.21221970069413001
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22619,15 +22619,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.16598294842141662,
+   "sigma_reported": 0.165761667093987,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16387447770914307
+     0.16358084987077318
     ],
     "transition_data": [
      "MEASURED",
-     0.012903283389208431
+     0.012883548941705982
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22643,7 +22643,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.023
+     0.0235
     ],
     "telluric": [
      "N/A",
@@ -22701,15 +22701,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.17873833193183594,
+   "sigma_reported": 0.17867406901634053,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1776126444803127
+     0.1775482794023577
     ],
     "transition_data": [
      "MEASURED",
-     0.015236135418314157
+     0.015232577592723538
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22783,15 +22783,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.24683286917448727,
+   "sigma_reported": 0.24673106958530636,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2442406852716119
+     0.24413826801340635
     ],
     "transition_data": [
      "MEASURED",
-     0.013302366818087785
+     0.013293862874403994
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22865,15 +22865,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_synth-1D-NLTE-openmulti3d_products.csv",
-   "sigma_reported": 0.1719824773051022,
+   "sigma_reported": 0.1718360079002975,
    "components": {
     "measurement": [
      "MEASURED",
-     0.16988003937419419
+     0.16966327763478392
     ],
     "transition_data": [
      "MEASURED",
-     0.012903283389208431
+     0.012883548941705982
     ],
     "stellar.logg": [
      "DEFINED",
@@ -22889,7 +22889,7 @@
     ],
     "model_atmosphere": [
      "MEASURED",
-     0.0235
+     0.024
     ],
     "telluric": [
      "N/A",
@@ -22947,11 +22947,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_THEORETICAL_products.csv",
-   "sigma_reported": 0.14661766918402103,
+   "sigma_reported": 0.1466292829768242,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14661425891418278
+     0.14662587297710314
     ],
     "transition_data": [
      "N/A",
@@ -23204,15 +23204,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_products.csv",
-   "sigma_reported": 0.21375265276131653,
+   "sigma_reported": 0.21358479319447946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2123817685796028
+     0.21221349909095924
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -23286,15 +23286,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-A_products.csv",
-   "sigma_reported": 0.21586251264715361,
+   "sigma_reported": 0.2156874962769194,
    "components": {
     "measurement": [
      "MEASURED",
-     0.21239690070441838
+     0.21221970069413001
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -23368,15 +23368,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_REFERENCE_ENGINE-B_products.csv",
-   "sigma_reported": 0.21375265276131653,
+   "sigma_reported": 0.21358479319447946,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2123817685796028
+     0.21221349909095924
     ],
     "transition_data": [
      "MEASURED",
-     0.011965823728435916
+     0.011953856595258284
     ],
     "stellar.logg": [
      "DEFINED",
@@ -23450,15 +23450,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_products.csv",
-   "sigma_reported": 0.17873833193183594,
+   "sigma_reported": 0.17867406901634053,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1776126444803127
+     0.1775482794023577
     ],
     "transition_data": [
      "MEASURED",
-     0.015236135418314157
+     0.015232577592723538
     ],
     "stellar.logg": [
      "DEFINED",
@@ -23532,15 +23532,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-A_products.csv",
-   "sigma_reported": 0.24683286917448727,
+   "sigma_reported": 0.24673106958530636,
    "components": {
     "measurement": [
      "MEASURED",
-     0.2442406852716119
+     0.24413826801340635
     ],
     "transition_data": [
      "MEASURED",
-     0.013302366818087785
+     0.013293862874403994
     ],
     "stellar.logg": [
      "DEFINED",
@@ -23614,15 +23614,15 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_GRADED_ALL_ENGINE-B_products.csv",
-   "sigma_reported": 0.17873833193183594,
+   "sigma_reported": 0.17867406901634053,
    "components": {
     "measurement": [
      "MEASURED",
-     0.1776126444803127
+     0.1775482794023577
     ],
     "transition_data": [
      "MEASURED",
-     0.015236135418314157
+     0.015232577592723538
     ],
     "stellar.logg": [
      "DEFINED",
@@ -23696,11 +23696,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_THEORETICAL_products.csv",
-   "sigma_reported": 0.14661766918402103,
+   "sigma_reported": 0.1466292829768242,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14661425891418278
+     0.14662587297710314
     ],
     "transition_data": [
      "N/A",
@@ -23778,11 +23778,11 @@
    "verdict": null,
    "notes": [],
    "prod_stem": "MnII_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-MN_THEORETICAL_ENGINE-B_products.csv",
-   "sigma_reported": 0.14661766918402103,
+   "sigma_reported": 0.1466292829768242,
    "components": {
     "measurement": [
      "MEASURED",
-     0.14661425891418278
+     0.14662587297710314
     ],
     "transition_data": [
      "N/A",

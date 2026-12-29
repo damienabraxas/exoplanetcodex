@@ -266,6 +266,36 @@ POLICIES: tuple[BandPolicy, ...] = (
 )
 
 
+#: RYA-734 -- policies a GAP band (config/synth_bands.yaml `gap_bands`) may name that are not
+#: contiguous regimes: `resolve()` never returns them, `resolve_window` does for the gap band's
+#: own elements. The violet strip sits inside VIS by wavelength, but its continuum is the
+#: near-UV's, not VIS's, so pricing it under VIS charged no pseudo-continuum term.
+GAP_POLICIES: tuple[BandPolicy, ...] = (
+    BandPolicy(
+        name="violet", lo_A=3780.0, hi_A=4200.0,
+        # MEASURED 2026-12-28 on the gap band's own list (data/linelists/gap_bands/
+        # violet_3780_4200, raw VALD extract): 28,252 lines / 420 A, median gap 0.003 A --
+        # the near-UV list built the same way gives 71.5 lines/A and 0.003 A, so the strip is
+        # as crowded as the near-UV. Continuum MEASURED 2026-12-22 on the holdings in-band:
+        # HARPS median 0.609 / p95 0.889, Kitt Peak 0.600 / 0.942 (near-UV 0.607 / 0.916).
+        # ⚠️ Not comparable to the VIS / near-UV rows' line counts (curated sets).
+        lines_per_A=67.27, median_gap_A=0.003,
+        continuum_p95=0.942, continuum_median=0.600,
+        permitted_methods=("synthesis",),
+        forbidden_methods=("interval-integration", "profile-fit"),
+        continuum_treatment="pseudo-continuum only; the true continuum is not observed",
+        telluric_required=False,
+        justification=(
+            "Ca II H and K wings and the CN 3883 band hold the local envelope below the true "
+            "continuum (median 0.60, as the near-UV's 0.607), so only a pseudo-continuum is "
+            "reachable and only synthesis models every contributor in the window."),
+        systematic_floor_note=(
+            "The near-UV's: the envelope stands in for the continuum and its placement does "
+            "not average down with more lines (pipeline/pseudo_continuum_leg.py prices it)."),
+    ),
+)
+
+
 class BandPolicyError(RuntimeError):
     """Raised at intake when a regime cannot support the requested approach."""
 
@@ -289,7 +319,7 @@ def resolve_window(element: str, lo_A: float, hi_A: float) -> BandPolicy:
     g = gap_band_for(element, lo_A, hi_A)
     if g is None:
         return resolve(0.5 * (lo_A + hi_A))
-    parent = next(p for p in POLICIES if p.name == GAP_SPECS[g]["policy"])
+    parent = next(p for p in POLICIES + GAP_POLICIES if p.name == GAP_SPECS[g]["policy"])
     return replace(parent, name=g, lo_A=float(GAP_SPECS[g]["lo_A"]), hi_A=float(GAP_SPECS[g]["hi_A"]),
                    permitted_methods=("synthesis",),
                    forbidden_methods=("interval-integration", "profile-fit"))

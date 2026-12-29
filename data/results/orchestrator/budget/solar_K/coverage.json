@@ -1,11 +1,11 @@
 {
  "star": "solar",
  "element": "K",
- "feed_version": "1.259",
+ "feed_version": "1.287",
  "counts": {
-  "PUBLISHED": 102,
+  "PUBLISHED": 92,
   "CODE_DRIFT": 0,
-  "HELD": 1293,
+  "HELD": 1303,
   "NOT_RUN": 0,
   "STALE": 0
  },
@@ -122,8 +122,8 @@
     "band": "J-edge",
     "treatment": "ENGINE-A",
     "status": "DONE",
-    "checked": 1,
-    "held": 2,
+    "checked": 3,
+    "held": 0,
     "owed": 0
    },
    {
@@ -679,18 +679,18 @@
     "species": "K II",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "DONE",
-    "checked": 38,
-    "held": 0,
+    "status": "HELD",
+    "checked": 0,
+    "held": 38,
     "owed": 0
    },
    {
     "species": "K II",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "DONE",
-    "checked": 38,
-    "held": 0,
+    "status": "HELD",
+    "checked": 0,
+    "held": 38,
     "owed": 0
    },
    {
@@ -841,18 +841,18 @@
     "species": "K III",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "DONE",
-    "checked": 11,
-    "held": 0,
+    "status": "HELD",
+    "checked": 0,
+    "held": 11,
     "owed": 0
    },
    {
     "species": "K III",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "DONE",
-    "checked": 11,
-    "held": 0,
+    "status": "HELD",
+    "checked": 0,
+    "held": 11,
     "owed": 0
    },
    {
@@ -8501,7 +8501,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=6.5"
+    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 6.574 is 1.50 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
    },
    {
     "species": "K I",
@@ -8512,7 +8512,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=6.506303181818182"
+    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 6.574 is 1.50 dex from solar 5.07, outside the +/-1.5 dex validit"
    },
    {
     "species": "K I",
@@ -9392,7 +9392,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=6.499"
+    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 6.667 is 1.60 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
    },
    {
     "species": "K I",
@@ -9403,7 +9403,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=6.504904545454545"
+    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 6.667 is 1.60 dex from solar 5.07, outside the +/-1.5 dex validit"
    },
    {
     "species": "K I",
@@ -10294,7 +10294,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: part of the feature fitted at 7866.039: aggregated, A=5.786004090909091"
+    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.37e-0"
    },
    {
     "species": "K I",
@@ -10382,7 +10382,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=5.78"
+    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.000321 <= 0), so the opti"
    },
    {
     "species": "K I",
@@ -10393,7 +10393,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=5.786004090909091"
+    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00032"
    },
    {
     "species": "K I",
@@ -10877,7 +10877,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=6.336"
+    "evidence": "SET-K_THEORETICAL: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
    },
    {
     "species": "K I",
@@ -10888,7 +10888,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=6.342103636363636"
+    "evidence": "no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr"
    },
    {
     "species": "K I",
@@ -11471,7 +11471,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=5.801"
+    "evidence": "SET-K_THEORETICAL: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
    },
    {
     "species": "K I",
@@ -11482,7 +11482,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=5.807104090909091"
+    "evidence": "no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr"
    },
    {
     "species": "K I",
@@ -12659,7 +12659,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: aggregated, A=6.142"
+    "evidence": "GRADED: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
    },
    {
     "species": "K I",
@@ -12670,7 +12670,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: aggregated, A=6.148404090909091"
+    "evidence": "no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr"
    },
    {
     "species": "K I",
@@ -12758,7 +12758,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: aggregated, A=6.039"
+    "evidence": "GRADED: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
    },
    {
     "species": "K I",
@@ -12769,7 +12769,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: aggregated, A=6.0454040909090905"
+    "evidence": "no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr"
    },
    {
     "species": "K I",
@@ -13253,7 +13253,7 @@
     "band": "red-optical",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: aggregated, A=5.492"
+    "evidence": "GRADED: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
    },
    {
     "species": "K I",
@@ -13264,7 +13264,7 @@
     "band": "red-optical",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL: aggregated, A=5.498804545454545"
+    "evidence": "no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr"
    },
    {
     "species": "K I",
@@ -17510,7 +17510,7 @@
     "band": "J-edge",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: aggregated, A=6.06"
+    "evidence": "SET-K_NIST_ALL: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
    },
    {
     "species": "K I",
@@ -17520,8 +17520,8 @@
     "grade_class": "theoretical",
     "band": "J-edge",
     "treatment": "ENGINE-A",
-    "status": "HELD",
-    "evidence": "budget: product has no value (no line in the aggregate)"
+    "status": "CHECKED",
+    "evidence": "no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr"
    },
    {
     "species": "K I",
@@ -17708,7 +17708,7 @@
     "band": "J-edge",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-K_NIST_ALL-FREECONT: aggregated, A=6.569"
+    "evidence": "GRADED: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 6.659 is 1.59 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
    },
    {
     "species": "K I",
@@ -17718,8 +17718,8 @@
     "grade_class": "graded",
     "band": "J-edge",
     "treatment": "ENGINE-A",
-    "status": "HELD",
-    "evidence": "budget: product has no value (no line in the aggregate)"
+    "status": "CHECKED",
+    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 6.659 is 1.59 dex from solar 5.07, outside the +/-1.5 dex validit"
    },
    {
     "species": "K I",
@@ -21029,8 +21029,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.14e-05 <= 0), so the opti"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21040,8 +21040,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.14e-0"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21052,7 +21052,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21128,8 +21128,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21139,8 +21139,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21151,7 +21151,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21227,8 +21227,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.06e-06 <= 0), so the opti"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21238,8 +21238,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.06e-0"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21250,7 +21250,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21326,8 +21326,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 8.063 is 2.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21337,8 +21337,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 8.063 is 2.99 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21349,7 +21349,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21425,8 +21425,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: part of the feature fitted at 5078.620: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05 <= 0), so the optim"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21436,8 +21436,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21448,7 +21448,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21524,8 +21524,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05 <= 0), so the optim"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21535,8 +21535,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21547,7 +21547,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21623,8 +21623,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 2.29 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21634,8 +21634,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 2.29 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21646,7 +21646,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21722,8 +21722,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21733,8 +21733,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21745,7 +21745,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21821,8 +21821,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21832,8 +21832,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21844,7 +21844,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21920,8 +21920,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.21 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21931,8 +21931,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.21 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -21943,7 +21943,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22019,8 +22019,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: part of the feature fitted at 5488.034: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22030,8 +22030,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22042,7 +22042,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22118,8 +22118,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22129,8 +22129,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22141,7 +22141,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22217,8 +22217,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22228,8 +22228,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22240,7 +22240,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22316,8 +22316,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22327,8 +22327,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22339,7 +22339,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22415,8 +22415,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22426,8 +22426,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22438,7 +22438,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22514,8 +22514,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22525,8 +22525,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22537,7 +22537,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22613,8 +22613,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22624,8 +22624,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22636,7 +22636,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22712,8 +22712,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 8.499 is 3.43 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22723,8 +22723,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 8.499 is 3.43 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22735,7 +22735,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22811,8 +22811,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22822,8 +22822,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22834,7 +22834,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22910,8 +22910,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.133 <= 0), so the optimiz"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22921,8 +22921,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.133 <"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -22933,7 +22933,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23009,8 +23009,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 7.635 is 2.56 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23020,8 +23020,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 7.635 is 2.56 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23032,7 +23032,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23108,8 +23108,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.22 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23119,8 +23119,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.22 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23131,7 +23131,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23207,8 +23207,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 2.40 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23218,8 +23218,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 2.40 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23230,7 +23230,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23306,8 +23306,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.75 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23317,8 +23317,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.75 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23329,7 +23329,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23405,8 +23405,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00548 <= 0), so the optim"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23416,8 +23416,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00548"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23428,7 +23428,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23504,8 +23504,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.53 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23515,8 +23515,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.53 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23527,7 +23527,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23603,8 +23603,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.35e-05 <= 0), so the opti"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23614,8 +23614,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.35e-0"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23626,7 +23626,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23702,8 +23702,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 7.849 is 2.78 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23713,8 +23713,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 7.849 is 2.78 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23725,7 +23725,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23801,8 +23801,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 1.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23812,8 +23812,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 1.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23824,7 +23824,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23900,8 +23900,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23911,8 +23911,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23923,7 +23923,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -23999,8 +23999,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.99 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24010,8 +24010,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.99 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24022,7 +24022,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24098,8 +24098,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 1.24 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24109,8 +24109,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 1.24 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24121,7 +24121,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24197,8 +24197,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0052 <= 0), so the optimi"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24208,8 +24208,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0052 "
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24220,7 +24220,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24296,8 +24296,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.026 <= 0), so the optimiz"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24307,8 +24307,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.026 <"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24319,7 +24319,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24395,8 +24395,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.66e-06 <= 0), so the opti"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24406,8 +24406,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.66e-0"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24418,7 +24418,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24494,8 +24494,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.89 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24505,8 +24505,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.89 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24517,7 +24517,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24593,8 +24593,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24604,8 +24604,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24616,7 +24616,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24692,8 +24692,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NOT-THIS-LINE: this line and its class make 0.0% of the K absorption in the fit window, so the value is anothe"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24703,8 +24703,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-THIS-LINE: this line and its class make 0.0% of the K absorption in the fit window, so"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -24715,7 +24715,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K II",
@@ -28355,8 +28355,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 7.653 is 2.58 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28366,8 +28366,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 7.653 is 2.58 dex from solar 5.07, outside the +/-1.5 dex validit"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28378,7 +28378,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28454,8 +28454,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.73 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28465,8 +28465,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.73 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28477,7 +28477,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28553,8 +28553,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28564,8 +28564,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28576,7 +28576,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28652,8 +28652,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28663,8 +28663,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28675,7 +28675,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28751,8 +28751,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0977 <= 0), so the optimi"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28762,8 +28762,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0977 "
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28774,7 +28774,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28850,8 +28850,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28861,8 +28861,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28873,7 +28873,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28949,8 +28949,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.08e-06 <= 0), so the opti"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28960,8 +28960,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.08e-0"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -28972,7 +28972,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29048,8 +29048,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29059,8 +29059,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: SYNTHESIS: edge_pinned"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29071,7 +29071,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29147,8 +29147,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00294 <= 0), so the optim"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29158,8 +29158,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00294"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29170,7 +29170,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29246,8 +29246,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29257,8 +29257,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29269,7 +29269,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29345,8 +29345,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "1D-LTE",
-    "status": "CHECKED",
-    "evidence": "SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.18e-07 <= 0), so the opti"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29356,8 +29356,8 @@
     "grade_class": "theoretical",
     "band": "VIS",
     "treatment": "ENGINE-A",
-    "status": "CHECKED",
-    "evidence": "no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.18e-0"
+    "status": "HELD",
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29368,7 +29368,7 @@
     "band": "VIS",
     "treatment": "ENGINE-A-3DNLTE",
     "status": "HELD",
-    "evidence": "no cited 3D NLTE correction exists for this line"
+    "evidence": "budget: product has no value (no line in the aggregate)"
    },
    {
     "species": "K III",
@@ -29888,7 +29888,7 @@
     "evidence": "no solar holding observes it: H arm ends 17493.69; K arm starts 19452.42 (1.8-1.95 um water band)"
    }
   ],
-  "artifacts_digest": "47f0cb98c1d1c73a57c5904708691ceab493f8f2f2cf2c4975f63fa2e60287eb"
+  "artifacts_digest": "88aa0b3e577dbd9ae2427f012c61dcc903a6ba37771636d6f55b606de15a0462"
  },
  "checklist": [
   {
@@ -29941,16 +29941,16 @@
   },
   {
    "item": "treatment 1D-LTE",
-   "done": 45,
-   "held": 110,
+   "done": 38,
+   "held": 117,
    "owed": 0,
    "unverified": 0,
    "ok": true
   },
   {
    "item": "treatment ENGINE-A",
-   "done": 43,
-   "held": 112,
+   "done": 40,
+   "held": 115,
    "owed": 0,
    "unverified": 0,
    "ok": true
@@ -29965,8 +29965,8 @@
   },
   {
    "item": "instrument CRIRES+",
-   "done": 33,
-   "held": 525,
+   "done": 29,
+   "held": 529,
    "owed": 0,
    "unverified": 0,
    "ok": true
@@ -29981,16 +29981,16 @@
   },
   {
    "item": "instrument Kitt Peak",
-   "done": 51,
-   "held": 543,
+   "done": 47,
+   "held": 547,
    "owed": 0,
    "unverified": 0,
    "ok": true
   },
   {
    "item": "instrument IAG",
-   "done": 14,
-   "held": 130,
+   "done": 12,
+   "held": 132,
    "owed": 0,
    "unverified": 0,
    "ok": true
@@ -30004,12 +30004,27 @@
    "treatment": "ENGINE-A",
    "holding": "solar_iag",
    "A": 5.553,
-   "sigma": 0.1147817389638602,
+   "sigma": 0.11478177076333923,
    "others_median": 5.106,
-   "limit_dex": 0.379,
+   "limit_dex": 0.38,
    "others": {
     "solar_crires_plus_j_rya1219": 5.09,
     "solar_kpno_molecfit_corrected": 5.122
+   }
+  },
+  {
+   "ion": "I",
+   "band": "red-optical",
+   "selector": "SET-K_NIST_ALL",
+   "treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "A": 5.416,
+   "sigma": 0.1956179820750411,
+   "others_median": 5.258,
+   "limit_dex": 0.076,
+   "others": {
+    "solar_iag": 5.303,
+    "solar_kpno_molecfit_corrected": 5.212
    }
   },
   {
@@ -30019,9 +30034,9 @@
    "treatment": "1D-LTE",
    "holding": "solar_harps_molecfit_corrected",
    "A": 5.383,
-   "sigma": 0.0904165241465228,
+   "sigma": 0.09343466775634592,
    "others_median": 5.068,
-   "limit_dex": 0.218,
+   "limit_dex": 0.229,
    "others": {
     "solar_kpno_kurucz2005_corrected": 5.097,
     "solar_kpno_molecfit_corrected": 5.039
@@ -30031,27 +30046,12 @@
    "ion": "I",
    "band": "violet",
    "selector": "GRADED",
-   "treatment": "1D-LTE",
-   "holding": "solar_kpno_molecfit_corrected",
-   "A": 5.039,
-   "sigma": 0.1107113230039808,
-   "others_median": 5.24,
-   "limit_dex": 0.198,
-   "others": {
-    "solar_harps_molecfit_corrected": 5.383,
-    "solar_kpno_kurucz2005_corrected": 5.097
-   }
-  },
-  {
-   "ion": "I",
-   "band": "violet",
-   "selector": "GRADED",
    "treatment": "ENGINE-A",
    "holding": "solar_harps_molecfit_corrected",
    "A": 5.319,
-   "sigma": 0.0959714786741563,
+   "sigma": 0.09882010938520577,
    "others_median": 5.004,
-   "limit_dex": 0.228,
+   "limit_dex": 0.237,
    "others": {
     "solar_kpno_kurucz2005_corrected": 5.033,
     "solar_kpno_molecfit_corrected": 4.975
@@ -30064,9 +30064,9 @@
    "treatment": "1D-LTE",
    "holding": "solar_harps_molecfit_corrected",
    "A": 5.383,
-   "sigma": 0.0904165241465228,
+   "sigma": 0.09343466775634592,
    "others_median": 5.068,
-   "limit_dex": 0.218,
+   "limit_dex": 0.229,
    "others": {
     "solar_kpno_kurucz2005_corrected": 5.097,
     "solar_kpno_molecfit_corrected": 5.039
@@ -30076,27 +30076,12 @@
    "ion": "I",
    "band": "violet",
    "selector": "SET-K_NIST_ALL",
-   "treatment": "1D-LTE",
-   "holding": "solar_kpno_molecfit_corrected",
-   "A": 5.039,
-   "sigma": 0.1107113230039808,
-   "others_median": 5.24,
-   "limit_dex": 0.198,
-   "others": {
-    "solar_harps_molecfit_corrected": 5.383,
-    "solar_kpno_kurucz2005_corrected": 5.097
-   }
-  },
-  {
-   "ion": "I",
-   "band": "violet",
-   "selector": "SET-K_NIST_ALL",
    "treatment": "ENGINE-A",
    "holding": "solar_harps_molecfit_corrected",
    "A": 5.319,
-   "sigma": 0.0959714786741563,
+   "sigma": 0.09882010938520577,
    "others_median": 5.004,
-   "limit_dex": 0.228,
+   "limit_dex": 0.237,
    "others": {
     "solar_kpno_kurucz2005_corrected": 5.033,
     "solar_kpno_molecfit_corrected": 4.975
@@ -32329,7 +32314,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.937,
-   "sigma": 0.0835402041119068,
+   "sigma": 0.09840499023453564,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -32344,7 +32329,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.904,
-   "sigma": 0.0887635381395934,
+   "sigma": 0.10287634374849766,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -32377,7 +32362,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.097,
-   "sigma": 0.1077846586531792,
+   "sigma": 0.11235580555085868,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -32392,7 +32377,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.033,
-   "sigma": 0.1124851524475459,
+   "sigma": 0.11687259696416288,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -32605,7 +32590,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.937,
-   "sigma": 0.0835402041119068,
+   "sigma": 0.09840499023453564,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -32620,7 +32605,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.904,
-   "sigma": 0.0887635381395934,
+   "sigma": 0.10287634374849766,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -32653,7 +32638,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.097,
-   "sigma": 0.1077846586531792,
+   "sigma": 0.11235580555085868,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -32668,7 +32653,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.033,
-   "sigma": 0.1124851524475459,
+   "sigma": 0.11687259696416288,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -33556,7 +33541,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.941,
-   "sigma": 0.0646173863288432,
+   "sigma": 0.0829456630329216,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -33571,7 +33556,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.908,
-   "sigma": 0.0712418880713515,
+   "sigma": 0.08820421200810638,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -33604,7 +33589,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.039,
-   "sigma": 0.1107113230039808,
+   "sigma": 0.11619114312757152,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -33619,7 +33604,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.975,
-   "sigma": 0.1152925579621558,
+   "sigma": 0.12056433395269554,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -33832,7 +33817,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.941,
-   "sigma": 0.0646173863288432,
+   "sigma": 0.0829456630329216,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -33847,7 +33832,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.908,
-   "sigma": 0.0712418880713515,
+   "sigma": 0.08820421200810638,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -33880,7 +33865,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.039,
-   "sigma": 0.1107113230039808,
+   "sigma": 0.11619114312757152,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -33895,7 +33880,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.975,
-   "sigma": 0.1152925579621558,
+   "sigma": 0.12056433395269554,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -34828,7 +34813,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.383,
-   "sigma": 0.0904165241465228,
+   "sigma": 0.09343466775634592,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -34843,7 +34828,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.319,
-   "sigma": 0.0959714786741563,
+   "sigma": 0.09882010938520577,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -35101,7 +35086,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.383,
-   "sigma": 0.0904165241465228,
+   "sigma": 0.09343466775634592,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -35116,7 +35101,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.319,
-   "sigma": 0.0959714786741563,
+   "sigma": 0.09882010938520577,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -35733,9 +35718,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.421,
-   "sigma": 0.171842634730474,
-   "n_lines": 6,
+   "A": 5.193,
+   "sigma": 0.0891191219660517,
+   "n_lines": 3,
    "correction_applied": null
   },
   {
@@ -35748,12 +35733,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.292,
-   "sigma": 0.1958230909353445,
-   "n_lines": 6,
+   "A": 5.101,
+   "sigma": 0.040756459400336,
+   "n_lines": 3,
    "correction_applied": [
-    6,
-    6
+    3,
+    3
    ]
   },
   {
@@ -35767,7 +35752,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.125,
-   "sigma": 0.045995818358882,
+   "sigma": 0.0460694205140814,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -35875,7 +35860,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.126,
-   "sigma": 0.0348656751906982,
+   "sigma": 0.0349627159486111,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -35890,7 +35875,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.09,
-   "sigma": 0.045995818358882,
+   "sigma": 0.0460694205140814,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -35908,7 +35893,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.125,
-   "sigma": 0.045995818358882,
+   "sigma": 0.0460694205140814,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -35925,56 +35910,8 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.43,
-   "sigma": 0.1830218445978513,
-   "n_lines": 5,
-   "correction_applied": null
-  },
-  {
-   "band": "red-optical",
-   "holding": "solar_iag",
-   "ion": "I",
-   "grade": "Reference Grade",
-   "pool": "set:K_NIST_ALL",
-   "treatment": "ENGINE-A",
-   "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 5.437,
-   "sigma": 0.2181200241795105,
-   "n_lines": 5,
-   "correction_applied": [
-    5,
-    5
-   ]
-  },
-  {
-   "band": "red-optical",
-   "holding": "solar_iag",
-   "ion": "I",
-   "grade": "Reference Grade",
-   "pool": "set:K_NIST_ALL",
-   "treatment": "ENGINE-A-3DNLTE",
-   "continuum": "standard",
-   "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
-   "A": null,
-   "sigma": null,
-   "n_lines": null,
-   "correction_applied": null
-  },
-  {
-   "band": "red-optical",
-   "holding": "solar_iag",
-   "ion": "I",
-   "grade": "Theoretical Codex",
-   "pool": "set:K_THEORETICAL",
-   "treatment": "1D-LTE",
-   "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.084,
-   "sigma": 0.0504661738685979,
+   "A": 5.303,
+   "sigma": 0.0324943943555652,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -35982,14 +35919,14 @@
    "band": "red-optical",
    "holding": "solar_iag",
    "ion": "I",
-   "grade": "Theoretical Codex",
-   "pool": "set:K_THEORETICAL",
+   "grade": "Reference Grade",
+   "pool": "set:K_NIST_ALL",
    "treatment": "ENGINE-A",
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 6.09,
-   "sigma": 0.05870974965826,
+   "A": 5.124,
+   "sigma": 0.0954417773781134,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -36000,12 +35937,57 @@
    "band": "red-optical",
    "holding": "solar_iag",
    "ion": "I",
+   "grade": "Reference Grade",
+   "pool": "set:K_NIST_ALL",
+   "treatment": "ENGINE-A-3DNLTE",
+   "continuum": "standard",
+   "outcome": "HELD",
+   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
+  },
+  {
+   "band": "red-optical",
+   "holding": "solar_iag",
+   "ion": "I",
+   "grade": "Theoretical Codex",
+   "pool": "set:K_THEORETICAL",
+   "treatment": "1D-LTE",
+   "continuum": "standard",
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
+  },
+  {
+   "band": "red-optical",
+   "holding": "solar_iag",
+   "ion": "I",
+   "grade": "Theoretical Codex",
+   "pool": "set:K_THEORETICAL",
+   "treatment": "ENGINE-A",
+   "continuum": "standard",
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
+  },
+  {
+   "band": "red-optical",
+   "holding": "solar_iag",
+   "ion": "I",
    "grade": "Theoretical Codex",
    "pool": "set:K_THEORETICAL",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -36561,9 +36543,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.454,
-   "sigma": 0.1961948634507143,
-   "n_lines": 6,
+   "A": 5.131,
+   "sigma": 0.0997744414500361,
+   "n_lines": 3,
    "correction_applied": null
   },
   {
@@ -36576,12 +36558,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.301,
-   "sigma": 0.2200094590345703,
-   "n_lines": 6,
+   "A": 5.085,
+   "sigma": 0.0371717386676829,
+   "n_lines": 3,
    "correction_applied": [
-    6,
-    6
+    3,
+    3
    ]
   },
   {
@@ -36595,7 +36577,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.115,
-   "sigma": 0.045734338269498,
+   "sigma": 0.0458129511923088,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -36703,7 +36685,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.116,
-   "sigma": 0.034519989816755,
+   "sigma": 0.034624073950777,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -36718,7 +36700,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.08,
-   "sigma": 0.045734338269498,
+   "sigma": 0.0458129511923088,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -36736,7 +36718,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.115,
-   "sigma": 0.045734338269498,
+   "sigma": 0.0458129511923088,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -36753,9 +36735,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.646,
-   "sigma": 0.1741938894195519,
-   "n_lines": 6,
+   "A": 5.416,
+   "sigma": 0.1956179820750411,
+   "n_lines": 3,
    "correction_applied": null
   },
   {
@@ -36768,12 +36750,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.653,
-   "sigma": 0.204664368212772,
-   "n_lines": 6,
+   "A": 5.104,
+   "sigma": 0.2408503746330995,
+   "n_lines": 3,
    "correction_applied": [
-    6,
-    6
+    3,
+    3
    ]
   },
   {
@@ -36799,11 +36781,11 @@
    "pool": "set:K_THEORETICAL",
    "treatment": "1D-LTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.36,
-   "sigma": 0.1680889645396151,
-   "n_lines": 5,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -36814,15 +36796,12 @@
    "pool": "set:K_THEORETICAL",
    "treatment": "ENGINE-A",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.366,
-   "sigma": 0.170758657328936,
-   "n_lines": 5,
-   "correction_applied": [
-    5,
-    5
-   ]
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "red-optical",
@@ -36833,7 +36812,7 @@
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -37389,9 +37368,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.412,
-   "sigma": 0.2359685055256314,
-   "n_lines": 5,
+   "A": 5.097,
+   "sigma": 0.1236339125986249,
+   "n_lines": 3,
    "correction_applied": null
   },
   {
@@ -37404,12 +37383,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.1,
-   "sigma": 0.2625749924962247,
-   "n_lines": 5,
+   "A": 5.061,
+   "sigma": 0.0542193790136793,
+   "n_lines": 3,
    "correction_applied": [
-    5,
-    5
+    3,
+    3
    ]
   },
   {
@@ -37423,7 +37402,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.096,
-   "sigma": 0.0715171900053171,
+   "sigma": 0.0715714912954637,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -37531,7 +37510,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.097,
-   "sigma": 0.0649207860877904,
+   "sigma": 0.0649805999222586,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -37546,7 +37525,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.061,
-   "sigma": 0.0715171900053171,
+   "sigma": 0.0715714912954637,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -37564,7 +37543,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.096,
-   "sigma": 0.0715171900053171,
+   "sigma": 0.0715714912954637,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -37581,9 +37560,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.726,
-   "sigma": 0.2686617568306537,
-   "n_lines": 4,
+   "A": 5.212,
+   "sigma": 0.0434045223660112,
+   "n_lines": 2,
    "correction_applied": null
   },
   {
@@ -37596,12 +37575,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.572,
-   "sigma": 0.3118483846597396,
-   "n_lines": 4,
+   "A": 5.032,
+   "sigma": 0.0996855042941547,
+   "n_lines": 2,
    "correction_applied": [
-    4,
-    4
+    2,
+    2
    ]
   },
   {
@@ -37627,11 +37606,11 @@
    "pool": "set:K_THEORETICAL",
    "treatment": "1D-LTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.418,
-   "sigma": 0.1671740609863463,
-   "n_lines": 4,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -37642,15 +37621,12 @@
    "pool": "set:K_THEORETICAL",
    "treatment": "ENGINE-A",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.424,
-   "sigma": 0.1698445943870759,
-   "n_lines": 4,
-   "correction_applied": [
-    4,
-    4
-   ]
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
   },
   {
    "band": "red-optical",
@@ -37661,7 +37637,7 @@
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -38398,7 +38374,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.546,
-   "sigma": 0.1107919112551442,
+   "sigma": 0.11079194419978267,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -38413,7 +38389,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.553,
-   "sigma": 0.1147817389638602,
+   "sigma": 0.11478177076333923,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -38671,7 +38647,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.546,
-   "sigma": 0.1107919112551442,
+   "sigma": 0.11079194419978267,
    "n_lines": 1,
    "correction_applied": null
   },
@@ -38686,7 +38662,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.553,
-   "sigma": 0.1147817389638602,
+   "sigma": 0.11478177076333923,
    "n_lines": 1,
    "correction_applied": [
     1,
@@ -40744,7 +40720,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.29,
-   "sigma": 0.1016408150192519,
+   "sigma": 0.10172405014438714,
    "n_lines": 6,
    "correction_applied": null
   },
@@ -40759,7 +40735,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.176,
-   "sigma": 0.0936818504333062,
+   "sigma": 0.0958321874455986,
    "n_lines": 6,
    "correction_applied": [
     6,
@@ -40777,7 +40753,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.271,
-   "sigma": 0.047746990515044,
+   "sigma": 0.047923920991960745,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -40810,7 +40786,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.181,
-   "sigma": 0.1358152095535065,
+   "sigma": 0.13585777946859454,
    "n_lines": 6,
    "correction_applied": [
     6,
@@ -40828,7 +40804,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.243,
-   "sigma": 0.0478037625647941,
+   "sigma": 0.04798048369234324,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -41026,7 +41002,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.29,
-   "sigma": 0.0268239650917552,
+   "sigma": 0.027137652869098746,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -41041,7 +41017,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.211,
-   "sigma": 0.047746990515044,
+   "sigma": 0.04792392099196087,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -41059,7 +41035,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.271,
-   "sigma": 0.047746990515044,
+   "sigma": 0.047923920991960745,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -41077,7 +41053,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.261,
-   "sigma": 0.0269248902569948,
+   "sigma": 0.027237415724536192,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -41092,7 +41068,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.183,
-   "sigma": 0.0478037625647941,
+   "sigma": 0.04798048369234327,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -41110,7 +41086,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.243,
-   "sigma": 0.0478037625647941,
+   "sigma": 0.04798048369234324,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -41128,7 +41104,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.29,
-   "sigma": 0.1555003269021215,
+   "sigma": 0.15550064016481308,
    "n_lines": 4,
    "correction_applied": null
   },
@@ -41143,7 +41119,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.122,
-   "sigma": 0.1517306307675967,
+   "sigma": 0.15303983456320366,
    "n_lines": 4,
    "correction_applied": [
     4,
@@ -41176,7 +41152,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.384,
-   "sigma": 0.2541879586710065,
+   "sigma": 0.254188150310618,
    "n_lines": 4,
    "correction_applied": null
   },
@@ -41191,7 +41167,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.178,
-   "sigma": 0.2166013637778059,
+   "sigma": 0.2166015886723951,
    "n_lines": 4,
    "correction_applied": [
     4,
@@ -43774,7 +43750,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.216,
-   "sigma": 0.0465035966759291,
+   "sigma": 0.046771452337911176,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -43807,7 +43783,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.146,
-   "sigma": 0.0731188382387204,
+   "sigma": 0.0734991115958565,
    "n_lines": 5,
    "correction_applied": [
     5,
@@ -43825,7 +43801,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.202,
-   "sigma": 0.0466457350675811,
+   "sigma": 0.04691277917577432,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -44023,7 +43999,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.234,
-   "sigma": 0.0245425040245996,
+   "sigma": 0.025046332142601175,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -44038,7 +44014,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.155,
-   "sigma": 0.0465035966759291,
+   "sigma": 0.04677145233791105,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -44056,7 +44032,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.216,
-   "sigma": 0.0465035966759291,
+   "sigma": 0.046771452337911176,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -44074,7 +44050,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.22,
-   "sigma": 0.0248107758845823,
+   "sigma": 0.025309264114054687,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -44089,7 +44065,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.141,
-   "sigma": 0.0466457350675811,
+   "sigma": 0.046912779175774445,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -44107,7 +44083,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.202,
-   "sigma": 0.0466457350675811,
+   "sigma": 0.04691277917577432,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -44125,7 +44101,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.379,
-   "sigma": 0.2117864411775849,
+   "sigma": 0.21178656984489516,
    "n_lines": 3,
    "correction_applied": null
   },
@@ -44140,7 +44116,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.09,
-   "sigma": 0.2271420289951187,
+   "sigma": 0.2271421489640779,
    "n_lines": 3,
    "correction_applied": [
     3,
@@ -44173,7 +44149,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.458,
-   "sigma": 0.0943006244824378,
+   "sigma": 0.09430091345144945,
    "n_lines": 3,
    "correction_applied": null
   },
@@ -44188,7 +44164,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.169,
-   "sigma": 0.1366015141177125,
+   "sigma": 0.13660171360291062,
    "n_lines": 3,
    "correction_applied": [
     3,
@@ -45163,23 +45139,8 @@
    "pool": "codex",
    "treatment": "1D-LTE",
    "continuum": "free",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.569,
-   "sigma": 0.0774723449650679,
-   "n_lines": 1,
-   "correction_applied": null
-  },
-  {
-   "band": "J-edge",
-   "holding": "solar_crires_plus_j_rya1219",
-   "ion": "I",
-   "grade": "Codex Grade",
-   "pool": "codex",
-   "treatment": "ENGINE-A",
-   "continuum": "free",
    "outcome": "HELD",
-   "reason": "no ENGINE-A correction for this pool's lines: K_Amarsi2020_PySME.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -45191,10 +45152,25 @@
    "ion": "I",
    "grade": "Codex Grade",
    "pool": "codex",
+   "treatment": "ENGINE-A",
+   "continuum": "free",
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
+   "correction_applied": null
+  },
+  {
+   "band": "J-edge",
+   "holding": "solar_crires_plus_j_rya1219",
+   "ion": "I",
+   "grade": "Codex Grade",
+   "pool": "codex",
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "free",
    "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -45388,11 +45364,11 @@
    "pool": "set:K_NIST_ALL",
    "treatment": "1D-LTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.06,
-   "sigma": 0.079992581354003,
-   "n_lines": 1,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -45404,7 +45380,7 @@
    "treatment": "ENGINE-A",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "no ENGINE-A correction for this pool's lines: K_Amarsi2020_PySME.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -45419,7 +45395,7 @@
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -45433,11 +45409,11 @@
    "pool": "set:K_NIST_ALL",
    "treatment": "1D-LTE",
    "continuum": "free",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.569,
-   "sigma": 0.0774723449650679,
-   "n_lines": 1,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -45449,7 +45425,7 @@
    "treatment": "ENGINE-A",
    "continuum": "free",
    "outcome": "HELD",
-   "reason": "no ENGINE-A correction for this pool's lines: K_Amarsi2020_PySME.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -45464,7 +45440,7 @@
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "free",
    "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -45478,11 +45454,11 @@
    "pool": "set:K_THEORETICAL",
    "treatment": "1D-LTE",
    "continuum": "standard",
-   "outcome": "PUBLISHED",
-   "reason": "",
-   "A": 6.06,
-   "sigma": 0.079992581354003,
-   "n_lines": 1,
+   "outcome": "HELD",
+   "reason": "budget: product has no value (no line in the aggregate)",
+   "A": null,
+   "sigma": null,
+   "n_lines": null,
    "correction_applied": null
   },
   {
@@ -45494,7 +45470,7 @@
    "treatment": "ENGINE-A",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "no ENGINE-A correction for this pool's lines: K_Amarsi2020_PySME.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -45509,7 +45485,7 @@
    "treatment": "ENGINE-A-3DNLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "no ENGINE-A-3DNLTE correction for this pool's lines: data/reference/k_agss21/k_agss21_lines.csv",
+   "reason": "budget: product has no value (no line in the aggregate)",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -46471,7 +46447,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.441,
-   "sigma": 0.0742816618237649,
+   "sigma": 0.07428645272389962,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -46486,7 +46462,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.449,
-   "sigma": 0.0801109560753095,
+   "sigma": 0.0801153983844565,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -46519,7 +46495,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.306,
-   "sigma": 0.0945274652329705,
+   "sigma": 0.09453123006906475,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -46534,7 +46510,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.313,
-   "sigma": 0.0991737953462024,
+   "sigma": 0.09917738380482947,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -46747,7 +46723,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.441,
-   "sigma": 0.0742816618237649,
+   "sigma": 0.07428645272389962,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -46762,7 +46738,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.449,
-   "sigma": 0.0801109560753095,
+   "sigma": 0.0801153983844565,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -46795,7 +46771,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.306,
-   "sigma": 0.0945274652329705,
+   "sigma": 0.09453123006906475,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -46810,7 +46786,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.313,
-   "sigma": 0.0991737953462024,
+   "sigma": 0.09917738380482947,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -47833,7 +47809,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.005,
-   "sigma": 0.032735997497537,
+   "sigma": 0.032740244839627446,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -47848,7 +47824,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.012,
-   "sigma": 0.0444032153358149,
+   "sigma": 0.04440634675537666,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -47881,7 +47857,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.987,
-   "sigma": 0.0333318298465839,
+   "sigma": 0.03333600127372241,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -47896,7 +47872,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.995,
-   "sigma": 0.0448442959686248,
+   "sigma": 0.04484739659023278,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -48109,7 +48085,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.005,
-   "sigma": 0.032735997497537,
+   "sigma": 0.032740244839627446,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -48124,7 +48100,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.012,
-   "sigma": 0.0444032153358149,
+   "sigma": 0.04440634675537666,
    "n_lines": 2,
    "correction_applied": [
     2,
@@ -48157,7 +48133,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.987,
-   "sigma": 0.0333318298465839,
+   "sigma": 0.03333600127372241,
    "n_lines": 2,
    "correction_applied": null
   },
@@ -48172,7 +48148,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 4.995,
-   "sigma": 0.0448442959686248,
+   "sigma": 0.04484739659023278,
    "n_lines": 2,
    "correction_applied": [
     2,

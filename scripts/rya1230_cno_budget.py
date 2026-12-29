@@ -1142,11 +1142,29 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
                               evidence={"pool_sha256": digest, "shift_dex": d,
                                         "per_feature_shift": [round(b - a, 4) for a, b in zip(_fn, _fb)]}))
     else:
-        comps.append(dict(name="blends", sigma_dex=None, state="N/A",
-                          source=("full atomic + molecular synthesis in-window (RYA-1230 turned "
-                                  "molecular opacity on in every band); no catalogued-blend deficit"),
-                          evidence={"use_molecules": True, "owed_measurement":
-                                    "a paired molecule-strength leg on this C/O pool"}))
+        #: RYA-734 (Ryan 12-28: "extend the blends leg ORCH-wide"): the synthesis models the
+        #: blends, but only as well as the blending elements' abundances are known. Each pool
+        #: line's response to every blender's Asplund+2021 sigma (pipeline/blend_leg.py) ->
+        #: the paired product shift per blender, in quadrature. Lines not yet in the table are
+        #: measured here (first order, ~10 s a line) and appended.
+        from pipeline import blend_leg as _bl
+        _bc, _miss = _bl.product_component(element, band, holding, feats, statistic, digest)
+        if _miss:
+            _lte = nom.set_index(nom["wavelength_air_A"].round(3))["abundance"]
+            try:
+                _bl.measure_lines(element, band, instrument, holding,
+                                  [(w, float(_lte.get(round(w, 3), np.nan))) for w in _miss])
+                _bc, _miss = _bl.product_component(element, band, holding, feats, statistic, digest)
+            except Exception as exc:                                    # noqa: BLE001
+                notes.append(f"blends: leg not measured ({str(exc)[:120]})")
+        if _bc is not None:
+            comps.append(_bc)
+        else:
+            comps.append(dict(name="blends", sigma_dex=None, state="N/A",
+                              source=("full atomic + molecular synthesis in-window (RYA-1230 turned "
+                                      "molecular opacity on in every band); blends leg not measured"),
+                              evidence={"use_molecules": True, "owed_measurement":
+                                        f"blend_leg responses for {sorted(_miss)}"}))
 
     # RYA-1232 -- NLTE and 3D sized by ASPLUND+2021's rules (Sect. 2.1 "Uncertainties"),
     # measured on THIS pool instead of RYA-1032's cross-element 0.043:
@@ -1220,11 +1238,38 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
                               "n_lines": len(common), "floor_dex": 0.03}))
                 if "ENGINE-A-3DNLTE" in lines_stem:
                     three_d = float(statistic([d_here[w] - d_1d[w] for w in common]))
-    comps.append(dict(name="pseudo_continuum", sigma_dex=None, state="N/A",
-                      source=("outside the near-UV the continuum is observed; it is placed per line "
-                              "by the standing rule and priced on `continuum`"),
-                      evidence={"band": band, "continuum_levels": sorted(
-                          round(float(x), 5) for x in acc["continuum_level"].dropna())}))
+    #: RYA-734: the regime decides, not a band name. In a pseudo-continuum regime (near-UV, and
+    #: the violet gap band) RYA-846's two-reduction term is measured at this pool's own lines
+    #: and holding (pipeline/pseudo_continuum_leg.py). This branch used to write N/A ("outside
+    #: the near-UV the continuum is observed") for every product, near-UV ones included.
+    from pipeline.band_policy import resolve_window as _rw
+    _pol = _rw(element, lo, hi)
+    if "pseudo" not in _pol.continuum_treatment.lower():
+        comps.append(dict(name="pseudo_continuum", sigma_dex=None, state="N/A",
+                          source=(f"{_pol.name}: the continuum is observed; it is placed per line by "
+                                  "the standing rule and priced on `continuum`"),
+                          evidence={"band": band, "policy": _pol.name, "continuum_levels": sorted(
+                              round(float(x), 5) for x in acc["continuum_level"].dropna())}))
+    else:
+        from pipeline import pseudo_continuum_leg as _pc
+        _lte = nom.set_index(nom["wavelength_air_A"].round(3))["abundance"]
+        _pl = [(float(w), float(_lte.get(round(float(w), 3), np.nan)))
+               for w in acc["wavelength_air_A"]]
+        _pcc, _owed = _pc.product_component(element, band, instrument, holding, _pl, digest)
+        if _pcc is None and (_owed.get("delta") or _owed.get("lever")):
+            try:
+                if _owed.get("delta"):
+                    _pc.measure_deltas(element, band, instrument, holding, _owed["delta"])
+                if _owed.get("lever"):
+                    _pc.measure_levers(element, band, instrument, _owed["lever"])
+                _pcc, _owed = _pc.product_component(element, band, instrument, holding, _pl, digest)
+            except Exception as exc:                                    # noqa: BLE001
+                notes.append(f"pseudo_continuum: leg not measured ({str(exc)[:120]})")
+        comps.append(_pcc if _pcc is not None else dict(
+            name="pseudo_continuum", sigma_dex=None, state="HOLD",
+            source=(f"{_pol.name}: pseudo-continuum regime, two-reduction term owed "
+                    "(pipeline/pseudo_continuum_leg.py)"),
+            evidence={"band": band, "policy": _pol.name, "owed_measurement": _owed}))
     hfs = sorted({int(x) for x in g[g.physical_id.isin(ids)]["hfs_n_components"].dropna()})
     if hfs == [1]:
         comps.append(dict(name="hfs_isotopes", sigma_dex=None, state="N/A",

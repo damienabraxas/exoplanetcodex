@@ -1,7 +1,7 @@
 {
  "star": "solar",
  "element": "Mn",
- "feed_version": "1.1407",
+ "feed_version": "1.1495",
  "counts": {
   "PUBLISHED": 833,
   "CODE_DRIFT": 0,
@@ -89354,7 +89354,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-gerber",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.674"
+    "evidence": "REFERENCE: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] -- carried, not droppe"
    },
    {
     "species": "Mn I",
@@ -89365,7 +89365,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-NLTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.905"
+    "evidence": "REFERENCE: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] -- carried, not droppe"
    },
    {
     "species": "Mn I",
@@ -89376,7 +89376,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.918"
+    "evidence": "REFERENCE: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] -- carried, not droppe"
    },
    {
     "species": "Mn I",
@@ -89387,7 +89387,7 @@
     "band": "near-UV",
     "treatment": "ENGINE-B-NLTE",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.681"
+    "evidence": "REFERENCE: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] -- carried, not droppe"
    },
    {
     "species": "Mn I",
@@ -89398,7 +89398,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.674"
+    "evidence": "REFERENCE: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] -- carried, not droppe"
    },
    {
     "species": "Mn I",
@@ -89409,7 +89409,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-NLTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.685"
+    "evidence": "REFERENCE: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] -- carried, not droppe"
    },
    {
     "species": "Mn I",
@@ -89420,7 +89420,7 @@
     "band": "near-UV",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.625"
+    "evidence": "REFERENCE: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] -- carried, not droppe"
    },
    {
     "species": "Mn I",
@@ -89431,7 +89431,7 @@
     "band": "near-UV",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.642690909090909"
+    "evidence": "no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [730,1422] --"
    },
    {
     "species": "Mn I",
@@ -599435,7 +599435,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.33 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.34 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -599534,7 +599534,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3051.430: not detected: NOT-DETECTED: z = 0.33 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3051.430: not detected: NOT-DETECTED: z = 0.34 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -600623,7 +600623,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.19e-05 <= 0), so the opti"
+    "evidence": "SET-MN_GRADED_ALL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -3.61e-05 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -600645,7 +600645,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: fitted, excluded: NOT-THIS-LINE: this line and its class make 43.6% of the Mn absorption in the fit window, so the value is anot"
+    "evidence": "SET-MN_GRADED_ALL: fitted, excluded: NOT-THIS-LINE: this line and its class make 42.0% of the Mn absorption in the fit window, so the value is anot"
    },
    {
     "species": "Mn II",
@@ -608367,7 +608367,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -3.98e-05 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.74e-05 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -609038,7 +609038,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -3.81e-08 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -609137,7 +609137,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3109.827: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -3.81e-08 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3109.827: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -610545,7 +610545,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3125.227: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -3.15e-05 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3125.227: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -610644,7 +610644,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -3.15e-05 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -613889,7 +613889,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -9.38e-06 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -2.42e-05 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -617673,7 +617673,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.06e-06 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -6.86e-06 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -619554,7 +619554,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.01 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -8.47e-06 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -619653,7 +619653,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3198.143: not detected: NOT-DETECTED: z = 0.01 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3198.143: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -8.47e-06 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -621116,7 +621116,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "GRADED: not detected: NOT-DETECTED: z = 0.01 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "GRADED: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.14e-07 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -621138,7 +621138,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "GRADED: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "GRADED: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -2.03e-06 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -622051,7 +622051,7 @@
     "band": "near-UV",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: aggregated, A=6.485"
+    "evidence": "SET-MN_THEORETICAL: aggregated, A=6.486"
    },
    {
     "species": "Mn II",
@@ -622403,7 +622403,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.000924 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.000929 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -625791,7 +625791,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -6.52e-07 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -629432,7 +629432,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -631038,7 +631038,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: aggregated, A=6.635"
+    "evidence": "SET-MN_THEORETICAL: aggregated, A=6.636"
    },
    {
     "species": "Mn II",
@@ -632204,7 +632204,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: aggregated, A=5.645"
+    "evidence": "SET-MN_THEORETICAL: aggregated, A=5.644"
    },
    {
     "species": "Mn II",
@@ -633095,7 +633095,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.94e-07 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.38e-06 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -640157,7 +640157,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-NLTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.576"
+    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.577"
    },
    {
     "species": "Mn II",
@@ -642236,7 +642236,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-NLTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3460.314: aggregated, A=5.977"
+    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3460.314: aggregated, A=5.978"
    },
    {
     "species": "Mn II",
@@ -642335,7 +642335,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-NLTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.977"
+    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.978"
    },
    {
     "species": "Mn II",
@@ -642995,7 +642995,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "GRADED: fitted, excluded: SYNTHESIS: edge_pinned"
+    "evidence": "GRADED: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.58e-06 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -643017,7 +643017,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "GRADED: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -2.03e-07 <= 0), so the opti"
+    "evidence": "GRADED: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -9.58e-08 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -644073,7 +644073,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-NLTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.125: aggregated, A=5.079"
+    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.081"
    },
    {
     "species": "Mn II",
@@ -644084,7 +644084,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.125: aggregated, A=5.111"
+    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.113"
    },
    {
     "species": "Mn II",
@@ -644106,7 +644106,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.125: aggregated, A=4.864"
+    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.867"
    },
    {
     "species": "Mn II",
@@ -644117,7 +644117,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-NLTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.125: aggregated, A=4.836"
+    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.838"
    },
    {
     "species": "Mn II",
@@ -644172,7 +644172,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-NLTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.079"
+    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.037: aggregated, A=5.081"
    },
    {
     "species": "Mn II",
@@ -644183,7 +644183,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.111"
+    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.037: aggregated, A=5.113"
    },
    {
     "species": "Mn II",
@@ -644205,7 +644205,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.864"
+    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.037: aggregated, A=4.867"
    },
    {
     "species": "Mn II",
@@ -644216,7 +644216,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-NLTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.836"
+    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.037: aggregated, A=4.838"
    },
    {
     "species": "Mn II",
@@ -644227,7 +644227,7 @@
     "band": "near-UV",
     "treatment": "1D-LTE",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.831"
+    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.037: aggregated, A=4.833"
    },
    {
     "species": "Mn II",
@@ -644238,7 +644238,7 @@
     "band": "near-UV",
     "treatment": "ENGINE-A",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=4.818693181818182"
+    "evidence": "SET-MN_GRADED_ALL: part of the feature fitted at 3474.037: aggregated, A=4.820792727272727"
    },
    {
     "species": "Mn II",
@@ -646097,7 +646097,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-NLTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.626"
+    "evidence": "SET-MN_GRADED_ALL: aggregated, A=5.627"
    },
    {
     "species": "Mn II",
@@ -647054,7 +647054,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3513.376: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -2.43e-05 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: part of the feature fitted at 3513.376: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -2.47e-05 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -647153,7 +647153,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -2.43e-05 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -2.47e-05 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -647252,7 +647252,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -648462,7 +648462,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -5.74e-06 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.84e-06 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -648935,7 +648935,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "GRADED: fitted, excluded: NOT-THIS-LINE: this line and its class make 0.0% of the Mn absorption in the fit window, so the value is anoth"
+    "evidence": "GRADED: fitted, excluded: FIT-NOT-PHYSICAL: A(Mn) = 7.881 is 2.46 dex from solar 5.42, outside the +/-1.5 dex validity bound. This is a "
    },
    {
     "species": "Mn II",
@@ -648957,7 +648957,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "GRADED: fitted, excluded: NOT-THIS-LINE: this line and its class make 0.0% of the Mn absorption in the fit window, so the value is anoth"
+    "evidence": "GRADED: fitted, excluded: FIT-NOT-PHYSICAL: A(Mn) = 8.147 is 2.73 dex from solar 5.42, outside the +/-1.5 dex validity bound. This is a "
    },
    {
     "species": "Mn II",
@@ -651410,7 +651410,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -9.03e-06 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05 <= 0), so the optim"
    },
    {
     "species": "Mn II",
@@ -652004,7 +652004,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00464 <= 0), so the optim"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
    },
    {
     "species": "Mn II",
@@ -653687,7 +653687,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -6.24e-07 <= 0), so the opti"
    },
    {
     "species": "Mn II",
@@ -657152,7 +657152,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NOT-THIS-LINE: this line and its class make 34.8% of the Mn absorption in the fit window, so the value is anot"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NOT-THIS-LINE: this line and its class make 34.9% of the Mn absorption in the fit window, so the value is anot"
    },
    {
     "species": "Mn II",
@@ -657174,7 +657174,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NOT-THIS-LINE: this line and its class make 34.8% of the Mn absorption in the fit window, so the value is anot"
+    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NOT-THIS-LINE: this line and its class make 34.9% of the Mn absorption in the fit window, so the value is anot"
    },
    {
     "species": "Mn II",
@@ -661706,7 +661706,7 @@
     "band": "near-UV",
     "treatment": "synth-mean3D-LTE-gerber-stagger",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.01 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -661728,7 +661728,7 @@
     "band": "near-UV",
     "treatment": "synth-1D-LTE-openmulti3d",
     "status": "CHECKED",
-    "evidence": "SET-MN_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.21e-06 <= 0), so the opti"
+    "evidence": "SET-MN_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
    },
    {
     "species": "Mn II",
@@ -1000949,7 +1000949,7 @@
     "evidence": "the grid's Mn model atom has no Mn IV transitions (Mn I and Mn II only)"
    }
   ],
-  "artifacts_digest": "fce394200ab00f1279bb37d7c262a01ddcaf02ed76c3b32972ec01b3ee29db42"
+  "artifacts_digest": "b7d151725e2bacacb6408d96e855219cf6647fc0c2f774094cfa97a2da4fd1cc"
  },
  "checklist": [
   {
@@ -1005015,9 +1005015,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.481,
-   "sigma": 0.1047251773819896,
-   "n_lines": 16,
+   "A": 5.456,
+   "sigma": 0.1088292564716507,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1005030,9 +1005030,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.746,
-   "sigma": 0.1162493796096873,
-   "n_lines": 21,
+   "A": 5.646,
+   "sigma": 0.1212278293506745,
+   "n_lines": 20,
    "correction_applied": null
   },
   {
@@ -1005090,9 +1005090,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.716,
-   "sigma": 0.0861390184330562,
-   "n_lines": 17,
+   "A": 5.676,
+   "sigma": 0.0879107693267821,
+   "n_lines": 16,
    "correction_applied": null
   },
   {
@@ -1005105,9 +1005105,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.734,
-   "sigma": 0.0790356894684329,
-   "n_lines": 21,
+   "A": 5.731,
+   "sigma": 0.0807870350862292,
+   "n_lines": 20,
    "correction_applied": null
   },
   {
@@ -1005165,9 +1005165,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.701,
-   "sigma": 0.0901621096450251,
-   "n_lines": 17,
+   "A": 5.694,
+   "sigma": 0.092363092540401,
+   "n_lines": 16,
    "correction_applied": null
   },
   {
@@ -1005180,9 +1005180,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.828,
-   "sigma": 0.1015682884089426,
-   "n_lines": 22,
+   "A": 5.825,
+   "sigma": 0.1052550508049597,
+   "n_lines": 21,
    "correction_applied": null
   },
   {
@@ -1005240,9 +1005240,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.496,
-   "sigma": 0.0881255885670137,
-   "n_lines": 14,
+   "A": 5.492,
+   "sigma": 0.0894663025830997,
+   "n_lines": 13,
    "correction_applied": null
   },
   {
@@ -1005255,9 +1005255,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.572,
-   "sigma": 0.080775236203973,
-   "n_lines": 17,
+   "A": 5.536,
+   "sigma": 0.0824740439224267,
+   "n_lines": 16,
    "correction_applied": null
   },
   {
@@ -1005315,9 +1005315,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.481,
-   "sigma": 0.1047315716515601,
-   "n_lines": 16,
+   "A": 5.456,
+   "sigma": 0.1088370768001169,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1005330,9 +1005330,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.746,
-   "sigma": 0.1162494547082034,
-   "n_lines": 21,
+   "A": 5.646,
+   "sigma": 0.1212280317749307,
+   "n_lines": 20,
    "correction_applied": null
   },
   {
@@ -1005390,9 +1005390,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.524,
-   "sigma": 0.1002639538116226,
-   "n_lines": 16,
+   "A": 5.488,
+   "sigma": 0.1042600811647957,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1005405,9 +1005405,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.662,
-   "sigma": 0.0903713319696627,
-   "n_lines": 20,
+   "A": 5.579,
+   "sigma": 0.093536897138657,
+   "n_lines": 19,
    "correction_applied": null
   },
   {
@@ -1005528,9 +1005528,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.454,
-   "sigma": 0.1057513163165792,
-   "n_lines": 16,
+   "A": 5.438,
+   "sigma": 0.1101554950781774,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1005543,12 +1005543,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.489,
-   "sigma": 0.1099543813787078,
-   "n_lines": 16,
+   "A": 5.466,
+   "sigma": 0.1143217999676515,
+   "n_lines": 15,
    "correction_applied": [
-    16,
-    16
+    15,
+    15
    ]
   },
   {
@@ -1005576,9 +1005576,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.655,
-   "sigma": 0.1171652093705639,
-   "n_lines": 21,
+   "A": 5.591,
+   "sigma": 0.1222431739720483,
+   "n_lines": 20,
    "correction_applied": null
   },
   {
@@ -1005591,12 +1005591,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.674,
-   "sigma": 0.1213370827317222,
-   "n_lines": 21,
+   "A": 5.618,
+   "sigma": 0.1263112410353492,
+   "n_lines": 20,
    "correction_applied": [
-    21,
-    21
+    20,
+    20
    ]
   },
   {
@@ -1005702,9 +1005702,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.374,
-   "sigma": 0.0970836423452609,
-   "n_lines": 16,
+   "A": 5.361,
+   "sigma": 0.1000290311068358,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1005717,9 +1005717,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.433,
-   "sigma": 0.0984116849442183,
-   "n_lines": 21,
+   "A": 5.41,
+   "sigma": 0.1019679449366445,
+   "n_lines": 20,
    "correction_applied": null
   },
   {
@@ -1005777,9 +1005777,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.551,
-   "sigma": 0.0732601962982786,
-   "n_lines": 17,
+   "A": 5.55,
+   "sigma": 0.0731640884066541,
+   "n_lines": 16,
    "correction_applied": null
   },
   {
@@ -1005792,9 +1005792,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.571,
-   "sigma": 0.0666662726305039,
-   "n_lines": 20,
+   "A": 5.551,
+   "sigma": 0.0666136819904765,
+   "n_lines": 19,
    "correction_applied": null
   },
   {
@@ -1005852,9 +1005852,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.538,
-   "sigma": 0.0767691944489037,
-   "n_lines": 17,
+   "A": 5.527,
+   "sigma": 0.0765984217029091,
+   "n_lines": 16,
    "correction_applied": null
   },
   {
@@ -1005867,9 +1005867,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.594,
-   "sigma": 0.0820638654474173,
-   "n_lines": 22,
+   "A": 5.568,
+   "sigma": 0.0839001651692027,
+   "n_lines": 21,
    "correction_applied": null
   },
   {
@@ -1005927,9 +1005927,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.424,
-   "sigma": 0.0866375067124849,
-   "n_lines": 16,
+   "A": 5.412,
+   "sigma": 0.0893140495393905,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1005942,9 +1005942,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.436,
-   "sigma": 0.077423059931279,
-   "n_lines": 19,
+   "A": 5.424,
+   "sigma": 0.0793285393316341,
+   "n_lines": 18,
    "correction_applied": null
   },
   {
@@ -1006002,9 +1006002,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.374,
-   "sigma": 0.0970649697398905,
-   "n_lines": 16,
+   "A": 5.361,
+   "sigma": 0.100007377905837,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1006017,9 +1006017,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.433,
-   "sigma": 0.0984219667710613,
-   "n_lines": 21,
+   "A": 5.41,
+   "sigma": 0.1019789127060484,
+   "n_lines": 20,
    "correction_applied": null
   },
   {
@@ -1006077,9 +1006077,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.409,
-   "sigma": 0.0916643745920729,
-   "n_lines": 16,
+   "A": 5.397,
+   "sigma": 0.0945004648550636,
+   "n_lines": 15,
    "correction_applied": null
   },
   {
@@ -1006092,9 +1006092,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.489,
-   "sigma": 0.0945195302197938,
-   "n_lines": 21,
+   "A": 5.455,
+   "sigma": 0.0979594563279945,
+   "n_lines": 20,
    "correction_applied": null
   },
   {
@@ -1006215,9 +1006215,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.369,
-   "sigma": 0.1305052250544268,
-   "n_lines": 17,
+   "A": 5.353,
+   "sigma": 0.1372522541427737,
+   "n_lines": 16,
    "correction_applied": null
   },
   {
@@ -1006230,12 +1006230,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.397,
-   "sigma": 0.1340627141978939,
-   "n_lines": 17,
+   "A": 5.382,
+   "sigma": 0.1407205792160905,
+   "n_lines": 16,
    "correction_applied": [
-    17,
-    17
+    16,
+    16
    ]
   },
   {
@@ -1006263,9 +1006263,9 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.443,
-   "sigma": 0.115530862352935,
-   "n_lines": 22,
+   "A": 5.4,
+   "sigma": 0.120210521520069,
+   "n_lines": 21,
    "correction_applied": null
   },
   {
@@ -1006278,12 +1006278,12 @@
    "continuum": "standard",
    "outcome": "PUBLISHED",
    "reason": "",
-   "A": 5.481,
-   "sigma": 0.1196464757547101,
-   "n_lines": 22,
+   "A": 5.444,
+   "sigma": 0.124223409531519,
+   "n_lines": 21,
    "correction_applied": [
-    22,
-    22
+    21,
+    21
    ]
   },
   {
@@ -1019099,7 +1019099,7 @@
    "treatment": "synth-mean3D-NLTE-gerber-stagger",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-26 03:28:23,802] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:28:23,903] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:28:24,031] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: PROCESS step 7 (graded lines): pool empty at these exact inputs (tried 2026-12-26T10:28:24Z, f0176304d145); not re-tried until an input changes -- NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- t",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1019114,7 +1019114,7 @@
    "treatment": "synth-mean3D-NLTE-gerber-stagger",
    "continuum": "free",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-26 03:30:48,715] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:30:48,821] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:30:48,919] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: PROCESS step 7 (graded lines): pool empty at these exact inputs (tried 2026-12-26T10:30:49Z, 59cfb5085ada); not re-tried until an input changes -- NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- t",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1019399,7 +1019399,7 @@
    "treatment": "ENGINE-B-NLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-26 03:31:02,604] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:02,703] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:02,800] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: PROCESS step 7 (graded lines): pool empty at these exact inputs (tried 2026-12-26T10:31:06Z, 96a943cacbfa); not re-tried until an input changes -- NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- t",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1019414,7 +1019414,7 @@
    "treatment": "ENGINE-B-NLTE",
    "continuum": "free",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-26 03:31:21,051] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:21,174] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:21,298] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: PROCESS step 7 (graded lines): pool empty at these exact inputs (tried 2026-12-26T10:31:26Z, f089a6faf4c2); not re-tried until an input changes -- NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- t",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1019699,7 +1019699,7 @@
    "treatment": "synth-1D-NLTE-openmulti3d",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-26 03:31:41,459] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:41,583] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:41,703] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: PROCESS step 7 (graded lines): pool empty at these exact inputs (tried 2026-12-26T10:31:42Z, a2cf9f9a0623); not re-tried until an input changes -- NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- t",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1019714,7 +1019714,7 @@
    "treatment": "synth-1D-NLTE-openmulti3d",
    "continuum": "free",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-26 03:31:58,295] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:58,395] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-26 03:31:58,496] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: PROCESS step 7 (graded lines): pool empty at these exact inputs (tried 2026-12-26T10:31:59Z, 141d4d47dba2); not re-tried until an input changes -- NLTE was requested for Mn I but NOT ONE of the 1 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 54 labelled Mn I lines, which is why a window-level check passes here -- t",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1029254,7 +1029254,7 @@
    "treatment": "synth-mean3D-NLTE-gerber-stagger",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-25 18:39:56,548] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:40:11,047] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:40:26,575] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-28 17:16:31,365] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 17:16:31,415] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 17:16:31,467] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1029286,7 +1029286,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.215,
-   "sigma": 0.1577616530297101,
+   "sigma": 0.1585357907364909,
    "n_lines": 6,
    "correction_applied": null
   },
@@ -1029301,7 +1029301,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.067,
-   "sigma": 0.2489224544578759,
+   "sigma": 0.2498526932681201,
    "n_lines": 6,
    "correction_applied": null
   },
@@ -1029361,7 +1029361,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.259,
-   "sigma": 0.1644414735743161,
+   "sigma": 0.1739452574376031,
    "n_lines": 7,
    "correction_applied": null
   },
@@ -1029376,7 +1029376,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.285,
-   "sigma": 0.1722177687331486,
+   "sigma": 0.1743156078211314,
    "n_lines": 12,
    "correction_applied": null
   },
@@ -1029404,7 +1029404,7 @@
    "treatment": "ENGINE-B-NLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-25 18:39:54,501] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:40:09,196] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:40:24,095] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-28 18:53:48,369] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 18:53:48,419] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 18:53:48,471] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1029511,7 +1029511,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.109,
-   "sigma": 0.1624628893260343,
+   "sigma": 0.1622555100581107,
    "n_lines": 7,
    "correction_applied": null
   },
@@ -1029526,7 +1029526,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.13,
-   "sigma": 0.167543989079033,
+   "sigma": 0.1674849154786149,
    "n_lines": 12,
    "correction_applied": null
   },
@@ -1029541,7 +1029541,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.251,
-   "sigma": 0.1026980758562715,
+   "sigma": 0.102707640467644,
    "n_lines": 21,
    "correction_applied": null
   },
@@ -1029554,7 +1029554,7 @@
    "treatment": "synth-1D-NLTE-openmulti3d",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-25 18:39:56,465] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:40:11,099] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:40:25,671] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-28 19:19:05,216] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 19:19:05,265] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 19:19:05,317] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1029586,7 +1029586,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.088,
-   "sigma": 0.1410498345739312,
+   "sigma": 0.140763680014097,
    "n_lines": 6,
    "correction_applied": null
   },
@@ -1029601,7 +1029601,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.097,
-   "sigma": 0.2330499823765587,
+   "sigma": 0.2328407867466288,
    "n_lines": 7,
    "correction_applied": null
   },
@@ -1029721,7 +1029721,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.108,
-   "sigma": 0.1680038870217643,
+   "sigma": 0.1675870578916794,
    "n_lines": 7,
    "correction_applied": null
   },
@@ -1029736,7 +1029736,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.1,
-   "sigma": 0.170719937693372,
+   "sigma": 0.1702976297335096,
    "n_lines": 7,
    "correction_applied": [
     7,
@@ -1029769,7 +1029769,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.117,
-   "sigma": 0.1681274645533002,
+   "sigma": 0.1680038477906823,
    "n_lines": 12,
    "correction_applied": null
   },
@@ -1029784,7 +1029784,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.108,
-   "sigma": 0.2365779315612042,
+   "sigma": 0.2363984477810922,
    "n_lines": 8,
    "correction_applied": [
     8,
@@ -1029935,7 +1029935,7 @@
    "treatment": "synth-mean3D-NLTE-gerber-stagger",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-25 18:57:43,653] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:57:43,785] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:57:43,911] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-28 20:18:41,473] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 20:18:41,522] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 20:18:41,574] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1029967,7 +1029967,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.873,
-   "sigma": 0.1608628478963783,
+   "sigma": 0.1664148881560781,
    "n_lines": 6,
    "correction_applied": null
   },
@@ -1029982,7 +1029982,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.804,
-   "sigma": 0.2237544427788313,
+   "sigma": 0.2269782167617715,
    "n_lines": 7,
    "correction_applied": null
   },
@@ -1030042,7 +1030042,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.963,
-   "sigma": 0.1802793937085389,
+   "sigma": 0.1821992401994357,
    "n_lines": 7,
    "correction_applied": null
   },
@@ -1030057,7 +1030057,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.963,
-   "sigma": 0.1606437123191951,
+   "sigma": 0.164627683146503,
    "n_lines": 13,
    "correction_applied": null
   },
@@ -1030072,7 +1030072,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.016,
-   "sigma": 0.1117392759484044,
+   "sigma": 0.111748671839511,
    "n_lines": 20,
    "correction_applied": null
   },
@@ -1030085,7 +1030085,7 @@
    "treatment": "ENGINE-B-NLTE",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-25 18:57:40,799] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:57:40,903] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:57:41,063] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-28 20:56:43,904] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 20:56:43,953] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 20:56:44,006] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1030192,7 +1030192,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.791,
-   "sigma": 0.210711041455049,
+   "sigma": 0.210457732543853,
    "n_lines": 8,
    "correction_applied": null
   },
@@ -1030207,7 +1030207,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.815,
-   "sigma": 0.1788229341971319,
+   "sigma": 0.1787284665447887,
    "n_lines": 13,
    "correction_applied": null
   },
@@ -1030235,7 +1030235,7 @@
    "treatment": "synth-1D-NLTE-openmulti3d",
    "continuum": "standard",
    "outcome": "HELD",
-   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-25 18:57:41,362] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:57:41,502] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-25 18:57:41,604] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
+   "reason": "HELD: NLTE: no pooled line carries an NLTE label -- derive_products: exit 1: [2026-12-28 21:22:59,946] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 21:22:59,995] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | [2026-12-28 21:23:00,047] [INFO] [spectrum:__convolve_spectrum:789]: Spectra convolved! | NLTE was requested for Mn II but NOT ONE of the 16 pooled lines carries an NLTE label, so bsyn would apply departure = 1 to every one of them and the product would be LTE under an NLTE label (RYA-764/RYA-1050). The window holds 143 labelled Mn II lines, which is why a window-level check passes here -- they are not the lines being fitted.",
    "A": null,
    "sigma": null,
    "n_lines": null,
@@ -1030267,7 +1030267,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.659,
-   "sigma": 0.1659829484214166,
+   "sigma": 0.165761667093987,
    "n_lines": 6,
    "correction_applied": null
   },
@@ -1030282,7 +1030282,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.659,
-   "sigma": 0.1719824773051022,
+   "sigma": 0.1718360079002975,
    "n_lines": 6,
    "correction_applied": null
   },
@@ -1030402,7 +1030402,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.781,
-   "sigma": 0.2137526527613165,
+   "sigma": 0.2135847931944794,
    "n_lines": 8,
    "correction_applied": null
   },
@@ -1030417,7 +1030417,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.774,
-   "sigma": 0.2158625126471536,
+   "sigma": 0.2156874962769194,
    "n_lines": 8,
    "correction_applied": [
     8,
@@ -1030450,7 +1030450,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.777,
-   "sigma": 0.1787383319318359,
+   "sigma": 0.1786740690163405,
    "n_lines": 13,
    "correction_applied": null
   },
@@ -1030465,7 +1030465,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 5.664,
-   "sigma": 0.2468328691744872,
+   "sigma": 0.2467310695853063,
    "n_lines": 9,
    "correction_applied": [
     9,
@@ -1030498,7 +1030498,7 @@
    "outcome": "PUBLISHED",
    "reason": "",
    "A": 6.089,
-   "sigma": 0.146617669184021,
+   "sigma": 0.1466292829768242,
    "n_lines": 17,
    "correction_applied": null
   },

@@ -271,7 +271,7 @@ bands:
 # Half-widths are derived: 20.51 sigma_D at the band centre (the invariant above).
 gap_bands:
   violet:
-    policy: VIS
+    policy: violet   # RYA-734: pipeline.band_policy.GAP_POLICIES (pseudo-continuum, measured); was VIS
     elements: [Mn, K, Li, Na, Zn]   # K, Li: RYA-734 (K I 4044/4047, Li I 3795-4133); Na, Zn: RYA-1251/1268
     lo_A: 3780.0
     hi_A: 4200.0
