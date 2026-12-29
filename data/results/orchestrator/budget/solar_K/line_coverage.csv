@@ -680,8 +680,8 @@ K I,7686.785,-2.1,OTHER,theoretical,red-optical,synth-mean3D-LTE-gerber-stagger,
 K I,7686.785,-2.1,OTHER,theoretical,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7686.785,-2.1,OTHER,theoretical,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,7686.785,-2.1,OTHER,theoretical,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,7686.785,-2.1,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: aggregated, A=6.5"
-K I,7686.785,-2.1,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,"SET-K_THEORETICAL: aggregated, A=6.506303181818182"
+K I,7686.785,-2.1,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 6.574 is 1.50 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+K I,7686.785,-2.1,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 6.574 is 1.50 dex from solar 5.07, outside the +/-1.5 dex validit"
 K I,7686.785,-2.1,OTHER,theoretical,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,7688.273,-2.36,OTHER,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7688.273,-2.36,OTHER,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -761,8 +761,8 @@ K I,7777.672,-2.23,OTHER,theoretical,red-optical,synth-mean3D-LTE-gerber-stagger
 K I,7777.672,-2.23,OTHER,theoretical,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7777.672,-2.23,OTHER,theoretical,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,7777.672,-2.23,OTHER,theoretical,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,7777.672,-2.23,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: aggregated, A=6.499"
-K I,7777.672,-2.23,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,"SET-K_THEORETICAL: aggregated, A=6.504904545454545"
+K I,7777.672,-2.23,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 6.667 is 1.60 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+K I,7777.672,-2.23,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 6.667 is 1.60 dex from solar 5.07, outside the +/-1.5 dex validit"
 K I,7777.672,-2.23,OTHER,theoretical,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,7779.25,-2.49,OTHER,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7779.25,-2.49,OTHER,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -843,7 +843,7 @@ K I,7865.626,-3.63,OTHER,theoretical,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no 
 K I,7865.626,-3.63,OTHER,theoretical,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,7865.626,-3.63,OTHER,theoretical,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,7865.626,-3.63,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_NIST_ALL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.37e-05 <= 0), so the opti"
-K I,7865.626,-3.63,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,"SET-K_THEORETICAL: part of the feature fitted at 7866.039: aggregated, A=5.786004090909091"
+K I,7865.626,-3.63,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.37e-0
 K I,7865.626,-3.63,OTHER,theoretical,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -851,8 +851,8 @@ K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,synth-mean3D-LTE-gerber-stagg
 K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: aggregated, A=5.78"
-K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,ENGINE-A,CHECKED,"SET-K_THEORETICAL: aggregated, A=5.786004090909091"
+K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.000321 <= 0), so the opti"
+K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00032
 K I,7866.039,-1.976,KURUCZ,theoretical,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,7925.5792,-3.0821,OTHER,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7925.5792,-3.0821,OTHER,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -896,8 +896,8 @@ K I,7956.824,-1.59,OTHER,theoretical,red-optical,synth-mean3D-LTE-gerber-stagger
 K I,7956.824,-1.59,OTHER,theoretical,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,7956.824,-1.59,OTHER,theoretical,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,7956.824,-1.59,OTHER,theoretical,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,7956.824,-1.59,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: aggregated, A=6.336"
-K I,7956.824,-1.59,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,"SET-K_THEORETICAL: aggregated, A=6.342103636363636"
+K I,7956.824,-1.59,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
+K I,7956.824,-1.59,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr
 K I,7956.824,-1.59,OTHER,theoretical,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,8037.5258,-2.9256,OTHER,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8037.5258,-2.9256,OTHER,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -950,8 +950,8 @@ K I,8078.103,-1.2688,OTHER,theoretical,red-optical,synth-mean3D-LTE-gerber-stagg
 K I,8078.103,-1.2688,OTHER,theoretical,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8078.103,-1.2688,OTHER,theoretical,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,8078.103,-1.2688,OTHER,theoretical,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,8078.103,-1.2688,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: aggregated, A=5.801"
-K I,8078.103,-1.2688,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,"SET-K_THEORETICAL: aggregated, A=5.807104090909091"
+K I,8078.103,-1.2688,OTHER,theoretical,red-optical,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
+K I,8078.103,-1.2688,OTHER,theoretical,red-optical,ENGINE-A,CHECKED,no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr
 K I,8078.103,-1.2688,OTHER,theoretical,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,8079.61,-1.45,OTHER,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8079.61,-1.45,OTHER,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -1058,8 +1058,8 @@ K I,8503.437,-0.92,NIST-C+,graded,red-optical,synth-mean3D-LTE-gerber-stagger,HE
 K I,8503.437,-0.92,NIST-C+,graded,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8503.437,-0.92,NIST-C+,graded,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,8503.437,-0.92,NIST-C+,graded,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,8503.437,-0.92,NIST-C+,graded,red-optical,1D-LTE,CHECKED,"SET-K_NIST_ALL: aggregated, A=6.142"
-K I,8503.437,-0.92,NIST-C+,graded,red-optical,ENGINE-A,CHECKED,"SET-K_NIST_ALL: aggregated, A=6.148404090909091"
+K I,8503.437,-0.92,NIST-C+,graded,red-optical,1D-LTE,CHECKED,"GRADED: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
+K I,8503.437,-0.92,NIST-C+,graded,red-optical,ENGINE-A,CHECKED,no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr
 K I,8503.437,-0.92,NIST-C+,graded,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,8505.107,-1.097,NIST-C+,graded,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8505.107,-1.097,NIST-C+,graded,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -1067,8 +1067,8 @@ K I,8505.107,-1.097,NIST-C+,graded,red-optical,synth-mean3D-LTE-gerber-stagger,H
 K I,8505.107,-1.097,NIST-C+,graded,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8505.107,-1.097,NIST-C+,graded,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,8505.107,-1.097,NIST-C+,graded,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,8505.107,-1.097,NIST-C+,graded,red-optical,1D-LTE,CHECKED,"SET-K_NIST_ALL: aggregated, A=6.039"
-K I,8505.107,-1.097,NIST-C+,graded,red-optical,ENGINE-A,CHECKED,"SET-K_NIST_ALL: aggregated, A=6.0454040909090905"
+K I,8505.107,-1.097,NIST-C+,graded,red-optical,1D-LTE,CHECKED,"GRADED: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
+K I,8505.107,-1.097,NIST-C+,graded,red-optical,ENGINE-A,CHECKED,no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr
 K I,8505.107,-1.097,NIST-C+,graded,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,8763.94,-2.483,NIST-C+,graded,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8763.94,-2.483,NIST-C+,graded,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -1112,8 +1112,8 @@ K I,8904.01,-0.865,NIST-C+,graded,red-optical,synth-mean3D-LTE-gerber-stagger,HE
 K I,8904.01,-0.865,NIST-C+,graded,red-optical,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8904.01,-0.865,NIST-C+,graded,red-optical,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,8904.01,-0.865,NIST-C+,graded,red-optical,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,8904.01,-0.865,NIST-C+,graded,red-optical,1D-LTE,CHECKED,"SET-K_NIST_ALL: aggregated, A=5.492"
-K I,8904.01,-0.865,NIST-C+,graded,red-optical,ENGINE-A,CHECKED,"SET-K_NIST_ALL: aggregated, A=5.498804545454545"
+K I,8904.01,-0.865,NIST-C+,graded,red-optical,1D-LTE,CHECKED,"GRADED: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
+K I,8904.01,-0.865,NIST-C+,graded,red-optical,ENGINE-A,CHECKED,no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr
 K I,8904.01,-0.865,NIST-C+,graded,red-optical,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,8923.285,-2.602,NIST-C+,graded,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,8923.285,-2.602,NIST-C+,graded,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -1499,8 +1499,8 @@ K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,synth-mean3D
 K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,1D-LTE,CHECKED,"SET-K_THEORETICAL: aggregated, A=6.06"
-K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,1D-LTE,CHECKED,"SET-K_NIST_ALL: fitted, excluded: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carried, not dropped"
+K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,ENGINE-A,CHECKED,no accepted LTE abundance to correct: REGISTRY-ATOMIC_BLEND: exclude/active per data/registry/problem_children.csv [734] -- carr
 K I,13377.793979788665,-1.3999996167841906,OTHER,theoretical,J-edge,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,13381.923,-2.311,NIST-C+,graded,J-edge,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,13381.923,-2.311,NIST-C+,graded,J-edge,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -1517,8 +1517,8 @@ K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,synth-mean3D-LTE-gerber-stag
 K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,1D-LTE,CHECKED,"SET-K_NIST_ALL-FREECONT: aggregated, A=6.569"
-K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,1D-LTE,CHECKED,"GRADED: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 6.659 is 1.59 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
+K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 6.659 is 1.59 dex from solar 5.07, outside the +/-1.5 dex validit"
 K I,13397.062028129563,-1.619,NIST-C+,graded,J-edge,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
 K I,13723.53,-1.21,OTHER,theoretical,,,HELD,no solar holding observes it: J arm ends 13494.8 (CRIRES+ J1228 order 1); H arm starts 15007.11
 K I,13797.51,-1.31,OTHER,theoretical,,,HELD,no solar holding observes it: J arm ends 13494.8 (CRIRES+ J1228 order 1); H arm starts 15007.11
@@ -1819,342 +1819,342 @@ K II,4829.242,-0.058,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD
 K II,4829.242,-0.058,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,4829.242,-0.058,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,4829.242,-0.058,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,4829.242,-0.058,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.14e-05 <= 0), so the opti"
-K II,4829.242,-0.058,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.14e-0
-K II,4829.242,-0.058,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,4829.242,-0.058,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,4829.242,-0.058,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,4829.242,-0.058,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,4930.295,-4.608,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,4930.295,-4.608,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,4930.295,-4.608,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,4930.295,-4.608,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,4930.295,-4.608,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,4930.295,-4.608,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,4930.295,-4.608,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,4930.295,-4.608,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,4930.295,-4.608,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,4930.295,-4.608,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,4930.295,-4.608,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,4930.295,-4.608,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.06e-06 <= 0), so the opti"
-K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -4.06e-0
-K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,4938.7294,-0.3861,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,4959.302,-4.555,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,4959.302,-4.555,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,4959.302,-4.555,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,4959.302,-4.555,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,4959.302,-4.555,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,4959.302,-4.555,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,4959.302,-4.555,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 8.063 is 2.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K II,4959.302,-4.555,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 8.063 is 2.99 dex from solar 5.07, outside the +/-1.5 dex validit"
-K II,4959.302,-4.555,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,4959.302,-4.555,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,4959.302,-4.555,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,4959.302,-4.555,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5078.285,-5.741,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5078.285,-5.741,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5078.285,-5.741,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5078.285,-5.741,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5078.285,-5.741,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5078.285,-5.741,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5078.285,-5.741,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: part of the feature fitted at 5078.620: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05 <= 0), so the optim"
-K II,5078.285,-5.741,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05
-K II,5078.285,-5.741,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5078.285,-5.741,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5078.285,-5.741,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5078.285,-5.741,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5078.62,-1.935,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5078.62,-1.935,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5078.62,-1.935,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5078.62,-1.935,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5078.62,-1.935,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5078.62,-1.935,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5078.62,-1.935,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05 <= 0), so the optim"
-K II,5078.62,-1.935,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.1e-05
-K II,5078.62,-1.935,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5078.62,-1.935,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5078.62,-1.935,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5078.62,-1.935,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5198.003,-3.771,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5198.003,-3.771,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5198.003,-3.771,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5198.003,-3.771,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5198.003,-3.771,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5198.003,-3.771,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5198.003,-3.771,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 2.29 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5198.003,-3.771,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 2.29 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5198.003,-3.771,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5198.003,-3.771,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5198.003,-3.771,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5198.003,-3.771,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5310.241,-1.05,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5310.241,-1.05,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5310.241,-1.05,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5310.241,-1.05,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5310.241,-1.05,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5310.241,-1.05,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5310.241,-1.05,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)"
-K II,5310.241,-1.05,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)
-K II,5310.241,-1.05,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5310.241,-1.05,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5310.241,-1.05,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5310.241,-1.05,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5330.855,-2.234,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5330.855,-2.234,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5330.855,-2.234,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5330.855,-2.234,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5330.855,-2.234,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5330.855,-2.234,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5330.855,-2.234,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)"
-K II,5330.855,-2.234,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NO-DATA: 124 of 124 window pixels have zero flux (detector gap)
-K II,5330.855,-2.234,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5330.855,-2.234,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5330.855,-2.234,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5330.855,-2.234,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5470.077,-1.195,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5470.077,-1.195,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5470.077,-1.195,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5470.077,-1.195,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5470.077,-1.195,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5470.077,-1.195,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5470.077,-1.195,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.21 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5470.077,-1.195,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.21 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5470.077,-1.195,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5470.077,-1.195,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5470.077,-1.195,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5470.077,-1.195,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5487.913,-1.43,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5487.913,-1.43,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5487.913,-1.43,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5487.913,-1.43,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5487.913,-1.43,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5487.913,-1.43,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5487.913,-1.43,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: part of the feature fitted at 5488.034: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K II,5487.913,-1.43,OTHER,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validit"
-K II,5487.913,-1.43,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5487.913,-1.43,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5487.913,-1.43,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5487.913,-1.43,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5488.034,-0.714,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5488.034,-0.714,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5488.034,-0.714,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5488.034,-0.714,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5488.034,-0.714,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5488.034,-0.714,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5488.034,-0.714,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K II,5488.034,-0.714,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validit"
-K II,5488.034,-0.714,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5488.034,-0.714,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5488.034,-0.714,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5488.034,-0.714,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5488.034,-7.329,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5488.034,-7.329,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5488.034,-7.329,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5488.034,-7.329,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5488.034,-7.329,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5488.034,-7.329,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5488.034,-7.329,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K II,5488.034,-7.329,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 9.058 is 3.99 dex from solar 5.07, outside the +/-1.5 dex validit"
-K II,5488.034,-7.329,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5488.034,-7.329,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5488.034,-7.329,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5488.034,-7.329,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5509.053,-2.187,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5509.053,-2.187,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5509.053,-2.187,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5509.053,-2.187,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5509.053,-2.187,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5509.053,-2.187,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5509.053,-2.187,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5509.053,-2.187,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5509.053,-2.187,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5509.053,-2.187,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5509.053,-2.187,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5509.053,-2.187,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5518.449,-7.6092,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5530.936,-3.644,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5530.936,-3.644,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5530.936,-3.644,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5530.936,-3.644,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5530.936,-3.644,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5530.936,-3.644,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5530.936,-3.644,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5530.936,-3.644,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5530.936,-3.644,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5530.936,-3.644,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5530.936,-3.644,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5530.936,-3.644,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5550.128,-3.095,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5550.128,-3.095,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5550.128,-3.095,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5550.128,-3.095,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5550.128,-3.095,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5550.128,-3.095,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5550.128,-3.095,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
-K II,5550.128,-3.095,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: SYNTHESIS: edge_pinned
-K II,5550.128,-3.095,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5550.128,-3.095,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5550.128,-3.095,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5550.128,-3.095,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 8.499 is 3.43 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 8.499 is 3.43 dex from solar 5.07, outside the +/-1.5 dex validit"
-K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5588.163,-7.6147,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5669.676,-2.407,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5669.676,-2.407,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5669.676,-2.407,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5669.676,-2.407,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5669.676,-2.407,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5669.676,-2.407,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5669.676,-2.407,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5669.676,-2.407,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5669.676,-2.407,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5669.676,-2.407,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5669.676,-2.407,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5669.676,-2.407,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5881.034,-2.603,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5881.034,-2.603,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5881.034,-2.603,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5881.034,-2.603,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5881.034,-2.603,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5881.034,-2.603,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5881.034,-2.603,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.133 <= 0), so the optimiz"
-K II,5881.034,-2.603,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.133 <
-K II,5881.034,-2.603,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5881.034,-2.603,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5881.034,-2.603,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5881.034,-2.603,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5888.76,-2.651,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5888.76,-2.651,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5888.76,-2.651,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5888.76,-2.651,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5888.76,-2.651,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5888.76,-2.651,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5888.76,-2.651,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 7.635 is 2.56 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K II,5888.76,-2.651,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 7.635 is 2.56 dex from solar 5.07, outside the +/-1.5 dex validit"
-K II,5888.76,-2.651,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5888.76,-2.651,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5888.76,-2.651,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5888.76,-2.651,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5908.074,-6.162,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5908.074,-6.162,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5908.074,-6.162,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5908.074,-6.162,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5908.074,-6.162,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5908.074,-6.162,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5908.074,-6.162,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.22 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5908.074,-6.162,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.22 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5908.074,-6.162,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5908.074,-6.162,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5908.074,-6.162,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5908.074,-6.162,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 2.40 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 2.40 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5917.937,-7.4504,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,5969.636,-2.542,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5969.636,-2.542,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5969.636,-2.542,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,5969.636,-2.542,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,5969.636,-2.542,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,5969.636,-2.542,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,5969.636,-2.542,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.75 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5969.636,-2.542,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.75 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,5969.636,-2.542,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,5969.636,-2.542,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,5969.636,-2.542,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,5969.636,-2.542,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6012.396,-2.337,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6012.396,-2.337,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6012.396,-2.337,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6012.396,-2.337,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6012.396,-2.337,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6012.396,-2.337,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6012.396,-2.337,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00548 <= 0), so the optim"
-K II,6012.396,-2.337,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00548
-K II,6012.396,-2.337,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6012.396,-2.337,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6012.396,-2.337,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6012.396,-2.337,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6030.857,-5.121,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6030.857,-5.121,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6030.857,-5.121,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6030.857,-5.121,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6030.857,-5.121,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6030.857,-5.121,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6030.857,-5.121,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.53 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6030.857,-5.121,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.53 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6030.857,-5.121,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6030.857,-5.121,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6030.857,-5.121,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6030.857,-5.121,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6120.28,-0.106,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6120.28,-0.106,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6120.28,-0.106,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6120.28,-0.106,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6120.28,-0.106,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6120.28,-0.106,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6120.28,-0.106,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.35e-05 <= 0), so the opti"
-K II,6120.28,-0.106,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.35e-0
-K II,6120.28,-0.106,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6120.28,-0.106,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6120.28,-0.106,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6120.28,-0.106,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6120.955,-3.992,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6120.955,-3.992,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6120.955,-3.992,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6120.955,-3.992,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6120.955,-3.992,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6120.955,-3.992,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6120.955,-3.992,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 7.849 is 2.78 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K II,6120.955,-3.992,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 7.849 is 2.78 dex from solar 5.07, outside the +/-1.5 dex validit"
-K II,6120.955,-3.992,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6120.955,-3.992,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6120.955,-3.992,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6120.955,-3.992,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6142.655,-4.14,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6142.655,-4.14,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6142.655,-4.14,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6142.655,-4.14,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6142.655,-4.14,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6142.655,-4.14,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6142.655,-4.14,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 1.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6142.655,-4.14,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 1.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6142.655,-4.14,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6142.655,-4.14,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6142.655,-4.14,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6142.655,-4.14,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6280.814,-8.691,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6280.814,-8.691,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6280.814,-8.691,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6280.814,-8.691,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6280.814,-8.691,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6280.814,-8.691,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6280.814,-8.691,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
-K II,6280.814,-8.691,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: SYNTHESIS: edge_pinned
-K II,6280.814,-8.691,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6280.814,-8.691,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6280.814,-8.691,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6280.814,-8.691,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.99 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.99 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6371.4,-7.8084,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6460.208,-3.238,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6460.208,-3.238,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6460.208,-3.238,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6460.208,-3.238,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6460.208,-3.238,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6460.208,-3.238,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6460.208,-3.238,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 1.24 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6460.208,-3.238,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 1.24 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6460.208,-3.238,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6460.208,-3.238,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6460.208,-3.238,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6460.208,-3.238,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6703.438,-9.359,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6703.438,-9.359,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6703.438,-9.359,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6703.438,-9.359,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6703.438,-9.359,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6703.438,-9.359,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6703.438,-9.359,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0052 <= 0), so the optimi"
-K II,6703.438,-9.359,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0052 
-K II,6703.438,-9.359,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6703.438,-9.359,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6703.438,-9.359,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6703.438,-9.359,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6859.124,-2.795,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6859.124,-2.795,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6859.124,-2.795,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6859.124,-2.795,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6859.124,-2.795,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6859.124,-2.795,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6859.124,-2.795,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.026 <= 0), so the optimiz"
-K II,6859.124,-2.795,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.026 <
-K II,6859.124,-2.795,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6859.124,-2.795,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6859.124,-2.795,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6859.124,-2.795,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6870.012,-5.099,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6870.012,-5.099,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6870.012,-5.099,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6870.012,-5.099,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6870.012,-5.099,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6870.012,-5.099,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6870.012,-5.099,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.66e-06 <= 0), so the opti"
-K II,6870.012,-5.099,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -1.66e-0
-K II,6870.012,-5.099,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6870.012,-5.099,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6870.012,-5.099,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6870.012,-5.099,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6880.556,-6.098,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6880.556,-6.098,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6880.556,-6.098,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6880.556,-6.098,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6880.556,-6.098,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6880.556,-6.098,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6880.556,-6.098,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.89 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6880.556,-6.098,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.89 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K II,6880.556,-6.098,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6880.556,-6.098,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6880.556,-6.098,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6880.556,-6.098,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6889.755,-2.576,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6889.755,-2.576,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6889.755,-2.576,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6889.755,-2.576,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6889.755,-2.576,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6889.755,-2.576,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6889.755,-2.576,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
-K II,6889.755,-2.576,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: SYNTHESIS: edge_pinned
-K II,6889.755,-2.576,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6889.755,-2.576,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6889.755,-2.576,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6889.755,-2.576,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6909.947,-7.687,KURUCZ,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6909.947,-7.687,KURUCZ,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6909.947,-7.687,KURUCZ,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6909.947,-7.687,KURUCZ,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6909.947,-7.687,KURUCZ,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K II,6909.947,-7.687,KURUCZ,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K II,6909.947,-7.687,KURUCZ,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NOT-THIS-LINE: this line and its class make 0.0% of the K absorption in the fit window, so the value is anothe"
-K II,6909.947,-7.687,KURUCZ,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-THIS-LINE: this line and its class make 0.0% of the K absorption in the fit window, so"
-K II,6909.947,-7.687,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K II,6909.947,-7.687,KURUCZ,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K II,6909.947,-7.687,KURUCZ,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K II,6909.947,-7.687,KURUCZ,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K II,6932.275,-8.1738,KURUCZ,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K II,6932.275,-8.1738,KURUCZ,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K II,6932.275,-8.1738,KURUCZ,theoretical,red-optical,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
@@ -2485,99 +2485,99 @@ K III,4919.451,-0.47,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,
 K III,4919.451,-0.47,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,4919.451,-0.47,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,4919.451,-0.47,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,4919.451,-0.47,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: FIT-NOT-PHYSICAL: A(K) = 7.653 is 2.58 dex from solar 5.07, outside the +/-1.5 dex validity bound. This is a N"
-K III,4919.451,-0.47,OTHER,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: FIT-NOT-PHYSICAL: A(K) = 7.653 is 2.58 dex from solar 5.07, outside the +/-1.5 dex validit"
-K III,4919.451,-0.47,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,4919.451,-0.47,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,4919.451,-0.47,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,4919.451,-0.47,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,5158.575,-1.32,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5158.575,-1.32,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5158.575,-1.32,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5158.575,-1.32,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5158.575,-1.32,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,5158.575,-1.32,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,5158.575,-1.32,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.73 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5158.575,-1.32,OTHER,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.73 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5158.575,-1.32,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,5158.575,-1.32,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,5158.575,-1.32,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,5158.575,-1.32,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,5290.541,-1.35,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5290.541,-1.35,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5290.541,-1.35,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5290.541,-1.35,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5290.541,-1.35,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,5290.541,-1.35,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,5290.541,-1.35,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5290.541,-1.35,OTHER,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5290.541,-1.35,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,5290.541,-1.35,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,5290.541,-1.35,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,5290.541,-1.35,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,5299.797,-2.07,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5299.797,-2.07,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5299.797,-2.07,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5299.797,-2.07,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5299.797,-2.07,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,5299.797,-2.07,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,5299.797,-2.07,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5299.797,-2.07,OTHER,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.02 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5299.797,-2.07,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,5299.797,-2.07,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,5299.797,-2.07,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,5299.797,-2.07,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,5730.482,-0.96,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5730.482,-0.96,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5730.482,-0.96,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5730.482,-0.96,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5730.482,-0.96,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,5730.482,-0.96,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,5730.482,-0.96,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0977 <= 0), so the optimi"
-K III,5730.482,-0.96,OTHER,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.0977 
-K III,5730.482,-0.96,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,5730.482,-0.96,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,5730.482,-0.96,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,5730.482,-0.96,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,5731.467,-4.72,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5731.467,-4.72,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5731.467,-4.72,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5731.467,-4.72,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5731.467,-4.72,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,5731.467,-4.72,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,5731.467,-4.72,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5731.467,-4.72,OTHER,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.00 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,5731.467,-4.72,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,5731.467,-4.72,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,5731.467,-4.72,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,5731.467,-4.72,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,5831.192,-2.04,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5831.192,-2.04,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5831.192,-2.04,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5831.192,-2.04,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5831.192,-2.04,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,5831.192,-2.04,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,5831.192,-2.04,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.08e-06 <= 0), so the opti"
-K III,5831.192,-2.04,OTHER,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.08e-0
-K III,5831.192,-2.04,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,5831.192,-2.04,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,5831.192,-2.04,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,5831.192,-2.04,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,5841.448,-3.17,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5841.448,-3.17,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5841.448,-3.17,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,5841.448,-3.17,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,5841.448,-3.17,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,5841.448,-3.17,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,5841.448,-3.17,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: SYNTHESIS: edge_pinned"
-K III,5841.448,-3.17,OTHER,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: SYNTHESIS: edge_pinned
-K III,5841.448,-3.17,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,5841.448,-3.17,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,5841.448,-3.17,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,5841.448,-3.17,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,6098.663,-1.8,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,6098.663,-1.8,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,6098.663,-1.8,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,6098.663,-1.8,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,6098.663,-1.8,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,6098.663,-1.8,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,6098.663,-1.8,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00294 <= 0), so the optim"
-K III,6098.663,-1.8,OTHER,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -0.00294
-K III,6098.663,-1.8,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,6098.663,-1.8,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,6098.663,-1.8,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,6098.663,-1.8,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,6110.965,-0.63,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,6110.965,-0.63,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,6110.965,-0.63,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,6110.965,-0.63,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,6110.965,-0.63,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,6110.965,-0.63,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,6110.965,-0.63,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: not detected: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,6110.965,-0.63,OTHER,theoretical,VIS,ENGINE-A,CHECKED,"no accepted LTE abundance to correct: NOT-DETECTED: z = 0.03 < 3 (chi2 gain of the fit over the line's absence, residual-rescale"
-K III,6110.965,-0.63,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,6110.965,-0.63,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,6110.965,-0.63,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,6110.965,-0.63,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,6170.218,-2.46,OTHER,theoretical,VIS,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,6170.218,-2.46,OTHER,theoretical,VIS,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,6170.218,-2.46,OTHER,theoretical,VIS,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,6170.218,-2.46,OTHER,theoretical,VIS,ENGINE-B-NLTE,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,6170.218,-2.46,OTHER,theoretical,VIS,synth-1D-LTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
 K III,6170.218,-2.46,OTHER,theoretical,VIS,synth-1D-NLTE-openmulti3d,HELD,"ENGINE: no OpenMULTI3D deck for K (decks exist for Mn, Ni, O); RYA-1371 adds one per Keeper atom"
-K III,6170.218,-2.46,OTHER,theoretical,VIS,1D-LTE,CHECKED,"SET-K_THEORETICAL: fitted, excluded: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.18e-07 <= 0), so the opti"
-K III,6170.218,-2.46,OTHER,theoretical,VIS,ENGINE-A,CHECKED,no accepted LTE abundance to correct: NON-MINIMUM: chi2 at a bracket end is not above the reported minimum (frac_rise = -7.18e-0
-K III,6170.218,-2.46,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,no cited 3D NLTE correction exists for this line
+K III,6170.218,-2.46,OTHER,theoretical,VIS,1D-LTE,HELD,budget: product has no value (no line in the aggregate)
+K III,6170.218,-2.46,OTHER,theoretical,VIS,ENGINE-A,HELD,budget: product has no value (no line in the aggregate)
+K III,6170.218,-2.46,OTHER,theoretical,VIS,ENGINE-A-3DNLTE,HELD,budget: product has no value (no line in the aggregate)
 K III,7722.388,-1.99,OTHER,theoretical,red-optical,synth-1D-LTE-gerber,HELD,"ENGINE: no Gerber deck for K (decks exist for Al, Ca, Cr, Fe, Mg, Mn, Na, Ni, Ti)"
 K III,7722.388,-1.99,OTHER,theoretical,red-optical,synth-mean3D-NLTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
 K III,7722.388,-1.99,OTHER,theoretical,red-optical,synth-mean3D-LTE-gerber-stagger,HELD,"ENGINE: no Gerber mean-3D deck for K (decks exist for Al, Ca, Cr, Fe, Mn, Ni, Ti)"
