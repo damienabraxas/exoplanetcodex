@@ -109,8 +109,8 @@
    "band": "J-edge",
    "treatment": "ENGINE-A",
    "status": "DONE",
-   "checked": 1,
-   "held": 2,
+   "checked": 3,
+   "held": 0,
    "owed": 0
   },
   {
@@ -666,18 +666,18 @@
    "species": "K II",
    "band": "VIS",
    "treatment": "1D-LTE",
-   "status": "DONE",
-   "checked": 38,
-   "held": 0,
+   "status": "HELD",
+   "checked": 0,
+   "held": 38,
    "owed": 0
   },
   {
    "species": "K II",
    "band": "VIS",
    "treatment": "ENGINE-A",
-   "status": "DONE",
-   "checked": 38,
-   "held": 0,
+   "status": "HELD",
+   "checked": 0,
+   "held": 38,
    "owed": 0
   },
   {
@@ -828,18 +828,18 @@
    "species": "K III",
    "band": "VIS",
    "treatment": "1D-LTE",
-   "status": "DONE",
-   "checked": 11,
-   "held": 0,
+   "status": "HELD",
+   "checked": 0,
+   "held": 11,
    "owed": 0
   },
   {
    "species": "K III",
    "band": "VIS",
    "treatment": "ENGINE-A",
-   "status": "DONE",
-   "checked": 11,
-   "held": 0,
+   "status": "HELD",
+   "checked": 0,
+   "held": 11,
    "owed": 0
   },
   {
@@ -987,5 +987,5 @@
    "owed": 0
   }
  ],
- "artifacts_digest": "47f0cb98c1d1c73a57c5904708691ceab493f8f2f2cf2c4975f63fa2e60287eb"
+ "artifacts_digest": "88aa0b3e577dbd9ae2427f012c61dcc903a6ba37771636d6f55b606de15a0462"
 }

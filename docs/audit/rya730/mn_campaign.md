@@ -404,7 +404,7 @@ On the 13 visible Asplund lines the difference is 3.3% of the absorption at 4265
   now always use the per-line fit.
 - An NLTE table is still compared by wavelength, not by ion: three new Mn I rows marked the visible Mn II, III and IV cells. They were re-run.
 
-### Patch, 2026-12-28: Mn I 3577.868 quarantined (feed v1.1498)
+### Patch, 2026-12-28: Mn I 3577.868 quarantined (feed v1.1500)
 
 3577.868 A sits in the wing of Fe I 3581.19, one of the strongest lines in the solar spectrum. The fit window leaves that wing
 out, so the line reads about 0.33 dex high (see above). Reduced chi-squared is about 100 on both atlases. Its gf is sound. No solar
