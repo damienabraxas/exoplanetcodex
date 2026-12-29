@@ -1,0 +1,10 @@
+treatment,holding,indicators,range_published,range_v91c
+1D-LTE,solar_iag,NIR:SET-AGSS21 8.742->8.796 | red-optical:SET-AGSS21 8.922->8.934 | VIS:SET-OI_RYA1397_6158 8.816->8.794,0.18,0.1403
+1D-LTE,solar_kpno_kurucz2005_corrected,NIR:SET-AGSS21 8.910->8.964 | red-optical:SET-AGSS21 8.922->8.934,0.012,0.0301
+1D-LTE,solar_kpno_molecfit_corrected,NIR:SET-AGSS21 8.825->8.879 | red-optical:SET-AGSS21 8.925->8.937,0.1,0.0579
+ENGINE-A,solar_iag,NIR:SET-AGSS21 8.689->8.742 | red-optical:SET-AGSS21 8.769->8.780 | VIS:SET-OI_RYA1397_6158 8.794->8.772,0.105,0.0382
+ENGINE-A,solar_kpno_kurucz2005_corrected,NIR:SET-AGSS21 8.848->8.902 | red-optical:SET-AGSS21 8.769->8.780,0.079,0.1217
+ENGINE-A,solar_kpno_molecfit_corrected,NIR:SET-AGSS21 8.768->8.821 | red-optical:SET-AGSS21 8.771->8.783,0.003,0.0383
+ENGINE-A-3DNLTE,solar_iag,NIR:SET-AGSS21 8.651->8.704 | red-optical:SET-AGSS21 8.751->8.763 | VIS:SET-OI_RYA1397_6158 8.751->8.729,0.1,0.0585
+ENGINE-A-3DNLTE,solar_kpno_kurucz2005_corrected,NIR:SET-AGSS21 8.817->8.870 | red-optical:SET-AGSS21 8.751->8.762,0.066,0.108
+ENGINE-A-3DNLTE,solar_kpno_molecfit_corrected,NIR:SET-AGSS21 8.733->8.786 | red-optical:SET-AGSS21 8.754->8.765,0.021,0.0211
