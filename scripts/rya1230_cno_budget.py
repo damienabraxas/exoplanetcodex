@@ -1142,11 +1142,29 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
                               evidence={"pool_sha256": digest, "shift_dex": d,
                                         "per_feature_shift": [round(b - a, 4) for a, b in zip(_fn, _fb)]}))
     else:
-        comps.append(dict(name="blends", sigma_dex=None, state="N/A",
-                          source=("full atomic + molecular synthesis in-window (RYA-1230 turned "
-                                  "molecular opacity on in every band); no catalogued-blend deficit"),
-                          evidence={"use_molecules": True, "owed_measurement":
-                                    "a paired molecule-strength leg on this C/O pool"}))
+        #: RYA-734 (Ryan 12-28: "extend the blends leg ORCH-wide"): the synthesis models the
+        #: blends, but only as well as the blending elements' abundances are known. Each pool
+        #: line's response to every blender's Asplund+2021 sigma (pipeline/blend_leg.py) ->
+        #: the paired product shift per blender, in quadrature. Lines not yet in the table are
+        #: measured here (first order, ~10 s a line) and appended.
+        from pipeline import blend_leg as _bl
+        _bc, _miss = _bl.product_component(element, band, holding, feats, statistic, digest)
+        if _miss:
+            _lte = nom.set_index(nom["wavelength_air_A"].round(3))["abundance"]
+            try:
+                _bl.measure_lines(element, band, instrument, holding,
+                                  [(w, float(_lte.get(round(w, 3), np.nan))) for w in _miss])
+                _bc, _miss = _bl.product_component(element, band, holding, feats, statistic, digest)
+            except Exception as exc:                                    # noqa: BLE001
+                notes.append(f"blends: leg not measured ({str(exc)[:120]})")
+        if _bc is not None:
+            comps.append(_bc)
+        else:
+            comps.append(dict(name="blends", sigma_dex=None, state="N/A",
+                              source=("full atomic + molecular synthesis in-window (RYA-1230 turned "
+                                      "molecular opacity on in every band); blends leg not measured"),
+                              evidence={"use_molecules": True, "owed_measurement":
+                                        f"blend_leg responses for {sorted(_miss)}"}))
 
     # RYA-1232 -- NLTE and 3D sized by ASPLUND+2021's rules (Sect. 2.1 "Uncertainties"),
     # measured on THIS pool instead of RYA-1032's cross-element 0.043:
