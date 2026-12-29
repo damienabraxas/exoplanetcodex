@@ -6,6 +6,8 @@
 One row per canonical line inside a synthesis band. All fluxes are 1D-LTE Turbospectrum at the
 literature solar abundance, on the band's own line list and holding-independent broadening:
   depth_alone     depth at line centre with every other atom removed (molecules follow the band rule)
+                  -- hydrogen stays in, so a Balmer wing counts here; depth_model - depth_blend is what
+                  the line itself adds
   depth_blend     depth at line centre with the element removed: what is there without the line
   own_share_win   the element's part of the absorption in the fit window
   wing_dex_equiv  change of the blend flux at centre when 30 A each side is synthesised (Fe I 3581
