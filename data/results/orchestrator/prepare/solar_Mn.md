@@ -9,7 +9,7 @@ PREPARE solar Mn  -> READY to measure
       Mn I   K              126 /  65 /    0 /    0 /   126 /    0
       Mn I   NIR            169 / 162 /    7 /    7 /   162 /    8  lab ABSENT from list [10434.2077, 10691.8212]
       Mn I   VIS           2780 / 2794 /   72 /  106 /  2674 /  109  lab not adopted [4370.8646, 5294.4249, 5481.3864, 6519.355]
-      Mn I   near-UV       1142 / 1142 /   29 /   44 /  1098 /   30
+      Mn I   near-UV       1142 / 1142 /   28 /   43 /  1099 /   30
       Mn I   red-optical   1694 / 1694 /   11 /   11 /  1683 /   15  lab not adopted [7002.5103, 7005.5028, 7088.2968, 7174.4107]
       Mn I   violet         513 / 514 /   17 /   30 /   483 /   31
       Mn II  H                7 /   7 /    0 /    0 /     7 /    0
@@ -36,7 +36,7 @@ PREPARE solar Mn  -> READY to measure
   F2 literature need: 1 Mn II lines in the H-red band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_h_rya1232]
   F2 literature need: 126 Mn I lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
   F2 literature need: 3 Mn II lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
-  C saturated, not a solar-literature line (measured, reported, NOT culled): 134
+  C saturated, not a solar-literature line (measured, reported, NOT culled): 133
       Mn I 3790.209: rew -3.98 depth 0.815
       Mn I 3799.2541: rew -3.933 depth 0.631
       Mn I 3806.7143: rew -4.025 depth 0.926
@@ -138,7 +138,6 @@ PREPARE solar Mn  -> READY to measure
       Mn I 3569.495: rew -3.853 depth 0.918
       Mn I 3569.808: rew -3.79 depth 0.891
       Mn I 3570.03: rew -3.763 depth 0.921
-      Mn I 3577.868: rew -4.088 depth 0.888
       Mn I 3586.538: rew -3.949 depth 0.863
       Mn I 3595.109: rew -4.096 depth 0.776
       Mn I 3607.527: rew -4.238 depth 0.835

@@ -48,3 +48,48 @@ def test_a_single_condition_behaves_as_before(monkeypatch, tmp_path):
 def test_a_condition_without_a_field_is_refused(monkeypatch, tmp_path):
     rc, doc = _run(monkeypatch, tmp_path, "=VIS")
     assert rc == 5 and not doc
+
+
+def _republish(monkeypatch, tmp_path, *, withdrawn_sha, codes=None):
+    """Publish one product whose key is already in quarantine; return (rc, written feed)."""
+    import hashlib
+    src = tmp_path / "XI_VIS_h_SYNTH_products.csv"
+    src.write_text("element,ion,band,instrument,treatment,A,sigma_stat,sigma_syst,n_lines,"
+                   "n_excluded,route\nX,I,VIS,inst,1D-LTE,7.0,0.05,0.05,3,0,SYNTH\n")
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    monkeypatch.setattr(pp, "write_feed", lambda out, d: written.update(d))
+    written = {}
+    empty = {"schema": pp.SCHEMA, "element": "X", "star": "solar", "version": "1.0",
+             "products": [], "archive": [], "quarantine": []}
+    state = {"doc": empty}
+    monkeypatch.setattr(pp, "load", lambda e, s: json.loads(json.dumps(state["doc"])))
+    monkeypatch.setattr(pp.pe, "evaluate", lambda *a, **k: [])
+    argv = ["publish_product.py", "--from", str(src), "--holding", "h", "--tier", "ALL",
+            "--reason", "rerun"]
+    monkeypatch.setattr(sys, "argv", argv)
+    rc = pp.main()
+    assert rc == 0 and len(written["products"]) == 1, "the fixture must publish on its own"
+    row = dict(written["products"][0], quarantine_reason="by hand", quarantined_at="t")
+    assert row["provenance"]["sha256"] == sha
+    if codes:
+        row["quarantine_codes"] = codes
+    row["provenance"] = dict(row["provenance"],
+                             sha256=sha if withdrawn_sha == "same" else "0" * 64)
+    state["doc"] = dict(empty, quarantine=[row])
+    written.clear()
+    return pp.main(), written
+
+
+def test_a_hand_withdrawal_stands_when_the_artifact_is_the_same(monkeypatch, tmp_path):
+    rc, doc = _republish(monkeypatch, tmp_path, withdrawn_sha="same")
+    assert rc == 0 and not doc            # nothing written: still withdrawn, not live
+
+
+def test_a_new_measurement_replaces_a_hand_withdrawal(monkeypatch, tmp_path):
+    rc, doc = _republish(monkeypatch, tmp_path, withdrawn_sha="other")
+    assert rc == 0 and len(doc["products"]) == 1 and not doc["quarantine"]
+
+
+def test_a_gate_quarantine_is_judged_again(monkeypatch, tmp_path):
+    rc, doc = _republish(monkeypatch, tmp_path, withdrawn_sha="same", codes=["X"])
+    assert rc == 0 and len(doc["products"]) == 1 and not doc["quarantine"]
