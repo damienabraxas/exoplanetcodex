@@ -3,12 +3,12 @@ PREPARE solar K  -> READY to measure
   F3 literature sweep: 8 ion x band recorded, 0 owed (owed cells are HELD until the search is recorded in the litscan)
   I line inventory (in list / set / reference / codex / ungraded / lab table):
       K I   H               17 /   2 /    0 /   15 /     2 /    0
-      K I   J-edge           3 /   1 /    0 /    2 /     1 /    0
+      K I   J-edge           3 /   1 /    0 /    1 /     2 /    0
       K I   K               14 /   9 /    0 /    5 /     9 /    0
       K I   NIR             40 /   2 /    0 /   40 /     0 /    0
       K I   VIS             43 /  12 /    0 /   31 /    12 /    0
       K I   near-UV          8 /   1 /    0 /    7 /     1 /    0
-      K I   red-optical     75 /  49 /    0 /   26 /    49 /    0
+      K I   red-optical     75 /  49 /    0 /   23 /    52 /    0
       K I   violet           2 /   0 /    0 /    2 /     0 /    0
   A published sets: 174 lines; adopt authors' gf on 0; sigma only 0; prior-adjudication conflicts 0; missing from canonical_gf: 0
   B gf source NIST_ASD: 75 graded lines, classified
@@ -26,5 +26,5 @@ PREPARE solar K  -> READY to measure
       K I 11690.22: rew -4.65 depth 0.434
       K I 10689.856: rew -4.692 depth 0.382
       K I 10707.294: rew -4.835 depth 0.343
-  D NLTE: 56 graded line(s) not in data/nlte_grids/K_Amarsi2020_PySME.csv -> on Sirius: scripts/extend_nlte_grid.py --element K --write
+  D NLTE: 55 graded line(s) not in data/nlte_grids/K_Amarsi2020_PySME.csv -> on Sirius: scripts/extend_nlte_grid.py --element K --write
   E holdings: 21 windows; 0 not serving / frame off rest
