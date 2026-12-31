@@ -50,6 +50,10 @@ literature_sweep:
       searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
       result: 'No published solar analysis uses a near-UV Sc I line (Lawler+2019 measure Sc I in the Sun from 4743-6240 A only). 143 lines in canonical_gf, 9 graded (Lawler+2019 or NIST B): measured and reported, never a headline.'
     - ion: I
+      band: violet
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'Zhang+2008 use 4023.69 (EW 51.9 mA, ground term, NLTE +0.27, the largest of their lines); no other solar study uses a violet Sc I line. 68 lines in canonical_gf, 32 graded (Lawler+2019 / NIST B): measured with the violet pseudo-continuum policy (RYA-734), never a headline.'
+    - ion: I
       band: VIS
       searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
       result: 'Lawler+2019: 11 solar Sc I lines 4743.83-6239.76, LTE 3.15 +/- 0.02 (sigma 0.06). Scott+2015 (the AGSS21 set): 474.38, 508.16, 535.61, 567.18, 623.98 nm; 3D LTE 2.97-3.02, NLTE +0.15/+0.16 from Zhang+2008. Zhang+2008: 5081.55, 5671.80, 5686.83 (and 4023.69, violet), NLTE +0.14..+0.16. AG26 give Sc I zero weight because of the size of the NLTE correction and use Sc II alone. HFS: 45Sc only, I = 7/2; HFS constants in Scott+2015 Table 2 and Lawler+2019. gf: Lawler+2019 Table 3 (laboratory, per-line sigma 0.02-0.12) adopted 2026-12-31.'
@@ -77,6 +81,10 @@ literature_sweep:
       band: near-UV
       searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
       result: 'No published solar analysis uses a near-UV Sc II line. Lawler+2019 use 3353-3645 A Sc II lines for the metal-poor star HD 84937 only. 96 lines in canonical_gf, 26 graded: measured and reported, never a headline.'
+    - ion: II
+      band: violet
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a Sc II line in 3780-4200 A (Zhang+2008 and Lawler+2019 start at 4246.8). 14 lines in canonical_gf, 4 graded, 2 of them Lawler+2019 LAB: measured with the violet pseudo-continuum policy, never a headline.'
     - ion: II
       band: VIS
       searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]

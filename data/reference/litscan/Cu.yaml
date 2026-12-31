@@ -56,6 +56,10 @@ literature_sweep:
       searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Shi+2014, Caliskan+2025, Roederer & Barklem 2018, NIST ASD]
       result: 'Shi+2014 use 3010.83, 3247.54 and 3273.96 (EW 23, 286, 239 mA). 3247/3273 are the resonance lines: saturated, damping-dominated, and AGSS21 do not use them. 3010.83 has no Liu gf and Bielski and KR differ by 0.31 dex. canonical_gf holds 188 lines here, 4 graded (NIST C+): measured and reported, never a headline.'
     - ion: I
+      band: violet
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Shi+2014, Caliskan+2025, NIST ASD]
+      result: 'Shi+2014 use 4022.63 and 4062.64 (EW 11.9 and 16.7 mA; gf Bielski / KR / Liu differ by up to 0.23 dex); AGSS21 use neither. NIST ASD grades both C. 21 lines in canonical_gf, 2 graded: measured with the violet pseudo-continuum policy (RYA-734), never a headline.'
+    - ion: I
       band: VIS
       searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Shi+2014, Caliskan+2025, Roederer & Barklem 2018, NIST ASD]
       result: 'The AGSS21 lines are 5105.54, 5218.20 and 5220.07 (Grevesse+2015: 3D+NLTE 4.172, 4.234, 4.230). Shi+2014 add 5153.24, 5700.24 and 5782.13. NIST ASD grades all six C+ (18%) on the Kock & Richter values. Traps: 5105.54 is a 1.39 eV line in a crowded region; 5153.23 is saturated (EW 46 mA at 3.79 eV, HFS-broadened); 5700/5782 are weak, from a metastable level. Isotope and HFS structure is resolved in the synthesis (RYA-466: the EW route cannot reach these lines).'
@@ -79,3 +83,35 @@ literature_sweep:
       band: K
       searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Caliskan+2025, NIST ASD]
       result: 'No published solar analysis uses a K-band Cu I line. The 9 lines in canonical_gf carry calculated gf with no uncertainty: measured by the Cu theoretical set, never a headline.'
+    - ion: II
+      band: near-UV
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here. Cu is mostly ionised in the photosphere (Grevesse+2015), but every Cu II line in 3000-25000 A comes from levels at 8.2 eV or more (the strong Cu II lines are below 3000 A: Roederer & Barklem 2018, HST), so none is expected to show. 10 lines in canonical_gf, 10 with a NIST ASD grade (most D+): measured with the detection gate, an upper limit at most, never a headline.'
+    - ion: II
+      band: violet
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here. Cu is mostly ionised in the photosphere (Grevesse+2015), but every Cu II line in 3000-25000 A comes from levels at 8.2 eV or more (the strong Cu II lines are below 3000 A: Roederer & Barklem 2018, HST), so none is expected to show. 7 lines in canonical_gf, 6 with a NIST ASD grade (most D+): measured with the detection gate, an upper limit at most, never a headline.'
+    - ion: II
+      band: VIS
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here. Cu is mostly ionised in the photosphere (Grevesse+2015), but every Cu II line in 3000-25000 A comes from levels at 8.2 eV or more (the strong Cu II lines are below 3000 A: Roederer & Barklem 2018, HST), so none is expected to show. 1136 lines in canonical_gf, 89 with a NIST ASD grade (most D+): measured with the detection gate, an upper limit at most, never a headline.'
+    - ion: II
+      band: red-optical
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here. Cu is mostly ionised in the photosphere (Grevesse+2015), but every Cu II line in 3000-25000 A comes from levels at 8.2 eV or more (the strong Cu II lines are below 3000 A: Roederer & Barklem 2018, HST), so none is expected to show. 650 lines in canonical_gf, 26 with a NIST ASD grade (most D+): measured with the detection gate, an upper limit at most, never a headline.'
+    - ion: II
+      band: NIR
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here. Cu is mostly ionised in the photosphere (Grevesse+2015), but every Cu II line in 3000-25000 A comes from levels at 8.2 eV or more (the strong Cu II lines are below 3000 A: Roederer & Barklem 2018, HST), so none is expected to show. 100 lines in canonical_gf, 100 with a NIST ASD grade (most D+): measured with the detection gate, an upper limit at most, never a headline.'
+    - ion: II
+      band: J-edge
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here, and canonical_gf holds no Cu II line in this band.'
+    - ion: II
+      band: H
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here, and canonical_gf holds no Cu II line in this band.'
+    - ion: II
+      band: K
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Roederer & Barklem 2018, Shi+2014, NIST ASD]
+      result: 'No solar study measures Cu II here, and canonical_gf holds no Cu II line in this band.'

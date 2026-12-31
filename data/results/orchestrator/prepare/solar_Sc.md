@@ -1,34 +1,31 @@
-PREPARE solar Sc  -> NOT READY -- blocking: literature_sweep 4
+PREPARE solar Sc  -> NOT READY -- blocking: literature_sweep 1
   F literature: litscan yes; set bibliography keys ['kurucz_online', 'scott2015']
-  F3 literature sweep: 10 ion x band recorded, 4 owed (owed cells are HELD until the search is recorded in the litscan)
+  F3 literature sweep: 15 ion x band recorded, 1 owed (owed cells are HELD until the search is recorded in the litscan)
       OWED Sc I J-edge: lines but no graded gf: no measured diagnostic
-      OWED Sc II K: lines but no graded gf: no measured diagnostic
-      OWED Sc II NIR: lines but no graded gf: no measured diagnostic
-      OWED Sc II red-optical: lines but no graded gf: no measured diagnostic
   I line inventory (in list / set / reference / codex / ungraded / lab table):
       Sc I   H                0 /   0 /    0 /    0 /     0 /    0
       Sc I   J-edge           4 /   4 /    0 /    0 /     4 /    0
-      Sc I   K               58 /  55 /    0 /    3 /    55 /    2  lab not adopted [21812.058, 22065.236]
-      Sc I   NIR              0 /   0 /    0 /    0 /     0 /    1  lab ABSENT from list [9379.548]
-      Sc I   VIS           1640 / 1473 /   17 /  172 /  1468 /  167  lab not adopted [3907.488, 3911.816, 3933.369, 3996.598, 4020.392, 4023.22, 4023.677, 4031.376, 4036.865, 4043.805, 4047.795, 4051.83, 4054.54, 4066.998, 4067.642, 4074.964, 4078.566, 4080.572, 4082.39, 4086.671, 4087.473, 4093.116, 4094.867, 4098.363, 4132.981, 4140.274, 4147.382, 4161.851, 4171.538, 4186.422, 4187.605, 4193.528, 4204.515, 4205.203, 4212.32, 4212.482, 4216.083, 4218.227, 4225.544, 4225.689, 4231.633, 4233.591, 4238.046, 4239.557, 4246.141, 4542.562, 4706.929, 4709.313, 4711.722, 4714.305, 4717.039, 4719.311, 4720.817, 4728.773, 4734.105, 4737.65, 4741.031, 4753.161, 4779.348, 4791.511, 4973.673, 4980.362, 4983.436, 4991.914, 4995.002, 5018.391, 5021.512, 5053.053, 5054.474, 5064.301, 5066.372, 5070.172, 5072.701, 5075.804, 5083.731, 5085.539, 5093.647, 5096.716, 5099.181, 5101.137, 5301.95, 5314.667, 5315.572, 5323.053, 5331.78, 5339.417, 5341.06, 5349.711, 5350.272, 5355.771, 5356.092, 5375.355, 5392.078, 5416.147, 5416.414, 5425.567, 5429.419, 5432.975, 5433.244, 5438.268, 5439.043, 5442.611, 5446.195, 5447.386, 5451.363, 5455.234, 5464.949, 5468.411, 5472.188, 5484.626, 5514.215, 5515.386, 5519.708, 5520.497, 5526.09, 5541.062, 5549.678, 5551.866, 5579.776, 5623.742, 5624.03, 5631.046, 5634.871, 5647.595, 5661.719, 5686.847, 5700.164, 5708.636, 5711.777, 5717.308, 5724.107, 5739.332, 5741.395, 6026.154, 6146.229, 6198.433, 6210.658, 6239.408, 6258.943, 6262.24, 6276.295, 6284.174, 6284.748, 6293.035, 6305.657, 6306.019]
+      Sc I   K               76 /  55 /    0 /   21 /    55 /    2  lab not adopted [21812.058, 22065.236]
+      Sc I   NIR              3 /   0 /    0 /    3 /     0 /    1  lab ABSENT from list [9379.548]
+      Sc I   VIS           1641 / 1473 /   17 /  173 /  1468 /  167  lab not adopted [3907.488, 3911.816, 3933.369, 3996.598, 4020.392, 4023.22, 4023.677, 4031.376, 4036.865, 4043.805, 4047.795, 4051.83, 4054.54, 4066.998, 4067.642, 4074.964, 4078.566, 4080.572, 4082.39, 4086.671, 4087.473, 4093.116, 4094.867, 4098.363, 4132.981, 4140.274, 4147.382, 4161.851, 4171.538, 4186.422, 4187.605, 4193.528, 4204.515, 4205.203, 4212.32, 4212.482, 4216.083, 4218.227, 4225.544, 4225.689, 4231.633, 4233.591, 4238.046, 4239.557, 4246.141, 4542.562, 4706.929, 4709.313, 4711.722, 4714.305, 4717.039, 4719.311, 4720.817, 4728.773, 4734.105, 4737.65, 4741.031, 4753.161, 4779.348, 4791.511, 4973.673, 4980.362, 4983.436, 4991.914, 4995.002, 5018.391, 5021.512, 5053.053, 5054.474, 5064.301, 5066.372, 5070.172, 5072.701, 5075.804, 5083.731, 5085.539, 5093.647, 5096.716, 5099.181, 5101.137, 5301.95, 5314.667, 5315.572, 5323.053, 5331.78, 5339.417, 5341.06, 5349.711, 5350.272, 5355.771, 5356.092, 5375.355, 5392.078, 5416.147, 5416.414, 5425.567, 5429.419, 5432.975, 5433.244, 5438.268, 5439.043, 5442.611, 5446.195, 5447.386, 5451.363, 5455.234, 5464.949, 5468.411, 5472.188, 5484.626, 5514.215, 5515.386, 5519.708, 5520.497, 5526.09, 5541.062, 5549.678, 5551.866, 5579.776, 5623.742, 5624.03, 5631.046, 5634.871, 5647.595, 5661.719, 5686.847, 5700.164, 5708.636, 5711.777, 5717.308, 5724.107, 5739.332, 5741.395, 6026.154, 6146.229, 6198.433, 6210.658, 6239.408, 6258.943, 6262.24, 6276.295, 6284.174, 6284.748, 6293.035, 6305.657, 6306.019]
       Sc I   near-UV        143 / 134 /    2 /    9 /   134 /   10  lab not adopted [3015.368, 3019.351, 3030.758, 3068.178, 3073.334, 3255.684, 3269.899, 3273.631]
       Sc I   red-optical   1134 / 1129 /    3 /    5 /  1129 /    4  lab not adopted [7741.2]
+      Sc I   violet          69 /  36 /    0 /   33 /    36 /   32  lab not adopted [3907.488, 3911.816, 3933.369, 3996.598, 4020.392, 4023.22, 4023.677, 4031.376, 4036.865, 4043.805, 4047.795, 4051.83, 4054.54, 4066.998, 4067.642, 4074.964, 4078.566, 4080.572, 4082.39, 4086.671, 4087.473, 4093.116, 4094.867, 4098.363, 4132.981, 4140.274, 4147.382, 4161.851, 4171.538, 4186.422, 4187.605, 4193.528]
       Sc II  H                0 /   0 /    0 /    0 /     0 /    0
       Sc II  J-edge           0 /   0 /    0 /    0 /     0 /    0
-      Sc II  K                4 /   4 /    0 /    0 /     4 /    0
-      Sc II  NIR              1 /   1 /    0 /    0 /     1 /    0
+      Sc II  K               12 /   4 /    0 /    8 /     4 /    0
+      Sc II  NIR              3 /   1 /    0 /    2 /     1 /    0
       Sc II  VIS            220 / 196 /   21 /   33 /   187 /   30  lab not adopted [3843.05, 4294.767, 4314.083, 4320.732, 4420.669, 4431.352, 5526.79, 5641.002, 5658.361]
-      Sc II  near-UV         96 /  70 /    4 /   26 /    70 /   29  lab not adopted [3045.716, 3052.919, 3075.357, 3251.308, 3352.049, 3353.724, 3359.678, 3361.265, 3361.931, 3372.148, 3535.714, 3558.532, 3567.696, 3572.526, 3576.34, 3580.925, 3589.632, 3590.474, 3613.829, 3642.784, 3645.311, 3651.795, 3666.534]  lab ABSENT from list [3060.518, 3065.111]
-      Sc II  red-optical    217 / 217 /    0 /    0 /   217 /    0
+      Sc II  near-UV         98 /  70 /    4 /   28 /    70 /   29  lab not adopted [3045.716, 3052.919, 3060.518, 3065.111, 3075.357, 3251.308, 3352.049, 3353.724, 3359.678, 3361.265, 3361.931, 3372.148, 3535.714, 3558.532, 3567.696, 3572.526, 3576.34, 3580.925, 3589.632, 3590.474, 3613.829, 3642.784, 3645.311, 3651.795, 3666.534]
+      Sc II  red-optical    220 / 217 /    0 /    3 /   217 /    0
+      Sc II  violet          14 /  10 /    2 /    4 /    10 /    3  lab not adopted [3843.05]
   A published sets: 3375 lines; adopt authors' gf on 0; sigma only 0; prior-adjudication conflicts 0; missing from canonical_gf: 0
   B gf source NIST_ASD: 196 graded lines, classified
   B gf source lawler2019_sc: 47 graded lines, classified
+  B gf source SC_NIST_ALL: 37 graded lines, NOT in gf_error_model (UNREVIEWED)
   B gf source SC_AGSS21: 5 graded lines, classified
-  F2 literature need: 217 Sc II lines in the red-optical band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_iag, solar_kpno_kurucz2005_corrected, solar_kpno_molecfit_corrected]
-  F2 literature need: 1 Sc II lines in the NIR band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_j_rya1219, solar_crires_plus_y_rya794, solar_crires_plus_y_wide_rya1054, solar_iag, solar_kpno_kurucz2005_corrected, solar_kpno_molecfit_corrected]
   F2 literature need: 4 Sc I lines in the J-edge band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_j_rya1219]
-  F2 literature need: 4 Sc II lines in the K band, none with a published gf uncertainty: no Codex/Deep pool until a lab or error-stated gf source is found (RYA-1237 register input) [solar_crires_plus_k_rya1219]
-  C saturated, not a solar-literature line (measured, reported, NOT culled): 87
+  C saturated, not a solar-literature line (measured, reported, NOT culled): 90
       Sc I 3907.484: rew -4.185 depth 0.806
       Sc I 3911.812: rew -4.243 depth 0.662
       Sc I 3933.375: rew -3.761 depth 0.909
@@ -116,5 +113,8 @@ PREPARE solar Sc  -> NOT READY -- blocking: literature_sweep 4
       Sc II 3664.245: rew -4.037 depth 0.434
       Sc II 3666.534: rew -4.036 depth 0.721
       Sc II 3675.261: rew -4.454 depth 0.52
-  D NLTE: 234 graded line(s) not in a PySME table (none exists for Sc)
-  E holdings: 18 windows; 0 not serving / frame off rest
+      Sc I 4017.769: rew -4.161 depth 0.334
+      Sc II 3060.518: rew -3.89 depth 0.82
+      Sc II 3065.11: rew -3.912 depth 0.861
+  D NLTE: 271 graded line(s) not in a PySME table (none exists for Sc)
+  E holdings: 21 windows; 0 not serving / frame off rest

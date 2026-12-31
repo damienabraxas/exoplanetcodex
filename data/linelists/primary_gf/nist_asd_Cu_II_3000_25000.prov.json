@@ -1,0 +1,39 @@
+{
+  "ticket": "RYA-729",
+  "source": "NIST Atomic Spectra Database (ASD), lines",
+  "species": "Cu II",
+  "access": "ASD lines form, tab-delimited export, 2026-12-31 (air section to 2000 nm; the vacuum tail holds one forbidden line, 2306.37 nm, log gf -7.1)",
+  "raw": "data/audit/cu/nist_asd_Cu_II_raw_20261231.tsv",
+  "band_A": [
+    3000.0,
+    25000.0
+  ],
+  "fik": "recomputed from A_ki; gi = 2 J_i + 1",
+  "n_graded": 344,
+  "dropped_ungraded_not_closing": [
+    [
+      4375.8,
+      "D+",
+      -9.0,
+      -8.889
+    ],
+    [
+      5021.2785,
+      "E",
+      0.5,
+      -0.072
+    ],
+    [
+      8006.515,
+      "D+",
+      -0.03,
+      -0.401
+    ],
+    [
+      9277.399000000001,
+      "D+",
+      -1.31,
+      -0.113
+    ]
+  ]
+}

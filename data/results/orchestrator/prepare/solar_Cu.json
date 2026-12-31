@@ -45175,8 +45175,13 @@
  "missing_lines": [],
  "gf_sources": [
   {
+   "lab_source_tag": "CU_NIST_ALL",
+   "n_graded_lines": 225,
+   "classified": false
+  },
+  {
    "lab_source_tag": "NIST_ASD",
-   "n_graded_lines": 19,
+   "n_graded_lines": 18,
    "classified": true
   },
   {
@@ -45188,6 +45193,11 @@
    "lab_source_tag": "AGSS21_Cu_Bielski1975",
    "n_graded_lines": 2,
    "classified": false
+  },
+  {
+   "lab_source_tag": "NIST-C+ (recorded, not adopted: RYA-834)",
+   "n_graded_lines": 1,
+   "classified": true
   }
  ],
  "scoped_readiness": true,
@@ -45302,6 +45312,171 @@
    "rew": -4.044,
    "saturated": true,
    "core_dv_kms": 1.02
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3290.417,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.304,
+   "ew_mA": 210.7,
+   "rew": -4.194,
+   "saturated": true,
+   "core_dv_kms": 1.24
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3301.228,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.771,
+   "ew_mA": 122.0,
+   "rew": -4.432,
+   "saturated": true,
+   "core_dv_kms": -0.61
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3338.647,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.817,
+   "ew_mA": 271.5,
+   "rew": -4.09,
+   "saturated": true,
+   "core_dv_kms": -0.97
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3370.453,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.873,
+   "ew_mA": 357.6,
+   "rew": -3.974,
+   "saturated": true,
+   "core_dv_kms": -1.07
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3374.951,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.504,
+   "ew_mA": 250.4,
+   "rew": -4.13,
+   "saturated": true,
+   "core_dv_kms": -1.18
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3380.711,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.81,
+   "ew_mA": 531.8,
+   "rew": -3.803,
+   "saturated": true,
+   "core_dv_kms": 1.2
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3903.176,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.707,
+   "ew_mA": 448.3,
+   "rew": -3.94,
+   "saturated": true,
+   "core_dv_kms": -1.08
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3920.656,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.701,
+   "ew_mA": 466.1,
+   "rew": -3.925,
+   "saturated": true,
+   "core_dv_kms": -1.06
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4227.94,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.581,
+   "ew_mA": 247.5,
+   "rew": -4.233,
+   "saturated": true,
+   "core_dv_kms": 0.26
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4555.919,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.74,
+   "ew_mA": 227.6,
+   "rew": -4.301,
+   "saturated": true,
+   "core_dv_kms": -2.01
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4681.993,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.483,
+   "ew_mA": 183.6,
+   "rew": -4.407,
+   "saturated": true,
+   "core_dv_kms": -2.65
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4918.378,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.636,
+   "ew_mA": 214.0,
+   "rew": -4.361,
+   "saturated": true,
+   "core_dv_kms": -0.46
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4985.505,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.637,
+   "ew_mA": 232.3,
+   "rew": -4.332,
+   "saturated": true,
+   "core_dv_kms": 0.9
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5067.094,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.413,
+   "ew_mA": 108.6,
+   "rew": -4.669,
+   "saturated": true,
+   "core_dv_kms": 1.24
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5183.366,
+   "problem_class": "SATURATION_COG",
+   "holding": "solar_kpno_molecfit_corrected",
+   "depth": 0.663,
+   "ew_mA": 596.4,
+   "rew": -3.939,
+   "saturated": true,
+   "core_dv_kms": 1.24
   }
  ],
  "nlte_missing": [
@@ -45376,6 +45551,906 @@
   {
    "species": "Cu I",
    "wavelength_A": 3337.842
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3290.417
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3300.881
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3301.228
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3316.275
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3338.647
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3365.647
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3370.453
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3374.951
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3380.711
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3686.554
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3884.131
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3884.535
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3903.176
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 3920.656
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4043.486
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4165.775
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4227.94
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4505.999
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4555.919
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4671.702
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4673.577
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4681.993
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4758.433
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4812.947
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4832.244
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4851.262
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4854.987
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4873.304
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4901.426
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4906.566
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4912.92
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4915.831
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4918.378
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4926.423
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4931.555
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4931.698
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4937.22
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4937.974
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4943.025
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4953.725
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4973.696
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4974.154
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4985.138
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4985.505
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 4988.326
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5006.8
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5012.62
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5041.331
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5051.792
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5065.458
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5067.094
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5093.815
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5183.366
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5345.16
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5355.187
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5361.907
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5375.276
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5381.948
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5386.435
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5422.395
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5584.341
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5592.527
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5607.282
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5825.825
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5833.514
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 5995.587
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6083.085
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6097.323
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6105.747
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6107.408
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6114.491
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6154.221
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6186.88
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6204.257
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6216.938
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6257.837
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6273.348
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6305.972
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6326.465
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6357.419
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6377.838
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6393.959
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6414.561
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6418.157
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6423.885
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6437.597
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6466.245
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6475.426
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6484.404
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6484.417
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6517.316
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6567.962
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6576.151
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6577.082
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6624.289
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6758.858
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6824.749
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6837.493
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6894.806
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6928.592
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6937.547
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6939.098
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6948.796
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6957.869
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 6976.299
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7157.751
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7255.79
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7326.004
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7399.879
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7438.15
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7579.029
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7579.849
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7738.664
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7739.505
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7778.734
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7807.653
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7820.577
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7890.566
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 7988.162
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 8088.588
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 8192.233
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 8192.327
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 8402.905
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 8503.398
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 8511.065
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9226.737
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9331.896
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9339.715
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9473.005
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9512.266
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9610.883
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9670.172
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9688.619
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9732.126
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9735.803
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9813.205
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9813.325
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9817.397
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9827.978
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9830.796
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9837.837
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9850.505
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9858.725
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9861.28
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9864.136
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9868.094
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9870.801
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9881.463
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9883.709
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9883.967
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9892.94
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9894.344
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9905.09
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9905.213
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9916.417
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9917.951
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9925.588
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9938.773
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9938.996
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9959.968
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9960.349
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9981.378
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 9994.019
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10006.588
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10022.966
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10036.224
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10038.092
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10040.482
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10049.788
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10051.021
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10054.936
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10057.608
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10080.349
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10092.144
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10162.81
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10166.819
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10176.434
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10247.037
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10343.472
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10357.585
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10424.309
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10453.004
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10465.665
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10575.689
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10609.299
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10641.822
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10742.339
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10768.359
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10787.828
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10791.519
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10836.345
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10849.476
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10852.4
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10885.066
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10889.972
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10904.901
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10925.154
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10929.8
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10930.933
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10959.819
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10964.527
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10966.524
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10973.944
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10980.559
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 10983.675
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11009.932
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11027.387
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11035.978
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11098.352
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11100.529
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11114.772
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11121.558
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11123.149
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11124.755
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11125.453
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11126.755
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11133.556
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11156.492
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11173.081
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11180.071
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11190.534
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11202.717
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11208.424
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11218.317
+  },
+  {
+   "species": "Cu II",
+   "wavelength_A": 11227.208
   }
  ],
  "holdings": [
@@ -45384,16 +46459,22 @@
    "band": "near-UV",
    "lo_A": 3000.0,
    "hi_A": 3780.0,
-   "graded_lines": 4,
-   "served": 4,
-   "tested": 4,
-   "off_rest": [],
+   "graded_lines": 14,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 3290.417,
+     "dv_kms": 4.1
+    }
+   ],
    "not_served": [],
    "dv_kms": [
     -0.69,
     1.48,
     2.05,
-    0.73
+    0.73,
+    4.12
    ],
    "frame_median_dv_kms": 0.56,
    "frame_n_lines": 20,
@@ -45405,16 +46486,22 @@
    "band": "near-UV",
    "lo_A": 3000.0,
    "hi_A": 3780.0,
-   "graded_lines": 4,
-   "served": 4,
-   "tested": 4,
-   "off_rest": [],
+   "graded_lines": 14,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 3290.417,
+     "dv_kms": 4.5
+    }
+   ],
    "not_served": [],
    "dv_kms": [
     -1.0,
     1.03,
     1.69,
-    1.02
+    1.02,
+    4.46
    ],
    "frame_median_dv_kms": 0.69,
    "frame_n_lines": 20,
@@ -45426,7 +46513,7 @@
    "band": "VIS",
    "lo_A": 3780.0,
    "hi_A": 6910.0,
-   "graded_lines": 18,
+   "graded_lines": 107,
    "served": 5,
    "tested": 5,
    "off_rest": [
@@ -45457,11 +46544,46 @@
    "ok": true
   },
   {
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "band": "violet",
+   "lo_A": 3780.0,
+   "hi_A": 4200.0,
+   "graded_lines": 8,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 4022.6324,
+     "dv_kms": 3.8
+    },
+    {
+     "wavelength_A": 3884.131,
+     "dv_kms": 4.5
+    },
+    {
+     "wavelength_A": 3884.535,
+     "dv_kms": 4.2
+    }
+   ],
+   "not_served": [],
+   "dv_kms": [
+    3.77,
+    0.41,
+    4.49,
+    4.17,
+    -1.67
+   ],
+   "frame_median_dv_kms": 0.5,
+   "frame_n_lines": 20,
+   "frame_ok": true,
+   "ok": true
+  },
+  {
    "holding": "solar_kpno_molecfit_corrected",
    "band": "VIS",
    "lo_A": 3780.0,
    "hi_A": 6910.0,
-   "graded_lines": 18,
+   "graded_lines": 107,
    "served": 5,
    "tested": 5,
    "off_rest": [
@@ -45492,11 +46614,46 @@
    "ok": true
   },
   {
+   "holding": "solar_kpno_molecfit_corrected",
+   "band": "violet",
+   "lo_A": 3780.0,
+   "hi_A": 4200.0,
+   "graded_lines": 8,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 4022.6324,
+     "dv_kms": 4.2
+    },
+    {
+     "wavelength_A": 3884.131,
+     "dv_kms": 4.3
+    },
+    {
+     "wavelength_A": 3884.535,
+     "dv_kms": 4.3
+    }
+   ],
+   "not_served": [],
+   "dv_kms": [
+    4.23,
+    -0.04,
+    4.25,
+    4.31,
+    -1.44
+   ],
+   "frame_median_dv_kms": 0.57,
+   "frame_n_lines": 20,
+   "frame_ok": true,
+   "ok": true
+  },
+  {
    "holding": "solar_harps_molecfit_corrected",
    "band": "VIS",
    "lo_A": 3782.6,
    "hi_A": 6910.0,
-   "graded_lines": 18,
+   "graded_lines": 107,
    "served": 5,
    "tested": 5,
    "off_rest": [
@@ -45527,13 +46684,48 @@
    "ok": true
   },
   {
+   "holding": "solar_harps_molecfit_corrected",
+   "band": "violet",
+   "lo_A": 3782.6,
+   "hi_A": 4200.0,
+   "graded_lines": 8,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 4022.6324,
+     "dv_kms": 4.0
+    },
+    {
+     "wavelength_A": 3884.131,
+     "dv_kms": 4.3
+    },
+    {
+     "wavelength_A": 3884.535,
+     "dv_kms": 3.9
+    }
+   ],
+   "not_served": [],
+   "dv_kms": [
+    4.02,
+    0.69,
+    4.25,
+    3.94,
+    -0.76
+   ],
+   "frame_median_dv_kms": 1.07,
+   "frame_n_lines": 20,
+   "frame_ok": true,
+   "ok": true
+  },
+  {
    "holding": "solar_iag",
    "band": "red-optical",
    "lo_A": 6910.0,
    "hi_A": 9199.0,
-   "graded_lines": 2,
-   "served": 2,
-   "tested": 2,
+   "graded_lines": 28,
+   "served": 5,
+   "tested": 5,
    "off_rest": [],
    "not_served": [],
    "dv_kms": [
@@ -45550,9 +46742,9 @@
    "band": "red-optical",
    "lo_A": 6910.0,
    "hi_A": 9199.0,
-   "graded_lines": 2,
-   "served": 2,
-   "tested": 2,
+   "graded_lines": 28,
+   "served": 5,
+   "tested": 5,
    "off_rest": [],
    "not_served": [],
    "dv_kms": [
@@ -45569,9 +46761,9 @@
    "band": "red-optical",
    "lo_A": 6910.0,
    "hi_A": 9199.0,
-   "graded_lines": 2,
-   "served": 2,
-   "tested": 2,
+   "graded_lines": 28,
+   "served": 5,
+   "tested": 5,
    "off_rest": [],
    "not_served": [],
    "dv_kms": [
@@ -45588,11 +46780,19 @@
    "band": "NIR",
    "lo_A": 9199.0,
    "hi_A": 10000.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
-   "off_rest": [],
+   "graded_lines": 38,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 9226.737,
+     "dv_kms": -3.5
+    }
+   ],
    "not_served": [],
+   "dv_kms": [
+    -3.53
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 1,
    "frame_ok": true,
@@ -45603,11 +46803,19 @@
    "band": "NIR",
    "lo_A": 9199.0,
    "hi_A": 10010.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
-   "off_rest": [],
+   "graded_lines": 39,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 9226.737,
+     "dv_kms": -3.5
+    }
+   ],
    "not_served": [],
+   "dv_kms": [
+    -3.55
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 3,
    "frame_ok": true,
@@ -45618,11 +46826,28 @@
    "band": "NIR",
    "lo_A": 9199.0,
    "hi_A": 13000.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
-   "off_rest": [],
-   "not_served": [],
+   "graded_lines": 100,
+   "served": 3,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 9226.737,
+     "dv_kms": -3.6
+    }
+   ],
+   "not_served": [
+    {
+     "wavelength_A": 9331.896,
+     "why": "LookupError: no 1984 atlas or corrected coverage at 9331.896 A"
+    },
+    {
+     "wavelength_A": 9339.715,
+     "why": "LookupError: no 1984 atlas or corrected coverage at 9339.715 A"
+    }
+   ],
+   "dv_kms": [
+    -3.59
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 3,
    "frame_ok": true,
@@ -45633,11 +46858,19 @@
    "band": "NIR",
    "lo_A": 9800.0,
    "hi_A": 10796.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
-   "off_rest": [],
+   "graded_lines": 55,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 9830.796,
+     "dv_kms": 3.2
+    }
+   ],
    "not_served": [],
+   "dv_kms": [
+    3.17
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 1,
    "frame_ok": true,
@@ -45648,11 +46881,19 @@
    "band": "NIR",
    "lo_A": 10280.0,
    "hi_A": 10680.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
-   "off_rest": [],
+   "graded_lines": 8,
+   "served": 5,
+   "tested": 5,
+   "off_rest": [
+    {
+     "wavelength_A": 10343.472,
+     "dv_kms": 3.1
+    }
+   ],
    "not_served": [],
+   "dv_kms": [
+    3.15
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 0,
    "frame_ok": true,
@@ -45663,11 +46904,20 @@
    "band": "NIR",
    "lo_A": 11159.94,
    "hi_A": 13000.0,
-   "graded_lines": 0,
-   "served": 0,
-   "tested": 0,
+   "graded_lines": 7,
+   "served": 3,
+   "tested": 5,
    "off_rest": [],
-   "not_served": [],
+   "not_served": [
+    {
+     "wavelength_A": 11180.071,
+     "why": "LookupError: CRIRES+ Y (telluric-corrected) holds only 8 points near 11180.071 A (spans 11159.9-13489.5"
+    },
+    {
+     "wavelength_A": 11190.534,
+     "why": "LookupError: CRIRES+ Y (telluric-corrected) holds only 11 points near 11190.534 A (spans 11159.9-13489."
+    }
+   ],
    "frame_median_dv_kms": null,
    "frame_n_lines": 0,
    "frame_ok": true,
@@ -45768,7 +47018,7 @@
   }
  ],
  "literature_sweep": {
-  "recorded": 5,
+  "recorded": 14,
   "owed": [
    {
     "ion": "I",
@@ -45895,6 +47145,156 @@
    "lab_absent": [],
    "holdings": [
     "solar_iag",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "I",
+   "band": "violet",
+   "in_list": 21,
+   "set": 19,
+   "reference": 0,
+   "codex": 2,
+   "ungraded": 19,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_harps_molecfit_corrected",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "H",
+   "in_list": 0,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 0,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_h_rya1094",
+    "solar_crires_plus_h_rya1232"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "J-edge",
+   "in_list": 0,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 0,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_j_rya1219"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "K",
+   "in_list": 0,
+   "set": 0,
+   "reference": 0,
+   "codex": 0,
+   "ungraded": 0,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_k_rya1219"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "NIR",
+   "in_list": 100,
+   "set": 0,
+   "reference": 0,
+   "codex": 100,
+   "ungraded": 0,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_crires_plus_j_rya1219",
+    "solar_crires_plus_y_rya794",
+    "solar_crires_plus_y_wide_rya1054",
+    "solar_iag",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "VIS",
+   "in_list": 1136,
+   "set": 1047,
+   "reference": 0,
+   "codex": 89,
+   "ungraded": 1047,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_harps_molecfit_corrected",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "near-UV",
+   "in_list": 10,
+   "set": 0,
+   "reference": 0,
+   "codex": 10,
+   "ungraded": 0,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "red-optical",
+   "in_list": 650,
+   "set": 624,
+   "reference": 0,
+   "codex": 26,
+   "ungraded": 624,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_iag",
+    "solar_kpno_kurucz2005_corrected",
+    "solar_kpno_molecfit_corrected"
+   ]
+  },
+  {
+   "ion": "II",
+   "band": "violet",
+   "in_list": 7,
+   "set": 1,
+   "reference": 0,
+   "codex": 6,
+   "ungraded": 1,
+   "lab_table": 0,
+   "lab_unadopted": [],
+   "lab_absent": [],
+   "holdings": [
+    "solar_harps_molecfit_corrected",
     "solar_kpno_kurucz2005_corrected",
     "solar_kpno_molecfit_corrected"
    ]

@@ -17,6 +17,7 @@ from fractions import Fraction
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 ACC = {"AAA": 0.3, "AA": 1, "A+": 2, "A": 3, "B+": 7, "B": 10, "C+": 18, "C": 25, "D+": 40, "D": 50, "E": 100}
 COLS = ["wavelength_obs_A", "wavelength_ritz_A", "fik", "gi", "aki_s-1", "nist_grade",
         "ref_transition_probability", "ref_line", "ei_ek_raw", "ei_eV", "log_gf", "nist_acc_pct", "wavelength_A"]
@@ -24,7 +25,8 @@ CLOSE_DEX = 0.08     # NIST prints log gf and A to two figures on the weak lines
 
 
 def main(raw: str, el: str, ion: str) -> None:
-    out, bad = [], []
+    from pipeline.gf_grades import GRADED_NIST_CLASSES
+    out, bad, dropped = [], [], []
     for r in csv.DictReader(open(raw), delimiter="\t"):
         v = {k: (x or "").strip('="') for k, x in r.items() if k}
         if not v["log_gf"] or not v["Aki(s^-1)"]:
@@ -37,7 +39,10 @@ def main(raw: str, el: str, ion: str) -> None:
         gi, gk = (2 * float(Fraction(v[j])) + 1 for j in ("J_i", "J_k"))
         gfa = 1.4992e-16 * w * w * gk * a
         if abs(math.log10(gfa) - gf) > CLOSE_DEX:
-            bad.append((w, gf, round(math.log10(gfa), 3)))
+            # a graded row that does not close is a corrupt pull: stop. An ungraded (D/E) row
+            # carries no sigma and grades nothing: it is left out and listed (RYA-729, Cu II).
+            (bad if v["Acc"] in GRADED_NIST_CLASSES else dropped).append(
+                (w, v["Acc"], gf, round(math.log10(gfa), 3)))
             continue
         ei, ek = (float(v[k].strip("[]()?")) for k in ("Ei(eV)", "Ek(eV)"))
         out.append([f"{w:.4f}", f"{rz or w:.4f}", f"{gfa / gi:.4e}", gi, a, v["Acc"], v["tp_ref"], v["line_ref"],
@@ -52,8 +57,9 @@ def main(raw: str, el: str, ion: str) -> None:
     p.with_suffix("").with_suffix(".prov.json").write_text(json.dumps({
         "ticket": "RYA-1268", "source": "NIST Atomic Spectra Database (ASD), lines", "species": f"{el} {ion}",
         "access": "ASD lines form, tab-delimited export, 2026-12-28", "raw": str(Path(raw)), "band_A": [3000.0, 25000.0],
-        "fik": "recomputed from A_ki; gi = 2 J_i + 1", "n_graded": len(out)}, indent=2) + "\n")
-    print(f"{el} {ion}: {len(out)} rows -> {p.name}")
+        "fik": "recomputed from A_ki; gi = 2 J_i + 1", "n_graded": len(out),
+        "dropped_ungraded_not_closing": dropped}, indent=2) + "\n")
+    print(f"{el} {ion}: {len(out)} rows -> {p.name}; ungraded rows that do not close, left out: {dropped}")
 
 
 if __name__ == "__main__":
