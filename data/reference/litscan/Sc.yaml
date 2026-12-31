@@ -4,7 +4,7 @@
 # Band = anchor +/- sigma, DEVIATE at 2 sigma (Si/Al rule). Anchor: AG26 changed this element (AGSS21 3.14 +/- 0.04 -> AG26 3.13 +/- 0.04) (RYA-1251).
 element: Sc
 ion: I
-ions: [I, II]
+ions: [I, II, III, IV, V]   # III-V: every-line pass (theoretical-gf lines only; no solar study uses them)
 source_of_truth: RYA-1268
 scale: as adopted by AG26 (3L+1N)
 entries:
@@ -109,3 +109,27 @@ literature_sweep:
       band: K
       searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
       result: 'No published solar analysis uses a K-band Sc II line. The 4 lines in canonical_gf carry calculated gf with no uncertainty.'
+    - ion: III
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No solar study measures Sc III, a trace ion in the photosphere; its canonical_gf lines start at 13.9 eV and carry calculated gf with no uncertainty. Measured by the Sc theoretical set with the detection gate.'
+    - ion: III
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No solar study measures Sc III, a trace ion in the photosphere; its canonical_gf lines start at 13.9 eV and carry calculated gf with no uncertainty. Measured by the Sc theoretical set with the detection gate.'
+    - ion: IV
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No solar study measures Sc IV, a trace ion in the photosphere; its canonical_gf lines start at 53.3 eV and carry calculated gf with no uncertainty. Measured by the Sc theoretical set with the detection gate.'
+    - ion: IV
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No solar study measures Sc IV, a trace ion in the photosphere; its canonical_gf lines start at 53.3 eV and carry calculated gf with no uncertainty. Measured by the Sc theoretical set with the detection gate.'
+    - ion: V
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No solar study measures Sc V, a trace ion in the photosphere; its canonical_gf lines start at 29.0 eV and carry calculated gf with no uncertainty. Measured by the Sc theoretical set with the detection gate.'
+    - ion: V
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No solar study measures Sc V, a trace ion in the photosphere; its canonical_gf lines start at 29.0 eV and carry calculated gf with no uncertainty. Measured by the Sc theoretical set with the detection gate.'
