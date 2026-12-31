@@ -47,7 +47,7 @@ from rya1354_solver_smoke import sha  # noqa: E402
 import rya1395_hydrogenic_rwfn as HYD  # noqa: E402
 import numpy as np  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-s0-v2f'
+SCHEMA = 'rya1436.fe1-s0-v2g'
 NSCF = 500
 Z = 26
 RNT = math.exp(-65 / 16) / Z   # GRASP's own default first point, exp(-65/16)/Z (v2: /8 copied from O stalled 1s at 1.8e-6)
@@ -334,6 +334,25 @@ def step(a, receipt, seq, k, previous, binding):
     return out
 
 
+def e1_unlabelled(a, receipt, seq):
+    """v2f: with lsj.lbl present rtransition stops at the 101st level of a block ('INCORRECT INPUT ... lsj.lbl
+    inconsistent': its fused 3-digit level field; the label energies agree to 1e-9 Ha) and leaves a partial .t that
+    the shared transitions() guard accepts. Rerun rtransition on a copy without the label files; levels are
+    labelled downstream by (Pos, J) from state.lsj.lbl."""
+    src = a.out / f'E1_{seq}'
+    dst = a.out / f'E1_{seq}_unlabelled'
+    shutil.copytree(src, dst)
+    for name in ('lower.lsj.lbl', 'upper.lsj.lbl', 'lower.upper.t', 'lower.upper.t.lsj'):
+        (dst / name).unlink(missing_ok=True)
+    stdin = (src / 'rtransition.stdin').read_text()
+    rec = timed(a.grasp_bin / 'rtransition', stdin, dst, 3600, MEM_CAP_BYTES)
+    if 'INCORRECT INPUT' in (dst / 'rtransition.stdout').read_text():
+        raise ValueError(f'E1_{seq}_unlabelled: rtransition still refused')
+    rows = sum(1 for l in open(dst / 'lower.upper.t') if ' C ' in l)
+    receipt['transitions'][seq + '_unlabelled'] = dict(native=rec, rows=rows,
+                                                       labelled_run_refused='INCORRECT INPUT' in (src / 'rtransition.stdout').read_text())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--grasp-bin', type=Path, required=True)
@@ -372,6 +391,7 @@ def main():
             ci[seq] = mine[-1]
         for seq in ('odd_shared', 'odd_own'):
             receipt['transitions'][seq] = transitions(a.grasp_bin, ci['even'], ci[seq], a.out / f'E1_{seq}', 'E1', False)
+            e1_unlabelled(a, receipt, seq)
         receipt['status'] = 'S0_COMPLETED_REVIEW_REQUIRED'
     except BudgetExceeded as exc:
         receipt.update(status='MEASURED_STOP_REVIEW_REQUIRED', stopped=str(exc))
