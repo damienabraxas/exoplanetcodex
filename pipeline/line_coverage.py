@@ -284,6 +284,9 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
     cited_3d = {ion: _cited_3d_waves(symbol, ion, star,
                                      [l["wavelength_air_A"] for l in lines if l["ion"] == ion])
                 for ion in {l["ion"] for l in lines}}
+    for ion in {l["ion"] for l in lines}:
+        nd_cache.update(_no_cited_1d(symbol, ion, star,
+                                     [l["wavelength_air_A"] for l in lines if l["ion"] == ion]))
 
     out_rows, sections = [], {}
     for ln, tol in zip(lines, _match_tolerances(lines)):
@@ -462,7 +465,8 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
             hit = [why for x, why in nd.items()
                    if min(abs(x - w), abs(x - rep_w)) <= MATCH_A]
             if hit:
-                return HELD, "ENGINE-A grid: not derivable: " + hit[0][:110]
+                return HELD, (hit[0] if hit[0] == NO_CITED_1D
+                              else "ENGINE-A grid: not derivable: " + hit[0][:110])
         # the correction is applied to an accepted LTE abundance; a line whose LTE fit was
         # excluded in every cell has none (RYA-730)
         want = [w, rep_w] + merged_lines.components(species, w, ep)
@@ -509,6 +513,25 @@ def _cited_3d_waves(symbol: str, ion: str, star: str, waves: list[float]) -> lis
         return [float(w) for w in snt.deltas(symbol, ion, waves, "3D", star=star)]
     except Exception:
         return []
+
+
+NO_CITED_1D = "no cited 1D NLTE correction exists for this line"
+
+
+def _no_cited_1d(symbol: str, ion: str, star: str, waves: list[float]) -> dict[str, dict]:
+    """{ion: {line: reason}} when the element's only 1D NLTE source is a published table.
+
+    RYA-1268: Zn has no departure grid; its corrections are Grevesse+2015's, for the five lines
+    they used. A line outside a paper's table has no value to look up, as for the cited 3D ones.
+    An element with its own grid returns nothing here: there a missing line is owed."""
+    from config.constants import NLTE_CORRECTION_ELEMENTS
+    from pipeline import solar_nlte_tables as snt
+    if NLTE_CORRECTION_ELEMENTS.get(symbol) or not any(
+            "1D" in d["legs"] for d in snt.declarations(symbol, ion, star)):
+        return {}
+    have = [float(w) for w in snt.deltas(symbol, ion, waves, "1D", star=star)]
+    return {ion: {float(w): NO_CITED_1D for w in waves
+                  if not any(abs(w - h) <= MATCH_A for h in have)}}
 
 
 def _digest(ledger: dict) -> str:

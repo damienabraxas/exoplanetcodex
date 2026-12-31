@@ -4,7 +4,7 @@
 # Band = anchor +/- sigma, DEVIATE at 2 sigma (Si/Al rule). Anchor: AG26 unchanged from AGSS21; AGSS21 kept (RYA-1251).
 element: Zn
 ion: I
-ions: [I]
+ions: [I, II, III]   # II/III: every-line pass (NIST and theoretical-gf lines only; no solar study uses them)
 source_of_truth: RYA-1268
 scale: as adopted by AGSS21 (Grevesse et al. 2015 (A&A 573, A27))
 entries:
@@ -19,7 +19,7 @@ entries:
     value: 4.55
     sigma: 0.11
     role: corroborating
-    note: Lodders quality flag B-.
+    note: Lodders quality flag B-. Adopted from Sitnova+2022 (1D NLTE; 4722/4810/6362, laboratory gf), not from Grevesse+2015; sigma widened to 0.11 for the lack of 3D NLTE.
   - source: Amarsi & Grevesse 2026
     citation: Solar chemical composition, arXiv 2608.23155, Table 3
     value: 4.56
@@ -36,4 +36,89 @@ range:
   derivation: best-external-plus-sigma
   is_statistical_spread: false
 verification_owed:
-  - Minimum anchor only; the element's literature sweep adds per-band references.
+  - Per-band references recorded 2026-12-28 (literature_sweep below).
+literature_sweep:
+  # RYA-1268 (2026-12-28). Read in the local papers: AGSS21, AG26, Grevesse+2015 (Sect. 4.2, 5.2, Table 1),
+  # Lodders+2025, Sitnova+2022 (Sect. 4.1, Table 4), Takeda+2005, Roederer & Lawler 2012 (Table 2), Elgueta+2024/2026,
+  # Matsunaga+2026, Melendez & Barbuy 1999. NIST ASD Zn I and Zn II fetched 2026-12-28.
+  # Isotopes and hyperfine: no isotope-shift data exist and hyperfine splitting is negligible (Heiter+2021 B.20).
+  # Damping: Turbospectrum computes p-s and p-d broadening itself; the fallback on 11054/13053 is worth < 0.01 dex.
+  # Also read: Heiter+2021, Duffau+2017, Barbuy+2015 (abstract), Roederer & Barklem 2018, Elgueta+2024.
+  # Not held: Liu+2011 (A&A 536 A51, R-matrix Zn I gf, 3443 transitions), Biemont & Godefroid 1980, Kerkhoff+1980 (values taken from Grevesse+2015 and Roederer & Lawler 2012).
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No published solar analysis uses a near-UV Zn I line. 3302.58 is measured in metal-poor stars (Sitnova+2022, Roederer & Barklem 2018), as is the 3075.90 intercombination line (Sitnova+2022). 3282/3302/3345 carry laboratory gf (Roederer & Lawler 2012 Table 2: Kerkhoff+1980 lifetimes) and are strong in the Sun: measured and reported, never a headline.'
+    - ion: I
+      band: violet
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No published solar analysis uses a Zn I line in 3780-4200 A. canonical_gf holds one, 3965.43 (log gf -2.47, EP 5.80), in the Ca II H wing: measured with the detection gate.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Zn_band_diagnostics.csv
+    - ion: I
+      band: VIS
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: '4722.15, 4810.53 and 6362.34 are the visible lines of AGSS21 (Grevesse+2015: 3D+NLTE 4.655, 4.610, 4.521; weight 1 each), Sitnova+2022 and Takeda+2005. 4680.13 is used by Sitnova+2022 for other stars, not for the Sun. gf: 4680/4722/4810 Roederer & Lawler 2012 (laboratory); 6362 NIST C. Trap: 6362 lies in the broad Ca I 6362 autoionisation feature (Sitnova+2022 fit it) with weak CN on it (Barbuy+2015, Duffau+2017); Heiter+2021 rate gf reliable but the line partly blended. 3D: Grevesse+2015 warn that 4722 and 4810 read about 0.1 dex higher in 3D than in any 1D model.'
+    - ion: I
+      band: red-optical
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No published solar analysis uses a red-optical Zn I line. All eight in canonical_gf carry calculated gf with no uncertainty: measured by the Zn theoretical set.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Zn_band_diagnostics.csv
+    - ion: I
+      band: NIR
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: '11054.25 is an AGSS21 line (Grevesse+2015: 3D+NLTE 4.467, weight 1); gf NIST C. Melendez & Barbuy 1999 list it with an astrophysical gf (-0.50), which is not adopted because it assumes the solar abundance.'
+    - ion: I
+      band: J
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: '13053.63 is an AGSS21 line with the highest weight of the five (Grevesse+2015: 3D+NLTE 4.541, weight 2). Elgueta+2026 select it as the one J-band Zn line for G dwarfs, and Matsunaga+2026 use it in solar analogs, noting it is weak. No published gf uncertainty exists for it (Biemont & Godefroid 1980 calculation, +0.32; canonical +0.34). Elgueta+2024 refit it on Cepheids: +0.329, star-to-star scatter 0.176 (35 spectra); astrophysical, so a check and not a grade. 13150.53 and 13196.62 are used by no study.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Zn_band_diagnostics.csv
+    - ion: I
+      band: H
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: 'No published solar analysis uses an H-band Zn I line, and canonical_gf holds none inside the covered range (14038.70 falls between the CRIRES+ J and H arms).'
+    - ion: I
+      band: K
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: 'No published solar analysis uses a K-band Zn I line. The three in canonical_gf carry calculated gf with no uncertainty: measured by the Zn theoretical set.'
+      diagnostic: data/audit/orchestrator_prepare/solar_Zn_band_diagnostics.csv
+    - ion: II
+      band: near-UV
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades no Zn II line in this band.'
+    - ion: II
+      band: violet
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades Zn II lines here from levels at 10.97-12.60 eV: added to the Zn NIST set and measured with the detection gate.'
+    - ion: II
+      band: VIS
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades Zn II lines here from levels at 10.97-12.60 eV: added to the Zn NIST set and measured with the detection gate.'
+    - ion: II
+      band: red-optical
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades Zn II lines here from levels at 10.97-12.60 eV: added to the Zn NIST set and measured with the detection gate.'
+    - ion: II
+      band: NIR
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades no Zn II line in this band.'
+    - ion: II
+      band: J
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades no Zn II line in this band.'
+    - ion: II
+      band: H
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades no Zn II line in this band.'
+    - ion: II
+      band: K
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2024, Elgueta+2026 (A&A 710 A111), Elgueta+2026 (arXiv 2602.14294), Matsunaga+2026 (arXiv 2604.00981), Melendez & Barbuy 1999, NIST ASD]
+      result: 'No solar study measures Zn II here. Grevesse+2015: zinc is mostly neutral in the photosphere, and only Zn I is used. The solar and stellar Zn II work uses 2025 and 2062 A (Sitnova+2022, Roederer & Barklem 2018), below our 3000 A limit. NIST grades no Zn II line in this band.'
+    - ion: III
+      band: VIS
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No solar study measures Zn III, a trace ion in the photosphere. The Kurucz lines in canonical_gf (no gf uncertainty) are measured by the Zn theoretical set with the detection gate.'
+    - ion: III
+      band: red-optical
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Sitnova+2022, Takeda+2005, Roederer & Lawler 2012, NIST ASD]
+      result: 'No solar study measures Zn III, a trace ion in the photosphere. The Kurucz lines in canonical_gf (no gf uncertainty) are measured by the Zn theoretical set with the detection gate.'

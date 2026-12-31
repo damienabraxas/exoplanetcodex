@@ -1,0 +1,13 @@
+{
+  "ticket": "RYA-1268",
+  "source": "NIST Atomic Spectra Database (ASD), lines",
+  "species": "Zn II",
+  "access": "ASD lines form, tab-delimited export, 2026-12-28",
+  "raw": "data/audit/zn/nist_asd_Zn_II_raw_20261228.tsv",
+  "band_A": [
+    3000.0,
+    25000.0
+  ],
+  "fik": "recomputed from A_ki; gi = 2 J_i + 1",
+  "n_graded": 11
+}
