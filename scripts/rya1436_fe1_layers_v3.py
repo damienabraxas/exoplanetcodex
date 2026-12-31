@@ -42,7 +42,7 @@ from rya1354_solver_smoke import sha  # noqa: E402
 import rya1395_hydrogenic_rwfn as HYD  # noqa: E402
 import numpy as np  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-layers-v3'
+SCHEMA = 'rya1436.fe1-layers-v3b'
 REFS = {'even': ['3d6.4s2', '3d7.4s1', '3d8'], 'odd': ['3d6.4s1.4p1', '3d7.4p1']}
 LAYERS = {'n5': dict(active='5s,5p,5d,4f', new=['5d', '4f']),
           'n6': dict(active='6s,6p,6d,5f,5g', new=['6s', '6p', '6d', '5f', '5g'])}
@@ -164,8 +164,8 @@ def mcdhf(a, receipt, layer, parity, prev, state):
     ang = sum(p.stat().st_size for p in out.glob('mcp.*'))
     case['angular_bytes'] = ang
     state['angular_per_n2'] = max(state.get('angular_per_n2', 0), ang / case['sum_n2'])
-    for i, d in enumerate(prev):
-        os.link(d, out / f'prev{i}.w')
+    for i, d in enumerate(prev):   # v3 FAILED_RETAINED: hard link across filesystems (s0 on /mnt/codex-data)
+        shutil.copyfile(d, out / f'prev{i}.w')
     case['estimate_sources'] = [str(d) for d in prev]
     run('rwfnestimate', f'n\nn\n\ny\nn\ny\n{S0.GRID}' + ''.join(f'1\nprev{i}.w\n*\n' for i in range(len(prev)))
         + '2\n*\n3\n*\nn\n')
