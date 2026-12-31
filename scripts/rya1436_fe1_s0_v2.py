@@ -45,9 +45,10 @@ from rya1354_two_method_summary import scf_diagnostics  # noqa: E402
 from rya1354_triplet_correlation import transitions  # noqa: E402
 from rya1354_solver_smoke import sha  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-s0-v2'
+SCHEMA = 'rya1436.fe1-s0-v2b'
 NSCF = 500
-RNT = math.exp(-65 / 16) / 8
+Z = 26
+RNT = math.exp(-65 / 16) / Z   # GRASP's own default first point, exp(-65/16)/Z (v2: /8 copied from O stalled 1s at 1.8e-6)
 H = 0.03125
 N = 439
 ACCY = .0625 ** 6
@@ -216,7 +217,7 @@ def step(a, receipt, seq, k, previous, binding):
     blk = blocks(out / 'rcsf.out')
     case['blocks'] = {lab: n for lab, n in blk}
     case['csfs'] = sum(n for _, n in blk)
-    run('rnucleus', '26\n0\n0\n0\n0\n0\n')
+    run('rnucleus', f'{Z}\n0\n0\n0\n0\n0\n')
     run('rangular', 'y\n')
     if not previous:
         run('rwfnestimate', f'n\nn\n\ny\nn\ny\n{GRID}2\n*\n3\n*\nn\n')
