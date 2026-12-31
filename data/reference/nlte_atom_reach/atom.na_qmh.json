@@ -1,0 +1,48 @@
+{
+  "atom": "atom.na_qmh",
+  "element": "NA",
+  "md5": "8297b392587941eaece3dfc9626f23be",
+  "sha256": "444259bc15749e33cb6ea781f16b275a7691cb246e39be6d9c6d523b14bc19c3",
+  "n_levels_declared": 290,
+  "n_bb_declared": 584,
+  "n_bb_parsed": 584,
+  "n_continua_declared": 289,
+  "n_cross_stage_bb": 0,
+  "highest_level_index_in_any_bb": 170,
+  "stages": [
+    {
+      "ion_stage": 1,
+      "n_levels": 139,
+      "level_index_lo": 1,
+      "level_index_hi": 139,
+      "energy_eV_lo": 0.0,
+      "energy_eV_hi": 5.1051,
+      "n_bb_both": 443,
+      "n_bb_any": 443,
+      "nlte_capable": true
+    },
+    {
+      "ion_stage": 2,
+      "n_levels": 150,
+      "level_index_lo": 140,
+      "level_index_hi": 289,
+      "energy_eV_lo": 5.1391,
+      "energy_eV_hi": 52.2704,
+      "n_bb_both": 141,
+      "n_bb_any": 141,
+      "nlte_capable": true
+    },
+    {
+      "ion_stage": 3,
+      "n_levels": 1,
+      "level_index_lo": 290,
+      "level_index_hi": 290,
+      "energy_eV_lo": 52.498,
+      "energy_eV_hi": 52.498,
+      "n_bb_both": 0,
+      "n_bb_any": 0,
+      "nlte_capable": false
+    }
+  ],
+  "measured_at": "2026-12-29T18:07:15Z"
+}

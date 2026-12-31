@@ -141,3 +141,16 @@ tables:
     model: bergemann
     bibliography_key: scott2015
     citation: "Scott et al. 2015, A&A 573 A26, Table 1 (disk-centre EWs): 3D LTE plus the 1D NLTE correction computed for them by Bergemann (S_H = 1), minus MARCS LTE; not a consistent 3D NLTE solution (RYA-730). Bergemann et al. 2019 (A&A 631 A80, consistent 3D NLTE, flux) quote +0.15 for the higher-excitation lines and +0.22 for the resonance lines, with no per-line table"
+  - element: Zn
+    ions: [I]
+    star: solar
+    source: data/reference/zn_grevesse2015/zn_grevesse2015_lines.csv
+    species_column: species
+    wavelength_column: wavelength_air_A
+    canonical_id_column: canonical_line_id
+    match_tol_A: 0.01
+    baseline: A_marcs_lte
+    legs: {1D: A_marcs_nlte, 3D: A_3d_nlte}
+    model: takeda
+    bibliography_key: grevesse2015_heavy
+    citation: "Grevesse, Scott, Asplund & Sauval 2015, A&A 573 A27, Table 1 (disc-centre EWs): 3D LTE plus the 1D NLTE correction computed for them by Takeda (Takeda+2005 atom, S_H = 0.3), minus MARCS LTE; not a consistent 3D NLTE solution, and no such solution is published for Zn. Sitnova+2022 (quantum-mechanical H collisions) finds similar 1D corrections: -0.06, -0.08, -0.02 at 4722, 4810, 6362"
