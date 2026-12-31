@@ -47,7 +47,7 @@ from rya1354_solver_smoke import sha  # noqa: E402
 import rya1395_hydrogenic_rwfn as HYD  # noqa: E402
 import numpy as np  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-s0-v2e'
+SCHEMA = 'rya1436.fe1-s0-v2f'
 NSCF = 500
 Z = 26
 RNT = math.exp(-65 / 16) / Z   # GRASP's own default first point, exp(-65/16)/Z (v2: /8 copied from O stalled 1s at 1.8e-6)
@@ -357,14 +357,18 @@ def main():
                                                                   for l, c, v in st] for s, st in STEPS.items()},
                    steps={}, transitions={}, stopped=None)
     try:
-        even_mr, ci = None, {}
+        even_mr, odd_4p, ci = None, None, {}
         for seq in ('even', 'odd_shared', 'odd_own'):
-            shared = [] if seq == 'even' else [even_mr]   # odd starts from the even MR step (shared core)
+            # odd starts from the even MR step (shared core). v2e FAILED_RETAINED: odd_own from a TF 4p collapsed
+            # 4p to an NNP-9 root and dragged 3d/4s (0.80/0.52 Ha); odd_own now refines the shared-core 4p.
+            shared = {'even': [], 'odd_shared': [even_mr], 'odd_own': [odd_4p, even_mr]}[seq]
             mine = []
             for k in range(len(STEPS[seq])):
                 mine.append(step(a, receipt, seq, k, list(reversed(mine)) + shared, binding))   # newest first
             if seq == 'even':
                 even_mr = mine[0]
+            if seq == 'odd_shared':
+                odd_4p = mine[0]
             ci[seq] = mine[-1]
         for seq in ('odd_shared', 'odd_own'):
             receipt['transitions'][seq] = transitions(a.grasp_bin, ci['even'], ci[seq], a.out / f'E1_{seq}', 'E1', False)
