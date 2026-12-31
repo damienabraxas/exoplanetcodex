@@ -121,7 +121,60 @@ def lawler2018(pdf: Path) -> pd.DataFrame:
                     doi="10.3847/1538-4365/aac773", vizier="")
 
 
+def lawler2019(pdf: Path) -> pd.DataFrame:
+    """Lawler et al. 2019, ApJS 241, 21, Table 3 -- Sc I + Sc II, A +/- dA and log gf +/- unc.
+
+    The table prints no species. Each row is assigned by the VALD row that carries the paper's
+    own code (LHSNWC) at the same wavelength (+/-0.05 A) AND lower level (+/-0.005 eV): Sc I and
+    Sc II levels are counted from their own ground states, so the energy alone cannot decide.
+    """
+    num = r"([\d,]+\.\d*)"
+    pat = re.compile(rf"^\s*(\d{{4,5}}\.\d{{3}})\s+{num}\s+(od|ev)\s+([\w.]+)\s+{num}\s+(od|ev)\s+([\d.]+)\s+"
+                     r"([\d.]+)\s*±\s*([\d.]+)\s+([+-]\d+\.\d+)\s*±\s*(\d\.\d+)", re.M)
+    raw = "".join(" " if "" <= ch <= "" else ch for ch in _text(pdf, range(7, 12)))
+    rows = [m.groups() for m in pat.finditer(raw)]
+    d = pd.DataFrame(rows, columns=["wl", "Eup", "pu", "Jup", "Elow", "pl", "Jlow", "A", "dA", "loggf", "unc"])
+    for c in ["Eup", "Elow"]:
+        d[c] = d[c].str.replace(",", "")
+    # two rows print the upper J as "U2P" (4054.540, 4082.390); J_upper is not used downstream
+    d["Jup"] = pd.to_numeric(d.Jup, errors="coerce")
+    d = d.drop(columns=["pu", "pl"]).apply(pd.to_numeric)
+    assert len(d) == 259, len(d)  # the abstract: "The BFs for 259 lines"
+    assert (d.Eup > d.Elow).all()
+    # Resolvers, in order: (1) the VALD row with the paper's code LHSNWC; (2) canonical_gf at the
+    # same wavelength and lower level (the weak lines new in 2019 sit below the VALD extract's depth
+    # cut); (3) an upper level above the Sc I ionisation limit (52,922.0 cm-1, NIST) can only be Sc II.
+    v = pd.read_csv(VALD)
+    v = v[v.species.isin(["Sc I", "Sc II"]) & (v.gf_ref_code == "LHSNWC")]
+    cg = pd.read_csv(ROOT / "data" / "linelists" / "canonical_gf.csv",
+                     usecols=["species", "wavelength_air_A", "excitation_potential_eV"])
+    cg = cg[cg.species.isin(["Sc I", "Sc II"])]
+    sp, how = [], []
+    for r in d.itertuples():
+        el = r.Elow / CM_PER_EV
+        s = sorted(set(v[((v.wavelength_air_A - r.wl).abs() <= 0.05) & ((v.ep_eV - el).abs() <= 0.005)].species))
+        h = "vald_LHSNWC"
+        if not s:
+            s = sorted(set(cg[((cg.wavelength_air_A - r.wl).abs() <= 0.05)
+                              & ((cg.excitation_potential_eV - el).abs() <= 0.01)].species))
+            h = "canonical_gf"
+        if not s and r.Eup > 52922.0:
+            s, h = ["Sc II"], "upper_level_above_ScI_limit"
+        sp.append(s[0] if len(s) == 1 else ("AMBIGUOUS" if s else ""))
+        how.append(h if len(s) == 1 else "")
+    d["species"], d["species_from"] = sp, how
+    assert not (d.species == "AMBIGUOUS").any(), d[d.species == "AMBIGUOUS"]
+    print("  Sc species resolved by:", d[d.species != ""].species_from.value_counts().to_dict())
+    print(f"  {(d.species == 'Sc I').sum()} Sc I, {(d.species == 'Sc II').sum()} Sc II; unassigned "
+          f"(dropped): {d[d.species == ''].wl.tolist()}")
+    d = d[d.species != ""]
+    return d.assign(paper="lawler2019_sc", wavelength_air_A=d.wl, ep_eV=(d.Elow / CM_PER_EV).round(4),
+                    j_lower=d.Jlow, ep_upper_eV=(d.Eup / CM_PER_EV).round(4), A_1e6_s=d.A, dA_1e6_s=d.dA,
+                    loggf_sigma_dex=d.unc, doi="10.3847/1538-4365/ab08ef", vizier="")
+
+
 PAPERS = {"bw2006_ti1": ("BlackwellWhitehead_2006_MNRAS_373_1603_TiI_IR.pdf", bw2006),
+          "lawler2019_sc": ("Lawler_2019_ApJS_241_21_ScI_ScII.pdf", lawler2019),
           "bw2011_mn1": ("BlackwellWhitehead_2011_AA_525_A44_MnI_IR.pdf", bw2011),
           "denhartog2021_ca1": ("DenHartog_2021_ApJS_255_27_CaI.pdf", denhartog2021),
           "lawler2018_co2": ("Lawler_2018_CoII_1806.00581.pdf", lawler2018)}
@@ -129,8 +182,11 @@ PAPERS = {"bw2006_ti1": ("BlackwellWhitehead_2006_MNRAS_373_1603_TiI_IR.pdf", bw
 
 def main() -> None:
     src = Path(sys.argv[1])
+    only = set(sys.argv[2:])          # optional: parse only these keys
     OUT.mkdir(parents=True, exist_ok=True)
     for key, (fn, parse) in PAPERS.items():
+        if only and key not in only:
+            continue
         d = parse(src / fn)[COLS]
         d.to_csv(OUT / f"{key}.csv", index=False)
         print(f"{key}: {len(d)} rows, {d.wavelength_air_A.min():.0f}-{d.wavelength_air_A.max():.0f} A")

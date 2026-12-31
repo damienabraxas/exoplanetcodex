@@ -68,6 +68,7 @@ CITE = {"wood2013_ti2": "Wood et al. 2013 (ApJS 208, 27)", "lawler2014_v1": "Law
         "bw2011_mn1": "Blackwell-Whitehead et al. 2011 (A&A 525, A44)",
         "denhartog2021_ca1": "Den Hartog et al. 2021 (ApJS 255, 27)",
         "lawler2018_co2": "Lawler et al. 2018 (ApJS 238, 7)",
+        "lawler2019_sc": "Lawler et al. 2019 (ApJS 241, 21)",
         "gurell2010_cr2": "Gurell et al. 2010 (A&A 511, A68)",
         "nilsson2006_cr2": "Nilsson et al. 2006 (A&A 445, 1165)",
         # RYA-728: journal machine-readable table / hand transcription of a scanned table

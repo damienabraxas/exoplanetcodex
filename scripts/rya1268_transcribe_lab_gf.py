@@ -5,9 +5,9 @@ The Asplund-cited solar tables print no gf error; the lab papers they cite do, a
 probability A +/- dA. sigma_dex = log10(1 + dA/A), the bridge pipeline.gf_grades.nist_sigma_dex
 uses for a NIST percent class. The tables are the papers' own machine-readable versions, mirrored
 free by CDS VizieR (vendored under data/reference/lab_gf_tables/vizier/ with their ReadMe; the
-arXiv copies carry only a 5-row stub). Not on VizieR: Lawler+2019 Sc, Lawler+2013 Ti I -- their
-gf reach us through VALD (codes LHSNWC / LGWSC). Papers whose free PDF prints the full table
-(Blackwell-Whitehead+2006 Ti I IR, +2011 Mn I IR, Den Hartog+2021 Ca I, Lawler+2018 Co II) are
+arXiv copies carry only a 5-row stub). Not on VizieR: Lawler+2013 Ti I -- its gf reaches us
+through VALD (code LGWSC). Papers whose free PDF prints the full table (Blackwell-Whitehead+2006
+Ti I IR, +2011 Mn I IR, Den Hartog+2021 Ca I, Lawler+2018 Co II, Lawler+2019 Sc I/II) are
 parsed by rya1268_parse_lab_pdfs.py into transcribed/ and appended here.
 Output: data/reference/lab_gf_tables/lab_gf_lines.csv
 """

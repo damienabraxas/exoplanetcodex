@@ -105593,7 +105593,7 @@ gf_113984,pk_54e71cee14f5,21,1.0,Sc I,4190.6437,2.6143,1,-0.5178,VALD3,,linelist
 gf_113985,pk_4ce34867efa0,21,1.0,Sc I,4193.528,1.9864,1,-1.016,NIST ASD (accuracy B; TP ref T5448),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-0.9799,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_113986,pk_a7d179414dbf,21,1.0,Sc I,4204.515,1.987,1,-1.128,NIST ASD (accuracy C+; TP ref T5448),C+,synth(GES),adopted_rya1268_nist_asd,-1.13,,-1.0899,True,False,True,,NIST_ASD,0.0719,,False,NIST-C+,False
 gf_113987,pk_a488255b809b,21,1.0,Sc I,4205.203,1.987,1,-0.623,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.624,,-0.62,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
-gf_113988,pk_8563f600290e,21,1.0,Sc I,4206.777,1.996,1,-1.405,K09,,synth(GES),single_source,-1.405,,,True,False,False,,,,,False,KURUCZ,False
+gf_113988,pk_8563f600290e,21,1.0,Sc I,4206.777,1.996,1,-1.42,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.405,,,True,False,False,,lawler2019_sc,0.07,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_113989,pk_c1a68785edd4,21,1.0,Sc I,4207.27,2.001,1,-1.104,K09,,synth(GES),single_source,-1.104,,-1.1039,True,False,True,,,,,False,KURUCZ,False
 gf_113990,pk_4246bba12d3f,21,1.0,Sc I,4209.883,2.01,1,-1.191,K09,,synth(GES),single_source,-1.191,,-1.191,True,False,True,,,,,False,KURUCZ,False
 gf_113991,pk_d18967328b45,21,1.0,Sc I,4212.32,1.986,1,-0.599,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.598,,-0.6399,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
@@ -105675,7 +105675,7 @@ gf_114066,pk_3a2b1142ba33,21,1.0,Sc I,4452.976,2.569,1,-2.24,K09,,synth(GES),sin
 gf_114067,pk_4ca59da920ef,21,1.0,Sc I,4460.793,3.101,1,-1.521,K09,,synth(GES),single_source,-1.521,,,True,False,False,,,,,False,KURUCZ,False
 gf_114068,pk_9b6cc08d5b47,21,1.0,Sc I,4476.495,3.057,1,-1.234,K09,,synth(GES),single_source,-1.234,,,True,False,False,,,,,False,KURUCZ,False
 gf_114069,pk_35974e3512b3,21,1.0,Sc I,4491.543,3.057,1,-1.532,K09,,synth(GES),single_source,-1.532,,,True,False,False,,,,,False,KURUCZ,False
-gf_114070,pk_006423311b2c,21,1.0,Sc I,4511.38,1.851,1,-1.872,LD,,synth(GES),single_source,-1.872,,,True,False,False,,,,,False,OTHER,False
+gf_114070,pk_006423311b2c,21,1.0,Sc I,4511.38,1.851,1,-1.74,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.872,,,True,False,False,,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114071,pk_87bcd759db93,21,1.0,Sc I,4513.535,1.433,1,-3.582,K09,,synth(GES),single_source,-3.582,,,True,False,False,,,,,False,KURUCZ,False
 gf_114072,pk_4b6826d0e1ec,21,1.0,Sc I,4515.841,2.564,1,-1.576,K09,,synth(GES),single_source,-1.576,,,True,False,False,,,,,False,KURUCZ,False
 gf_114073,pk_2979db804a2d,21,1.0,Sc I,4520.857,1.851,1,-2.632,K09,,synth(GES),single_source,-2.632,,,True,False,False,,,,,False,KURUCZ,False
@@ -105685,7 +105685,7 @@ gf_114076,pk_a7bb48b44268,21,1.0,Sc I,4524.278,1.44,1,-2.492,K09,,synth(GES),sin
 gf_114077,pk_655e4a8914c7,21,1.0,Sc I,4531.708,2.569,1,-1.188,K09,,synth(GES),single_source,-1.188,,,True,False,False,,,,,False,KURUCZ,False
 gf_114078,pk_b013b13196f1,21,1.0,Sc I,4532.398,1.433,1,-2.731,K09,,synth(GES),single_source,-2.731,,,True,False,False,,,,,False,KURUCZ,False
 gf_114079,pk_8aa8cc060656,21,1.0,Sc I,4542.562,1.851,1,-0.8,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,-0.8,,-0.8599,True,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
-gf_114080,pk_ecdcf97cd127,21,1.0,Sc I,4544.666,1.865,1,-0.607,LD,,synth(GES),single_source,-0.607,,,True,False,False,,,,,False,OTHER,False
+gf_114080,pk_ecdcf97cd127,21,1.0,Sc I,4544.666,1.865,1,-0.65,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.607,,,True,False,False,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114081,pk_33f795a41eb2,21,1.0,Sc I,4544.7,1.865,1,-0.606,NIST ASD (accuracy B; TP ref T5448),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-0.6499,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_114082,pk_10aa5641ffe6,21,1.0,Sc I,4557.225,2.608,1,0.25,K09,,synth(GES),single_source,0.25,,0.2501,True,False,True,,,,,False,KURUCZ,False
 gf_114083,pk_87b82e2ecadc,21,1.0,Sc I,4558.773,3.172,1,-0.593,K09,,synth(GES),single_source,-0.593,,,True,False,False,,,,,False,KURUCZ,False
@@ -105752,8 +105752,8 @@ gf_114143,pk_8efb9137ed2c,21,1.0,Sc I,4720.817,1.428,1,-1.62,NIST ASD (accuracy 
 gf_114144,pk_c7852ae2a113,21,1.0,Sc I,4723.217,2.608,1,-1.651,K09,,synth(GES),single_source,-1.651,,,True,False,False,,,,,False,KURUCZ,False
 gf_114145,pk_75892df65a4e,21,1.0,Sc I,4726.725,2.303,1,-1.782,K09,,synth(GES),single_source,-1.782,,,True,False,False,,,,,False,KURUCZ,False
 gf_114146,pk_4d553bfe8090,21,1.0,Sc I,4728.773,1.44,1,-0.506,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.507,,-0.4998,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
-gf_114147,pk_a677454c7ae4,21,1.0,Sc I,4729.2,1.428,1,-0.53,LD,,synth(GES),pending,-0.53,,-0.1504,True,False,True,,,,,False,OTHER,False
-gf_114148,pk_1108faf900e2,21,1.0,Sc I,4729.236,1.433,1,-0.411,LD,,synth(GES),single_source,-0.411,,,True,False,False,,,,,False,OTHER,False
+gf_114147,pk_a677454c7ae4,21,1.0,Sc I,4729.2,1.428,1,-0.51,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.53,,-0.1504,True,False,True,,lawler2019_sc,0.02,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_114148,pk_1108faf900e2,21,1.0,Sc I,4729.236,1.433,1,-0.4,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.411,,,True,False,False,,lawler2019_sc,0.02,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114149,pk_0208a9b4c919,21,1.0,Sc I,4732.294,1.987,1,-0.863,K09,,synth(GES),single_source,-0.863,,-0.8629,True,False,True,,,,,False,KURUCZ,False
 gf_114150,pk_84936bb8999f,21,1.0,Sc I,4734.105,1.428,1,-0.131,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.131,,-0.13,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
 gf_114151,pk_72e6e6b8d8ea,21,1.0,Sc I,4734.217,2.608,1,-0.251,K09,,synth(GES),single_source,-0.251,,-0.2509,True,False,True,,,,,False,KURUCZ,False
@@ -105965,7 +105965,7 @@ gf_114356,pk_6ab85c54f3f8,21,1.0,Sc I,5070.259,2.109,1,0.296,K09,,synth(GES),sin
 gf_114357,pk_aa8820aac03b,21,1.0,Sc I,5070.375,2.614,1,-1.892,K09,,synth(GES),single_source,-1.892,,,True,False,False,,,,,False,KURUCZ,False
 gf_114358,pk_cc4c7b5e011d,21,1.0,Sc I,5072.701,2.136,1,-1.511,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,-1.511,,,True,False,False,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_114359,pk_455fe4d49773,21,1.0,Sc I,5075.804,1.428,1,-0.572,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.574,,-0.5699,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
-gf_114360,pk_b21feda27377,21,1.0,Sc I,5080.184,2.139,1,-1.198,LD,,synth(GES),single_source,-1.198,,,True,False,False,,,,,False,OTHER,False
+gf_114360,pk_b21feda27377,21,1.0,Sc I,5080.184,2.139,1,-1.19,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.198,,,True,False,False,,lawler2019_sc,0.08,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114361,pk_c633f1915f67,21,1.0,Sc I,5080.215,2.1394,1,-1.197,NIST ASD (accuracy B; TP ref T5448),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-1.1899,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_114362,pk_a33960462b36,21,1.0,Sc I,5081.574,1.448,1,0.47,"Asplund 2021 -> Scott et al. 2015 (A&A 573, A26) Table 1: 5 Sc I + 9 Sc II (gf: LHSNWC via VALD (Lawler+2019, as AGSS21 adopted))",B+,regions(VALD3),adopted_rya1233_sc_agss21,0.469,0.469,0.47,True,True,True,0.0,SC_AGSS21,0.0294,10.1051/0004-6361/201424110,False,PUBLISHED-SET,False
 gf_114363,pk_ad9782dfffff,21,1.0,Sc I,5083.524,2.564,1,-1.573,K09,,synth(GES),single_source,-1.573,,,True,False,False,,,,,False,KURUCZ,False
@@ -105973,7 +105973,7 @@ gf_114364,pk_e15083a972eb,21,1.0,Sc I,5083.7291,1.44,5,0.283,NIST ASD (accuracy 
 gf_114365,pk_8dd8ac9c35d4,21,1.0,Sc I,5085.539,1.433,1,0.123,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,0.123,,0.1201,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
 gf_114366,pk_bd390644da8c,21,1.0,Sc I,5086.693,2.109,1,-0.598,K09,,synth(GES),single_source,-0.598,,-0.5979,True,False,True,,,,,False,KURUCZ,False
 gf_114367,pk_ef7b51aa6cbb,21,1.0,Sc I,5086.9,1.4283,1,0.01,NIST ASD (accuracy B+; TP ref T5448),B+,linelist(VALD3),adopted_rya1268_nist_asd,,,0.0101,False,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
-gf_114368,pk_44944fb43e82,21,1.0,Sc I,5086.939,1.428,1,0.01,LD,,synth(GES),single_source,0.01,,,True,False,False,,,,,False,OTHER,False
+gf_114368,pk_44944fb43e82,21,1.0,Sc I,5086.939,1.428,1,0.01,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,0.01,,,True,False,False,,lawler2019_sc,0.02,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114369,pk_a45d17daebce,21,1.0,Sc I,5087.136,2.146,1,0.395,K09,,synth(GES),single_source,0.395,,0.3951,True,False,True,,,,,False,KURUCZ,False
 gf_114370,pk_afed214487f0,21,1.0,Sc I,5087.842,1.986,1,-2.309,K09,,synth(GES),single_source,-2.309,,,True,False,False,,,,,False,KURUCZ,False
 gf_114371,pk_cad4775e98c0,21,1.0,Sc I,5087.972,1.996,1,-1.39,K09,,synth(GES),single_source,-1.39,,,True,False,False,,,,,False,KURUCZ,False
@@ -106125,12 +106125,12 @@ gf_114516,pk_5b28a156b5f5,21,1.0,Sc I,5331.779,1.943,1,-0.726,NIST ASD (accuracy
 gf_114517,pk_2f771a51bb2c,21,1.0,Sc I,5339.417,1.954,1,-0.569,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.566,,-0.5599,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
 gf_114518,pk_463c42eb3f70,21,1.0,Sc I,5339.747,2.608,1,-4.401,K09,,synth(GES),single_source,-4.401,,,True,False,False,,,,,False,KURUCZ,False
 gf_114519,pk_ff936fb0ed98,21,1.0,Sc I,5341.06,1.943,1,-0.489,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.488,,-0.46,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
-gf_114520,pk_8fbbaf53bb03,21,1.0,Sc I,5342.958,0.0,1,-2.275,LD,,synth(GES),single_source,-2.275,,,True,False,False,,,,,False,OTHER,False
+gf_114520,pk_8fbbaf53bb03,21,1.0,Sc I,5342.958,0.0,1,-2.28,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-2.275,,,True,False,False,,lawler2019_sc,0.02,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114521,pk_366ae7124bb0,21,1.0,Sc I,5342.992,0.0,1,-2.274,NIST ASD (accuracy B+; TP ref T5448),B+,linelist(VALD3),adopted_rya1268_nist_asd,,,-2.28,False,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
 gf_114522,pk_07a6dd4b738e,21,1.0,Sc I,5347.639,5.559,2,-3.1203,K09,,synth(GES),single_source,-3.1203,,,True,False,False,,,,,False,KURUCZ,False
 gf_114523,pk_df51733e1f13,21,1.0,Sc I,5349.17,4.694,1,-4.695,K09,,synth(GES),single_source,-4.695,,,True,False,False,,,,,False,KURUCZ,False
 gf_114524,pk_d97aa1a3c539,21,1.0,Sc I,5349.242,2.608,1,-5.507,K09,,synth(GES),single_source,-5.507,,,True,False,False,,,,,False,KURUCZ,False
-gf_114525,pk_9996629d6825,21,1.0,Sc I,5349.308,1.851,1,0.005,LD,,synth(GES),single_source,0.005,,,True,False,False,,,,,False,OTHER,False
+gf_114525,pk_9996629d6825,21,1.0,Sc I,5349.308,1.851,1,-0.06,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,0.005,,,True,False,False,,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114526,pk_5b9997ab7a51,21,1.0,Sc I,5349.342,1.8506,1,0.006,NIST ASD (accuracy C+; TP ref T5448),C+,linelist(VALD3),adopted_rya1268_nist_asd,,,-0.0599,False,False,True,,NIST_ASD,0.0719,,False,NIST-C+,False
 gf_114527,pk_717d998c10a3,21,1.0,Sc I,5349.711,0.021,1,-2.161,NIST ASD (accuracy B+; TP ref T9506),B+,synth(GES),adopted_rya1268_nist_asd,-2.153,,-2.1599,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
 gf_114528,pk_4c7ddc2add16,21,1.0,Sc I,5350.2755,1.9691,1,-0.3533,VALD3,,linelist(VALD3),single_source,,,-0.3533,False,False,True,,,,,False,VALD3,False
@@ -106160,7 +106160,7 @@ gf_114551,pk_bed918cd838e,21,1.0,Sc I,5383.756,3.083,1,-1.748,K09,,synth(GES),si
 gf_114552,pk_6c721b04c68a,21,1.0,Sc I,5387.743,5.324,1,-4.137,K09,,synth(GES),single_source,-4.137,,,True,False,False,,,,,False,KURUCZ,False
 gf_114553,pk_546ace8bb0f7,21,1.0,Sc I,5388.062,4.694,2,-3.1754,K09,,synth(GES),single_source,-3.1754,,,True,False,False,,,,,False,KURUCZ,False
 gf_114554,pk_13233a39bfba,21,1.0,Sc I,5390.895,4.83,2,-4.4106,K09,,synth(GES),single_source,-4.4106,,,True,False,False,,,,,False,KURUCZ,False
-gf_114555,pk_e85c577230b2,21,1.0,Sc I,5390.947,1.987,1,-1.759,LD,,synth(GES),single_source,-1.759,,,True,False,False,,,,,False,OTHER,False
+gf_114555,pk_e85c577230b2,21,1.0,Sc I,5390.947,1.987,1,-1.74,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.759,,,True,False,False,,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114556,pk_b0fc04fa37e7,21,1.0,Sc I,5392.078,1.987,1,0.167,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,0.166,,0.16,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
 gf_114557,pk_788c990b3fe1,21,1.0,Sc I,5399.009,5.581,2,-3.4617,K09,,synth(GES),single_source,-3.4617,,,True,False,False,,,,,False,KURUCZ,False
 gf_114558,pk_06cf28869936,21,1.0,Sc I,5399.324,0.0,1,-3.674,K09,,synth(GES),single_source,-3.674,,,True,False,False,,,,,False,KURUCZ,False
@@ -106210,7 +106210,7 @@ gf_114601,pk_44a55bc71e37,21,1.0,Sc I,5472.188,2.01,1,-0.582,NIST ASD (accuracy 
 gf_114602,pk_e98e3db905cd,21,1.0,Sc I,5474.645,3.057,1,-0.308,K09,,synth(GES),single_source,-0.308,,,True,False,False,,,,,False,KURUCZ,False
 gf_114603,pk_d7ce2a25cd3a,21,1.0,Sc I,5477.759,5.581,2,-2.638,K09,,synth(GES),single_source,-2.638,,,True,False,False,,,,,False,KURUCZ,False
 gf_114604,pk_ae7c7a485c70,21,1.0,Sc I,5481.991,1.865,1,0.273,LD,,synth(GES),single_source,0.273,,,True,False,False,,,,,False,OTHER,False
-gf_114605,pk_b90cf141c630,21,1.0,Sc I,5482.012,1.865,1,0.2402,VALD3,,linelist(VALD3),single_source,,,0.2402,False,False,True,,,,,False,VALD3,False
+gf_114605,pk_b90cf141c630,21,1.0,Sc I,5482.012,1.865,1,0.24,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,linelist(VALD3),adopted_rya1268_lab_table,,,0.2402,False,False,True,,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114606,pk_39bb7c308976,21,1.0,Sc I,5483.91,2.338,1,-1.655,K09,,synth(GES),single_source,-1.655,,,True,False,False,,,,,False,KURUCZ,False
 gf_114607,pk_fc2e47498213,21,1.0,Sc I,5484.6251,1.851,3,0.149,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,0.1474,,0.0901,True,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_114608,pk_b3bb3eea9b81,21,1.0,Sc I,5486.7049,3.057,2,-1.0372,K09,,synth(GES),single_source,-1.0372,,,True,False,False,,,,,False,KURUCZ,False
@@ -106535,7 +106535,7 @@ gf_114926,pk_c51cda89d108,21,1.0,Sc I,5981.806,4.534,1,-4.008,K09,,synth(GES),si
 gf_114927,pk_3cfb057482f5,21,1.0,Sc I,5981.867,4.922,1,-2.634,K09,,synth(GES),single_source,-2.634,,,True,False,False,,,,,False,KURUCZ,False
 gf_114928,pk_c0b5cbebde81,21,1.0,Sc I,5983.528,3.608,1,-1.012,K09,,synth(GES),single_source,-1.012,,,True,False,False,,,,,False,KURUCZ,False
 gf_114929,pk_a1a2bd3169b3,21,1.0,Sc I,5988.41,2.109,1,-0.672,LD,,synth(GES),single_source,-0.672,,,True,False,False,,,,,False,OTHER,False
-gf_114930,pk_1ce6ba870cda,21,1.0,Sc I,5988.431,2.1093,1,-0.6199,VALD3,,linelist(VALD3),single_source,,,-0.6199,False,False,True,,,,,False,VALD3,False
+gf_114930,pk_1ce6ba870cda,21,1.0,Sc I,5988.431,2.1093,1,-0.62,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,linelist(VALD3),adopted_rya1268_lab_table,,,-0.6199,False,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114931,pk_d54281374a41,21,1.0,Sc I,5988.887,3.598,1,-0.778,K09,,synth(GES),single_source,-0.778,,,True,False,False,,,,,False,KURUCZ,False
 gf_114932,pk_ed92d71037d1,21,1.0,Sc I,5989.159,4.925,1,-2.964,K09,,synth(GES),single_source,-2.964,,,True,False,False,,,,,False,KURUCZ,False
 gf_114933,pk_e4971ae21cc2,21,1.0,Sc I,5990.566,4.694,1,-3.903,K09,,synth(GES),single_source,-3.903,,,True,False,False,,,,,False,KURUCZ,False
@@ -106551,7 +106551,7 @@ gf_114942,pk_bf796e9d5356,21,1.0,Sc I,5992.265,4.525,1,-6.518,K09,,synth(GES),si
 gf_114943,pk_c7f2e2b2a429,21,1.0,Sc I,5992.275,4.942,1,-4.536,K09,,synth(GES),single_source,-4.536,,,True,False,False,,,,,False,KURUCZ,False
 gf_114944,pk_2ce268794679,21,1.0,Sc I,5992.29,4.694,1,-3.88,K09,,synth(GES),single_source,-3.88,,,True,False,False,,,,,False,KURUCZ,False
 gf_114945,pk_6f670519da85,21,1.0,Sc I,5992.681,3.633,1,-1.063,K09,,synth(GES),single_source,-1.063,,,True,False,False,,,,,False,KURUCZ,False
-gf_114946,pk_87fea8ae3a19,21,1.0,Sc I,5992.854,2.111,1,-1.845,K09,,synth(GES),single_source,-1.845,,,True,False,False,,,,,False,KURUCZ,False
+gf_114946,pk_87fea8ae3a19,21,1.0,Sc I,5992.854,2.111,1,-1.64,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.845,,,True,False,False,,lawler2019_sc,0.07,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_114947,pk_46bb77ea133a,21,1.0,Sc I,5993.156,3.619,1,-0.969,K09,,synth(GES),single_source,-0.969,,,True,False,False,,,,,False,KURUCZ,False
 gf_114948,pk_cbc5433dcaeb,21,1.0,Sc I,5997.981,4.525,1,-4.817,K09,,synth(GES),single_source,-4.817,,,True,False,False,,,,,False,KURUCZ,False
 gf_114949,pk_b6ed84011a8d,21,1.0,Sc I,5999.799,4.954,1,-3.029,K09,,synth(GES),single_source,-3.029,,,True,False,False,,,,,False,KURUCZ,False
@@ -106657,7 +106657,7 @@ gf_115048,pk_a5f41a29452b,21,1.0,Sc I,6149.4,4.947,2,-3.9791,K09,,synth(GES),sin
 gf_115049,pk_c9d454ade99e,21,1.0,Sc I,6149.801,4.694,1,-2.743,K09,,synth(GES),single_source,-2.743,,,True,False,False,,,,,False,KURUCZ,False
 gf_115050,pk_90f3b443b423,21,1.0,Sc I,6150.482,4.694,1,-4.047,K09,,synth(GES),single_source,-4.047,,,True,False,False,,,,,False,KURUCZ,False
 gf_115051,pk_69448369f4d3,21,1.0,Sc I,6151.099,3.865,1,-4.208,K09,,synth(GES),single_source,-4.208,,,True,False,False,,,,,False,KURUCZ,False
-gf_115052,pk_d59f00fe0f5e,21,1.0,Sc I,6151.205,2.564,1,-1.266,K09,,synth(GES),single_source,-1.266,,,True,False,False,,,,,False,KURUCZ,False
+gf_115052,pk_d59f00fe0f5e,21,1.0,Sc I,6151.205,2.564,1,-1.35,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.266,,,True,False,False,,lawler2019_sc,0.1,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_115053,pk_05a011e2dc8c,21,1.0,Sc I,6158.408,3.34,1,-4.443,K09,,synth(GES),single_source,-4.443,,,True,False,False,,,,,False,KURUCZ,False
 gf_115054,pk_73a3ac3b2d1f,21,1.0,Sc I,6158.408,1.865,1,-4.704,K09,,synth(GES),single_source,-4.704,,,True,False,False,,,,,False,KURUCZ,False
 gf_115055,pk_90b55af991dc,21,1.0,Sc I,6158.886,4.954,1,-3.416,K09,,synth(GES),single_source,-3.416,,,True,False,False,,,,,False,KURUCZ,False
@@ -106684,7 +106684,7 @@ gf_115075,pk_7fd8ecfd1eeb,21,1.0,Sc I,6189.245,5.001,2,-2.7956,K09,,synth(GES),s
 gf_115076,pk_acccc04284b4,21,1.0,Sc I,6189.287,4.991,1,-2.73,K09,,synth(GES),single_source,-2.73,,,True,False,False,,,,,False,KURUCZ,False
 gf_115077,pk_7c71c1a57547,21,1.0,Sc I,6190.211,3.878,1,-3.628,K09,,synth(GES),single_source,-3.628,,,True,False,False,,,,,False,KURUCZ,False
 gf_115078,pk_b9f6b49f7a62,21,1.0,Sc I,6191.817,3.057,1,-1.791,K09,,synth(GES),single_source,-1.791,,,True,False,False,,,,,False,KURUCZ,False
-gf_115079,pk_d10a287ace2d,21,1.0,Sc I,6193.671,0.0,2,-2.5259,MFW,,synth(GES),single_source,-2.5259,,-2.5233,True,False,True,,,,,False,OTHER,False
+gf_115079,pk_d10a287ace2d,21,1.0,Sc I,6193.671,0.0,2,-2.9,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-2.5259,,-2.5233,True,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_115080,pk_daa4d77351bd,21,1.0,Sc I,6193.678,2.109,1,-2.134,K09,,synth(GES),single_source,-2.134,,,True,False,False,,,,,False,KURUCZ,False
 gf_115081,pk_5f23df217fd5,21,1.0,Sc I,6193.942,2.569,1,-1.39,K09,,synth(GES),single_source,-1.39,,,True,False,False,,,,,False,KURUCZ,False
 gf_115082,pk_95e5caa9b29b,21,1.0,Sc I,6198.432,2.111,1,-0.921,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,-0.917,,-0.9099,True,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
@@ -106721,7 +106721,7 @@ gf_115112,pk_4dc56d2e297a,21,1.0,Sc I,6242.587,5.744,1,-5.199,K09,,synth(GES),si
 gf_115113,pk_eb3119a4bbed,21,1.0,Sc I,6244.458,0.0,1,-4.374,K09,,synth(GES),single_source,-4.374,,,True,False,False,,,,,False,KURUCZ,False
 gf_115114,pk_f3ea3abb307f,21,1.0,Sc I,6248.975,5.146,2,-4.9881,K09,,synth(GES),single_source,-4.9881,,,True,False,False,,,,,False,KURUCZ,False
 gf_115115,pk_3f20a83a3af4,21,1.0,Sc I,6249.279,5.894,1,-2.604,K09,,synth(GES),single_source,-2.604,,,True,False,False,,,,,False,KURUCZ,False
-gf_115116,pk_37ac66768734,21,1.0,Sc I,6249.92,2.303,1,-0.209,LD,,synth(GES),single_source,-0.209,,,True,False,False,,,,,False,OTHER,False
+gf_115116,pk_37ac66768734,21,1.0,Sc I,6249.92,2.303,1,-0.2,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.209,,,True,False,False,,lawler2019_sc,0.03,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_115117,pk_831f4bc56cde,21,1.0,Sc I,6249.96,2.3025,1,-0.209,NIST ASD (accuracy B; TP ref T5448),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-0.1999,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_115118,pk_9e300cae5688,21,1.0,Sc I,6250.768,3.598,1,-3.218,K09,,synth(GES),single_source,-3.218,,,True,False,False,,,,,False,KURUCZ,False
 gf_115119,pk_553c8515c28b,21,1.0,Sc I,6251.612,5.011,2,-2.4801,K09,,synth(GES),single_source,-2.4801,,,True,False,False,,,,,False,KURUCZ,False
@@ -106753,7 +106753,7 @@ gf_115144,pk_8dfcdf8aa1bd,21,1.0,Sc I,6279.284,4.929,1,-4.84,K09,,synth(GES),sin
 gf_115145,pk_6b4577aba23f,21,1.0,Sc I,6279.292,3.172,1,-5.202,K09,,synth(GES),single_source,-5.202,,,True,False,False,,,,,False,KURUCZ,False
 gf_115146,pk_6c644986fd8c,21,1.0,Sc I,6279.572,3.608,1,-1.629,K09,,synth(GES),single_source,-1.629,,,True,False,False,,,,,False,KURUCZ,False
 gf_115147,pk_c0f3d006461f,21,1.0,Sc I,6280.069,3.598,1,-4.648,K09,,synth(GES),single_source,-4.648,,,True,False,False,,,,,False,KURUCZ,False
-gf_115148,pk_b2434c4e9a6a,21,1.0,Sc I,6280.13,2.2942,1,-0.94,VALD3,,linelist(VALD3),single_source,,,-0.94,False,False,True,,,,,False,VALD3,False
+gf_115148,pk_b2434c4e9a6a,21,1.0,Sc I,6280.13,2.2942,1,-0.94,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,linelist(VALD3),adopted_rya1268_lab_table,,,-0.94,False,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_115149,pk_a760b4d52c5a,21,1.0,Sc I,6280.155,2.294,1,-1.024,LD,,synth(GES),single_source,-1.024,,,True,False,False,,,,,False,OTHER,False
 gf_115150,pk_7437b35e4603,21,1.0,Sc I,6280.901,3.807,1,-3.506,K09,,synth(GES),single_source,-3.506,,,True,False,False,,,,,False,KURUCZ,False
 gf_115151,pk_e613791a60bf,21,1.0,Sc I,6284.174,2.303,1,-0.858,NIST ASD (accuracy B+; TP ref T5448),B+,synth(GES),adopted_rya1268_nist_asd,-0.858,,-0.8199,True,False,True,,NIST_ASD,0.0294,,False,NIST-C+,False
@@ -107609,7 +107609,7 @@ gf_116000,pk_8e69088804c7,21,1.0,Sc I,7692.061,4.994,1,-4.443,K09,,synth(GES),si
 gf_116001,pk_eecf2258b356,21,1.0,Sc I,7694.476,3.598,1,-2.439,K09,,synth(GES),single_source,-2.439,,,True,False,False,,,,,False,KURUCZ,False
 gf_116002,pk_6095659967d4,21,1.0,Sc I,7696.443,3.083,1,-1.771,K09,,synth(GES),single_source,-1.771,,,True,False,False,,,,,False,KURUCZ,False
 gf_116003,pk_e5f75d647bb7,21,1.0,Sc I,7696.704,3.608,1,-2.542,K09,,synth(GES),single_source,-2.542,,,True,False,False,,,,,False,KURUCZ,False
-gf_116004,pk_a948bdd1784c,21,1.0,Sc I,7697.77,2.569,1,-0.41,K09,,synth(GES),single_source,-0.41,,,True,False,False,,,,,False,KURUCZ,False
+gf_116004,pk_a948bdd1784c,21,1.0,Sc I,7697.77,2.569,1,-0.57,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.41,,,True,False,False,,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116005,pk_2411cf3b72c1,21,1.0,Sc I,7701.085,5.198,1,-4.735,K09,,synth(GES),single_source,-4.735,,,True,False,False,,,,,False,KURUCZ,False
 gf_116006,pk_702db8787cfe,21,1.0,Sc I,7701.305,5.059,1,-3.161,K09,,synth(GES),single_source,-3.161,,,True,False,False,,,,,False,KURUCZ,False
 gf_116007,pk_dfa8fd0b1cde,21,1.0,Sc I,7702.871,5.385,1,-3.037,K09,,synth(GES),single_source,-3.037,,,True,False,False,,,,,False,KURUCZ,False
@@ -107628,7 +107628,7 @@ gf_116019,pk_9e2e4af35c92,21,1.0,Sc I,7724.339,5.203,1,-1.777,K09,,synth(GES),si
 gf_116020,pk_99d9c6b0306e,21,1.0,Sc I,7724.565,5.011,1,-3.359,K09,,synth(GES),single_source,-3.359,,,True,False,False,,,,,False,KURUCZ,False
 gf_116021,pk_76748dc08eb0,21,1.0,Sc I,7725.407,4.994,1,-4.655,K09,,synth(GES),single_source,-4.655,,,True,False,False,,,,,False,KURUCZ,False
 gf_116022,pk_00f55981375f,21,1.0,Sc I,7726.954,3.598,1,-1.019,K09,,synth(GES),single_source,-1.019,,,True,False,False,,,,,False,KURUCZ,False
-gf_116023,pk_9a1216acced5,21,1.0,Sc I,7729.762,2.564,1,-0.676,K09,,synth(GES),single_source,-0.676,,,True,False,False,,,,,False,KURUCZ,False
+gf_116023,pk_9a1216acced5,21,1.0,Sc I,7729.762,2.564,1,-0.62,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.676,,,True,False,False,,lawler2019_sc,0.1,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116024,pk_be5d0a0b79aa,21,1.0,Sc I,7733.469,4.098,1,-3.5,K09,,synth(GES),single_source,-3.5,,,True,False,False,,,,,False,KURUCZ,False
 gf_116025,pk_9ce92ff73426,21,1.0,Sc I,7738.168,3.608,1,-0.897,K09,,synth(GES),single_source,-0.897,,,True,False,False,,,,,False,KURUCZ,False
 gf_116026,pk_51d275f0161e,21,1.0,Sc I,7740.984,3.083,1,-0.315,K09,,synth(GES),single_source,-0.315,,,True,False,False,,,,,False,KURUCZ,False
@@ -107681,7 +107681,7 @@ gf_116072,pk_0440caf57ded,21,1.0,Sc I,7794.676,3.619,1,0.015,K09,,synth(GES),sin
 gf_116073,pk_759ec014f0b5,21,1.0,Sc I,7794.682,5.024,1,-4.661,K09,,synth(GES),single_source,-4.661,,,True,False,False,,,,,False,KURUCZ,False
 gf_116074,pk_cee1c281eb48,21,1.0,Sc I,7796.901,4.098,1,-4.477,K09,,synth(GES),single_source,-4.477,,,True,False,False,,,,,False,KURUCZ,False
 gf_116075,pk_17fee08c58c6,21,1.0,Sc I,7798.702,2.509,1,-1.64,K09,,synth(GES),single_source,-1.64,,,True,False,False,,,,,False,KURUCZ,False
-gf_116076,pk_49e9537bc8d8,21,1.0,Sc I,7800.405,2.509,1,-0.429,LD,,synth(GES),single_source,-0.429,,,True,False,False,,,,,False,OTHER,False
+gf_116076,pk_49e9537bc8d8,21,1.0,Sc I,7800.405,2.509,1,-0.57,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.429,,,True,False,False,,lawler2019_sc,0.03,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116077,pk_6a96c5de9f88,21,1.0,Sc I,7801.915,2.608,1,-6.116,K09,,synth(GES),single_source,-6.116,,,True,False,False,,,,,False,KURUCZ,False
 gf_116078,pk_6ea975218c0f,21,1.0,Sc I,7802.524,5.405,2,-2.6619,K09,,synth(GES),single_source,-2.6619,,,True,False,False,,,,,False,KURUCZ,False
 gf_116079,pk_dad1ebc39acc,21,1.0,Sc I,7806.252,4.186,1,-3.137,K09,,synth(GES),single_source,-3.137,,,True,False,False,,,,,False,KURUCZ,False
@@ -108297,7 +108297,7 @@ gf_116688,pk_056df8f45056,21,1.0,Sc I,9191.654,5.568,1,-4.035,K09,,synth(GES),si
 gf_116689,pk_6df9fc29be6c,21,1.0,Sc I,9197.649,4.546,1,-3.122,K09,,synth(GES),single_source,-3.122,,,True,False,False,,,,,False,KURUCZ,False
 gf_116690,pk_2c4bd6ea6c9e,21,1.0,Sc I,9198.572,5.595,1,-6.903,K09,,synth(GES),single_source,-6.903,,,True,False,False,,,,,False,KURUCZ,False
 gf_116691,pk_ac96eae9a87c,21,1.0,Sc I,9198.699,5.673,2,-1.9916,K09,,synth(GES),single_source,-1.9916,,,True,False,False,,,,,False,KURUCZ,False
-gf_116692,pk_1e3b5c3f071e,21,2.0,Sc II,3833.071,0.0,1,-1.98,VALD3,,linelist(VALD3),single_source,,,-1.98,False,False,True,,,,,False,VALD3,False
+gf_116692,pk_1e3b5c3f071e,21,2.0,Sc II,3833.071,0.0,1,-1.98,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,linelist(VALD3),adopted_rya1268_lab_table,,,-1.98,False,False,True,,lawler2019_sc,0.03,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116693,pk_3750de653595,21,2.0,Sc II,3843.05,0.0084,1,-1.733,NIST ASD (accuracy B; TP ref T5448),B,linelist(VALD3),adopted_rya1268_nist_asd,,,-1.7499,False,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_116694,pk_fc094aa4ee86,21,2.0,Sc II,3843.1667,0.5955,1,-3.467,VALD3,,linelist(VALD3),single_source,,,-3.467,False,False,True,,,,,False,VALD3,False
 gf_116695,pk_0dda3de35b23,21,2.0,Sc II,3859.3759,0.022,1,-3.921,VALD3,,linelist(VALD3),single_source,,,-3.921,False,False,True,,,,,False,VALD3,False
@@ -108310,26 +108310,26 @@ gf_116701,pk_3ce8bacdab0a,21,2.0,Sc II,3989.056,0.315,1,-2.577,NIST ASD (accurac
 gf_116702,pk_75a2605041da,21,2.0,Sc II,3995.5034,0.5955,1,-3.9559,VALD3,,linelist(VALD3),single_source,,,-3.9559,False,False,True,,,,,False,VALD3,False
 gf_116703,pk_61c7716be430,21,2.0,Sc II,4008.432,0.6055,1,-3.162,VALD3,,linelist(VALD3),single_source,,,-3.162,False,False,True,,,,,False,VALD3,False
 gf_116704,pk_c31ffbe83794,21,2.0,Sc II,4008.604,0.5955,1,-3.345,VALD3,,linelist(VALD3),single_source,,,-3.345,False,False,True,,,,,False,VALD3,False
-gf_116705,pk_a852d906bd1d,21,2.0,Sc II,4014.484,0.315,1,-1.6599,VALD3,,linelist(VALD3),single_source,,,-1.6599,False,False,True,,,,,False,VALD3,False
-gf_116706,pk_fd2f6aeda189,21,2.0,Sc II,4246.822,0.315,1,0.242,LD,,synth(GES),single_source,0.242,,0.2401,True,False,True,,,,,False,OTHER,False
+gf_116705,pk_a852d906bd1d,21,2.0,Sc II,4014.484,0.315,1,-1.66,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,linelist(VALD3),adopted_rya1268_lab_table,,,-1.6599,False,False,True,,lawler2019_sc,0.03,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116706,pk_fd2f6aeda189,21,2.0,Sc II,4246.822,0.315,1,0.24,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,0.242,,0.2401,True,False,True,,lawler2019_sc,0.02,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116707,pk_b66d2440e19c,21,2.0,Sc II,4279.929,0.595,1,-3.001,K09,,synth(GES),single_source,-3.001,,-3.001,True,False,True,,,,,False,KURUCZ,False
 gf_116708,pk_0d17b087ac67,21,2.0,Sc II,4294.767,0.605,1,-1.391,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,-1.391,,-1.36,True,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
-gf_116709,pk_fee9b70436bc,21,2.0,Sc II,4305.714,0.595,1,-1.301,LD,,synth(GES),pending,-1.301,,-1.2799,True,False,True,,,,,False,OTHER,False
+gf_116709,pk_fee9b70436bc,21,2.0,Sc II,4305.714,0.595,1,-1.28,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.301,,-1.2799,True,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116710,pk_7988c8627ef7,21,2.0,Sc II,4314.083,0.618,1,-0.096,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,-0.096,,-0.11,True,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_116711,pk_1fbd36d98c74,21,2.0,Sc II,4320.732,0.605,1,-0.252,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,-0.252,,-0.28,True,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
-gf_116712,pk_09b374f9e6a6,21,2.0,Sc II,4324.996,0.595,1,-0.442,LD,,synth(GES),single_source,-0.442,,-0.44,True,False,True,,,,,False,OTHER,False
-gf_116713,pk_bc523d1c7bab,21,2.0,Sc II,4354.598,0.605,1,-1.579,LD,,synth(GES),pending,-1.579,,-1.59,True,False,True,,,,,False,OTHER,False
-gf_116714,pk_536849e4feeb,21,2.0,Sc II,4374.457,0.618,1,-0.418,LD,,synth(GES),pending,-0.418,,-0.46,True,False,True,,,,,False,OTHER,False
-gf_116715,pk_6217b07960b2,21,2.0,Sc II,4384.814,0.595,1,-1.605,LD,,synth(GES),pending,-1.605,,-1.54,True,False,True,,,,,False,OTHER,False
-gf_116716,pk_8bf5559d47e0,21,2.0,Sc II,4400.389,0.605,1,-0.536,LD,,synth(GES),single_source,-0.536,,-0.54,True,False,True,,,,,False,OTHER,False
-gf_116717,pk_f89626d82c85,21,2.0,Sc II,4415.557,0.595,1,-0.668,LD,,synth(GES),pending,-0.668,,-0.6799,True,False,True,,,,,False,OTHER,False
+gf_116712,pk_09b374f9e6a6,21,2.0,Sc II,4324.996,0.595,1,-0.44,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.442,,-0.44,True,False,True,,lawler2019_sc,0.03,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116713,pk_bc523d1c7bab,21,2.0,Sc II,4354.598,0.605,1,-1.59,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.579,,-1.59,True,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116714,pk_536849e4feeb,21,2.0,Sc II,4374.457,0.618,1,-0.46,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.418,,-0.46,True,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116715,pk_6217b07960b2,21,2.0,Sc II,4384.814,0.595,1,-1.54,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-1.605,,-1.54,True,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116716,pk_8bf5559d47e0,21,2.0,Sc II,4400.389,0.605,1,-0.54,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.536,,-0.54,True,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116717,pk_f89626d82c85,21,2.0,Sc II,4415.557,0.595,1,-0.68,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.668,,-0.6799,True,False,True,,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116718,pk_b91ea0dfc64d,21,2.0,Sc II,4420.669,0.618,1,-2.275,NIST ASD (accuracy C+; TP ref T5448),C+,synth(GES),adopted_rya1268_nist_asd,-2.273,,-2.33,True,False,True,,NIST_ASD,0.0719,,False,NIST-C+,False
 gf_116719,pk_765f2e8cdf53,21,2.0,Sc II,4431.352,0.605,1,-1.967,NIST ASD (accuracy C+; TP ref T5448),C+,synth(GES),adopted_rya1268_nist_asd,-1.969,,-1.93,True,False,True,,NIST_ASD,0.0719,,False,NIST-C+,False
 gf_116720,pk_da1b13dbbd01,21,2.0,Sc II,4529.925,4.836,1,-1.516,K09,,synth(GES),single_source,-1.516,,,True,False,False,,,,,False,KURUCZ,False
 gf_116721,pk_3b17f6938bc9,21,2.0,Sc II,4553.206,4.85,1,-1.042,K09,,synth(GES),single_source,-1.042,,,True,False,False,,,,,False,KURUCZ,False
 gf_116722,pk_13247b2ca728,21,2.0,Sc II,4601.51,4.878,1,-0.848,K09,,synth(GES),single_source,-0.848,,,True,False,False,,,,,False,KURUCZ,False
-gf_116723,pk_fe77da55cf4e,21,2.0,Sc II,4670.407,1.357,1,-0.576,LD,,synth(GES),pending,-0.576,,-0.6,True,False,True,,,,,False,OTHER,False
-gf_116724,pk_4ea409028438,21,2.0,Sc II,4698.271,0.595,1,-2.863,K09,,synth(GES),pending,-2.863,,-2.6599,True,False,True,,,,,False,KURUCZ,False
+gf_116723,pk_fe77da55cf4e,21,2.0,Sc II,4670.407,1.357,1,-0.6,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-0.576,,-0.6,True,False,True,,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116724,pk_4ea409028438,21,2.0,Sc II,4698.271,0.595,1,-2.66,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,synth(GES),adopted_rya1268_lab_table,-2.863,,-2.6599,True,False,True,,lawler2019_sc,0.07,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116725,pk_c536d3903a48,21,2.0,Sc II,4710.127,7.981,1,-3.083,K09,,synth(GES),single_source,-3.083,,,True,False,False,,,,,False,KURUCZ,False
 gf_116726,pk_388ac4244b51,21,2.0,Sc II,4716.158,0.605,1,-5.187,K09,,synth(GES),single_source,-5.187,,,True,False,False,,,,,False,KURUCZ,False
 gf_116727,pk_528626c738eb,21,2.0,Sc II,4779.53,8.023,1,-2.851,K09,,synth(GES),single_source,-2.851,,,True,False,False,,,,,False,KURUCZ,False
@@ -108349,7 +108349,7 @@ gf_116740,pk_0addd9ba25db,21,2.0,Sc II,4950.202,1.507,1,-2.733,K09,,synth(GES),s
 gf_116741,pk_d0c97cd2d9af,21,2.0,Sc II,4969.306,8.088,1,-1.448,K09,,synth(GES),single_source,-1.448,,,True,False,False,,,,,False,KURUCZ,False
 gf_116742,pk_9e7c57498d8e,21,2.0,Sc II,4970.067,8.244,1,-1.048,K09,,synth(GES),single_source,-1.048,,,True,False,False,,,,,False,KURUCZ,False
 gf_116743,pk_1d8ff07e1920,21,2.0,Sc II,4990.618,8.272,1,-0.643,K09,,synth(GES),single_source,-0.643,,,True,False,False,,,,,False,KURUCZ,False
-gf_116744,pk_966e4cf86f50,21,2.0,Sc II,5031.021,1.357,1,-0.4,VALD3,,regions(VALD3),agreed,-0.4,-0.4,-0.41,True,True,True,0.0,,,,False,VALD3,False
+gf_116744,pk_966e4cf86f50,21,2.0,Sc II,5031.021,1.357,1,-0.41,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-0.4,-0.4,-0.41,True,True,True,0.0,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116745,pk_fee877b6f113,21,2.0,Sc II,5039.705,8.356,1,-2.086,K09,,synth(GES),single_source,-2.086,,,True,False,False,,,,,False,KURUCZ,False
 gf_116746,pk_a8f94e82fcf8,21,2.0,Sc II,5090.099,8.189,2,-3.7746,K09,,synth(GES),single_source,-3.7746,,,True,False,False,,,,,False,KURUCZ,False
 gf_116747,pk_38b188075f21,21,2.0,Sc II,5110.264,8.189,1,-3.436,K09,,synth(GES),single_source,-3.436,,,True,False,False,,,,,False,KURUCZ,False
@@ -108368,7 +108368,7 @@ gf_116759,pk_4ce9f2c0dd4f,21,2.0,Sc II,5219.999,8.24,1,-3.94,K09,,synth(GES),sin
 gf_116760,pk_1cef56f590ce,21,2.0,Sc II,5220.776,8.272,1,-3.046,K09,,synth(GES),single_source,-3.046,,,True,False,False,,,,,False,KURUCZ,False
 gf_116761,pk_66d153f21c82,21,2.0,Sc II,5229.014,8.244,1,-3.618,K09,,synth(GES),single_source,-3.618,,,True,False,False,,,,,False,KURUCZ,False
 gf_116762,pk_134ebf514aef,21,2.0,Sc II,5238.396,8.272,1,-7.4,K09,,synth(GES),single_source,-7.4,,,True,False,False,,,,,False,KURUCZ,False
-gf_116763,pk_8c9215737540,21,2.0,Sc II,5239.813,1.455,1,-0.765,VALD3,,regions(VALD3),agreed,-0.765,-0.765,-0.7599,True,True,True,0.0,,,,False,VALD3,False
+gf_116763,pk_8c9215737540,21,2.0,Sc II,5239.813,1.455,1,-0.76,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-0.765,-0.765,-0.7599,True,True,True,0.0,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116764,pk_8505b1771e03,21,2.0,Sc II,5248.4844,8.253,2,-4.0257,K09,,synth(GES),single_source,-4.0257,,,True,False,False,,,,,False,KURUCZ,False
 gf_116765,pk_9b366f67471d,21,2.0,Sc II,5259.678,8.399,1,-3.649,K09,,synth(GES),single_source,-3.649,,,True,False,False,,,,,False,KURUCZ,False
 gf_116766,pk_98946ffebee5,21,2.0,Sc II,5260.5,8.255,1,-5.527,K09,,synth(GES),single_source,-5.527,,,True,False,False,,,,,False,KURUCZ,False
@@ -108378,7 +108378,7 @@ gf_116769,pk_5fd44957e687,21,2.0,Sc II,5287.695,4.878,1,-4.061,K09,,synth(GES),s
 gf_116770,pk_37c5f35622da,21,2.0,Sc II,5295.313,1.357,1,-3.002,K09,,synth(GES),single_source,-3.002,,-3.0019,True,False,True,,,,,False,KURUCZ,False
 gf_116771,pk_9110b8145f29,21,2.0,Sc II,5298.2552,8.272,2,-3.5865,K09,,synth(GES),single_source,-3.5865,,,True,False,False,,,,,False,KURUCZ,False
 gf_116772,pk_160b8a79e0e9,21,2.0,Sc II,5299.69,8.399,1,-1.092,K09,,synth(GES),single_source,-1.092,,,True,False,False,,,,,False,KURUCZ,False
-gf_116773,pk_809e30180cd7,21,2.0,Sc II,5318.349,1.357,1,-2.015,VALD3,,regions(VALD3),agreed,-2.015,-2.015,-1.91,True,True,True,0.0,,,,False,VALD3,False
+gf_116773,pk_809e30180cd7,21,2.0,Sc II,5318.349,1.357,1,-1.91,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-2.015,-2.015,-1.91,True,True,True,0.0,lawler2019_sc,0.06,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116774,pk_3fe0c1401926,21,2.0,Sc II,5334.24,1.497,1,-2.201,NIST ASD (accuracy C; TP ref T5448),C,synth(GES),adopted_rya1268_nist_asd,-2.203,,-2.2029,True,False,True,,NIST_ASD,0.0969,,False,NIST-C+,False
 gf_116775,pk_7acba4901859,21,2.0,Sc II,5340.983,6.908,1,-6.145,K09,,synth(GES),single_source,-6.145,,,True,False,False,,,,,False,KURUCZ,False
 gf_116776,pk_715aae708141,21,2.0,Sc II,5342.05,1.5,1,-3.053,K09,,synth(GES),single_source,-3.053,,-3.0528,True,False,True,,,,,False,KURUCZ,False
@@ -108410,13 +108410,13 @@ gf_116801,pk_e58560ddd294,21,2.0,Sc II,5641.001,1.5,1,-1.125,NIST ASD (accuracy 
 gf_116802,pk_af7dd0739b2b,21,2.0,Sc II,5648.217,7.222,1,-2.846,K09,,synth(GES),single_source,-2.846,,,True,False,False,,,,,False,KURUCZ,False
 gf_116803,pk_c5e3d7b2af30,21,2.0,Sc II,5649.969,7.143,1,-1.844,K09,,synth(GES),single_source,-1.844,,,True,False,False,,,,,False,KURUCZ,False
 gf_116804,pk_9088e70a997f,21,2.0,Sc II,5650.151,7.143,1,-3.058,K09,,synth(GES),single_source,-3.058,,,True,False,False,,,,,False,KURUCZ,False
-gf_116805,pk_9e8d4dc97639,21,2.0,Sc II,5657.896,1.507,1,-0.603,VALD3,,regions(VALD3),agreed,-0.603,-0.603,-0.5399,True,True,True,0.0,,,,False,VALD3,False
+gf_116805,pk_9e8d4dc97639,21,2.0,Sc II,5657.896,1.507,1,-0.54,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-0.603,-0.603,-0.5399,True,True,True,0.0,lawler2019_sc,0.06,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116806,pk_9308fb5392cf,21,2.0,Sc II,5658.361,1.497,1,-1.208,NIST ASD (accuracy B; TP ref T5448),B,synth(GES),adopted_rya1268_nist_asd,-1.208,,-1.1699,True,False,True,,NIST_ASD,0.0414,,False,NIST-C+,False
 gf_116807,pk_56eb34b83e90,21,2.0,Sc II,5660.786,7.222,1,-3.928,K09,,synth(GES),single_source,-3.928,,,True,False,False,,,,,False,KURUCZ,False
-gf_116808,pk_0b6d5313539f,21,2.0,Sc II,5667.149,1.5,1,-1.309,VALD3,,regions(VALD3),agreed,-1.309,-1.309,-1.2098,True,True,True,0.0,,,,False,VALD3,False
-gf_116809,pk_d819873df211,21,2.0,Sc II,5669.042,1.5,1,-1.2,VALD3,,regions(VALD3),agreed,-1.2,-1.2,-1.0999,True,True,True,0.0,,,,False,VALD3,False
+gf_116808,pk_0b6d5313539f,21,2.0,Sc II,5667.149,1.5,1,-1.21,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-1.309,-1.309,-1.2098,True,True,True,0.0,lawler2019_sc,0.06,10.3847/1538-4365/ab08ef,False,LAB,False
+gf_116809,pk_d819873df211,21,2.0,Sc II,5669.042,1.5,1,-1.1,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-1.2,-1.2,-1.0999,True,True,True,0.0,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116810,pk_7274026387e5,21,2.0,Sc II,5670.84,7.159,1,-3.784,K09,,synth(GES),single_source,-3.784,,,True,False,False,,,,,False,KURUCZ,False
-gf_116811,pk_95b76263829e,21,2.0,Sc II,5684.202,1.507,1,-1.074,VALD3,,regions(VALD3),agreed,-1.074,-1.074,-1.03,True,True,True,0.0,,,,False,VALD3,False
+gf_116811,pk_95b76263829e,21,2.0,Sc II,5684.202,1.507,1,-1.03,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-1.074,-1.074,-1.03,True,True,True,0.0,lawler2019_sc,0.06,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116812,pk_48e595de957c,21,2.0,Sc II,5691.632,7.159,1,-3.563,K09,,synth(GES),single_source,-3.563,,,True,False,False,,,,,False,KURUCZ,False
 gf_116813,pk_f6a05343b853,21,2.0,Sc II,5691.816,7.159,1,-5.78,K09,,synth(GES),single_source,-5.78,,,True,False,False,,,,,False,KURUCZ,False
 gf_116814,pk_e95274a30c08,21,2.0,Sc II,5720.039,7.159,1,-2.194,K09,,synth(GES),single_source,-2.194,,,True,False,False,,,,,False,KURUCZ,False
@@ -108450,7 +108450,7 @@ gf_116841,pk_041d4aed7dda,21,2.0,Sc II,6238.898,7.381,1,0.051,K09,,synth(GES),si
 gf_116842,pk_4c36a829dd4a,21,2.0,Sc II,6239.528,7.43,1,-0.723,K09,,synth(GES),single_source,-0.723,,,True,False,False,,,,,False,KURUCZ,False
 gf_116843,pk_9977011fc142,21,2.0,Sc II,6245.637,1.507,1,-1.022,VALD3,,regions(VALD3),agreed,-1.022,-1.022,-1.022,True,True,True,0.0,,,,False,VALD3,False
 gf_116844,pk_6a01ae17914a,21,2.0,Sc II,6271.075,7.381,1,-3.316,K09,,synth(GES),single_source,-3.316,,,True,False,False,,,,,False,KURUCZ,False
-gf_116845,pk_74f241765f6a,21,2.0,Sc II,6279.753,1.5,1,-1.252,VALD3,,regions(VALD3),agreed,-1.252,-1.252,-1.33,True,True,True,0.0,,,,False,VALD3,False
+gf_116845,pk_74f241765f6a,21,2.0,Sc II,6279.753,1.5,1,-1.33,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-1.252,-1.252,-1.33,True,True,True,0.0,lawler2019_sc,0.06,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116846,pk_a91ca682d620,21,2.0,Sc II,6300.698,1.507,1,-1.898,K09,,synth(GES),single_source,-1.898,,-1.8979,True,False,True,,,,,False,KURUCZ,False
 gf_116847,pk_f016a15ec3e8,21,2.0,Sc II,6302.604,7.381,1,0.03,K09,,synth(GES),single_source,0.03,,,True,False,False,,,,,False,KURUCZ,False
 gf_116848,pk_310a68c79653,21,2.0,Sc II,6309.522,7.381,1,-0.335,K09,,synth(GES),single_source,-0.335,,,True,False,False,,,,,False,KURUCZ,False
@@ -108492,7 +108492,7 @@ gf_116883,pk_374252a3d9ce,21,2.0,Sc II,6558.68,7.496,1,0.993,K09,,synth(GES),sin
 gf_116884,pk_de3b0e708715,21,2.0,Sc II,6568.678,7.439,1,-0.425,K09,,synth(GES),single_source,-0.425,,,True,False,False,,,,,False,KURUCZ,False
 gf_116885,pk_60c94452b4c4,21,2.0,Sc II,6571.709,7.482,1,-0.095,K09,,synth(GES),single_source,-0.095,,,True,False,False,,,,,False,KURUCZ,False
 gf_116886,pk_1700d7f858df,21,2.0,Sc II,6581.274,7.489,1,0.287,K09,,synth(GES),single_source,0.287,,,True,False,False,,,,,False,KURUCZ,False
-gf_116887,pk_9c4d4659763d,21,2.0,Sc II,6604.601,1.357,1,-1.309,VALD3,,regions(VALD3),agreed,-1.309,-1.309,-1.2599,True,True,True,0.0,,,,False,VALD3,False
+gf_116887,pk_9c4d4659763d,21,2.0,Sc II,6604.601,1.357,1,-1.26,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,regions(VALD3),adopted_rya1268_lab_table,-1.309,-1.309,-1.2599,True,True,True,0.0,lawler2019_sc,0.04,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_116888,pk_3b5168001d93,21,2.0,Sc II,6610.475,7.472,1,-0.141,K09,,synth(GES),single_source,-0.141,,,True,False,False,,,,,False,KURUCZ,False
 gf_116889,pk_5f3c88f2ea95,21,2.0,Sc II,6610.711,7.482,1,0.229,K09,,synth(GES),single_source,0.229,,,True,False,False,,,,,False,KURUCZ,False
 gf_116890,pk_7ea94a22a174,21,2.0,Sc II,6611.152,7.482,1,-0.797,K09,,synth(GES),single_source,-0.797,,,True,False,False,,,,,False,KURUCZ,False
@@ -147754,7 +147754,7 @@ gf_156728,pk_945aab7e9f60,26,1.0,Fe I,3368.795,3.3965,1,-2.795,VALD3,,nearuv_val
 gf_156729,pk_9aea221f2a08,28,1.0,Ni I,3368.819,3.48,1,-0.85,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.85,False,False,True,,,,,False,VALD3,False
 gf_156730,pk_0fe03e9b22b9,24,1.0,Cr I,3368.914,3.8904,1,-1.769,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.769,False,False,True,,,,,False,VALD3,False
 gf_156731,pk_0c71d4219f80,58,2.0,Ce II,3368.931,0.521,1,-1.67,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.67,False,False,True,,,,,False,VALD3,False
-gf_156732,pk_db1bb5e63bc0,21,2.0,Sc II,3368.936,0.0084,9,-0.3899996415758631,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.3899996415758631,False,False,True,,,,,False,VALD3,False
+gf_156732,pk_db1bb5e63bc0,21,2.0,Sc II,3368.936,0.0084,9,-0.39,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-0.3899996415758631,False,False,True,,lawler2019_sc,0.02,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_156733,pk_40a36a6156d1,26,1.0,Fe I,3368.956,3.417,1,-3.482,VALD3,,nearuv_vald(RYA-759),single_source,,,-3.482,False,False,True,,,,,False,VALD3,False
 gf_156734,pk_a43b016dd003,26,1.0,Fe I,3368.97,2.8316,1,-2.32,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.32,False,False,True,,,,,False,VALD3,False
 gf_156735,pk_5475172eb9bb,20,1.0,Ca I,3368.998,1.8989,1,-5.064,VALD3,,nearuv_vald(RYA-759),single_source,,,-5.064,False,False,True,,,,,False,VALD3,False
@@ -149819,7 +149819,7 @@ gf_158793,pk_c8a42093e588,25,2.0,Mn II,3444.396,4.8007,1,-3.538,VALD3,,nearuv_va
 gf_158794,pk_28a4627c1f67,22,1.0,Ti I,3444.407,1.4298,1,-1.27,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.27,False,False,True,,,,,False,VALD3,False
 gf_158795,pk_9668d569e854,76,1.0,Os I,3444.462,1.8415,1,-0.78,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.78,False,False,True,,,,,False,VALD3,False
 gf_158796,pk_f808912fbf03,26,1.0,Fe I,3444.511,2.9488,1,-1.989,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.989,False,False,True,,,,,False,VALD3,False
-gf_158797,pk_68caf589c882,21,1.0,Sc I,3444.577,0.0,12,-2.7099436186674675,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.7099436186674675,False,False,True,,,,,False,VALD3,False
+gf_158797,pk_68caf589c882,21,1.0,Sc I,3444.577,0.0,12,-2.71,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-2.7099436186674675,False,False,True,,lawler2019_sc,0.07,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_158798,pk_00a1ba84d673,65,2.0,Tb II,3444.58,0.7971,10,-0.0398033213369259,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.0398033213369259,False,False,True,,,,,False,VALD3,False
 gf_158799,pk_10d75d71b99b,62,2.0,Sm II,3444.61,0.1846,1,-1.63,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.63,False,False,True,,,,,False,VALD3,False
 gf_158800,pk_851327400744,28,1.0,Ni I,3444.635,2.7403,5,-2.414889914763126,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.414889914763126,False,False,True,,,,,False,VALD3,False
@@ -150102,7 +150102,7 @@ gf_159076,pk_74fc18fc2d1c,22,1.0,Ti I,3455.42,2.103,1,-0.991,VALD3,,nearuv_vald(
 gf_159077,pk_feb58335c82c,24,1.0,Cr I,3455.451,3.8875,1,-1.177,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.177,False,False,True,,,,,False,VALD3,False
 gf_159078,pk_c3a176977e80,24,1.0,Cr I,3455.603,2.5446,2,-0.7585880594991015,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.7585880594991015,False,False,True,,,,,False,VALD3,False
 gf_159079,pk_4a4a93895735,22,1.0,Ti I,3455.751,0.8181,1,-2.082,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.082,False,False,True,,,,,False,VALD3,False
-gf_159080,pk_34aae5fc0a62,21,1.0,Sc I,3455.892,0.0209,18,-2.7698878507483915,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.7698878507483915,False,False,True,,,,,False,VALD3,False
+gf_159080,pk_34aae5fc0a62,21,1.0,Sc I,3455.892,0.0209,18,-2.77,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-2.7698878507483915,False,False,True,,lawler2019_sc,0.12,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_159081,pk_ff2769973eb9,40,1.0,Zr I,3455.91,0.519,1,-0.48,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.48,False,False,True,,,,,False,VALD3,False
 gf_159082,pk_080fbf59f7a3,28,1.0,Ni I,3455.984,3.5432,1,-3.196,VALD3,,nearuv_vald(RYA-759),single_source,,,-3.196,False,False,True,,,,,False,VALD3,False
 gf_159083,pk_f57e5e11b472,26,2.0,Fe II,3456.003,1.6706,1,-4.944,VALD3,,nearuv_vald(RYA-759),single_source,,,-4.944,False,False,True,,,,,False,VALD3,False
@@ -154492,7 +154492,7 @@ gf_163466,pk_b8c802cd8413,41,1.0,Nb I,3630.613,1.5005,1,-0.12,VALD3,,nearuv_vald
 gf_163467,pk_7c894badf964,26,1.0,Fe I,3630.662,3.6537,1,-3.289,VALD3,,nearuv_vald(RYA-759),single_source,,,-3.289,False,False,True,,,,,False,VALD3,False
 gf_163468,pk_379e1ac7bfa5,26,1.0,Fe I,3630.665,2.2786,1,-3.944,VALD3,,nearuv_vald(RYA-759),single_source,,,-3.944,False,False,True,,,,,False,VALD3,False
 gf_163469,pk_e4aad6ace81c,62,2.0,Sm II,3630.67,0.6593,1,-0.84,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.84,False,False,True,,,,,False,VALD3,False
-gf_163470,pk_c449f42f91a8,21,2.0,Sc II,3630.742,0.0084,15,0.2199763348564017,VALD3,,nearuv_vald(RYA-759),single_source,,,0.2199763348564017,False,False,True,,,,,False,VALD3,False
+gf_163470,pk_c449f42f91a8,21,2.0,Sc II,3630.742,0.0084,15,0.22,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,0.2199763348564017,False,False,True,,lawler2019_sc,0.02,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_163471,pk_bb8482be8633,22,1.0,Ti I,3630.751,2.3341,1,-2.559,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.559,False,False,True,,,,,False,VALD3,False
 gf_163472,pk_6c9d52710da2,20,1.0,Ca I,3630.752,1.8858,1,-0.554,"Den Hartog et al. 2021 (ApJS 255, 27), table parsed from the paper's PDF, experiment UW+M17+Ueda82 (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-0.819,False,False,True,,denhartog2021_ca1:UW+M17+Ueda82,0.0453,10.3847/1538-4365/ac04b1,False,LAB,False
 gf_163473,pk_6637c4c1945a,58,2.0,Ce II,3630.766,0.5212,1,-1.38,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.38,False,False,True,,,,,False,VALD3,False
@@ -155360,7 +155360,7 @@ gf_164334,pk_714e2bc43edd,26,1.0,Fe I,3664.113,3.8816,1,-1.331,VALD3,,nearuv_val
 gf_164335,pk_8f0b94ca109b,24,1.0,Cr I,3664.166,3.8446,1,-1.228,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.228,False,False,True,,,,,False,VALD3,False
 gf_164336,pk_b603902e6b64,26,1.0,Fe I,3664.201,3.0173,1,-3.726,VALD3,,nearuv_vald(RYA-759),single_source,,,-3.726,False,False,True,,,,,False,VALD3,False
 gf_164337,pk_41f062a47465,27,2.0,Co II,3664.208,2.779,20,-3.752980214236192,VALD3,,nearuv_vald(RYA-759),single_source,,,-3.752980214236192,False,False,True,,,,,False,VALD3,False
-gf_164338,pk_e1a4ba2b53de,21,2.0,Sc II,3664.245,0.315,13,-2.419912377520044,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.419912377520044,False,False,True,,,,,False,VALD3,False
+gf_164338,pk_e1a4ba2b53de,21,2.0,Sc II,3664.245,0.315,13,-2.42,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-2.419912377520044,False,False,True,,lawler2019_sc,0.05,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_164339,pk_77db76ad01bb,22,1.0,Ti I,3664.405,2.2916,1,-1.541,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.541,False,False,True,,,,,False,VALD3,False
 gf_164340,pk_c3f4de34e430,60,2.0,Nd II,3664.43,0.3802,1,-1.81,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.81,False,False,True,,,,,False,VALD3,False
 gf_164341,pk_bafa14bbb4d9,58,2.0,Ce II,3664.45,1.0137,1,-1.68,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.68,False,False,True,,,,,False,VALD3,False
@@ -155622,7 +155622,7 @@ gf_164596,pk_9a703a33b522,77,1.0,Ir I,3674.985,1.6227,1,-0.94,VALD3,,nearuv_vald
 gf_164597,pk_b9019a33ea03,24,2.0,Cr II,3674.991,2.4827,1,-4.62,VALD3,,nearuv_vald(RYA-759),single_source,,,-4.62,False,False,True,,,,,False,VALD3,False
 gf_164598,pk_022b1b6042a5,70,2.0,Yb II,3675.082,3.7893,1,-0.29,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.29,False,False,True,,,,,False,VALD3,False
 gf_164599,pk_a95a7d285399,68,2.0,Er II,3675.182,0.8921,1,-1.36,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.36,False,False,True,,,,,False,VALD3,False
-gf_164600,pk_4ad049eaa250,21,2.0,Sc II,3675.261,0.315,9,-2.039999641575863,VALD3,,nearuv_vald(RYA-759),single_source,,,-2.039999641575863,False,False,True,,,,,False,VALD3,False
+gf_164600,pk_4ad049eaa250,21,2.0,Sc II,3675.261,0.315,9,-2.04,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,nearuv_vald(RYA-759),adopted_rya1268_lab_table,,,-2.039999641575863,False,False,True,,lawler2019_sc,0.08,10.3847/1538-4365/ab08ef,False,LAB,False
 gf_164601,pk_b38e2a719a13,24,1.0,Cr I,3675.282,3.0004,1,-3.328,VALD3,,nearuv_vald(RYA-759),single_source,,,-3.328,False,False,True,,,,,False,VALD3,False
 gf_164602,pk_6c72c8569ba9,20,1.0,Ca I,3675.288,2.523,2,-1.333059286869434,VALD3,,nearuv_vald(RYA-759),single_source,,,-1.333059286869434,False,False,True,,,,,False,VALD3,False
 gf_164603,pk_e28f6db2ba81,58,2.0,Ce II,3675.363,1.2055,1,-0.61,VALD3,,nearuv_vald(RYA-759),single_source,,,-0.61,False,False,True,,,,,False,VALD3,False
