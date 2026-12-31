@@ -45,7 +45,7 @@ from rya1354_two_method_summary import scf_diagnostics  # noqa: E402
 from rya1354_triplet_correlation import transitions  # noqa: E402
 from rya1354_solver_smoke import sha  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-s0-v2b'
+SCHEMA = 'rya1436.fe1-s0-v2c'
 NSCF = 500
 Z = 26
 RNT = math.exp(-65 / 16) / Z   # GRASP's own default first point, exp(-65/16)/Z (v2: /8 copied from O stalled 1s at 1.8e-6)
@@ -121,7 +121,8 @@ def blocks(path):
 
 
 def levels_stdin(blk):
-    return ''.join(','.join(str(i) for i in range(1, n + 1)) + '\n' for _, n in blk)
+    # Range syntax: v2b FAILED_RETAINED because '1,2,...,105' overflows rmcdhf's input line (O blocks were small).
+    return ''.join((f'1-{n}' if n > 1 else '1') + '\n' for _, n in blk)
 
 
 def rmcdhf_stdin(levels, varied, method1):
