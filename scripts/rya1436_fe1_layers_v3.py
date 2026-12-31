@@ -42,7 +42,7 @@ from rya1354_solver_smoke import sha  # noqa: E402
 import rya1395_hydrogenic_rwfn as HYD  # noqa: E402
 import numpy as np  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-layers-v3b'
+SCHEMA = 'rya1436.fe1-layers-v3c'   # v3c: run with grasp-strict-scf-v2 (sign-invariant CONSIS; v3b 5d stuck at 0.210)
 REFS = {'even': ['3d6.4s2', '3d7.4s1', '3d8'], 'odd': ['3d6.4s1.4p1', '3d7.4p1']}
 LAYERS = {'n5': dict(active='5s,5p,5d,4f', new=['5d', '4f']),
           'n6': dict(active='6s,6p,6d,5f,5g', new=['6s', '6p', '6d', '5f', '5g'])}
