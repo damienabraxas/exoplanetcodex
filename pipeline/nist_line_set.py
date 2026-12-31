@@ -147,7 +147,7 @@ def build(symbol: str, ion: str = "I", *, ticket: str = "RYA-734", exclude=None,
                                            "canonical_wavelength_A": float(h.wavelength_air_A)})
             continue
         try:
-            lst = base_list_for(cen)
+            lst = base_list_for(cen, symbol)
         except ValueError:
             report["not_synthesisable"].append({**base, "why": (
                 "between declared synthesis bands: "

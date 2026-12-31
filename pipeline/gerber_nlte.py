@@ -87,6 +87,16 @@ DECKS = {
     "Na": dict(Z=11, atom="atom.na_qmh",
                aux="auxData_Na_MARCS_Jul-14-2023.dat",
                grid="NLTEgrid4TS_Na_MARCS_Jul-14-2023.bin"),
+    # RYA-1251 -- Na's <3D> deck, the Ca pattern (solar member p5777_g+4.4_m0.0_..._z+0.00, with an
+    # abundance axis). Staged in RYA-1311 (mean3d_staged_rya1311.json); aux md5 re-checked 2026-12-28.
+    "Na@mean3D": dict(Z=11, atom="atom.na_qmh",
+                      aux="auxData_Na_STAGGERmean3D_Aug-04-2023_marcs_names.txt",
+                      grid="NLTEgrid4TS_Na_STAGGERmean3D_Aug-04-2023.bin",
+                      atmos=str(ROOT / "data" / "atmospheres" / "stagger_avg3d_rya442"
+                                / "sun_avg3d_stagger.mod"),
+                      atmosphere_family="<3D> STAGGER (Magic et al. 2013)",
+                      node_coords="Teff 5777 / logg 4.44 — STAGGER, NOT MARCS 5750/4.5",
+                      read_via="direct"),
     # RYA-1311. Staged and gated in RYA-534 (Ca_gerber2023.prov.json: md5-pinned, gate PASS on
     # Ca I 6122/6162). The abundance-axis shape is read from this deck's own aux.
     "Ca": dict(Z=20, atom="atom.ca105b",
@@ -1134,6 +1144,31 @@ def default_workdir() -> str:
     return f"/tmp/rya798_gerber_{os.getpid()}"
 
 
+def fill_unpopulated(parsed: dict, name: str) -> dict:
+    """Departure 1 where the grid stores 0/0 for a level nothing populates; refuse any other gap.
+
+    RYA-1251, measured 2026-12-29 on the solar node: both Na decks hold NaN (and, in the <3D>
+    one, inf) for the ~137 levels above 33 eV (Na II n = 3 and higher) from the surface down to
+    log tau -1.6: the LTE population underflows to zero there, so b = n / n_LTE has no value. The
+    other 15 solar decks hold none. Na I never reads those levels, but one labelled Na II line
+    in a synthesis block is enough: bsyn returns ZERO flux for the whole block, with no error.
+    Such a level absorbs nothing in those layers whatever b is, so b = 1 is exact there.
+
+    The gap must run unbroken from the surface: that is what an underflow with height looks like.
+    Anything else is a damaged grid and raises."""
+    dep = np.asarray(parsed["departures"], dtype=float)
+    bad = ~np.isfinite(dep)
+    if not bad.any():
+        return parsed
+    depth = bad.sum(axis=0)
+    broken = [int(k) + 1 for k in np.flatnonzero(depth) if not bad[:depth[k], k].all()]
+    if broken or bad.all(axis=0).any():
+        raise GerberDeckError(
+            f"{name}: departures are missing (NaN/inf) at levels {broken[:5]} away from the "
+            f"surface, or at every depth of a level: not an unpopulated level, a damaged grid")
+    return dict(parsed, departures=np.where(bad, 1.0, dep), n_unpopulated=int(bad.sum()))
+
+
 def for_node(element: str, teff: float, logg: float, feh: float,
              node: str = "solar", workdir: str | None = None,
              abundance: float | None = None) -> dict:
@@ -1229,6 +1264,7 @@ def for_node(element: str, teff: float, logg: float, feh: float,
         # because no band product had ever been derived through the route, which is
         # precisely the step v117 and v120 both recorded as STILL OWED. The gap between
         # "the route runs" and "a measurement came out of it" was exactly this wide.
+        parsed = fill_unpopulated(parsed, element)
         parsed["atom_path"] = f"{GT}/{DECKS[element]['atom']}"
         parsed["Z"] = DECKS[element]["Z"]
         parsed["deck_abundance"] = a_deck
@@ -1240,7 +1276,7 @@ def for_node(element: str, teff: float, logg: float, feh: float,
         return parsed
 
     dep_path = _interpolate_once(element, node, teff, logg, feh, a_deck, workdir or default_workdir())
-    parsed = read_departure_file(dep_path)
+    parsed = fill_unpopulated(read_departure_file(dep_path), element)
 
     # Verify against the file's OWN footer, not against our intent.
     if parsed["corners"] and not all(os.path.basename(deck_atmosphere(element)) in c
@@ -1265,6 +1301,9 @@ def as_ispec_tuple(parsed: dict, abundance: float) -> tuple:
     caught error rather than a silent one; the transpose lives here so exactly one place
     knows about the difference.
     """
+    if not np.isfinite(parsed["departures"]).all():
+        raise GerberDeckError("departures hold NaN/inf: bsyn would return zero flux without an "
+                              "error (RYA-1251); read the deck through `for_node`")
     return (parsed["departures"].T, parsed["tau"], parsed["ndep"], parsed["nk"],
             parsed["Z"], float(abundance), parsed["atom_path"])
 

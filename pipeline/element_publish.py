@@ -399,6 +399,14 @@ def package_feed(element: str, py: str) -> dict | None:
     return {"ran": done, "after_commit": [list(a) for a in owed]}
 
 
+def atmosphere_leg_units(report: dict) -> list[int]:
+    """Units with a valued product held only because nothing prices its model atmosphere."""
+    return sorted({p["unit"] for p in report.get("products", [])
+                   if p.get("A") is not None and p.get("unit") is not None
+                   and any("no ATLAS9/MARCS.GES pair for this pool" in str(n)
+                           for n in p.get("notes") or [])})
+
+
 def publish(star: str, element: str, *, report: dict, jobs: int = 8,
             interpreter: str | None = None, reason: str | None = None,
             patch_lines: str | None = None) -> dict:
@@ -476,6 +484,16 @@ def publish(star: str, element: str, *, report: dict, jobs: int = 8,
     subprocess.run([py, "scripts/rya1230_cno_budget.py", "--legs", str(legs), "--stage", str(stage),
                     "--report", str(rep)], cwd=ROOT, check=True)
     r = json.loads(rep.read_text())
+    if need := atmosphere_leg_units(r):
+        # RYA-1268: no Scott+2015 atmosphere table for these lines and no deck LTE comparand to
+        # pair with, so the grid comparison is measured here instead of the product being held.
+        subprocess.run([py, "scripts/rya1230_cno_budget_legs.py", "--units", str(ufile), "--out",
+                        str(legs), "--jobs", str(jobs), "--legs", "marcs", "--only-units",
+                        ",".join(map(str, need))], cwd=ROOT, check=True)
+        summary["atmosphere_legs_measured"] = need
+        subprocess.run([py, "scripts/rya1230_cno_budget.py", "--legs", str(legs), "--stage",
+                        str(stage), "--report", str(rep)], cwd=ROOT, check=True)
+        r = json.loads(rep.read_text())
     if prev_report is not None:
         # RYA-734: report.json is the element's record of every product's budget verdict, and
         # coverage reads its "no line in the aggregate" holds. A narrowed run used to replace
