@@ -1,0 +1,36 @@
+
+== odd_shared: 459 levels mapped; lab 352/465 matched {'level not in model configurations / not mapped': 113}
+   3d6.4s.4d    n= 65  dE median     -2169  sigma    1695 cm-1
+   3d6.4s.5s    n= 18  dE median     -2448  sigma    2718 cm-1
+   3d6.4s2      n= 15  dE median      +651  sigma     830 cm-1
+   3d7.4s       n= 33  dE median     +2544  sigma    2881 cm-1
+   3d8          n=  6  dE median    +64034  sigma    6542 cm-1
+   3d6.4s.4p*   n=194  dE median     -2978  sigma    2633 cm-1
+   3d6.4s.5p*   n= 48  dE median     -1543  sigma    2768 cm-1
+   3d7.4p*      n= 80  dE median     -3877  sigma    3135 cm-1
+   dlog gf (B - lab): median -0.250  sigma_MAD 0.901  rms 1.906  |B-C| median 0.149
+     3d6.4s.4p - 3d6.4s.4d        n=106 median -0.183 sigma 1.027
+     3d6.4s.4p - 3d6.4s.5s        n=103 median -0.130 sigma 0.207
+     3d7.4s - 3d6.4s.4p           n= 55 median -1.070 sigma 1.869
+     3d7.4s - 3d7.4p              n= 27 median -0.069 sigma 0.816
+     3d7.4p - 3d6.4s.5s           n= 24 median -0.475 sigma 0.526
+     3d6.4s2 - 3d6.4s.4p          n= 21 median -0.273 sigma 1.968
+     3d6.4s2 - 3d7.4p             n= 10 median +0.045 sigma 0.914
+
+== odd_own: 459 levels mapped; lab 348/465 matched {'level not in model configurations / not mapped': 117}
+   3d6.4s.4d    n= 65  dE median     -2169  sigma    1695 cm-1
+   3d6.4s.5s    n= 18  dE median     -2448  sigma    2718 cm-1
+   3d6.4s2      n= 15  dE median      +651  sigma     830 cm-1
+   3d7.4s       n= 33  dE median     +2544  sigma    2881 cm-1
+   3d8          n=  6  dE median    +64034  sigma    6542 cm-1
+   3d6.4s.4p*   n=194  dE median    -16315  sigma    2158 cm-1
+   3d6.4s.5p*   n= 48  dE median    -20135  sigma     896 cm-1
+   3d7.4p*      n= 80  dE median     +8669  sigma    3728 cm-1
+   dlog gf (B - lab): median -0.089  sigma_MAD 0.925  rms 1.645  |B-C| median 0.590
+     3d6.4s.4p - 3d6.4s.4d        n=106 median +0.104 sigma 0.780
+     3d6.4s.4p - 3d6.4s.5s        n=103 median +0.124 sigma 0.248
+     3d7.4s - 3d6.4s.4p           n= 55 median -1.888 sigma 1.824
+     3d7.4s - 3d7.4p              n= 27 median -0.657 sigma 1.330
+     3d6.4s2 - 3d6.4s.4p          n= 21 median -0.932 sigma 0.770
+     3d7.4p - 3d6.4s.5s           n= 20 median -0.096 sigma 0.589
+     3d6.4s2 - 3d7.4p             n= 10 median +0.087 sigma 0.650

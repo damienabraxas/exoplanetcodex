@@ -1,4 +1,4 @@
-"""RYA-1436 v2f report (Mac): Fe I s0 levels vs NIST and E1 vs the lab gf set. Report only: HOLD, no adoption.
+"""RYA-1436 v2h report (Mac): Fe I s0 levels vs NIST and E1 vs the lab gf set. Report only: HOLD, no adoption.
 
 Levels. A model level (leading LSJ component from jj2lsj) and a NIST level are compared within a group
 (configuration, parity, J, 2S+1[, L]). L is used except for 3d6 4s 4p: NIST couples (4s4p) first and jj2lsj
@@ -11,12 +11,12 @@ E1. Each lab line's lower/upper energies are matched to NIST levels (0.05 cm-1),
 model line strength S (Babushkin B, Coulomb C) is converted to gf with the NIST wavenumber:
 gf = 2 sigma S / (3 * 219474.63), as in the O reports.
 
-The E1 tables come from rtransition rerun WITHOUT lsj.lbl files (fe1_s0_v2f_e1_nolsj): with them rtransition
+The E1 tables come from rtransition rerun WITHOUT lsj.lbl files (driver v2h: E1_*_unlabelled): with them rtransition
 stops at the 101st level of a block (its fused 3-digit level field; the label energies match to 1e-9 Ha), and the
 shared transitions() guard missed it because a partial .t existed.
 
 Usage: rya1436_fe1_s0_report.py RUN_DIR E1_DIR NIST_LEVELS LAB_GF OUT_DIR
-  RUN_DIR  data/audit/rya1436/fe1_s0_v2f (ci-step state.lsj.lbl + receipt)
+  RUN_DIR  data/audit/rya1436/fe1_s0_v2h (ci-step state.lsj.lbl + receipt)
   E1_DIR   holds odd_shared/lower.upper.t, odd_own/lower.upper.t
 """
 import csv
@@ -181,7 +181,7 @@ def main(run_dir, e1_dir, nist_path, lab_path, out_dir):
     nist = nist_levels(nist_path)
     even = model_levels(run / 'even_3_ci' / 'state.lsj.lbl', '+')
     lab = list(csv.DictReader(open(lab_path)))
-    summary = dict(schema='rya1436.fe1-s0-report-v2f', admission='HOLD', variants={})
+    summary = dict(schema='rya1436.fe1-s0-report-v2h', admission='HOLD', variants={})
     for v in ('odd_shared', 'odd_own'):
         odd = model_levels(run / f'{v}_2_ci' / 'state.lsj.lbl', '-')
         rows, short, lmap = map_levels(even, odd, nist)
