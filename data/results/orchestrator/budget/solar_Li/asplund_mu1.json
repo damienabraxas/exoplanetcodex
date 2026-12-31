@@ -1,0 +1,26 @@
+{
+ "element": "Li",
+ "geometry": "disk-centre intensity mu=1 (Delbouille/Liege BASS2000)",
+ "treatment": "1D-LTE",
+ "n_lines": 1,
+ "mean_A_mu1": 0.798,
+ "mean_minus_A21_marcs_lte": null,
+ "n_paired": 0,
+ "lines": [
+  {
+   "species": "Li I",
+   "wavelength_air_A": 6707.764,
+   "A_mu1": 0.798,
+   "in_aggregate": true,
+   "red_chi2": 41.257,
+   "A21_marcs_lte": null,
+   "A21_3d": null
+  }
+ ],
+ "cells": [
+  {
+   "ion": "I",
+   "band": "VIS"
+  }
+ ]
+}

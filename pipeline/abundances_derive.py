@@ -728,6 +728,12 @@ def _load_synth_resources(linelist_file: str = None,
         label = 'GES' if linelist_file is None else Path(str(path)).parent.name
         print(f"  [synth] Loading {label} linelist (first call — cached)...")
         ll = ispec.read_atomic_linelist(str(path))
+        # RYA-734: lines this element added beside the list (pipeline/element_overlay.py),
+        # merged for this element only -- every other element's list is unchanged.
+        from pipeline.element_overlay import merge as _overlay_merge
+        ll, _n_ov = _overlay_merge(ll, path, nlte_label_element)
+        if _n_ov:
+            print(f"  [synth] element overlay: {_n_ov} {nlte_label_element} line(s) merged")
         if linelist_file is not None:
             # RYA-1250: NLTE level labels live beside a VALD-built list, not in it, so an
             # LTE cell's fingerprint does not move when an element is labelled. LTE ignores
@@ -736,6 +742,18 @@ def _load_synth_resources(linelist_file: str = None,
             ll, _n_lab = apply_sidecar(ll, path, element=nlte_label_element)
             if _n_lab:
                 print(f"  [synth] NLTE level labels merged from the sidecar: {_n_lab} lines")
+        if _n_ov:                            # RYA-730: the overlay lines' own NLTE labels
+            from pipeline.element_overlay import overlay_for as _ov_for
+            from pipeline.nlte_label_sidecar import apply_sidecar as _ov_labels
+            ll, _n_ol = _ov_labels(ll, _ov_for(path), element=nlte_label_element)
+            print(f"  [synth] element overlay NLTE labels: {_n_ol} lines")
+        # RYA-730: hyperfine components for this element's lines that GES carries unsplit. After
+        # the labels (components inherit them), before canonical gf (the total stays canonical).
+        from pipeline.hfs_overlay import apply as _hfs_overlay
+        ll, _n_hfs = _hfs_overlay(ll, path, nlte_label_element)
+        if _n_hfs:
+            print(f"  [synth] hyperfine overlay: {_n_hfs} {nlte_label_element} lines split "
+                  f"into measured components")
         if apply_canonical_gf:
             # RYA-353 single-source gf: overwrite GES loggf from canonical (the shared
             # ispec/ tsv is read-only, so we rescale after read — branching preserved).
@@ -1020,6 +1038,8 @@ def _run_synthesis_mode(last_linemasks: np.ndarray,
     Path(_synth_tmp).mkdir(exist_ok=True, parents=True)
 
     linelist, isotopes, chem_elements = _load_synth_resources()
+    from pipeline.star_isotopes import apply as _star_isotopes   # RYA-740
+    isotopes = _star_isotopes(isotopes, chem_elements, star_id)
     solar_abund = ispec.read_solar_abundances(_ISPEC_SOLAR_ABUND_FILE)
 
     teff   = float(converged_params['teff_K'])
@@ -1077,8 +1097,7 @@ def _run_synthesis_mode(last_linemasks: np.ndarray,
 
         a_code  = atom_codes[element]
         a_solar = solar_A_ispec[element]
-        a_lo    = max(a_solar - 3.0, 1.0)
-        a_hi    = a_solar + 5.0
+        a_lo, a_hi = synth_abundance_bracket(a_solar)
         # Use the GES line-region window (wave_base / wave_top in nm) —
         # these are designed to capture the line without excessive blending.
         # Step 0.0002 nm (0.002 Å) gives ≥10 pts per thermal FWHM (~0.034 Å).
@@ -1292,6 +1311,22 @@ def _profile_continuum_scale(obs: np.ndarray, synth: np.ndarray) -> float:
     return float(np.clip(c, 1.0 - MAX_SHIFT_MODEL, 1.0 + MAX_SHIFT_MODEL))
 
 
+#: RYA-740. The synthesis-fit abundance search runs a_solar - 3 .. a_solar + 5 dex. It used to
+#: clamped below at A = 1.0 (RYA-285, no stated reason): an absolute floor that
+#: put the whole bracket ABOVE the Sun for every element with A_sun < 1 (Eu, Pr, Ag, Yb, ...)
+#: and pinned solar Li (A_sun 1.05, measured ~0.96) to the floor -- 12 Li lines returned
+#: exactly 1.000, `edge_pinned`. A floor the fit cannot leave is not a measurement (RYA-563),
+#: so the bracket is now relative to the element only. One definition; every caller uses it.
+SYNTH_BRACKET_BELOW_DEX = 3.0
+SYNTH_BRACKET_ABOVE_DEX = 5.0
+
+
+def synth_abundance_bracket(a_solar: float) -> tuple[float, float]:
+    """(a_lo, a_hi) for a synthesis-fit search around the element's solar abundance."""
+    a_solar = float(a_solar)
+    return a_solar - SYNTH_BRACKET_BELOW_DEX, a_solar + SYNTH_BRACKET_ABOVE_DEX
+
+
 def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
                     atmosphere: np.ndarray,
                     teff: float, logg: float, feh: float, vturb: float,
@@ -1428,6 +1463,28 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
         if not _dep_per_abundance:
             _dep = _gn.for_node(_deck_key, teff, logg, feh)
 
+    # RYA-730 chunk mode (pipeline/synth_cache.py): every-line passes share one synthesis per
+    # 60 A block. The bracket is the physical range every accepted fit must lie in anyway
+    # (fit_validity), and each abundance node carries its own departures.
+    from pipeline import synth_cache as _sc
+    _chunk = _sc.chunks_on()
+    if _chunk:
+        from pipeline.fit_validity import VALIDITY_HALF_WIDTH_DEX, solar_reference
+        _ref = solar_reference(element)
+        a_lo, a_hi = max(a_lo, _ref - VALIDITY_HALF_WIDTH_DEX), min(a_hi, _ref + VALIDITY_HALF_WIDTH_DEX)
+    if _gn is None or not (_chunk or _dep_per_abundance):
+        _sc.set_departures(element)
+    else:
+        _nd_at = (lambda A: _gn.as_ispec_tuple(
+            _gn.for_node(_deck_key, teff, logg, feh, abundance=float(A))
+            if _dep_per_abundance else _dep, float(A)))
+        # the label is taken at a fixed A (the middle of the axis), so every line, window and
+        # holding of one deck shares it
+        _dlab = _sc.departures_label(nlte_deck, _deck_key, _nd_at(
+            0.5 * (_ax[0] + _ax[-1]) if _dep_per_abundance else 0.5 * (a_lo + a_hi)))
+        _sc.set_departures(element, _dlab, _nd_at,
+                           *((_ax[0], _ax[-1]) if _dep_per_abundance else (-99.0, 99.0)))
+
     n_eval = [0]
     fail   = [None]
 
@@ -1444,7 +1501,17 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
             # Al was the only element that worked, because it is the one that assigns.
             # Bind the outer value to a DIFFERENT name; nothing else changes.
             dep = _dep
-            if _dep_per_abundance:
+            if _chunk and float(a_x) < _sc._CHUNKS["a_floor"]:
+                dep = None                  # the line-absent probe: no departures to apply
+            elif _dep_per_abundance and float(a_x) < _ax[0]:
+                # RYA-730: the search itself never leaves the axis, so a trial below it is
+                # measure_detection's line-absent probe (a_best - 6 dex). With a millionth of
+                # the opacity left the departures cannot matter, and the deck has none there.
+                dep = None
+            elif _dep_per_abundance and _sc.serves(element):
+                # answered from the axis nodes, each with its own departures
+                _nd = {element: _sc.ProviderDepartures()}
+            elif _dep_per_abundance:
                 # Per-trial, because the departures really do depend on A(X) here.
                 # `for_node` caches on (deck, node, abundance), so the 31 axis nodes are
                 # each read at most once across the whole fit.
@@ -1498,6 +1565,19 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
     cm = measure_constraint(chi2, a_best=a_best, chi2_min=float(chi2_min),
                             red_chi2=float(red_chi2), a_lo=a_lo, a_hi=a_hi)
     edge_pinned = cm.edge_distance_dex < 1e-2
+    # RYA-740 -- is the line there at all? Measured on the same objective; the decision is
+    # constraint_gate.detection_verdict's. The line-absent probe is synthesised without
+    # departures when it falls below a deck's abundance axis (RYA-730: it used to be skipped,
+    # so a line LTE rejected as NOT-DETECTED still entered the NLTE product of the same cell).
+    from pipeline.fit_constraint import measure_detection, pixels_per_resel
+    from pipeline.constraint_gate import DETECTION_Z
+    if edge_pinned:
+        det = None
+    else:
+        det = measure_detection(
+            chi2, a_best=a_best, chi2_min=float(chi2_min), red_chi2=float(red_chi2),
+            a_hi=a_hi, level=DETECTION_Z,
+            pix_per_resel=pixels_per_resel(ow, 0.5 * (wave_base + wave_top), R))
     return {'status': 'edge_pinned' if edge_pinned else 'ok',
             'A_X': round(a_best, 3), 'red_chi2': round(float(red_chi2), 3),
             'continuum_scale': round(c_best, 5) if free_continuum else None,
@@ -1508,7 +1588,10 @@ def _fit_synth_flux(obs_wave_nm: np.ndarray, obs_flux: np.ndarray,
             # CSV — which is how `red_chi2` came to be thrown away in the first place.
             'sigma_A': cm.sigma_A,
             'frac_rise_weaker': cm.frac_rise_weaker,
-            'edge_distance_dex': cm.edge_distance_dex}
+            'edge_distance_dex': cm.edge_distance_dex,
+            'detection': det.as_dict() if det is not None else None,
+            'detection_z': det.z if det is not None else float('nan'),
+            'a_upper': det.a_upper if det is not None else float('nan')}
 
 
 def _wingwide_window_nm(wave_nm: float, ew_mA: float) -> tuple:
@@ -1547,6 +1630,8 @@ def _run_synthesis_v2_mode(last_linemasks: np.ndarray,
 
     obs_wave_nm, obs_flux = _load_observed_spectrum(star_id)
     linelist, isotopes, chem_elements = _load_synth_resources()
+    from pipeline.star_isotopes import apply as _star_isotopes   # RYA-740
+    isotopes = _star_isotopes(isotopes, chem_elements, star_id)
     solar_abund = ispec.read_solar_abundances(_ISPEC_SOLAR_ABUND_FILE)
 
     teff   = float(converged_params['teff_K'])
@@ -1634,8 +1719,7 @@ def _run_synthesis_v2_mode(last_linemasks: np.ndarray,
 
         a_code  = atom_codes[element]
         a_solar = solar_A_ispec[element]
-        a_lo    = max(a_solar - 3.0, 1.0)
-        a_hi    = a_solar + 5.0
+        a_lo, a_hi = synth_abundance_bracket(a_solar)
         wbase, wtop = _wingwide_window_nm(wave_nm, ew_obs)
 
         elapsed = time.time() - t0

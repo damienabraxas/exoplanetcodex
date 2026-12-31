@@ -76,6 +76,7 @@ from pipeline import harness_residual  # noqa: E402  RYA-869
 from pipeline.fit_constraint import as_float_or_none as _f  # noqa: E402  RYA-847
 from pipeline.constraint_gate import verdict as constraint_verdict  # noqa: E402
 from pipeline.constraint_gate import describe as constraint_describe  # noqa: E402
+from pipeline.constraint_gate import detection_verdict  # noqa: E402
 from pipeline.prenormalised_guard import assert_not_renormalising  # noqa: E402  RYA-1026
 
 EW_DIR = ROOT / "data" / "measured" / "band_ew"
@@ -210,6 +211,19 @@ NEARUV_HALF_WIDTH_A = _NEARUV.half_width_A   # no EW exists to key the wing-wide
 NEARUV_MIN_SEP_A = _NEARUV.min_sep_A         # keeps the set spread, not piled in one complex
 #: RYA-1232: components closer than this are one resolved feature, fitted once
 FEATURE_A = 0.5
+#: 🔴 RYA-734 -- EVERY LINE GETS A RECORDED FATE IN EVERY CELL. Each selector below used to
+#: drop lines with only a print (unknown depth, not in the synthesis list, telluric,
+#: curated, merged into a feature), and nothing downstream could tell "checked and refused"
+#: from "never looked at": K was declared done with 14 graded lines never fitted. A selector
+#: now records WHY it drops a line here, and the route writes `<stem>_selection.csv` -- one
+#: row per canonical_gf line of the species in the band -- which pipeline.line_coverage reads.
+_SEL_NOTES: dict[float, str] = {}
+
+
+def _note_dropped(waves, why: str) -> None:
+    """Record why a selector dropped these canonical wavelengths (RYA-734)."""
+    for w in waves:
+        _SEL_NOTES.setdefault(round(float(w), 3), why)
 NEARUV_N_LINES = _NEARUV.n_lines
 #: 🔴 THE PSEUDO-CONTINUUM SYSTEMATIC IS DELIBERATELY NOT DECLARED HERE (RYA-845).
 #: It lives in exactly one place, `pipeline/error_budget.py`, which adds it for any band
@@ -237,6 +251,45 @@ NEARUV_N_LINES = _NEARUV.n_lines
 #: pairings pile up. Both files describe the SAME transitions here, so the match should be
 #: exact — the tolerance exists to absorb rounding between two writers, not to search.
 _EW_MATCH_TOL_A = 0.005
+
+
+#: Canonical line <-> fitted/synthesis wavelength: the same transition, written by two
+#: sources (canonical_gf, the synthesis list). The widest set-match window in use (RYA-1214).
+SELECTION_MATCH_A = 0.05
+
+
+def write_selection(path: Path, a, fitted_waves: list[float]) -> None:
+    """`<stem>_selection.csv`: the fate of EVERY canonical_gf line of the cell's species in
+    the band, in this cell (RYA-734). `fitted` = a row in the cell's lines file (its outcome
+    -- aggregated, not detected, excluded -- is that file's); otherwise the reason a selector
+    recorded, or `not in this pool` when the pool's own definition did not select it."""
+    from pipeline.gf_grades import is_gf_graded
+    cg = pd.read_csv(ROOT / "data" / "linelists" / "canonical_gf.csv", low_memory=False)
+    sp = f"{a.element} {a.ion}"
+    rows = cg[(cg.species == sp) & cg.wavelength_air_A.between(float(a.lo), float(a.hi))]
+    graded = is_gf_graded(cg)
+    fw = np.asarray(sorted(fitted_waves), dtype=float)
+    out = []
+    for i, r in rows.sort_values("wavelength_air_A").iterrows():
+        w = float(r.wavelength_air_A)
+        near = float(np.min(np.abs(fw - w))) if fw.size else np.inf
+        note = _SEL_NOTES.get(round(w, 3))
+        if note is None and _SEL_NOTES:
+            k = min(_SEL_NOTES, key=lambda x: abs(x - w))
+            note = _SEL_NOTES[k] if abs(k - w) <= SELECTION_MATCH_A else None
+        if near <= SELECTION_MATCH_A:
+            fate, detail = "fitted", ""
+        elif note and note.startswith("component of"):
+            fate, detail = "component", note
+        elif note:
+            fate, detail = "dropped", note
+        else:
+            fate, detail = "not in this pool", ""
+        out.append({"species": sp, "wavelength_air_A": w, "log_gf": r.log_gf,
+                    "gf_tier": r.get("gf_tier"), "gf_graded": bool(graded.loc[i]),
+                    "fate": fate, "detail": detail})
+    pd.DataFrame(out, columns=["species", "wavelength_air_A", "log_gf", "gf_tier", "gf_graded",
+                               "fate", "detail"]).to_csv(path, index=False)
 
 
 def _match_into_list(want: np.ndarray, w_sorted: np.ndarray,
@@ -332,11 +385,66 @@ def _match_hfs_centroids(want, eps, linelist, species: str, tol_A: float) -> tup
             c = float(np.sum(w_A[g] * gf[g]) / np.sum(gf[g]))
             if abs(c - w) <= tol_A and abs(float(ep[g[0]]) - float(e)) <= _GRADED_MASK_EP_TOL_EV:
                 hits.append((abs(c - w), int(g[np.argmax(gf[g])])))
+        if not hits and len(near):
+            # RYA-734: canonical_gf's row is a PHYSICAL line, clustered by
+            # gf_resolver.cluster_physical_lines (same lower level, gaps <= HFS_GAP) -- which
+            # also merges fine-structure components with different upper levels (K I
+            # 7541.397 = GES 7541.336 + 7541.411). Match on that same definition.
+            from pipeline.gf_resolver import cluster_physical_lines
+            for g in cluster_physical_lines([species] * len(near), list(w_A[near]),
+                                            list(ep[near])):
+                g = near[np.asarray(g)]
+                c = float(np.sum(w_A[g] * gf[g]) / np.sum(gf[g]))
+                if abs(c - w) <= tol_A and abs(float(ep[g[0]]) - float(e)) <= _GRADED_MASK_EP_TOL_EV:
+                    hits.append((abs(c - w), int(g[np.argmax(gf[g])])))
         if len(hits) == 1:
             keep.append(hits[0][1])
         else:
             missing.append(float(w))
     return keep, missing
+
+
+def _match_physical_lines(missing: list, eps: dict, keep: list, linelist,
+                          species: str) -> tuple[list, list]:
+    """The set lines the nearest-row match missed, found by the rule the gf step uses (RYA-730).
+
+    🔴 canonical_gf holds one row per PHYSICAL LINE: components of one lower level closer than
+    `gf_resolver.HFS_GAP`, at their gf-weighted centroid, with their gf summed. That includes
+    unresolved fine structure (Mn I 3532.06 is three transitions 0.05 A apart), so no single
+    row, and no single transition's centroid, need lie within the matcher's 5 mA. Such lines
+    were dropped as "not in the synthesis list" while the synthesis carried them with exactly
+    the canonical total -- 19 near-UV Mn lines and the lab line 4018.10.
+
+    `apply_to_synth_array` gives a cluster the canonical row within WTOL / EPTOL of its centroid,
+    so that is the identity used here: same clustering, same tolerances, nearest cluster. The
+    line is represented by its strongest component, as the hfs match does. A cluster that a
+    matched line already stands for is not claimed twice. Returns (rows, still missing)."""
+    from pipeline import gf_resolver as gr
+    if not missing:
+        return [], []
+    names = linelist.dtype.names
+    w_A = np.asarray(linelist["wave_A"] if "wave_A" in names
+                     else linelist["wave_nm"] * 10.0, dtype=float)
+    ep = np.asarray(linelist["lower_state_eV"], dtype=float)
+    gf = 10.0 ** np.asarray(linelist["loggf"], dtype=float)
+    idx = np.flatnonzero(np.asarray([str(x).strip() for x in linelist["element"]]) == species)
+    clusters = []
+    for cl in gr.cluster_physical_lines([0] * len(idx), w_A[idx], ep[idx]):
+        g = idx[cl]
+        clusters.append((float(np.sum(w_A[g] * gf[g]) / gf[g].sum()), float(ep[g].mean()), g))
+    taken = set(int(k) for k in keep)
+    found, still = [], []
+    for w, d in missing:
+        e = eps.get(w, float("nan"))
+        hits = sorted((abs(c - w), n) for n, (c, em, _g) in enumerate(clusters)
+                      if abs(c - w) <= gr.WTOL and abs(em - e) <= gr.EPTOL)
+        g = clusters[hits[0][1]][2] if hits else []
+        if len(g) and not taken & set(int(i) for i in g):
+            found.append(int(g[np.argmax(gf[g])]))
+            taken |= set(int(i) for i in g)
+        else:
+            still.append((w, d))
+    return found, still
 
 
 def _feature_depth(waves: np.ndarray, species: str = "Fe") -> np.ndarray:
@@ -417,6 +525,8 @@ def _cand_deep_graded(linelist, *, lo_A: float, hi_A: float, species: str) -> pd
             f"to run a 'graded' product on a pool that is not graded.")
     depth = _feature_depth(lab.wavelength_air_A.values.astype(float), species)
     deep = lab[depth > DEPTH_HI]
+    _note_dropped(lab.wavelength_air_A[~(depth > DEPTH_HI)],
+                  f"depth gate: at/below {DEPTH_HI}, belongs to the graded pool")
     print(f"  [deep-graded] {len(lab)} LAB-tier {species} lines in band; "
           f"{len(deep)} above the {DEPTH_HI} depth gate that EW could never attempt "
           f"({len(lab) - len(deep)} are in or below the EW window and belong to RYA-967)")
@@ -438,10 +548,16 @@ def _cand_deep_graded(linelist, *, lo_A: float, hi_A: float, species: str) -> pd
         _d.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_d.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    more, missing = _match_physical_lines(
+        missing, dict(zip(_d.wavelength_air_A.values.astype(float),
+                          _d.excitation_potential_eV.values.astype(float))),
+        keep, linelist, species)
+    keep += more
     if missing:
         # LOUD (RYA-711/833). A graded line the synthesis list does not carry is not
         # "not recovered" — it was never a candidate, and the distinction is the whole
         # reason RYA-977 exists.
+        _note_dropped([w for w, _ in missing], "not in the synthesis list")
         print(f"  [deep-graded] {len(missing)} of {len(deep)} are NOT in the synthesis "
               f"list (>{_EW_MATCH_TOL_A} A from any row) — never candidates, reported "
               f"rather than counted as failures (RYA-977 territory)")
@@ -488,14 +604,21 @@ def _cand_graded(linelist, *, lo_A: float, hi_A: float, species: str,
     if _unknown.any():
         print(f"  [graded] {int(_unknown.sum())} LAB-tier {species} line(s) have NO "
               f"feature in linelist_solar within {2.0 * DEPTH_HI * 0 + 0.10:.2f} A and so "
-              f"no known depth — EXCLUDED from both pools, listed rather than dropped "
-              f"silently (RYA-1191):")
+              f"no known depth -- a line with no catalogued solar feature is WEAK, not "
+              f"deep, so it is measured in this (at/below the gate) pool (RYA-734; it "
+              f"used to be excluded from both pools, RYA-1191):")
         for _w in lab.wavelength_air_A.values.astype(float)[_unknown]:
             # Keep the historical Fe wording in the source for the RYA-1191
             # audit while reporting the actual species at runtime.
             # ("no Fe row in the stellar catalogue at this wavelength")
             print(f"      {_w:10.3f}  no {species} row in the stellar catalogue at this wavelength")
-    sel = lab[depth > DEPTH_HI] if deep else lab[depth <= DEPTH_HI]
+    # RYA-734: unknown depth = no catalogued feature = weak -> the shallow pool. Before,
+    # `depth <= gate` was False for NaN and the line vanished from BOTH pools (K: 4786,
+    # 5831.7, 6936, 8072, 8417, 8763-8767, 8923-8925 never fitted).
+    sel = lab[depth > DEPTH_HI] if deep else lab[(depth <= DEPTH_HI) | _unknown]
+    _note_dropped(lab.wavelength_air_A[~lab.index.isin(sel.index)],
+                  f"depth gate: {'at/below' if deep else 'above'} {DEPTH_HI}, belongs to the "
+                  f"{'graded' if deep else 'deep-graded'} pool")
     print(f"  [graded] {len(lab)} LAB-tier {species} lines in band; using the "
           f"{len(sel)} {'ABOVE' if deep else 'AT OR BELOW'} the {DEPTH_HI} depth gate")
     if len(sel) < 2:
@@ -544,7 +667,13 @@ def _cand_graded(linelist, *, lo_A: float, hi_A: float, species: str,
         _s.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_s.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    more, missing = _match_physical_lines(
+        missing, dict(zip(_s.wavelength_air_A.values.astype(float),
+                          _s.excitation_potential_eV.values.astype(float))),
+        keep, linelist, species)
+    keep += more
     if missing:
+        _note_dropped([w for w, _ in missing], "not in the synthesis list")
         print(f"  [graded] {len(missing)} of {len(sel)} are NOT in the synthesis list "
               f"(>{_EW_MATCH_TOL_A} A from any row) — never candidates, reported rather "
               f"than counted as failures (RYA-977 territory)")
@@ -651,9 +780,15 @@ def _cand_reference(linelist, *, lo_A: float, hi_A: float, species: str) -> pd.D
         _l.wavelength_air_A.values.astype(float), w_sorted, idx_sorted,
         want_ep=_l.excitation_potential_eV.values.astype(float),
         ep_all=np.asarray(linelist["lower_state_eV"], dtype=float))
+    more, missing = _match_physical_lines(
+        missing, dict(zip(_l.wavelength_air_A.values.astype(float),
+                          _l.excitation_potential_eV.values.astype(float))),
+        keep, linelist, species)
+    keep += more
     if missing:
         # LOUD (RYA-711/833/977): a lab line the synthesis list does not carry was never
         # a candidate, which is a different statement from "measured and rejected".
+        _note_dropped([w for w, _ in missing], "not in the synthesis list")
         print(f"  [reference] {len(missing)} of {len(lab)} are NOT in the synthesis list "
               f"(>{_EW_MATCH_TOL_A} A from any row) — never candidates, reported rather "
               f"than counted as failures (RYA-977 territory)")
@@ -836,7 +971,24 @@ def _cand_from_ew_artifact(linelist, ew_csv: Path, *, lo_A: float, hi_A: float,
             linelist["loggf"][hits[0]] = row.loggf_published
         print(f"  [{source_label}] applied Clear et al. (2026) log gf to {len(keep)} transitions")
     else:
-        keep, missing = _match_into_list(want.values, w_sorted, idx_sorted, tol_A=tol)
+        # RYA-730: a named set states each line's lower level, so it is matched with it. The
+        # Asplund line Mn I 4452.999 (EP 2.94, lab gf) was taken for a Kurucz line 0.001 A away
+        # (EP 3.77, 1000x weaker) and carried that line's identity and corrections.
+        _set_ep = (ew.loc[want.index, "ep_eV"].to_numpy(float)
+                   if source_label.startswith("lines-from-set") and "ep_eV" in ew.columns else None)
+        _ep_all = np.asarray(linelist["lower_state_eV"], dtype=float)
+        keep, missing = [], []
+        for _n, _w in enumerate(want.values):
+            _e = None if _set_ep is None else _set_ep[_n:_n + 1]
+            _k, _m = _match_into_list(np.array([_w]), w_sorted, idx_sorted, tol_A=tol,
+                                      want_ep=_e, ep_all=None if _e is None else _ep_all)
+            if _k and _e is not None and np.isfinite(_e[0]) \
+                    and abs(float(_ep_all[_k[0]]) - float(_e[0])) > _GRADED_MASK_EP_TOL_EV:
+                # only another transition is that near: look for the line's own components below
+                _m = [(float(_w), abs(float(w_A[_k[0]]) - float(_w)))]
+                _k = []
+            keep += _k
+            missing += _m
     if (missing and "ep_eV" in ew.columns and source_label.startswith("lines-from-set")
             and source_label != "lines-from-set:NI_CLEAR2026"
             and {"lower_state_cm1", "upper_state_cm1"} <= set(linelist.dtype.names)):
@@ -848,10 +1000,16 @@ def _cand_from_ew_artifact(linelist, ew_csv: Path, *, lo_A: float, hi_A: float,
                   f"centroid of their hfs components (RYA-1251)")
         keep += hfs_keep
         missing = [(w, d) for w, d in missing if w in still]
+        more, missing = _match_physical_lines(missing, dict(zip(miss_w, eps)), keep, linelist, species)
+        if more:
+            print(f"  [{source_label}] {len(more)} line(s) matched as a whole physical line, by "
+                  f"the gf step's own clustering (RYA-730)")
+        keep += more
     # LOUD, never silent (RYA-711). A line the EW leg measured that the synthesis list
     # does not contain cannot be compared, and the count is itself a result: it is the
     # NOT-IN-SYNTH-LINELIST population RYA-959's Engine-B already reported.
     if missing:
+        _note_dropped([w for w, _ in missing], "not in the synthesis list")
         print(f"  [{source_label}] {len(missing)} of {len(want)} requested lines are NOT "
               f"in the synthesis list (>{tol} A from any row) — they cannot "
               f"be measured and are reported, not dropped quietly. First few: "
@@ -1100,7 +1258,8 @@ def synthesis_route(a, pol) -> None:
             f"{pol.permitted_methods}) — refusing to derive a product by a method the "
             f"band policy forbids")
 
-    cfg = SYNTH_BANDS.get(pol.name)
+    from config.synth_bands import GAP_BANDS as _GAPS
+    cfg = _GAPS.get(pol.name) or SYNTH_BANDS.get(pol.name)
     if cfg is None:
         raise SystemExit(
             f"no synthesis configuration for band {pol.name!r} — refusing to invent a "
@@ -1653,6 +1812,8 @@ def synthesis_route(a, pol) -> None:
         for w, why in _bad:
             print(f"      {w:10.3f}  {why.split(' and ')[0]}")
     if _bad:
+        for w, why in _bad:
+            _note_dropped([w], "telluric quarantine: " + why.split(' and ')[0])
         _drop = {w for w, _ in _bad}
         cand = cand[~cand.wave_A.astype(float).isin(_drop)].reset_index(drop=True)
     # ── curated exclusions: genuine blends/artifacts, dropped on the science ──────
@@ -1675,6 +1836,7 @@ def synthesis_route(a, pol) -> None:
         print(f"  {len(_cur)} candidate(s) CURATED OUT (blend/artifact, not telluric):")
         for w, why in _cur:
             print(f"      {w:10.3f}  {why[:110]}")
+            _note_dropped([w], "curated out: " + why[:160])
         cand = cand[~cand.wave_A.astype(float).isin({w for w, _ in _cur})
                     ].reset_index(drop=True)
     # 🔴 RYA-1232 -- ONE FIT PER RESOLVED FEATURE. Components closer than FEATURE_A (O I
@@ -1698,6 +1860,9 @@ def synthesis_route(a, pol) -> None:
         _keep.append(_rep)
         _off = float((_df.wave_A.astype(float) - float(cand.wave_A[_rep])).abs().max())
         _fhw[float(cand.wave_A[_rep])] = _off
+        for _cw in _df.wave_A.astype(float):
+            if _cw != float(cand.wave_A[_rep]):
+                _note_dropped([_cw], f"component of the feature fitted at {float(cand.wave_A[_rep]):.3f}")
         if len(_df) > 1:
             print(f"  [feature] {len(_df)} components {', '.join(f'{x:.3f}' for x in _df.wave_A)} "
                   f"fitted ONCE at {float(cand.wave_A[_rep]):.3f} (window +{_off:.3f} A)")
@@ -1749,6 +1914,9 @@ def synthesis_route(a, pol) -> None:
     # defects); here there is a sharper one -- the two legs are DIFFERENCED against each
     # other, so any drift between them lands directly in the reported NLTE effect rather
     # than in one product's value. A copy could not be wrong in a way that cancels.
+    from pipeline.line_attribution import Attribution, rejection as _not_this_line
+    _attribution = Attribution(ctx, a.element)
+
     def _fit_lines(treatment: str, **fit_kw) -> list[LineMeasurement]:
         lines: list[LineMeasurement] = []
         for r in cand.itertuples():
@@ -1846,7 +2014,10 @@ def synthesis_route(a, pol) -> None:
                 sigma_A=_f(res.get("sigma_A")),
                 frac_rise_weaker=_f(res.get("frac_rise_weaker")),
                 edge_distance_dex=_f(res.get("edge_distance_dex")),
-                red_chi2=_f(res.get("red_chi2")))
+                red_chi2=_f(res.get("red_chi2")),
+                # RYA-740: detection z and the upper limit, gated below.
+                detection_z=_f(res.get("detection_z")),
+                a_upper=_f(res.get("a_upper")))
             # 🔴 A NON-'ok' FIT IS NOT A MEASUREMENT — RYA-837.
             # RYA-759's own harness aggregates `status == 'ok'` only, and this route dropped
             # that filter when it lifted the functions. The near-UV happened not to notice;
@@ -1881,6 +2052,23 @@ def synthesis_route(a, pol) -> None:
                 if not _cv.ok:
                     lm.in_aggregate = False
                     lm.excluded_reason = _cv.reason
+                # RYA-740 -- AND A LINE THE WINDOW DOES NOT HOLD IS NOT A MEASUREMENT. A noise
+                # dip gives chi2 a genuine minimum, so the non-minimum check above passes it;
+                # the detection test asks whether the line is there at all (RYA-563).
+                _dv = detection_verdict(res)
+                if lm.in_aggregate and not _dv.ok:
+                    lm.in_aggregate = False
+                    lm.excluded_reason = _dv.reason
+                # RYA-730 -- AND THE ABSORPTION MUST BE THIS LINE'S. The detection test asks
+                # whether the element is seen in the window, not whether this line is.
+                if lm.in_aggregate:
+                    lm.own_share = _attribution.share(
+                        w, float(r.ep_eV), hw + _fhw.get(w, 0.0), a.ion, tmp,
+                        use_molecules=bool(cfg.use_molecules))
+                    _why = _not_this_line(lm.own_share, a.element)
+                    if _why:
+                        lm.in_aggregate = False
+                        lm.excluded_reason = _why
             # 🔴 RYA-1191 — AND A FIT THAT RETURNED AN IMPOSSIBLE ABUNDANCE IS NOT ONE
             # EITHER. The two guards above ask whether the OPTIMISER reported success and
             # whether the window CONSTRAINED the abundance. Neither asks whether the answer
@@ -2356,6 +2544,8 @@ def synthesis_route(a, pol) -> None:
     stem = synthesis_stem(a)
     pd.DataFrame([asdict_line(l) for l in lines]).to_csv(
         out / f"{stem}_1D-LTE_lines.csv", index=False)
+    write_selection(out / f"{stem}_selection.csv", a,
+                    [float(asdict_line(l)["wavelength_air_A"]) for l in lines])
 
     # The products.csv SCHEMA is the matrix's input contract, not this function's choice.
     # `products_frame` emits `value`; the matrix reads `A`, `stat_dex`, `syst_dex`. The
@@ -2913,6 +3103,9 @@ def asdict_line(l: LineMeasurement) -> dict:
                 # and a consumer must read None as "not applicable", not "unconstrained".
                 sigma_A=l.sigma_A, frac_rise_weaker=l.frac_rise_weaker,
                 edge_distance_dex=l.edge_distance_dex, red_chi2=l.red_chi2,
+                # RYA-740: and the detection test, for the same reason.
+                detection_z=l.detection_z, a_upper=l.a_upper,
+                own_share=l.own_share,       # RYA-730: whose absorption the fit measured
                 # RYA-880 — and it must be added HERE too: this hand-written
                 # projection is the lossy one of the object's two serialisers, and
                 # RYA-847 already lost `red_chi2` to exactly this omission.
@@ -2974,6 +3167,9 @@ def main() -> None:
                          "the synth leg picks its own (stronger) lines and any difference "
                          "in A(X) conflates method with selection — RYA-842, line "
                          "selection dominates.")
+    ap.add_argument("--synth-chunks", action="store_true",
+                    help="RYA-730: share syntheses between neighbouring lines (one 60 A block "
+                         "per abundance node). For every-line passes over hundreds of lines.")
     ap.add_argument("--free-continuum", action="store_true",
                     help="RYA-470 IR-HFS special case: fit a continuum scale jointly with "
                          "A(X) per line (Takeda 1995 / Elgueta 2024). Own stem (_FREECONT); "
@@ -3103,8 +3299,16 @@ def main() -> None:
     # syntheses on every warm pass); CODEX_SYNTH_CACHE=0 turns it off.
     from pipeline import synth_cache as _sc
     _sc.install()
+    if a.synth_chunks:
+        # RYA-730: an every-line pass shares its syntheses per 60 A block (synth_cache).
+        from pipeline.fit_validity import VALIDITY_HALF_WIDTH_DEX, solar_reference
+        _sc.enable_chunks(solar_reference(a.element) - VALIDITY_HALF_WIDTH_DEX - 0.01)
+        print(f"  [synth-chunks] {_sc.CHUNK_NM * 10:.0f} A blocks, abundance nodes every "
+              f"{_sc.CHUNK_STEP_A} dex, search limited to solar +/- {VALIDITY_HALF_WIDTH_DEX} dex "
+              f"(the range every accepted fit must lie in)")
 
-    pol_early = resolve_band(0.5 * (a.lo + a.hi))
+    from pipeline.band_policy import resolve_window
+    pol_early = resolve_window(a.element, a.lo, a.hi)
     # 🔴 RYA-1006 — the conditioning flags are honoured ONLY by `synthesis_route`. On the
     # EW route they were parsed and silently ignored, so `--local-renorm` there produced
     # an UNCONDITIONED product from a command line that says it is conditioned. The stem

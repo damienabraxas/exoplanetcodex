@@ -389,8 +389,11 @@ def _classify(el, asp, a_meas, delta, sigma, n_lines, grid, threed, nlte_flag,
 
     # ── elements with a measured abundance (EW path produced A(X)) ──
     if produced and np.isfinite(a_meas):
-        if el == 'Li':
+        from pipeline.engine_selection import is_upper_limit_disposition
+        if is_upper_limit_disposition(el):
             # RYA-458: formal UPPER_LIMIT disposition (CN-blend); never a point value.
+            # RYA-740: membership is the registry's (problem_children.csv), never a hardcoded
+            # element -- Li itself was re-evaluated to a detection there.
             li = charter.get('Li_6707', {})
             disp = li.get('ew_disposition', 'UPPER_LIMIT') if li.get('present') else 'UPPER_LIMIT'
             return ('CURATION-OWED', 'EW: Li I 6707 (single line, UPPER LIMIT)',

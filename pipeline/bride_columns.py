@@ -65,7 +65,8 @@ def marcs_column(structure: dict) -> dict:
 def column_context(col: dict, source_atom, *, abundances_dex, logg_cgs: float, vturb_m_s,
                    rays: int, qscale: int = 1, ng: bool = True, lte: bool = False,
                    fixed_populations=None, continuum_only: bool = False, top: str = 'cap',
-                   background: str = 'ts_metals', operator: str = 'mali', line_haze=None):
+                   background: str = 'ts_metals', operator: str = 'mali', line_haze=None,
+                   scattering_operator: str = 'diagonal'):
     """Lightweaver context for one column; O active (or fixed), passive atoms in LTE.
 
     operator: the population-update (preconditioning) operator. 'mali' (default): the
@@ -73,7 +74,10 @@ def column_context(col: dict, source_atom, *, abundances_dex, logg_cgs: float, v
     (stock Lightweaver MALI is unstable on this atom: 52/56 frozen systems, spectral radius
     1194, from overlapping continua). 'lambda': pure Lambda iteration (Psi* = 0), the
     pre-2026-11-20 column path - contracts at ~0.99-0.998 and stalls with Ng on some models.
-    Physical rates are identical either way; only the speed and the reachable tolerance differ."""
+    Physical rates are identical either way; only the speed and the reachable tolerance differ.
+    scattering_operator: the background-scattering J iteration at fixed populations. 'diagonal'
+    (default): diagonal ALI + Ng. 'full': Newton with the full 1D linear operator
+    (scattering_operator_inverse), for albedo ~1 (background lines with scattering)."""
     import lightweaver as lw
     from lightweaver import rh_atoms
     from lightweaver.atomic_table import PeriodicTable
@@ -134,6 +138,9 @@ def column_context(col: dict, source_atom, *, abundances_dex, logg_cgs: float, v
     elif operator != 'lambda':
         raise ValueError(f'Unknown operator {operator!r}')
     ctx._bride_operator = operator
+    if scattering_operator not in ('diagonal', 'full'):
+        raise ValueError(f'Unknown scattering operator {scattering_operator!r}')
+    ctx._bride_scattering_operator = scattering_operator   # J speed only (RYA-1282 12-02)
     return ctx
 
 
@@ -274,6 +281,65 @@ def scattering_lambda_star(ctx):
     return out
 
 
+def scattering_operator_inverse(ctx):
+    """(I - Lambda diag(albedo))^-1 per wavelength, (wave, depth, depth): the FULL linear
+    short-characteristic operator of the background-scattering term, not just its diagonal.
+
+    RYA-1282 (12-02). With background lines split into absorption and scattering (MULTI's
+    van Regemorter eps), the UV albedo is ~1 over many decades of depth and the diagonal ALI
+    (scattering_lambda_star) contracts too slowly (11-20: dJ 1e-4 after 3000 solutions).
+    A 1D column has ~56 depths, so the whole operator is cheap: per ray, the linear
+    short-characteristic recursion I_k = I_(k-1) e^-dt + w_up S_(k-1) + w_loc S_k
+    (w_loc = (dt - 1 + e^-dt)/dt, w_up = 1 - e^-dt - w_loc; Olson & Kunasz 1987) is
+    propagated on unit sources, the downward top point takes the ColumnCap slab
+    (source = the top layer's own, 1 - e^(-chi L/mu)), the bottom is thermalised (no J
+    dependence). J = sum_mu w/2 (I_down + I_up), as scattering_lambda_star.
+    It is used only as the Jacobian of a Newton step on J; convergence is judged on the
+    actual (Besser) formal solution, so the fixed point is unchanged; only the speed
+    changes. Points with nonpositive opacity (NLTE inversions) take no scattering
+    acceleration (albedo 0), as in scattering_lambda_star."""
+    a = ctx.atmos.pyAtmos
+    mu = np.abs(np.asarray(a.muz)); w = np.asarray(a.wmu); z = np.asarray(a.height)
+    chi_all = np.asarray(ctx.depthData.chi)                     # (wave, mu, toObs, depth)
+    if not np.any(chi_all > 0):
+        raise ValueError('depthData not filled: run a formal solution with depthData.fill on')
+    sca = np.asarray(ctx.background.sca)
+    L = getattr(a.zUpperBc, 'length_m', 0.0)
+    dz = -np.diff(z)
+    if np.any(dz <= 0):
+        raise ValueError('Heights must decrease with depth index')
+    nw, _, _, nd = chi_all.shape
+    M = np.broadcast_to(np.eye(nd), (nw, nd, nd)).copy()
+    tiny = np.finfo(float).tiny
+    for j in range(len(mu)):
+        for d in (0, 1):
+            c = chi_all[:, j, d, :]
+            ok = c > 0
+            cpos = np.where(ok, c, tiny)
+            alb = np.where(ok, sca / cpos, 0.0)                 # (wave, depth)
+            dt = 0.5 * (cpos[:, :-1] + cpos[:, 1:]) * dz / mu[j]
+            with np.errstate(invalid='ignore', divide='ignore', over='ignore', under='ignore'):
+                ex = np.exp(-dt)
+                wl = np.where(dt > 1e-6, (dt - 1 + ex) / dt, 0.5 * dt)
+                wu = np.where(dt > 1e-6, 1 - ex - wl, 0.5 * dt)
+            A = np.zeros((nw, nd, nd))                          # I = A S (J-dependent part)
+            if d == 0:                                          # downward, top -> bottom
+                A[:, 0, 0] = -np.expm1(-cpos[:, 0] * L / mu[j])
+                for k in range(1, nd):
+                    A[:, k, :] = A[:, k - 1, :] * ex[:, k - 1, None]
+                    A[:, k, k - 1] += wu[:, k - 1]
+                    A[:, k, k] += wl[:, k - 1]
+            else:                                               # upward, bottom -> top
+                for k in range(nd - 2, -1, -1):
+                    A[:, k, :] = A[:, k + 1, :] * ex[:, k, None]
+                    A[:, k, k + 1] += wu[:, k]
+                    A[:, k, k] += wl[:, k]
+            M -= 0.5 * w[j] * A * alb[:, None, :]
+    if not np.isfinite(M).all():
+        raise ValueError('Invalid scattering operator')
+    return np.linalg.inv(M)
+
+
 def _fixed_population_radiation(ctx, tol, maxiter, *, use_ng=True):
     """Converge J and the top cap at fixed populations; returns (formal solutions, dJ, d_cap).
 
@@ -289,7 +355,14 @@ def _fixed_population_radiation(ctx, tol, maxiter, *, use_ng=True):
     ctx.depthData.fill = True
     if not np.any(np.asarray(ctx.depthData.chi) > 0):
         ctx.formal_sol_gamma_matrices(lambdaIterate=True)
-    le = scattering_lambda_star(ctx)
+    full = getattr(ctx, '_bride_scattering_operator', 'diagonal') == 'full'
+    if full:
+        # Newton on J with the full linear operator. The linear operator differs slightly
+        # from the Besser formal solution, which leaves one slow mode (measured 12-02, MARCS
+        # 5750/3.5/-2: rate 0.85 at the top of the Ly-alpha wing, albedo 0.997); Ng removes it.
+        Minv = scattering_operator_inverse(ctx)
+    else:
+        le = scattering_lambda_star(ctx)
     iterates = []
     dj = db = float('inf')
     for j in range(maxiter):
@@ -302,7 +375,10 @@ def _fixed_population_radiation(ctx, tol, maxiter, *, use_ng=True):
         dj = float(np.max(np.abs(after - before) / np.maximum(np.abs(after), np.finfo(float).tiny)))
         if max(dj, db) < tol:
             return j + 1, dj, db
-        new = before + (after - before) / (1 - le)
+        if full:
+            new = before + np.einsum('wkl,wl->wk', Minv, after - before)
+        else:
+            new = before + (after - before) / (1 - le)
         if not np.all(new > 0):
             new = after                                         # plain step, never a clipped one
         if use_ng:
@@ -338,9 +414,35 @@ def estimated_error(changes, window: int = RATE_WINDOW):
     return d_now * rho / (1.0 - rho), rho
 
 
+def radiative_rate_correction(active, rate_scale) -> np.ndarray:
+    """RYA-1420 G6 coupling: the change to the rate matrix (Gamma convention [to, from, depth])
+    when the radiation-driven rates of the bound-bound transitions in `rate_scale`
+    ({(i, j): r(depth)}) are multiplied by r = J-bar(3D) / J-bar(1.5D). Absorption Rij = Bij J-bar
+    and stimulated emission Bji J-bar = (Bji / Bij) Rij scale; spontaneous emission does not."""
+    nlev, ndep = active.Gamma.shape[0], active.Gamma.shape[2]
+    dG = np.zeros((nlev, nlev, ndep))
+    found = set()
+    for t in active.trans:
+        key = (t.i, t.j)
+        if key not in rate_scale or t.type != 'Line':
+            continue
+        found.add(key)
+        f = np.asarray(rate_scale[key], float) - 1.
+        up = f * np.asarray(t.Rij)
+        down = up * (t.Bji / t.Bij)
+        dG[t.j, t.i] += up
+        dG[t.i, t.i] -= up
+        dG[t.i, t.j] += down
+        dG[t.j, t.j] -= down
+    missing = set(rate_scale) - found
+    if missing:
+        raise ValueError(f'rate_scale names transitions that are not active lines: {sorted(missing)}')
+    return dG
+
+
 def solve_column(ctx, *, rtol: float = 1e-6, maxiter: int = 1500, seconds: float = 900., monitor=None, every: int = 50,
                  observable_tol: float | None = None, validate_observable_rule: bool = False,
-                 stop: str = 'step', radiation_ng: bool = True, radiation_maxiter: int = 500):
+                 stop: str = 'step', radiation_ng: bool = True, radiation_maxiter: int = 500, rate_scale=None):
     """Joint RT + SE iteration, the G4 convergence rule: population change, normalised
     rate residual and J change all below rtol (after >= 3 iterations). Returns the
     populations and the full history. Raises on non-convergence; nothing is clipped.
@@ -354,7 +456,10 @@ def solve_column(ctx, *, rtol: float = 1e-6, maxiter: int = 1500, seconds: float
 
     stop='step' (G4): the last population change < rtol. stop='estimated_error': the
     rate-aware estimate d rho/(1-rho) < rtol (estimated_error), which a slowly contracting
-    solve (rho -> 1) cannot satisfy by a small step alone. Every history row records both."""
+    solve (rho -> 1) cannot satisfy by a small step alone. Every history row records both.
+
+    rate_scale (RYA-1420 G6): {(i, j): r(depth)} applied through radiative_rate_correction to
+    both the SE matrix and the physical rate residual, every iteration."""
     from pipeline.bride_numerical_validation import physical_rate_matrix
     from pipeline.bride_parameter_checks import positive_stat_equil
     active = ctx.activeAtoms[0]
@@ -367,6 +472,9 @@ def solve_column(ctx, *, rtol: float = 1e-6, maxiter: int = 1500, seconds: float
         old = active.n.copy()
         dJ, boundary = radiation_step(ctx, maxiter=radiation_maxiter, radiation_ng=radiation_ng)
         matrix = active.Gamma
+        dG = None if rate_scale is None else radiative_rate_correction(active, rate_scale)
+        if dG is not None:
+            matrix[:] += dG
         scale = np.max(abs(matrix), axis=1, keepdims=True)
         if np.any(scale == 0):
             raise ValueError('Disconnected SE equation')
@@ -377,6 +485,8 @@ def solve_column(ctx, *, rtol: float = 1e-6, maxiter: int = 1500, seconds: float
                                        conservation_tol=CONSERVATION_TOL)
         n = active.n.copy()
         rates = physical_rate_matrix(active)
+        if dG is not None:
+            rates = rates + dG
         balance = np.einsum('ijd,jd->id', rates, n)
         flow = np.einsum('ijd,jd->id', abs(rates), n)
         rate = float(np.max(abs(balance) / np.maximum(flow, np.finfo(float).tiny)))
@@ -455,7 +565,7 @@ def extend_collisions(atom, t_top: float, mode: str):
 
 def mu1_spectrum(col, atom, *, abundances_dex, logg_cgs, wave_vac_nm, rays=3, vturb_m_s=0.,
                  rtol=1e-6, maxiter=1500, seconds=900., departures=None,
-                 monitor=None, every=25, observable_tol=None):
+                 monitor=None, every=25, observable_tol=None, rate_scale=None):
     """Solve one column in NLTE and return disk-centre (mu = 1) line and continuum
     intensity on `wave_vac_nm`, the populations, the history and timings."""
     t0 = time.perf_counter()
@@ -464,7 +574,8 @@ def mu1_spectrum(col, atom, *, abundances_dex, logg_cgs, wave_vac_nm, rays=3, vt
     if departures is not None:
         set_departures(ctx, departures)
     n, history, t_solve, stop = solve_column(ctx, rtol=rtol, maxiter=maxiter, seconds=seconds,
-                                             monitor=monitor, every=every, observable_tol=observable_tol)
+                                             monitor=monitor, every=every, observable_tol=observable_tol,
+                                             rate_scale=rate_scale)
     line = np.asarray(ctx.compute_rays(wavelengths=wave_vac_nm, mus=1.0)).ravel()
     cont_ctx = column_context(col, atom, ng=False, fixed_populations=n, continuum_only=True, **kw)
     j = converge_continuum(cont_ctx)

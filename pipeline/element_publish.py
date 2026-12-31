@@ -159,9 +159,17 @@ def _withdraw_superseded(star: str, element: str, *, stage: Path, keep: list,
         # RYA-1315: a narrowed run withdraws only what it re-measured and could not stand
         # behind -- a product in its scope that it HELD or quarantined. One it did not
         # re-emit at all is left live; out-of-scope products are never considered.
+        #: RYA-734: a cell whose pool is now EMPTY (every line excluded) holds its 1D-LTE
+        #: product as "no line in the aggregate" and emits nothing for the engine treatments
+        #: that correct those lines -- their earlier values went stale but stayed live. The
+        #: empty pool is the cell's verdict, so every treatment of that cell goes with it.
+        empty = {t.rsplit(" ", 1)[0] for t, w in why_held.items()
+                 if "no line in the aggregate" in str(w)}
+
         def _held(p):
-            return (f"{p.get('band')} {p.get('holding')} {p.get('selector')} {p.get('treatment')}"
-                    in why_held or pp.key_of(p) in quarantined_now)
+            cell = f"{p.get('band')} {p.get('holding')} {p.get('selector')}"
+            return (f"{cell} {p.get('treatment')}" in why_held or cell in empty
+                    or pp.key_of(p) in quarantined_now)
         gone = [p for p in gone if str(p.get("treatment")) in scope.get(
                     (str(p.get("ion")), str(p.get("band")), str(p.get("holding")),
                      str(p.get("selector") or "")), ()) and _held(p)]
@@ -464,9 +472,23 @@ def publish(star: str, element: str, *, report: dict, jobs: int = 8,
     elif stage.exists():
         stage.rename(prev_stage)        # kept until superseded records are preserved
     rep = work / "report.json"
+    prev_report = json.loads(rep.read_text()) if (scoped and rep.exists()) else None
     subprocess.run([py, "scripts/rya1230_cno_budget.py", "--legs", str(legs), "--stage", str(stage),
                     "--report", str(rep)], cwd=ROOT, check=True)
     r = json.loads(rep.read_text())
+    if prev_report is not None:
+        # RYA-734: report.json is the element's record of every product's budget verdict, and
+        # coverage reads its "no line in the aggregate" holds. A narrowed run used to replace
+        # it with its own cells only, so every out-of-scope held cell read NOT_RUN. Carry the
+        # out-of-scope records forward; this run's cells are its own.
+        def _cell(o):
+            return (str(o.get("stem") or o.get("prod_stem") or "").split("_")[0], str(o.get("band")),
+                    str(o.get("holding")), str(o.get("selector") or ""))
+        mine = {_cell(o) for o in r.get("products", [])}
+        carried = [dict(o, unit=None, carried_from_previous_report=True)
+                   for o in prev_report.get("products", []) if _cell(o) not in mine]
+        rep.write_text(json.dumps({**r, "products": r.get("products", []) + carried},
+                                  indent=1, default=str) + "\n")
     keep = []
     for o in r["products"]:
         tag = f"{o.get('band')} {o.get('holding')} {o.get('selector')} {o.get('key_treatment')}"
@@ -541,7 +563,12 @@ def publish(star: str, element: str, *, report: dict, jobs: int = 8,
     summary["coverage"] = {"counts": cov["counts"], "done": cov["done"],
                            "checklist": cov["checklist"],
                            "owed": [r for r in cov["rows"] if r["outcome"] in ("NOT_RUN", "STALE")],
-                           "disagreements": cov["disagreements"]}
+                           "disagreements": cov["disagreements"],
+                           # RYA-734: per line, per section
+                           "lines_done": cov["line_coverage"]["done"],
+                           "sections": cov["line_coverage"]["sections"]}
+    from pipeline import line_coverage
+    line_coverage.persist(cov["line_coverage"], star, element.split()[0])
     (work / "coverage.json").write_text(json.dumps(cov, indent=1, default=str) + "\n")
     (work / "publish_summary.json").write_text(json.dumps(summary, indent=1, default=str) + "\n")
     print(coverage_report.render(cov))

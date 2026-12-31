@@ -1,0 +1,3249 @@
+{
+ "ticket": "RYA-1230",
+ "products": [
+  {
+   "unit": 0,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 0,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 1,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 1,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 2,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 2,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 3,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 3,
+   "stem": "LiI_3000_3780_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "near-UV",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 4,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": 0.954,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_products.csv",
+   "sigma_reported": 0.06689591834706005,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 4,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
+   "A": 0.934,
+   "key_treatment": "ENGINE-A-3DNLTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_products.csv",
+   "sigma_reported": 0.07331482722817073,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 4,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
+   "A": 0.924,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
+   "sigma_reported": 0.07331482722817073,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 4,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": 0.954,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
+   "sigma_reported": 0.06689591834706005,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 5,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 5,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 6,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_1D-LTE_lines.csv",
+   "A": 0.954,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_products.csv",
+   "sigma_reported": 0.06689591834706005,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 6,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A-3DNLTE_lines.csv",
+   "A": 0.934,
+   "key_treatment": "ENGINE-A-3DNLTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A-3DNLTE_products.csv",
+   "sigma_reported": 0.07331482722817073,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 6,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A_lines.csv",
+   "A": 0.924,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A_products.csv",
+   "sigma_reported": 0.07331482722817073,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 6,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_ENGINE-B_lines.csv",
+   "A": 0.954,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_AGSS21_ENGINE-B_products.csv",
+   "sigma_reported": 0.06689591834706005,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0295528998830322
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 7,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 7,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 8,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 8,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 9,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 9,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 10,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": 0.957,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_products.csv",
+   "sigma_reported": 0.06505253044638018,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 10,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
+   "A": 0.937,
+   "key_treatment": "ENGINE-A-3DNLTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_products.csv",
+   "sigma_reported": 0.0716368042103863,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 10,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
+   "A": 0.927,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
+   "sigma_reported": 0.0716368042103863,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 10,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": 0.957,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
+   "sigma_reported": 0.06505253044638018,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 11,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 11,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 12,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_1D-LTE_lines.csv",
+   "A": 0.957,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_products.csv",
+   "sigma_reported": 0.06505253044638018,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 12,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A-3DNLTE_lines.csv",
+   "A": 0.937,
+   "key_treatment": "ENGINE-A-3DNLTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A-3DNLTE_products.csv",
+   "sigma_reported": 0.0716368042103863,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 12,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A_lines.csv",
+   "A": 0.927,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A_products.csv",
+   "sigma_reported": 0.0716368042103863,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 12,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-B_lines.csv",
+   "A": 0.957,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-B_products.csv",
+   "sigma_reported": 0.06505253044638018,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0251026237169986
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 13,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 13,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 14,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 14,
+   "stem": "LiI_3780_4200_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 15,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 15,
+   "stem": "LiI_4200_6910_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 16,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": 0.97,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_products.csv",
+   "sigma_reported": 0.07709396528824537,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 16,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_lines.csv",
+   "A": 0.95,
+   "key_treatment": "ENGINE-A-3DNLTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-A-3DNLTE_products.csv",
+   "sigma_reported": 0.08272532552891637,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 16,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-A_lines.csv",
+   "A": 0.94,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-A_products.csv",
+   "sigma_reported": 0.08272532552891637,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 16,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": 0.97,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_products.csv",
+   "sigma_reported": 0.07709396528824537,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 17,
+   "stem": "LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 17,
+   "stem": "LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 18,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_1D-LTE_lines.csv",
+   "A": 0.97,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_products.csv",
+   "sigma_reported": 0.07709396528824537,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 18,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A-3DNLTE_lines.csv",
+   "A": 0.95,
+   "key_treatment": "ENGINE-A-3DNLTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A-3DNLTE_products.csv",
+   "sigma_reported": 0.08272532552891637,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 18,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A_lines.csv",
+   "A": 0.94,
+   "key_treatment": "ENGINE-A",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-A_products.csv",
+   "sigma_reported": 0.08272532552891637,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "MEASURED",
+     0.03
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 18,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-B_lines.csv",
+   "A": 0.97,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_AGSS21",
+   "element": "Li",
+   "band": "VIS",
+   "holds": [],
+   "verdict": null,
+   "notes": [],
+   "prod_stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_AGSS21_ENGINE-B_products.csv",
+   "sigma_reported": 0.07709396528824537,
+   "components": {
+    "measurement": [
+     "MEASURED",
+     0.0483920394679247
+    ],
+    "transition_data": [
+     "MEASURED",
+     0.0013
+    ],
+    "stellar.logg": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.metallicity": [
+     "DEFINED",
+     0.0
+    ],
+    "stellar.teff": [
+     "DEFINED",
+     0.0
+    ],
+    "model_atmosphere": [
+     "MEASURED",
+     0.060000000000000005
+    ],
+    "blends": [
+     "N/A",
+     null
+    ],
+    "nlte": [
+     "N/A",
+     null
+    ],
+    "pseudo_continuum": [
+     "N/A",
+     null
+    ],
+    "hfs_isotopes": [
+     "N/A",
+     null
+    ],
+    "molecular_coupling": [
+     "N/A",
+     null
+    ],
+    "holding_instrument": [
+     "MEASURED",
+     0.0
+    ],
+    "stellar.xi": [
+     "N/A",
+     null
+    ],
+    "continuum": [
+     "N/A",
+     null
+    ],
+    "profile_ew": [
+     "N/A",
+     null
+    ],
+    "telluric": [
+     "N/A",
+     null
+    ]
+   },
+   "telluric_per_line": []
+  },
+  {
+   "unit": 19,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 19,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 20,
+   "stem": "LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 20,
+   "stem": "LiI_3783_4200_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "violet",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 21,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 21,
+   "stem": "LiI_4200_6908_harps_solar_harps_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_harps_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "VIS",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 22,
+   "stem": "LiI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 22,
+   "stem": "LiI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 23,
+   "stem": "LiI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 23,
+   "stem": "LiI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 24,
+   "stem": "LiI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 24,
+   "stem": "LiI_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 25,
+   "stem": "LiII_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 25,
+   "stem": "LiII_6910_9199_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 26,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 26,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 27,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 27,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 28,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 28,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 29,
+   "stem": "LiII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 29,
+   "stem": "LiII_6910_9199_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 30,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 30,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 31,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 31,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 32,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 32,
+   "stem": "LiI_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 33,
+   "stem": "LiII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 33,
+   "stem": "LiII_6910_9199_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_THEORETICAL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_THEORETICAL",
+   "element": "Li",
+   "band": "red-optical",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 34,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 34,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 35,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 35,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 36,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 36,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 37,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_iag",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 37,
+   "stem": "LiI_9199_9998_iag_fts_solar_atlas_solar_iag_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_iag",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 38,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 38,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 39,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 39,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 40,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 40,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 41,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 41,
+   "stem": "LiI_9199_10008_kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_kurucz2005_corrected",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 42,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 42,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 43,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 43,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 44,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 44,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 45,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 45,
+   "stem": "LiI_9203_12976_kpno_solar_atlas_solar_kpno_molecfit_corrected_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_kpno_molecfit_corrected",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 46,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 46,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 47,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 47,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 48,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 48,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 49,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 49,
+   "stem": "LiI_9801_10794_crires_plus_solar_crires_plus_y_wide_rya1054_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_wide_rya1054",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 50,
+   "stem": "LiI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 50,
+   "stem": "LiI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 51,
+   "stem": "LiI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 51,
+   "stem": "LiI_10281_10678_crires_plus_solar_crires_plus_y_rya794_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_y_rya794",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 52,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 52,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 53,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 53,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 54,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 54,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 55,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 55,
+   "stem": "LiI_11161_12976_crires_plus_solar_crires_plus_j_rya1219_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_j_rya1219",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "NIR",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 56,
+   "stem": "LiI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 56,
+   "stem": "LiI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 57,
+   "stem": "LiI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 57,
+   "stem": "LiI_15009_17491_crires_plus_solar_crires_plus_h_rya1094_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1094",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 58,
+   "stem": "LiI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 58,
+   "stem": "LiI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 59,
+   "stem": "LiI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 59,
+   "stem": "LiI_15007_17493_crires_plus_solar_crires_plus_h_rya1232_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_h_rya1232",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "H",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 60,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 60,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "GRADED",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 61,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 61,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_GRADED_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "GRADED-FREECONT",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 62,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-LI_NIST_ALL_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 62,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-LI_NIST_ALL_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-LI_NIST_ALL",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 63,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-LI_NIST_ALL_FREECONT_1D-LTE_lines.csv",
+   "A": null,
+   "key_treatment": "1D-LTE",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  },
+  {
+   "unit": 63,
+   "stem": "LiI_19455_24842_crires_plus_solar_crires_plus_k_rya1219_SYNTH_SET-LI_NIST_ALL_FREECONT_ENGINE-B_lines.csv",
+   "A": null,
+   "key_treatment": "ENGINE-B",
+   "holding": "solar_crires_plus_k_rya1219",
+   "selector": "SET-LI_NIST_ALL-FREECONT",
+   "element": "Li",
+   "band": "K",
+   "skip": "product has no value (no line in the aggregate)"
+  }
+ ]
+}

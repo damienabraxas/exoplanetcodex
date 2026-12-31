@@ -13,6 +13,7 @@ KEEPER_HASHES = {  # Sirius Keeper snapshot, SHA256SUMS 2026-11-18
     "atom.o41f": "5cc8a84d7ebc6ba23b22d882e4cf0e7a38c4a707bc441e323350236bfed21af5",
     "atom.o41j": "9dc06ba050bfa0db2af144bdddd5d796b18add30aff075bf9030be0eefaf749d",
     "atom.ni538qm": "dcbebdf513f9a39643604ee2610b99fbfd0a942fdbe051f64d21f8714d3a0872",
+    "atom.mn281kbc": "d2c60165fdd4110046d6c951bf035880ffe95c4011e5772f8ed9a9b0cc46ac3c",
 }
 
 
@@ -30,7 +31,7 @@ def test_the_same_api_surface_as_the_gerber_provider():
 
 
 def test_axes_are_uniform_and_cover_the_solar_value():
-    solar_abundance = {"O": 8.69, "Ni": 6.20}
+    solar_abundance = {"O": 8.69, "Ni": 6.20, "Mn": 5.42}
     for key, spec in om.DECKS.items():
         ax = np.array(spec["abundance_axis"])
         assert np.allclose(np.diff(ax), ax[1] - ax[0]), key

@@ -1,4 +1,4 @@
-# P I 17112.45 with Nahar & Shafique 2025 gf -- candidate, NOT adopted (RYA-717)
+# P I 17112.45 with Nahar & Shafique 2025 gf -- Theoretical Codex set P_NAHAR2025 (RYA-717)
 
 One P I line, 17112.447 A (4p 4P°5/2 -> 3d 4P5/2, lower level 8.2504 eV), with the
 oscillator strength computed by Nahar & Shafique 2025 (Can. J. Phys. 103, 100;
@@ -22,10 +22,9 @@ Trust in the calculation: on the 15 P I 4s-4p lines that also carry Berzinsh et 
 Nahar's values are 0.07 dex lower on average with a 0.11 dex scatter
 (data/audit/rya717/p_nahar2025_gf_crosscheck.csv; scripts/rya717_p_nahar_match.py).
 
-Status: not adopted as a line set. The ORCH can only put a set's own gf into synthesis
-for NI_CLEAR2026 (hard-coded in scripts/derive_band_products.py). Generalising that, or
-editing the canonical_gf row, changes inputs that other elements' cells are fingerprinted
-on, and the P campaign touches no other element. The line goes to the held-line register
-(RYA-1378) with its Nahar gf, telluric and blend checks recorded here, for a later ORCH
-change. No abundance was measured from it. No cited NLTE correction exists for this
-transition (the AK26 grid has none from the 4p levels).
+Status (2026-12-02): adopted. canonical_gf.csv carries Nahar's gf for 16590.05, 16803.37 and
+17112.45 (data/audit/rya717/canonical_gf_corrections.csv), so the set P_NAHAR2025 reads the
+ledger gf like any other set; no code path is special to it. The ORCH re-runs only the cells
+whose own lines lie within the continuum envelope of a patched row. No cited NLTE correction
+exists for this transition (the AK26 grid has none from the 4p levels), so the set yields
+1D LTE products only.

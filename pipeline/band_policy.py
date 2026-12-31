@@ -227,6 +227,25 @@ POLICIES: tuple[BandPolicy, ...] = (
             "between observations of the SAME star and cannot be calibrated once."),
     ),
     BandPolicy(
+        # RYA-734: the CRIRES+ J pixels past NIR's 13000 edge. Edges from synth_bands.yaml;
+        # listed before NIR so NIR's 24000 fallback ceiling does not claim it.
+        name="J-edge", lo_A=_SB["J-edge"].lo_A, hi_A=_SB["J-edge"].hi_A,
+        # MEASURED 2026-12-22: ispec_j_13011_13495 (684 lines / 482.2 A) and the CRIRES+
+        # J1226/J1228 molecfit products in-band (median 0.998, p95 1.059-1.068).
+        lines_per_A=1.418, median_gap_A=0.227,
+        continuum_p95=1.063, continuum_median=0.998,
+        permitted_methods=("synthesis",),
+        forbidden_methods=("interval-integration", "profile-fit"),
+        continuum_treatment="telluric-corrected; continuum only meaningful after correction",
+        telluric_required=True,
+        justification=(
+            "Same route as NIR, H and K: telluric. The J arm edge sits against the 1.35 um "
+            "water band; the clean continuum is the molecfit correction's, not the sky's."),
+        systematic_floor_note=(
+            "Telluric residuals are epoch- and airmass-dependent, so this systematic varies "
+            "between observations of the SAME star and cannot be calibrated once."),
+    ),
+    BandPolicy(
         name="NIR", lo_A=_E_RED_NIR, hi_A=24000.0,
         lines_per_A=0.14, median_gap_A=3.989,
         continuum_p95=0.956, continuum_median=0.862,
@@ -247,6 +266,36 @@ POLICIES: tuple[BandPolicy, ...] = (
 )
 
 
+#: RYA-734 -- policies a GAP band (config/synth_bands.yaml `gap_bands`) may name that are not
+#: contiguous regimes: `resolve()` never returns them, `resolve_window` does for the gap band's
+#: own elements. The violet strip sits inside VIS by wavelength, but its continuum is the
+#: near-UV's, not VIS's, so pricing it under VIS charged no pseudo-continuum term.
+GAP_POLICIES: tuple[BandPolicy, ...] = (
+    BandPolicy(
+        name="violet", lo_A=3780.0, hi_A=4200.0,
+        # MEASURED 2026-12-28 on the gap band's own list (data/linelists/gap_bands/
+        # violet_3780_4200, raw VALD extract): 28,252 lines / 420 A, median gap 0.003 A --
+        # the near-UV list built the same way gives 71.5 lines/A and 0.003 A, so the strip is
+        # as crowded as the near-UV. Continuum MEASURED 2026-12-22 on the holdings in-band:
+        # HARPS median 0.609 / p95 0.889, Kitt Peak 0.600 / 0.942 (near-UV 0.607 / 0.916).
+        # ⚠️ Not comparable to the VIS / near-UV rows' line counts (curated sets).
+        lines_per_A=67.27, median_gap_A=0.003,
+        continuum_p95=0.942, continuum_median=0.600,
+        permitted_methods=("synthesis",),
+        forbidden_methods=("interval-integration", "profile-fit"),
+        continuum_treatment="pseudo-continuum only; the true continuum is not observed",
+        telluric_required=False,
+        justification=(
+            "Ca II H and K wings and the CN 3883 band hold the local envelope below the true "
+            "continuum (median 0.60, as the near-UV's 0.607), so only a pseudo-continuum is "
+            "reachable and only synthesis models every contributor in the window."),
+        systematic_floor_note=(
+            "The near-UV's: the envelope stands in for the continuum and its placement does "
+            "not average down with more lines (pipeline/pseudo_continuum_leg.py prices it)."),
+    ),
+)
+
+
 class BandPolicyError(RuntimeError):
     """Raised at intake when a regime cannot support the requested approach."""
 
@@ -259,6 +308,21 @@ def resolve(wavelength_A: float) -> BandPolicy:
         f"{wavelength_A:.3f} A falls outside every declared band "
         f"({POLICIES[0].lo_A:.0f}-{POLICIES[-1].hi_A:.0f} A). A regime with no declared "
         f"policy has no validated method — declare it before measuring in it.")
+
+
+def resolve_window(element: str, lo_A: float, hi_A: float) -> BandPolicy:
+    """The policy of an element's window: `resolve` on its midpoint, except in one of the
+    element's gap bands (RYA-730), which carries its parent regime's rules under its own name
+    and is synthesis-only (the parent's profile-fit cells already cover the wavelengths)."""
+    from dataclasses import replace
+    from config.synth_bands import GAP_SPECS, gap_band_for
+    g = gap_band_for(element, lo_A, hi_A)
+    if g is None:
+        return resolve(0.5 * (lo_A + hi_A))
+    parent = next(p for p in POLICIES + GAP_POLICIES if p.name == GAP_SPECS[g]["policy"])
+    return replace(parent, name=g, lo_A=float(GAP_SPECS[g]["lo_A"]), hi_A=float(GAP_SPECS[g]["hi_A"]),
+                   permitted_methods=("synthesis",),
+                   forbidden_methods=("interval-integration", "profile-fit"))
 
 
 def check_intake(wavelength_A: float, method: str, *, instrument: str = "") -> BandPolicy:

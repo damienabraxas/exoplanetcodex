@@ -31,13 +31,18 @@ from pipeline import pysme_nlte as P   # noqa: E402
 
 # Diagnostic-line atomic data for the new elements (well-established; the grid LEVEL
 # labels are resolved at runtime by nearest energy via P.auto_labels — no hand-mapping).
-#   Li I 6707.8 resonance doublet 2s 2S -> 2p 2P* (Elow=0). The two fine-structure
-#   components (2P*_3/2 6707.76 loggf +0.174, 2P*_1/2 6707.91 loggf -0.127) split the
-#   upper level by ~0.34 cm^-1 -> identical departures, so they are one NLTE feature;
-#   gf-summed loggf = log10(10^0.174 + 10^-0.127) = +0.350. vdW: Unsold (weak solar line).
-_LI_ELOW, _LI_EUP = 0.000, 1.8477
+#   Li I (RYA-740): every Li I line with solar information, NIST ASD multiplet totals.
+#   The fine-structure components share their upper term's departure, so each multiplet is
+#   one NLTE feature carrying the multiplet log gf. RYA-540 summed the DOUBLE-COUNTED 6707
+#   values (+0.174 on D2 and -0.127 on D1 -> +0.350); the NIST total is +0.174 (Yan+1998,
+#   AAA; components D2 -0.002, D1 -0.303). vdW: Unsold (weak solar lines).
+#     6707.81  2s 2S - 2p 2P*   Elow 0.000  Eup 1.848  log gf +0.174 (AAA)
+#     6103.60  2p 2P* - 3d 2D   Elow 1.848  Eup 3.879  log gf +0.583 (AAA)
+#     8126.37  2p 2P* - 3s 2S   Elow 1.848  Eup 3.373  log gf -0.178 (AAA)
 _NEW_LINES = {
-    'Li': dict(wl=6707.81, loggf=0.350, elow=_LI_ELOW, eup=_LI_EUP, vw=0.0),
+    'Li': [dict(wl=6707.81, loggf=0.174, elow=0.000, eup=1.8478, vw=0.0),
+           dict(wl=6103.60, loggf=0.583, elow=1.8478, eup=3.8786, vw=0.0),
+           dict(wl=8126.37, loggf=-0.178, elow=1.8478, eup=3.3731, vw=0.0)],
 }
 # Reuse the RYA-409 node set (solar + cool + metal-rich to +0.6, covers 55 Cnc +0.31).
 _NODES = [(5772, 4.44, 0.0), (5100, 4.44, 0.0), (6200, 4.44, 0.0), (5772, 4.0, 0.0),
@@ -49,11 +54,15 @@ _CSV_NAME = {'Li': 'Li_Amarsi2020_PySME.csv', 'Cu': 'Cu_Caliskan2024_PySME.csv'}
 def _setup_lines(element):
     """Populate P.NLTE_LINES[element] from the diagnostic atomic data, resolving the
     grid level labels by nearest energy (raises if a level is off-grid)."""
-    d = _NEW_LINES[element]
-    tl, tu, jl, ju = P.auto_labels(element, d['elow'], d['eup'])
-    P.NLTE_LINES[element] = [(d['wl'], d['loggf'], d['elow'], jl, d['eup'], ju, tl, tu, d['vw'])]
-    print(f"  {element} {d['wl']:.2f}: loggf={d['loggf']:+.3f} EP={d['elow']:.3f} "
-          f"-> {tl} -> {tu} (J{jl:.0f}->{ju:.0f})")
+    lines = _NEW_LINES[element]
+    lines = lines if isinstance(lines, list) else [lines]
+    P.NLTE_LINES[element] = []
+    for d in lines:
+        tl, tu, jl, ju = P.auto_labels(element, d['elow'], d['eup'])
+        P.NLTE_LINES[element].append(
+            (d['wl'], d['loggf'], d['elow'], jl, d['eup'], ju, tl, tu, d['vw']))
+        print(f"  {element} {d['wl']:.2f}: loggf={d['loggf']:+.3f} EP={d['elow']:.3f} "
+              f"-> {tl} -> {tu} (J{jl:.0f}->{ju:.0f})")
 
 
 def _grid_present(element):
@@ -70,15 +79,16 @@ def process(element, derive=False):
         _setup_lines(element)
     # validate-don't-tune: reproduce the published solar anchor
     res = P.validate(element)
-    print(f"  SOLAR delta (PySME) = {res['delta_median']:+.4f}  vs anchor "
+    print(f"  per line: {res['per_line']}")
+    print(f"  SOLAR delta (PySME) = {res['anchor_delta']:+.4f}  vs anchor "
           f"{res['anchor']:+.3f} +/- {res['anchor_tol']}  -> {'PASS' if res['passed'] else 'STOP'}")
     print(f"  anchor ref: {res['ref']}")
     if not res['passed']:
         print(f"  !! {element}: PySME did NOT reproduce the published solar anchor — STOPPING, "
               f"NOT registering (surface for adjudication; do not tune).")
-        return {'element': element, 'passed': False, 'delta': res['delta_median']}
+        return {'element': element, 'passed': False, 'delta': res['anchor_delta']}
     if not derive:
-        return {'element': element, 'passed': True, 'delta': res['delta_median']}
+        return {'element': element, 'passed': True, 'delta': res['anchor_delta']}
     # PASS -> derive the multi-node production grid
     rows = []
     for (te, lg, fe) in _NODES:
@@ -89,9 +99,10 @@ def process(element, derive=False):
     out = _REPO / 'data' / 'nlte_grids' / _CSV_NAME[element]
     pd.DataFrame(rows).to_csv(out, index=False)
     print(f"  wrote {out.name} ({len(rows)} rows, [Fe/H] up to "
-          f"{max(n[2] for n in _NODES):+.1f})  solar delta {res['delta_median']:+.4f}")
-    return {'element': element, 'passed': True, 'delta': res['delta_median'],
-            'grid': out.name, 'solar_delta': res['delta_median']}
+          f"{max(n[2] for n in _NODES):+.1f})  solar anchor-line delta {res['anchor_delta']:+.4f}")
+    return {'element': element, 'passed': True, 'delta': res['anchor_delta'],
+            'grid': out.name, 'solar_delta': res['anchor_delta'],
+            'solar_per_line': res['per_line']}
 
 
 def main(argv=None):

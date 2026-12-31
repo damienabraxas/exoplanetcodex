@@ -76,7 +76,7 @@ def _fit_line(ctx, wave_A, ew_obs):
     """Flux-space Fe II fit for one window → (a_synth, red_chi2, residual dict)."""
     wave_nm = wave_A / 10.0
     wbase, wtop = ad._wingwide_window_nm(wave_nm, ew_obs)
-    a_lo, a_hi = max(ctx['a_solar'] - 3.0, 1.0), ctx['a_solar'] + 5.0
+    a_lo, a_hi = ad.synth_abundance_bracket(ctx['a_solar'])
     r = ad._fit_synth_flux(
         ctx['obs_wave_nm'], ctx['obs_flux'], ctx['atmosphere'],
         ctx['teff'], ctx['logg'], ctx['feh'], ctx['vturb'],

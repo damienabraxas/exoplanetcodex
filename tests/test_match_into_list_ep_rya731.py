@@ -42,3 +42,18 @@ def test_no_agreeing_ep_falls_back_to_the_nearest_row():
     keep, missing = D._match_into_list(np.array([3566.372]), W, IDX,
                                        want_ep=np.array([2.0]), ep_all=EP)
     assert keep == [1] and not missing
+
+
+def test_a_named_set_is_matched_by_level(tmp_path):
+    """RYA-730: Mn I 4452.999 (EP 2.941, an Asplund line) was taken for the Kurucz line at
+    4452.998 (EP 3.772); a set line whose only near row is another transition is missing."""
+    ll = np.array([("Mn 1", 4452.998, 3.772, -3.389, 0.1), ("Mn 1", 4453.001, 2.941, -0.62, 0.8),
+                   ("Mn 1", 4600.000, 1.000, -1.0, 0.5)],
+                  dtype=[("element", "U8"), ("wave_A", "f8"), ("lower_state_eV", "f8"),
+                         ("loggf", "f8"), ("theoretical_depth", "f8")])
+    f = tmp_path / "s.csv"
+    f.write_text("line_set,species,wavelength_air_A,ep_eV,match_tol_A\n"
+                 "S,Mn I,4452.999,2.941,0.005\nS,Mn I,4600.000,5.000,0.005\n")
+    got = D._cand_from_ew_artifact(ll, f, lo_A=4400, hi_A=4700, species="Mn 1", tier="all",
+                                   source_label="lines-from-set:S")
+    assert list(got.ep_eV) == [2.941]

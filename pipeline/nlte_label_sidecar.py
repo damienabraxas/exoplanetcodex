@@ -76,7 +76,12 @@ _TERM = re.compile(r"^([a-zA-Z]?)(\d+)([SPDFGHIKLMNOQRT])(\*?)$")
 
 
 def is_ges_list(list_path) -> bool:
-    return Path(list_path).parent.name in GES_LIST_DIRS
+    # an element overlay (RYA-734) of the GES list shares its directory name but not its rules
+    return Path(list_path).parent.name in GES_LIST_DIRS and not is_overlay_list(list_path)
+
+
+def is_overlay_list(list_path) -> bool:
+    return Path(list_path).parent.parent.name == "element_overlays"
 
 
 def sidecar_path(list_path) -> Path:
@@ -228,6 +233,10 @@ def label_list(list_path, element: str, levels: pd.DataFrame, raw_paths,
         return pd.DataFrame(columns=KEY + FIELDS + ["route"]), {}
     lo, hi = float(d.wave_A.min()) - 1, float(d.wave_A.max()) + 1
     terms = pd.concat([read_vald_terms(p, sp, lo, hi) for p in raw_paths], ignore_index=True)
+    if terms.empty:              # no VALD record in this range (RYA-730: a one-line overlay)
+        terms = pd.DataFrame(columns=["species", "wave", "e_low", "j_low", "e_up", "j_up",
+                                      "term_low", "term_up"]).astype(
+            {c: float for c in ("wave", "e_low", "j_low", "e_up", "j_up")})
     level_table = read_vald_levels(level_paths, sp) if level_paths else {}
     rows, stats = [], {}
     for _, r in d.iterrows():
@@ -305,6 +314,8 @@ def apply_sidecar(linelist, list_path, element: str | None = None):
         return linelist, 0
     s = pd.read_csv(p, sep="\t")
     el = np.char.strip(linelist["element"].astype(str))
+    if is_overlay_list(list_path):           # RYA-730: only the element whose rows were merged
+        s = s[s.element.str.split().str[0] == element] if element else s.iloc[0:0]
     if is_ges_list(list_path):
         s = s[s.element.str.split().str[0] == element] if element else s.iloc[0:0]
         if s.empty:
@@ -347,6 +358,24 @@ def ges_graded_share(element: str, ges_list, graded_csvs) -> tuple[int, int]:
             from pipeline.gerber_nlte import is_label
             lab += bool((is_label(hit.nlte_label_low) & is_label(hit.nlte_label_up)).any())
     return lab, n
+
+
+def ges_labels_against_j(element: str, ges_list, levels: pd.DataFrame) -> int:
+    """Lines whose GES label names a level too small to hold the line's own J (RYA-730).
+
+    A level of weight g holds J only if g >= 2J + 1. Mn I 5255.287 starts from J = 5.5 (g = 12)
+    and GES labels it a4G2 (g = 6): the neighbouring level of the term, picked on energy alone."""
+    from pipeline.gerber_nlte import is_label
+    d = pd.read_csv(ges_list, sep="\t", low_memory=False,
+                    usecols=["element", "lower_j", "upper_j", "nlte_level_low", "nlte_level_up",
+                             "nlte_label_low", "nlte_label_up"])
+    d = d[(d.element.astype(str).str.split().str[0] == element)]
+    d = d[is_label(d.nlte_label_low) & is_label(d.nlte_label_up)]
+    g = levels.set_index("index")["g"].astype(float)
+    bad = pd.Series(False, index=d.index)
+    for lev, j in (("nlte_level_low", "lower_j"), ("nlte_level_up", "upper_j")):
+        bad |= d[lev].astype(int).map(g) < 2 * d[j].astype(float) + 1 - .01
+    return int(bad.sum())
 
 
 def fingerprint_rows(list_path, element: str, lo: float, hi: float) -> str | None:

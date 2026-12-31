@@ -25,8 +25,8 @@ SOLAR = {'teff_K': 5772, 'logg': 4.44, 'feh': 0.0}
 # whose hull spans 2500-8000 K and reaches [Fe/H] +0.31, retiring the MPIA clamp (and the
 # RYA-505 6500 K Ti wall with it). Ti clamping at 55 Cnc is now the *old* behaviour —
 # asserting it would re-encode a closed defect.
-STILL_CLAMPED = ['Ca', 'Cr', 'Mn']
-RESOURCED = ['Na', 'Mg', 'Si']            # RYA-410: Amarsi grid now covers +0.31
+STILL_CLAMPED = ['Ca', 'Cr']
+RESOURCED = ['Na', 'Mg', 'Si', 'Mn']      # RYA-410 (Mn: RYA-730): Amarsi grid now covers +0.31
 
 
 def _dfs(element, ion='I', wave=6000.0):

@@ -40,6 +40,47 @@
 - **RYA-1395** — `700af50c` PR #636: own GRASP O I model through v83b (n3–n5 correlated; n6 E1 anomaly traced to rbiotransform conditioning; rtransition has no reverse-order support). HOLD, report only.
 - **RYA-1395** (this branch) — v84 sized the weight-selected RCI on n5 (MR at weight > 0.05 equals the MCDHF MR; 394k even / 173k odd CSFs after rcsfinteract); v85 RCI done (energies fixed; 777/844/130 within 0.01 dex of Li; D/E gauge gap 0.96 → 0.72); v86 Breit + QED done (the 135.6 nm spin-forbidden lines go from +0.10/+0.14 to 0.00 vs Li; strong lines unchanged; D/E gap 0.72/0.70 → 0.67/0.69); v87/v87b graded by Li's own dT~ rule (control reproduces Li 987/989): C 177 / D 214 / E 603, no A/B, because our Coulomb gauge is ~12% off on the strongest lines (Li 1.5%); Babushkin agrees with Li and with all 27 experimental gf. HOLD, report only. v88 (f-orbital relabel control, external drive) FAILED_RETAINED at the n5 fixture gate: strong lines (log gf ≥ −1, no f level) are order-invariant to 0.0006 dex, but weak and 4f/5f-mixed lines move 0.01–8 dex with orbital order (a numerical floor on lines below log gf −4); v88b re-gates the n5 arms on strong-line invariance and ran n6: the f relabel turns 777 from +2.3 dex to within 0.23 of Li and the class A gauge gap from 2.2 to 0.15, but 130 nm stays 0.8–1.9 dex off; the n6 d block is the remaining ill-conditioned one (multiplier 231). v89 relabels d as well (multipliers ≤ 8) and CURES n6: key lines within 0.05 dex of Li (777 +0.02 consistent, 130 −0.05), classes A/B/C at n5 quality, D/E gauge gap 0.96/0.85 → 0.69/0.64. v90/v90b size the n6 RCI: 1.02M / 418k CSFs, ~117 GB angular (98 GB without 6h) — more than the free disk; v91 stopped at a list gate (rcsfinteract selection is basis dependent under relabelling); v91b (the full n6 RCI, f + d relabelled, Breit + QED) FAILED_RETAINED in even rangular at the 12 GiB cap (SORT of 425.7M V(k=2) coefficients); GRASP2018 rci does not read rangular's files at all (it computes angular coefficients itself and keeps the Hamiltonian on disk when large), so v91c drops rangular, gated by a byte-identical rerun of the v86 odd rci; v91c passed its control (byte-identical v86 rci without angular files) and finished the n6 RCI for both parities (21.4 h even, 4.4 h odd, ≤ 2.2 GB); E1 running. 143 GB of regenerable scratch deleted with a manifest (data/audit/rya1395/scratch_cleanup_20261202). v91c E1 done: key lines within 0.035 dex of Li; v92 grading B 63 / C 127 / D 369 / E 435 (first class B). Class A blocked by an even/odd orbital energy imbalance (~14,300 cm-1); v93 sized a joint-parity n6 orbital optimisation: GRASP accepts both parities in one list, rangular 6.4 GB / 0.8 h, ~1.8 h per rmcdhf iteration (~70 h for a full joint n6 vs 60 h separate). v94c built the s0 stage on one shared core (after v94/v94b gate stops at even 4p and odd 5d); s0 balance unchanged (joint -12,755 vs separate -11,899 cm-1 on 3s 5S2). v95 sized joint n=7+ correlation layers: 144k-755k CSFs, ~5 weeks of rmcdhf for the ladder (vs 60 h separate n6). v96 audit: the offset is our s0 even core (optimised on 2p4 alone): -20,707 cm-1 separate vs +226 on the shared core; v97 reruns the n3-n6 layers on the v94c shared core: n3-n5 keep the parity offset at -1.7k to -2.8k cm-1 (v77 -14.5k to -14.9k), D/E gauge gap 0.96/0.85 -> 0.75/0.54 at n5; n6 done (offset -5.9k), but its E1 needs the v89 f+d relabel (multipliers f 2.9e5, d 74 unrelabelled).
 ## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
+## 2026-12-24 — RYA-730 solar Mn published (this branch)
+
+- **RYA-730** — first ORCH publication of solar Mn (feed v1.1099: 818 live products, 28 quarantined; 10,174 lines, theoretical included; cell and line coverage DONE, 0 owed). Graded visible Mn I on HARPS and both Kitt Peak atlases: 1D LTE 5.31-5.34, 1D NLTE 5.34-5.39, cited 3D NLTE 5.41-5.44, mean-3D NLTE 5.46-5.47 (AG26 5.47 +/- 0.08, AGSS21 5.42 +/- 0.06). Asplund mu=1: 12 lines 5.315 in 1D LTE, mean -0.012 from Scott+2015 on the same lines. Resonance lines 0.11 dex low in LTE, 0.07 in mean-3D NLTE. Scatter gate compares measured scatters of one line set and abstains below 3 lines (141 -> 13 Mn quarantines; no new flag on 17 published feeds). IAG near-IR single line 9332.05 (6.73) withdrawn. Record: `docs/audit/rya730/mn_campaign.md`.
+
+## 2026-12-23 — RYA-730 solar Mn (this branch); #658 and #659 landed
+
+> **Current as of `main` e49708f8** (PR #659; #658 landed as 22cf7a3d).
+
+- **RYA-734** — `22cf7a3d` PR #658: first ORCH publication of solar K (feed v1.57, 51 products, coverage DONE), the J-edge band, the per-line coverage gate and the NIST J-component hold. The entry below was written on its branch.
+- **RYA-1420** — `e49708f8` PR #659: Bride G6 steps 2-3 (coupled 3D for O I 777, 6,400-column check); not this branch's work, recorded for the ledger only.
+- **RYA-730** (this branch) — Mn inputs and run: every Mn I-IV line UV to K on every engine, Mn-only gap bands (its J band stands for J-edge), hyperfine overlay, Amarsi 2020 ENGINE-A table, merged-line NLTE lookup, coverage-gate faults fixed. No Mn product yet. Record: `docs/audit/rya730/mn_campaign.md`.
+
+## 2026-12-16 — RYA-734 solar K (this branch)
+
+- **RYA-734** — first ORCH publication of solar K (v1.57; 51 products: 1D LTE, ENGINE-A 1D NLTE, cited AGSS21 3D NLTE; coverage DONE). Headline K_AGSS21 3-line set on Kitt Peak 1984 molecfit, 3D NLTE 5.217 ± 0.048 (AGSS21 5.07); site PR #120. NIST J-component defect fixed in 12 K I gf rows and wired as a PROCESS step 6 hold (`pipeline/nist_jcomponents.py`); K ENGINE-A grid extended to 67 lines (5 placeholder-zero lines dropped, generator fixed); 7664 excluded (telluric), 8503/8505 and 11690/11772 flagged. Record: `docs/audit/rya734/k_campaign.md`.
+
+## 2026-12-15 — RYA-740 Li 7Li only (this branch); #655 and #656 landed
+
+> **Current as of `main` 932cad9b** (PR #656; #655 landed as 07a82ddf).
+
+- **RYA-740** — `07a82ddf` PR #655 landed (Li blend work, v1.42). This branch: per-star `isotope_fractions` (`config/stars.yaml`, `pipeline/star_isotopes.py`, element-scoped `isotope_mix` ledger input); the Sun's Li is 7Li only (Ryan); Li republished v1.60, headline 0.937 ± 0.072 (every product -0.020), coverage DONE.
+- **RYA-1420** — `932cad9b` PR #656 landed (G6 3D synthesis); not this branch's work, recorded for the ledger only.
+
+## 2026-12-09 — RYA-740 solar Li (this branch)
+
+> Base `main` d4b8cf9e.
+
+- **RYA-740** (this branch) — first ORCH publication of solar Li (v1.12; 12 products: 1D LTE + cited Wang+2021 3D NLTE; verdict PASS). Headline 0.957 ± 0.040 (AGSS21 0.96). Li 6707 gf repaired to NIST components; fitter bracket floor (pinned every Li fit at 1.000) replaced; RYA-563 upper-limit disposition re-evaluated to synthesis on a measured detection. Site PR carries the Li page, appendix, Sun table and sitemap. Record: docs/audit/rya740/li_campaign.md.
+
+## 2026-12-02 — RYA-724 solar S landed (#648)
+
+> **Current as of `main` 7cd8cfc8** (PR #649; #648 landed as 657f2c7f).
+
+- **RYA-724** — `657f2c7f` PR #648: first ORCH publication of solar S (feed v1.88; 88 published, 0 held, 32 Deep dropped; coverage DONE). NIST ASD S I statistical-weight defect (g=2J) repaired in the NIST pull (455 rows; graded S I 2 -> 27). Amarsi+2025 flux 1D/3D NLTE registered as a cited table; PySME S grid extended to 19 graded lines; per-line telluric verification. Triplet 3D NLTE 7.11-7.19 (profile fit, ~+0.1 biased: RYA-1416); by EW 7.04-7.08; H band 1D NLTE 6.98-7.04. Restales P (RYA-1417). Record: docs/audit/rya724/s_campaign.md. Follow-up on this branch: post-run literature sweep; S I 4695.443 quarantined (CONTINUUM_LIMITED).
+## 2026-12-02 — #648 landed; Bride haze scattering and solar 777 centre-to-limb test (this branch)
+
+> **Current as of `main` 7cd8cfc8** (PR #649).
+
+- **RYA-724** — `657f2c7f` PR #648: solar sulphur through the ORCH, first S product (88 published, 0 held, 32 dropped); NIST ASD S I g-weight fix (displayed g = 2J; 455 rows repaired); S_AMARSI2025 set; Amarsi+2025 Table 3 cited S I NLTE. 1045 triplet 3D NLTE (cited) 7.19 KP / 7.11 CRIRES+ Y; H band 1D NLTE 6.98-7.04; AG26 7.06.
+- **RYA-1282** — Full 1D background-scattering operator (`scattering_operator='full'`, Newton + Ng; default unchanged) lets the haze run with MULTI's van Regemorter scattering split: triplet levels move <= 0.01 dex on 8 nodes (Amarsi+2020 <= 0.01), absorption-only kept (Lind & Amarsi 2024). Solar O I 777 centre-to-limb vs Pereira+2009b Table 1 (HM74, xi 1.0): limb-centre A(O) LTE +0.41, Bride +0.07 (mean 8.75); the haze moves the Sun <= 0.003 dex either way; MARCS fails (+0.26) as Pereira found. Residual points at the atom's H collisions / 1D. Experimental; no grid or product changed (v302). `docs/audit/rya1282/haze_scattering_and_solar_clv.md`.
+
 ## 2026-11-30 — Bride O41f grid with UV line haze; main 94119436 integrated
 
 - **RYA-1282** — Bride O41f departure grid re-solved with an absorption-only VALD UV line haze (solar + all held per-target lists, 321,050 lines): 43,218/43,219 nodes over 3,929 MARCS models ([Fe/H] -1.5..+1.0), retry presets + warm start; top cap and MALI plugin v2 keep a weak NLTE inversion exactly (as MULTI 2.3/Lightweaver); s7000/1.5/+0.5 A(O) 10.1 dropped (Ryan). Bride vs corrected MULTI 2.3 p90 0.028->0.012 (pp), 0.074->0.035 (sph); vs Amarsi+2020 sph p90 0.435->0.402, dwarfs unchanged. Grid experimental, admission HOLD. Superseded PR #598 closed (content carried via #620) (v301).
@@ -160,6 +201,11 @@
 - **RYA-1278** — `d1728c92` PR #619 integrates the completed foundation; Done records software/roadmap integration, not science admission.
 - **RYA-1281** — same landing closes the reviewed checkpoint; scientific HOLD remains and newer1371 work is excluded.
 - **RYA-1371** — clean main-based continuation preserves independent spectra, chemistry and trace-provider checks; branch v244-246 map253-255; v267 exact original DAMP oracle and density/T10K/xi.25-4 width laws measured; source full-width component next, physical collider/EOS/SE/solar gates HOLD.
+## 2026-12-02 — RYA-717 P H-band gf ledger patch (this branch)
+
+- **RYA-724** — `657f2c7f` PR #648: Solar sulfur through the ORCH (S published).
+- **RYA-717** (this branch) — canonical_gf + H synthesis list: P I 16590.05, 16803.37, 17112.45 VALD GUES +0.5 replaced by Nahar & Shafique 2025 BPRM gf (-1.006, -0.950, -0.116). The ORCH now re-runs only cells whose own lines see a changed ledger/synthesis-list row (run_matrix uses coverage_report's line-scoped verdict): of 106 H cells it reran P's 4 and S's 4 (S I 16590.98 sits 1 A from P I 16590.05; S values unchanged). P v1.36: new set P_NAHAR2025 (17112.45) 6.325 / 6.455 on CRIRES+ H, ~0.9 dex above the headline (Nahar gf too low, or an unmodelled blend); headline unchanged 5.459; Y-wide AK26 1D-LTE quarantined by the RYA-1092 scatter gate.
+
 ## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
 ## 2026-11-30 — RYA-717 P all-band pass (this branch)
 

@@ -59,6 +59,31 @@ def deltas(element, ion, waves, leg, *, star):
                     if requested in out:
                         raise ValueError(f'Ambiguous cited correction: {species} {requested}')
                     out[requested] = round(delta, 4)
+                elif requested not in out and abs(requested - w) <= 0.6:
+                    # RYA-730: a merged line is fitted at its strongest component and cited at
+                    # its centroid. Mn I 5004.894 (fitted at 5004.877) and 5388.503, both in the
+                    # A21 set, had a cited value and were reported not served.
+                    from pipeline import merged_lines
+                    home = merged_lines.centroid_of(species, requested)
+                    if home is not None and abs(home - w) <= spec['match_tol_A']:
+                        out[requested] = round(delta, 4)
+    return out
+
+
+def competing_3d(element, ion, waves, *, star):
+    """RYA-740 -- cited 3D-NLTE minus 1D-LTE corrections from OTHER 3D model families that are
+    declared beside a table but never applied: {wavelength: [(delta, model, citation), ...]}
+    for the requested lines. They price the model-to-model disagreement, nothing else."""
+    out = {}
+    for spec in declarations(element, ion, star):
+        for c in spec.get('competing_3d', []) or []:
+            w = float(c['wavelength_air_A'])
+            for requested in waves:
+                if abs(float(requested) - w) <= spec['match_tol_A']:
+                    d = float(c['delta_3d_nlte_minus_1d_lte'])
+                    if not math.isfinite(d):
+                        raise ValueError(f'Non-finite competing 3D correction for {element} {ion} {w}')
+                    out.setdefault(float(requested), []).append((d, c['model'], c['citation']))
     return out
 
 

@@ -423,12 +423,15 @@ def _features(acc: pd.DataFrame) -> list:
     return out
 
 
-def _synthesis_list_for(w: float) -> Path | None:
-    """The line list the synthesis of a line at `w` reads: the band's own list in
-    config/synth_bands.yaml, else iSpec's GESv6 HFS/ISO list (VIS and red-optical)."""
+def _synthesis_list_for(w: float, element: str | None = None) -> Path | None:
+    """The line list the synthesis of a line at `w` reads: the element's gap band there
+    (RYA-730), else the band's own list in config/synth_bands.yaml, else iSpec's GESv6 HFS/ISO
+    list (VIS and red-optical)."""
     import yaml
     from config.constants import ISPEC_DIR
-    from config.synth_bands import ISPEC_GES_V6
+    from config.synth_bands import GAP_BANDS, ISPEC_GES_V6, gap_band_for
+    if gap := gap_band_for(element, w, w):
+        return ROOT / str(GAP_BANDS[gap].linelist)
     ges = ISPEC_DIR / "input/linelists/transitions/GESv6_atom_hfs_iso.420_920nm/atomic_lines.tsv"
     for b in yaml.safe_load((ROOT / "config/synth_bands.yaml").read_text())["bands"].values():
         if b.get("linelist") and float(b["lo_A"]) <= w <= float(b["hi_A"]):
@@ -445,21 +448,28 @@ def _hfs_modelled_evidence(rows: pd.DataFrame) -> dict | None:
     out, lists = {}, {}
     for _, r in rows.iterrows():
         w = float(r.wavelength_air_A)
-        path = _synthesis_list_for(w)
+        path = _synthesis_list_for(w, r.species.split()[0])
         if path is None or not path.exists():
             return None
         if path not in lists:
             lists[path] = pd.read_csv(path, sep="\t", usecols=["element", "wave_A", "lower_state_eV",
                                                                "theoretical_depth"], low_memory=False)
         ll = lists[path]
-        tag = f"{r.species.split()[0]} {1 if r.species.split()[1] == 'I' else 2}"
+        tag = f"{r.species.split()[0]} {('I', 'II', 'III', 'IV').index(r.species.split()[1]) + 1}"
         c = ll[(ll.element == tag) & ((ll.wave_A - w).abs() <= 0.1)
                & ((ll.lower_state_eV - float(r.excitation_potential_eV)).abs() <= 0.01)]
-        if len(c) < 2:
+        # RYA-730: GES carries some lines unsplit; the element's cells synthesise the overlay's
+        # components instead (pipeline.hfs_overlay), so those are what this counts.
+        from pipeline import hfs_overlay
+        n_over = (hfs_overlay.n_components(r.species, w, float(r.excitation_potential_eV))
+                  if path == _synthesis_list_for(5000.0) else None)
+        from pipeline import merged_lines
+        n_merged = len(merged_lines.components(r.species, w, float(r.excitation_potential_eV)))
+        if len(c) < 2 and not n_over and n_merged < 2:
             return None
         out[f"{w:.3f}"] = {"n_components_canonical": int(r.hfs_n_components),
-                           "n_components_in_synthesis": int(len(c)),
-                           "max_component_depth": float(c.theoretical_depth.max()),
+                           "n_components_in_synthesis": int(n_over or max(len(c), n_merged)),
+                           "max_component_depth": float(c.theoretical_depth.max()) if len(c) else None,
                            "synthesis_list": str(path.relative_to(ROOT)) if path.is_relative_to(ROOT)
                            else path.name}
     return {"lines": out} if out else None
@@ -499,6 +509,13 @@ ATLAS9_TOKENS = ("1D-LTE", "ENGINE-B")
 MARCS_LTE_TOKENS = ("synth-1D-LTE-gerber", "synth-1D-LTE-openmulti3d")
 
 
+#: an NLTE product -> the LTE product of the same model it is a correction to
+NLTE_LTE_PARTNER = {"ENGINE-A-3DNLTE": "1D-LTE", "ENGINE-A": "1D-LTE",
+                    "ENGINE-B-NLTE": "synth-1D-LTE-gerber",
+                    "synth-1D-NLTE-openmulti3d": "synth-1D-LTE-openmulti3d",
+                    "synth-mean3D-NLTE-gerber-stagger": "synth-mean3D-LTE-gerber-stagger"}
+
+
 def _stem_with(stem: str, token: str) -> str:
     return re.sub(r"_(1D-LTE|ENGINE-B|synth-1D-LTE-gerber|synth-1D-LTE-openmulti3d)_lines\.csv$",
                   f"_{token}_lines.csv", stem)
@@ -508,6 +525,29 @@ def _grid_pair_atmosphere(lines_stem, nominal_dir: Path, acc, n, aggregation, di
     """model_atmosphere from the unit's own ATLAS9 / MARCS.GES deck-LTE pair. The comparand
     may sit in a peer unit of the same stem (the 1D-LTE product is emitted by every deck's
     unit); it is used only if that unit's ATLAS9 pool is the same lines at the same values."""
+    for nlte, lte in NLTE_LTE_PARTNER.items():
+        # RYA-730: the atmosphere term is an LTE model comparison (Asplund+2021 Sect. 2.1), so an
+        # NLTE product takes its own LTE partner's, on the lines the two share.
+        if not lines_stem.endswith(f"_{nlte}_lines.csv"):
+            continue
+        partner = lines_stem.replace(f"_{nlte}_lines.csv", f"_{lte}_lines.csv")
+        for d in [nominal_dir] + sorted(p for p in nominal_dir.parent.parent.glob(f"*/{nominal_dir.name}")
+                                        if p != nominal_dir):
+            if not (d / partner).exists():
+                continue
+            one = _acc(pd.read_csv(d / partner))
+            one = one[_near(one["wavelength_air_A"], list(acc["wavelength_air_A"]))]
+            if one.empty:
+                continue
+            got = []
+            _grid_pair_atmosphere(partner, d, one, len(one), aggregation, digest, got, notes)
+            if got:
+                got[0]["source"] += f"; taken from this product's own LTE partner ({lte})"
+                got[0]["evidence"]["pool_sha256"] = digest
+                comps.append(got[0])
+                return
+        notes.append(f"model_atmosphere: no atmosphere comparison for the LTE partner {lte}")
+        return
     m = re.search(r"_(1D-LTE|ENGINE-B|synth-1D-LTE-gerber|synth-1D-LTE-openmulti3d)_lines\.csv$", lines_stem)
     if m is None and lines_stem.endswith(f"_{MEAN3D_LTE_TOKEN}_lines.csv"):
         _mean3d_atmosphere(lines_stem, nominal_dir, acc, n, aggregation, digest, comps, notes)
@@ -530,13 +570,15 @@ def _grid_pair_atmosphere(lines_stem, nominal_dir: Path, acc, n, aggregation, di
                     continue
                 a9acc = _acc(pd.read_csv(a9))
                 same = {round(float(w), 3): float(v) for w, v in zip(a9acc["wavelength_air_A"], a9acc["abundance"])}
-                if same != mine:
+                if any(same.get(w) != v for w, v in mine.items()):   # mine may be a subset
                     continue
                 marcs_l, atlas_l = _acc(pd.read_csv(other)), acc
             else:
                 marcs_l, atlas_l = acc, _acc(pd.read_csv(other))
             p = _paired(marcs_l, atlas_l, n, aggregation)
-            if p["moved"]:
+            # a model comparison, not a perturbation leg: read on the lines both models accept,
+            # as `_mean3d_atmosphere` does; refused only when they share none (RYA-730)
+            if p["n_paired"] < 1:
                 notes.append(f"model_atmosphere: ATLAS9/MARCS.GES pool moved ({p['n_paired']} vs {n})")
                 return
             comps.append(dict(
@@ -569,8 +611,8 @@ def _mean3d_atmosphere(lines_stem, nominal_dir: Path, acc, n, aggregation, diges
         one = _acc(pd.read_csv(f))
         p = _paired(acc, one, n, aggregation)
         # a model comparison, not a perturbation leg: the effect is read on the lines both
-        # models accept (Asplund+2021 per-line 3D effect); refused only below 2 shared lines
-        if p["n_paired"] < 2:
+        # models accept (Asplund+2021 per-line 3D effect); refused only with no shared line
+        if p["n_paired"] < 1:
             notes.append(f"model_atmosphere: <3D>/1D share {p['n_paired']} line(s) of {n}")
             return
         grid = []
@@ -590,7 +632,8 @@ def _mean3d_atmosphere(lines_stem, nominal_dir: Path, acc, n, aggregation, diges
 
 
 def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
-    from config.synth_bands import SYNTH_BANDS
+    from config.synth_bands import GAP_BANDS, SYNTH_BANDS
+    bands = {**SYNTH_BANDS, **GAP_BANDS}                     # RYA-730: gap bands too
     from pipeline.band_policy import resolve as band_of
     from publish_product import normalise
 
@@ -637,7 +680,7 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
         _csv = {round(float(w), 3): float(v) for w, v in zip(_cs["wavelength_air_A"], _cs["abundance"])
                 if pd.notna(v)}
         _band = str(prod["band"].iloc[0])
-        _hw = float(_arg(unit_args, "--half-width-A", SYNTH_BANDS[_band].half_width_A))
+        _hw = float(_arg(unit_args, "--half-width-A", bands[_band].half_width_A))
         for w, v in zip(acc["wavelength_air_A"], acc["abundance"].astype(float)):
             dv = _csv.get(round(float(w), 3))
             if dv is None or abs(dv - v) <= LEG_FLIP_DEX:
@@ -725,7 +768,7 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
         if "sigma_stat" in row and restat.get("stat_dex") is not None:
             row["sigma_stat"] = restat["stat_dex"]
     band = row["band"]
-    hw = float(_arg(unit_args, "--half-width-A", SYNTH_BANDS[band].half_width_A))
+    hw = float(_arg(unit_args, "--half-width-A", bands[band].half_width_A))
     lo, hi = float(_arg(unit_args, "--lo")), float(_arg(unit_args, "--hi"))
     notes, comps = [], []
     # RYA-1232 (Ryan: "we do what other scientists do") -- a SINGLE-line pool is priced the
@@ -781,6 +824,9 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
     _ion = str(prod["ion"].iloc[0]).strip() if "ion" in prod.columns else ""
     species = SPECIES.get(element) if not _ion else f"{element} {_ion}"
     g = gf[gf["species"] == species]
+    # RYA-730: a row recorded as a duplicate of another carries no sigma of its own; the line's
+    # record is the row it duplicates (Mn I 12976.000 -> the lab row at 12975.91).
+    g = g[~g.adjudication_status.astype(str).str.startswith("duplicate_of_")]
     ids, sig, src, tags = [], [], [], []
     from pipeline.gf_resolver import EPTOL, WTOL
     for _, l in acc.iterrows():
@@ -803,6 +849,14 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
                   & (pd.to_numeric(g.hfs_n_components, errors="coerce") > 1)]
             if len(h) == 1:
                 m = h
+        if m.empty:
+            # RYA-730: the line's own merged centroid, from the list it was synthesised with. It
+            # can lie further off than HFS_GAP (Mn I 4018.129 from its strongest component).
+            from pipeline.merged_lines import centroid_of
+            c0 = centroid_of(species, float(l.wavelength_air_A), float(l.ep_eV))
+            if c0 is not None:
+                m = g[((g.wavelength_air_A - c0).abs() <= WTOL)
+                      & ((g.excitation_potential_eV - l.ep_eV).abs() <= EPTOL)]
         if m.empty:
             return {"row": row, "skip": f"{l.wavelength_air_A}: 0 canonical_gf rows "
                                         f"on lambda+EP -- refusing a lambda-only join (RYA-1037)"}
@@ -1088,11 +1142,29 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
                               evidence={"pool_sha256": digest, "shift_dex": d,
                                         "per_feature_shift": [round(b - a, 4) for a, b in zip(_fn, _fb)]}))
     else:
-        comps.append(dict(name="blends", sigma_dex=None, state="N/A",
-                          source=("full atomic + molecular synthesis in-window (RYA-1230 turned "
-                                  "molecular opacity on in every band); no catalogued-blend deficit"),
-                          evidence={"use_molecules": True, "owed_measurement":
-                                    "a paired molecule-strength leg on this C/O pool"}))
+        #: RYA-734 (Ryan 12-28: "extend the blends leg ORCH-wide"): the synthesis models the
+        #: blends, but only as well as the blending elements' abundances are known. Each pool
+        #: line's response to every blender's Asplund+2021 sigma (pipeline/blend_leg.py) ->
+        #: the paired product shift per blender, in quadrature. Lines not yet in the table are
+        #: measured here (first order, ~10 s a line) and appended.
+        from pipeline import blend_leg as _bl
+        _bc, _miss = _bl.product_component(element, band, holding, feats, statistic, digest)
+        if _miss:
+            _lte = nom.set_index(nom["wavelength_air_A"].round(3))["abundance"]
+            try:
+                _bl.measure_lines(element, band, instrument, holding,
+                                  [(w, float(_lte.get(round(w, 3), np.nan))) for w in _miss])
+                _bc, _miss = _bl.product_component(element, band, holding, feats, statistic, digest)
+            except Exception as exc:                                    # noqa: BLE001
+                notes.append(f"blends: leg not measured ({str(exc)[:120]})")
+        if _bc is not None:
+            comps.append(_bc)
+        else:
+            comps.append(dict(name="blends", sigma_dex=None, state="N/A",
+                              source=("full atomic + molecular synthesis in-window (RYA-1230 turned "
+                                      "molecular opacity on in every band); blends leg not measured"),
+                              evidence={"use_molecules": True, "owed_measurement":
+                                        f"blend_leg responses for {sorted(_miss)}"}))
 
     # RYA-1232 -- NLTE and 3D sized by ASPLUND+2021's rules (Sect. 2.1 "Uncertainties"),
     # measured on THIS pool instead of RYA-1032's cross-element 0.043:
@@ -1114,7 +1186,25 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
         if "ENGINE-A-3DNLTE" in lines_stem:
             sib = nominal_dir / lines_stem.replace("ENGINE-A-3DNLTE", "ENGINE-A")
             d_1d = _deltas(pd.read_csv(sib)) if sib.exists() else None
-        if d_1d is None:
+        _cited_only = False
+        if d_1d is None and "ENGINE-A-3DNLTE" in lines_stem and _ion:
+            from pipeline import solar_nlte_tables as _snt
+            _cited_only = bool(_snt.deltas(element, _ion, sorted(d_here), "3D", star="solar")) and \
+                not _snt.deltas(element, _ion, sorted(d_here), "1D", star="solar")
+        if d_1d is None and _cited_only:
+            #: RYA-740 -- no 1D-NLTE sibling exists (no ENGINE-A table for the species) and the
+            #: departure is a CITED 3D-NLTE minus 1D-LTE correction, which does not separate
+            #: NLTE from 3D. Asplund's NLTE term is charged on the whole correction (half,
+            #: floor 0.03) -- conservative: the same half-effect is also the atmosphere term.
+            corr = float(statistic(list(d_here.values())))
+            comps.append(dict(
+                name="nlte", sigma_dex=max(abs(corr) / 2.0, 0.03), state="MEASURED",
+                source=("Asplund+2021 Sect. 2.1: half the non-LTE correction, minimum 0.03 dex -- "
+                        "charged on the CITED 3D-NLTE minus 1D-LTE correction, which does not "
+                        "separate NLTE from 3D (no 1D-NLTE sibling for this species)"),
+                evidence={"pool_sha256": digest, f"{aggregation}_cited_3d_nlte_minus_1d_lte_dex": corr,
+                          "n_lines": len(d_here), "floor_dex": 0.03}))
+        elif d_1d is None:
             notes.append("nlte: 1D-NLTE sibling missing, cannot split NLTE from 3D")
         else:
             common = sorted(set(d_here) & set(d_1d))
@@ -1148,11 +1238,38 @@ def build(unit_args, stem, nominal_dir: Path, unit_dir: Path, gf: pd.DataFrame):
                               "n_lines": len(common), "floor_dex": 0.03}))
                 if "ENGINE-A-3DNLTE" in lines_stem:
                     three_d = float(statistic([d_here[w] - d_1d[w] for w in common]))
-    comps.append(dict(name="pseudo_continuum", sigma_dex=None, state="N/A",
-                      source=("outside the near-UV the continuum is observed; it is placed per line "
-                              "by the standing rule and priced on `continuum`"),
-                      evidence={"band": band, "continuum_levels": sorted(
-                          round(float(x), 5) for x in acc["continuum_level"].dropna())}))
+    #: RYA-734: the regime decides, not a band name. In a pseudo-continuum regime (near-UV, and
+    #: the violet gap band) RYA-846's two-reduction term is measured at this pool's own lines
+    #: and holding (pipeline/pseudo_continuum_leg.py). This branch used to write N/A ("outside
+    #: the near-UV the continuum is observed") for every product, near-UV ones included.
+    from pipeline.band_policy import resolve_window as _rw
+    _pol = _rw(element, lo, hi)
+    if "pseudo" not in _pol.continuum_treatment.lower():
+        comps.append(dict(name="pseudo_continuum", sigma_dex=None, state="N/A",
+                          source=(f"{_pol.name}: the continuum is observed; it is placed per line by "
+                                  "the standing rule and priced on `continuum`"),
+                          evidence={"band": band, "policy": _pol.name, "continuum_levels": sorted(
+                              round(float(x), 5) for x in acc["continuum_level"].dropna())}))
+    else:
+        from pipeline import pseudo_continuum_leg as _pc
+        _lte = nom.set_index(nom["wavelength_air_A"].round(3))["abundance"]
+        _pl = [(float(w), float(_lte.get(round(float(w), 3), np.nan)))
+               for w in acc["wavelength_air_A"]]
+        _pcc, _owed = _pc.product_component(element, band, instrument, holding, _pl, digest)
+        if _pcc is None and (_owed.get("delta") or _owed.get("lever")):
+            try:
+                if _owed.get("delta"):
+                    _pc.measure_deltas(element, band, instrument, holding, _owed["delta"])
+                if _owed.get("lever"):
+                    _pc.measure_levers(element, band, instrument, _owed["lever"])
+                _pcc, _owed = _pc.product_component(element, band, instrument, holding, _pl, digest)
+            except Exception as exc:                                    # noqa: BLE001
+                notes.append(f"pseudo_continuum: leg not measured ({str(exc)[:120]})")
+        comps.append(_pcc if _pcc is not None else dict(
+            name="pseudo_continuum", sigma_dex=None, state="HOLD",
+            source=(f"{_pol.name}: pseudo-continuum regime, two-reduction term owed "
+                    "(pipeline/pseudo_continuum_leg.py)"),
+            evidence={"band": band, "policy": _pol.name, "owed_measurement": _owed}))
     hfs = sorted({int(x) for x in g[g.physical_id.isin(ids)]["hfs_n_components"].dropna()})
     if hfs == [1]:
         comps.append(dict(name="hfs_isotopes", sigma_dex=None, state="N/A",

@@ -6,6 +6,7 @@ after the runs, so a missing sigma on an otherwise-correct gf must never hold a 
 "I didnt say cull anything" -- cull candidates are measured and reported, never culled.
 """
 import csv
+import sys
 from pathlib import Path
 
 import pytest
@@ -171,6 +172,36 @@ def test_an_nlte_cell_with_no_labelled_line_is_held_not_failed(tmp_path, monkeyp
     assert rm._nlte_label_hold(d) == ""
 
 
+def test_the_nlte_hold_counts_the_elements_overlay_lines(tmp_path, monkeypatch):
+    """RYA-730: Mn II in the K band exists only in the overlay. Unlabelled there -> held, not
+    dispatched to fail; labelled there -> runs, even when the base list labels nothing."""
+    from dataclasses import replace
+    from config import synth_bands as sb
+    from pipeline import element_overlay as eo
+    head = "element\twave_A\tnlte_label_low\tnlte_label_up\n"
+    lst = tmp_path / "ispec_x" / "atomic_lines.tsv"
+    ovl = tmp_path / "overlays" / "ispec_x" / "atomic_lines.tsv"
+    for f in (lst, ovl):
+        f.parent.mkdir(parents=True)
+    lst.write_text(head + "Fe 1\t10750.0\t3d6\t4p\n")
+    ovl.write_text(head + "Mn 2\t10746.4\tnone\tnone\n")
+    monkeypatch.setattr(eo, "OVERLAY_ROOT", tmp_path / "overlays")
+    band = replace(next(iter(sb.SYNTH_BANDS.values())), lo_A=10000.0, hi_A=11000.0,
+                   linelist_spec=str(lst))
+    monkeypatch.setattr(sb, "SYNTH_BANDS", {"x": band})
+    monkeypatch.setattr(sb, "gap_band_for", lambda *a: None)
+    d = rm.RunDescriptor(element="Mn", ion="II", instrument="i", holding="h", lo_A=10000.0,
+                         hi_A=11000.0, engine_deck="openmulti3d-nlte", method="synthesis",
+                         pool="graded", star="solar")
+    rm._LABEL_COUNTS.clear()
+    assert "none of the 1 Mn II lines" in rm._nlte_label_hold(d)
+    lst.write_text(head + "Mn 2\t10800.0\tnone\tnone\n")
+    (ovl.parent / "nlte_labels.tsv").write_text("element\twave_A\tnlte\nMn 2\t10746.4\tT\n")
+    rm._LABEL_COUNTS.clear()
+    assert rm._nlte_label_hold(d) == ""
+    rm._LABEL_COUNTS.clear()
+
+
 def test_gerber_departure_scratch_is_per_process(monkeypatch):
     """RYA-1250/1251: one shared /tmp/rya798_gerber let parallel jobs clobber each other's
     departure file; the default is now per process."""
@@ -295,7 +326,7 @@ def test_an_abundance_dependent_nlte_fit_never_probes_off_its_deck(monkeypatch):
     monkeypatch.setattr(g, "as_ispec_tuple", lambda dep, a: dep)
 
     def synth(sw, trial_A, nlte_departures=None, **kw):
-        trials.append(trial_A)
+        trials.append((trial_A, nlte_departures))
         return 1.0 - 0.5 * np.exp(-((sw - 615.42) / 0.01) ** 2) * (trial_A - 3.0) / 3.0
     monkeypatch.setattr(ad, "_synth_flux_at_abund", synth)
     w = np.linspace(615.3, 615.5, 201)
@@ -304,7 +335,12 @@ def test_an_abundance_dependent_nlte_fit_never_probes_off_its_deck(monkeypatch):
     r = ad._fit_synth_flux(w, obs, None, 5772.0, 4.44, 0.0, 1.0, None, None, None, "Na", 11,
                            615.3, 615.5, 3.24, 11.24, 700000.0, 0.0, 0.0, nlte_deck="gerber")
     assert r["status"] == "ok" and abs(r["A_X"] - 6.25) < 0.01
-    assert trials and min(trials) >= 4.29 and max(trials) <= 7.29
+    # RYA-730: the one trial off the axis is the line-absent probe, and it carries no departures
+    # (`for_node` above still raises if the deck is ever asked for one).
+    on = [a for a, nd in trials if nd is not None]
+    off = [a for a, nd in trials if nd is None]
+    assert on and min(on) >= 4.29 and max(on) <= 7.29
+    assert len(off) == 1 and off[0] < 4.29
 
 
 def test_a_cell_whose_every_line_failed_synthesis_is_not_current(tmp_path, monkeypatch):
@@ -341,7 +377,7 @@ def test_a_deep_hfs_split_line_is_modelled_when_its_components_are_synthesised(t
     pd.DataFrame({"element": ["Na 1"] * 3 + ["Na 1"], "wave_A": [5688.20, 5688.21, 5688.22, 6154.23],
                   "lower_state_eV": [2.104] * 3 + [2.102], "theoretical_depth": [0.55, 0.40, 0.20, 0.30]}
                  ).to_csv(ll, sep="\t", index=False)
-    monkeypatch.setattr(cb, "_synthesis_list_for", lambda w: ll)
+    monkeypatch.setattr(cb, "_synthesis_list_for", lambda w, element=None: ll)
     row = lambda w, ep: {"wavelength_air_A": w, "species": "Na I", "excitation_potential_eV": ep,
                          "hfs_n_components": 3}
     ev = cb._hfs_modelled_evidence(pd.DataFrame([row(5688.21, 2.104)]))
@@ -434,3 +470,20 @@ def test_the_canocchi_table_reproduces_from_the_grid():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.main(["--grid", str(grid), "--check"])
+
+
+def test_a_physical_line_is_matched_by_the_gf_steps_own_clustering():
+    """RYA-730: canonical_gf's Mn I 3532.06 is several transitions, up to 0.1 A apart, at their gf-weighted
+    centre; no single row or transition is within 5 mA, so the line was silently never fitted."""
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import derive_band_products as dbp
+    ll = np.array([("Mn 1", 3532.110, 2.2816, 0.092), ("Mn 1", 3532.012, 2.2816, -0.083),
+                   ("Mn 1", 3531.994, 2.2816, -0.440), ("Mn 1", 3531.838, 2.2816, -0.159),
+                   ("Fe 1", 3532.057, 2.2816, 0.0)],
+                  dtype=[("element", "U4"), ("wave_A", float), ("lower_state_eV", float), ("loggf", float)])
+    match = lambda w, ep, keep=(): dbp._match_physical_lines([(w, 0.05)], {w: ep}, list(keep), ll, "Mn 1")
+    assert match(3532.057, 2.2816) == ([0], [])              # its strongest component stands for it
+    assert match(3532.057, 3.5)[0] == []                     # another lower level is another line
+    assert match(3532.090, 2.2816)[0] == []                  # beyond the gf step's 0.02 A
+    assert match(3532.057, 2.2816, keep=[1])[0] == []        # already represented: not twice

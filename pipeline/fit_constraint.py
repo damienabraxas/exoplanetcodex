@@ -185,3 +185,78 @@ def measure_constraint(chi2_fn, *, a_best: float, chi2_min: float, red_chi2: flo
         sigma_A=float(sigma_A), frac_rise_lo=float(lo), frac_rise_hi=float(hi),
         frac_rise_weaker=weaker, edge_distance_dex=edge_distance,
         red_chi2=float(red_chi2), n_probe_evals=int(n0[0]))
+
+
+# ── RYA-740: is the line there at all? ─────────────────────────────────────────────────
+#
+# The three metrics above ask whether the objective PINNED the abundance. None asks whether
+# the data hold the line. A noise dip can still give chi2 a real minimum: RYA-563's Li floor
+# and the Li IR cells (lines predicted at <= 0.02 mA) are that case. This MEASURES the
+# answer and takes no view on where the cut is; `constraint_gate.DETECTION_Z` decides.
+#
+#   z            sqrt of the chi2 gain of the best fit over the SAME window with the element's
+#                line absent (A lowered by ABSENT_OFFSET_DEX: the line opacity scales as 10**A,
+#                so 6 dex leaves a millionth of it). chi2 is rescaled to red_chi2 == 1 (the
+#                per-pixel sigma is a 0.01 placeholder, see curvature_sigma) and divided by
+#                the pixels per resolution element, because the pixels of one resolution
+#                element are not independent. Same definition as rya740_li_6707_detection.
+#   a_upper      the abundance above the best fit where the same rescaled, resel-corrected
+#                delta-chi2 reaches `level`**2: the one-sided upper limit at `level` sigma
+#                the caller asks for. NaN when the bracket top is reached first.
+
+#: How far below the best fit "absent" is, in dex (a millionth of the line opacity).
+ABSENT_OFFSET_DEX = 6.0
+
+
+@dataclass(frozen=True)
+class DetectionMetrics:
+    """How strongly the window holds the line, and the abundance it excludes. No verdict."""
+    z: float
+    delta_chi2_eff: float
+    pix_per_resel: float
+    a_absent: float
+    a_upper: float
+    level_sigma: float
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+def pixels_per_resel(wave_nm: np.ndarray, centre_nm: float, R: float) -> float:
+    """Pixels per resolution element (>= 1): FWHM = centre / R over the median pixel step."""
+    w = np.asarray(wave_nm, dtype=float)
+    if w.size < 2 or not np.isfinite(R) or R <= 0.0:
+        return 1.0
+    step = float(np.median(np.abs(np.diff(w))))
+    if not np.isfinite(step) or step <= 0.0:
+        return 1.0
+    return float(max((float(centre_nm) / float(R)) / step, 1.0))
+
+
+def measure_detection(chi2_fn, *, a_best: float, chi2_min: float, red_chi2: float,
+                      a_hi: float, pix_per_resel: float, level: float) -> DetectionMetrics:
+    """z of the line against its absence, and the `level`-sigma upper limit, on the caller's
+    own objective (never a reconstruction: RYA-845)."""
+    from scipy.optimize import brentq
+
+    nan = float('nan')
+    a_abs = float(a_best) - ABSENT_OFFSET_DEX
+    if not (np.isfinite(red_chi2) and red_chi2 > 0.0 and np.isfinite(chi2_min)):
+        return DetectionMetrics(nan, nan, float(pix_per_resel), a_abs, nan, float(level))
+    norm = float(red_chi2) * float(pix_per_resel)
+
+    def _eff(a):
+        return (float(chi2_fn(a)) - float(chi2_min)) / norm
+
+    d0 = _eff(a_abs)
+    z = float(np.sqrt(d0)) if d0 > 0.0 else 0.0
+    target = float(level) ** 2
+    a_up = nan
+    try:
+        if _eff(a_hi) >= target:
+            a_up = float(brentq(lambda a: _eff(a) - target, float(a_best), float(a_hi),
+                                xtol=2e-3))
+    except ValueError:
+        a_up = nan
+    return DetectionMetrics(z=z, delta_chi2_eff=float(d0), pix_per_resel=float(pix_per_resel),
+                            a_absent=a_abs, a_upper=a_up, level_sigma=float(level))

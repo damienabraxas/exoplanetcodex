@@ -382,7 +382,7 @@ def _instrument_span_A(instrument_id: str) -> tuple[float, float]:
         f"is unknown and must not be assumed. Register it first (RYA-786).")
 
 
-def bands_for(instrument_id: str) -> list[tuple[str, float, float]]:
+def bands_for(instrument_id: str, element: str | None = None) -> list[tuple[str, float, float]]:
     """(band_name, lo_A, hi_A) -- the science bands this instrument actually reaches.
 
     The band EDGES are `config/synth_bands.yaml` (RYA-967's single source); the REACH is
@@ -393,11 +393,11 @@ def bands_for(instrument_id: str) -> list[tuple[str, float, float]]:
 
     The overlap is computed on WAVELENGTH, not on `bands_supported`, whose vocabulary
     (`red_optical`, `NUV`, `Y`/`J`/`H`) is the instrument axis and does not map onto the
-    four science bands one-for-one.
+    four science bands one-for-one. An element's own gap bands are included (RYA-730).
     """
     lo_i, hi_i = _instrument_span_A(instrument_id)
     out = []
-    for name, band in sorted(synth_bands.SYNTH_BANDS.items(), key=lambda kv: kv[1].lo_A):
+    for name, band in sorted(synth_bands.bands_for_element(element).items(), key=lambda kv: kv[1].lo_A):
         lo, hi = max(band.lo_A, lo_i), min(band.hi_A, hi_i)
         if hi > lo:
             out.append((name, lo, hi))
@@ -563,7 +563,7 @@ def assess(h: dict, element: str | None, ion: str | None,
     except telluric_policy.TelluricStateUnknown:
         applied = "unknown"
 
-    bands = bands_for(inst)
+    bands = bands_for(inst, element)
     reddest = max(b.hi_A for b in synth_bands.SYNTH_BANDS.values())
     _lo_i, hi_i = _instrument_span_A(inst)
     if hi_i > reddest:
@@ -581,7 +581,7 @@ def assess(h: dict, element: str | None, ion: str | None,
 
     out: list[ReadinessRow] = []
     for band, lo, hi in bands:
-        pad = synth_bands.SYNTH_BANDS[band].half_width_A
+        pad = synth_bands.bands_for_element(element)[band].half_width_A
         centre, reader_wired = _reader_reach(spec, lo, hi, pad)
         tsat, tag, twhy = telluric_satisfied(
             inst, band, lo, hi, basis, applied, evidence_state)

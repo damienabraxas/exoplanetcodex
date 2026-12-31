@@ -71,6 +71,28 @@ def test_each_cell_takes_only_its_own_files(tmp_path, monkeypatch):
     assert free == [f"data/results/band_products/{stem}_FREECONT_products.csv"]
 
 
+def test_a_cell_never_records_a_neighbouring_bands_files(tmp_path, monkeypatch):
+    """RYA-730: violet and VIS cells ran side by side and each recorded the other's files."""
+    import time
+    from pipeline import run_matrix as rm
+    from pipeline.run_descriptor import RunDescriptor
+    monkeypatch.setattr(rm, "ARTIFACT_ROOT", tmp_path)
+    out = tmp_path / "data/results/band_products"
+    out.mkdir(parents=True)
+    tail = "kpno_solar_atlas_solar_kpno_kurucz2005_corrected_SYNTH_GRADED_products.csv"
+    for lohi in ("3780_4200", "4200_6910"):
+        (out / f"MnI_{lohi}_{tail}").write_text("x")
+    base = dict(element="Mn", ion="I", instrument="kpno_solar_atlas",
+                holding="solar_kpno_kurucz2005_corrected", method="synthesis", pool="codex")
+    t0 = time.time() - 60
+
+    def got(lo, hi):
+        return [Path(a["path"]).name for a in
+                rm.artifacts_written(RunDescriptor(**base, lo_A=lo, hi_A=hi), t0)]
+    assert got(3780.0, 4200.0) == [f"MnI_3780_4200_{tail}"]
+    assert got(3780.0, 6910.0) == [f"MnI_4200_6910_{tail}"]
+
+
 def test_the_budget_publishes_beside_the_standard_selector_on_the_same_tier():
     import rya1230_cno_budget as b
     std = ["--lines-tier", "graded"]

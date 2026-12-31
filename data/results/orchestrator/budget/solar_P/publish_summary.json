@@ -16,7 +16,9 @@
   "I NIR solar_crires_plus_y_rya794 ts-lte set:P_AK26",
   "I NIR solar_crires_plus_j_rya1219 ts-lte set:P_BERZINSH1997",
   "I H solar_crires_plus_h_rya1094 ts-lte set:P_BERZINSH1997",
-  "I H solar_crires_plus_h_rya1232 ts-lte set:P_BERZINSH1997"
+  "I H solar_crires_plus_h_rya1094 ts-lte set:P_NAHAR2025",
+  "I H solar_crires_plus_h_rya1232 ts-lte set:P_BERZINSH1997",
+  "I H solar_crires_plus_h_rya1232 ts-lte set:P_NAHAR2025"
  ],
  "dropped": [
   {
@@ -76,7 +78,15 @@
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   },
   {
+   "product": "H solar_crires_plus_h_rya1094 SET-P_NAHAR2025 ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
    "product": "H solar_crires_plus_h_rya1232 SET-P_BERZINSH1997 ENGINE-B",
+   "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
+  },
+  {
+   "product": "H solar_crires_plus_h_rya1232 SET-P_NAHAR2025 ENGINE-B",
    "why": "not emitted by deck ts-lte (it emits 1D-LTE, ENGINE-A, ENGINE-A-3DNLTE)"
   }
  ],
@@ -107,8 +117,10 @@
   "NIR solar_crires_plus_y_rya794 SET-P_AK26 ENGINE-A A=5.373",
   "NIR solar_crires_plus_j_rya1219 SET-P_BERZINSH1997 1D-LTE A=5.185",
   "NIR solar_crires_plus_j_rya1219 SET-P_BERZINSH1997 ENGINE-A A=5.053",
+  "H solar_crires_plus_h_rya1094 SET-P_NAHAR2025 1D-LTE A=6.325",
   "H solar_crires_plus_h_rya1232 SET-P_BERZINSH1997 1D-LTE A=5.086",
-  "H solar_crires_plus_h_rya1232 SET-P_BERZINSH1997 ENGINE-A A=4.991"
+  "H solar_crires_plus_h_rya1232 SET-P_BERZINSH1997 ENGINE-A A=4.991",
+  "H solar_crires_plus_h_rya1232 SET-P_NAHAR2025 1D-LTE A=6.455"
  ],
  "held": [
   {
@@ -117,27 +129,29 @@
   }
  ],
  "legs_incomplete": [],
- "withdrawn": [],
+ "withdrawn": [
+  "P|I|NIR|crires_plus|solar_crires_plus_y_wide_rya1054|ALL|SET-P_AK26|SYNTH|1D-LTE|our-all A=5.492"
+ ],
  "preserved": [],
  "packaging": null,
  "verdict": {
   "element_verdict": "REVIEW",
   "benchmark": true,
   "benchmark_basis": "system_catalog: is_gbs=false role=calibration_anchor",
-  "n_products_judged": 26,
+  "n_products_judged": 27,
   "counts": {
    "IN_BAND": 4,
-   "OUT_OF_BAND": 22,
+   "OUT_OF_BAND": 23,
    "NO_REFERENCE": 0,
    "REPORTED": 0
   },
-  "n_scale_mismatch": 26
+  "n_scale_mismatch": 27
  },
  "coverage": {
   "counts": {
-   "PUBLISHED": 26,
+   "PUBLISHED": 27,
    "CODE_DRIFT": 0,
-   "HELD": 568,
+   "HELD": 585,
    "NOT_RUN": 0,
    "STALE": 0
   },
@@ -146,7 +160,7 @@
    {
     "item": "treatment synth-1D-LTE-gerber",
     "done": 0,
-    "held": 66,
+    "held": 68,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -154,7 +168,7 @@
    {
     "item": "treatment synth-mean3D-NLTE-gerber-stagger",
     "done": 0,
-    "held": 66,
+    "held": 68,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -162,7 +176,7 @@
    {
     "item": "treatment synth-mean3D-LTE-gerber-stagger",
     "done": 0,
-    "held": 66,
+    "held": 68,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -170,7 +184,7 @@
    {
     "item": "treatment ENGINE-B-NLTE",
     "done": 0,
-    "held": 66,
+    "held": 68,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -178,7 +192,7 @@
    {
     "item": "treatment synth-1D-LTE-openmulti3d",
     "done": 0,
-    "held": 66,
+    "held": 68,
     "owed": 0,
     "unverified": 0,
     "ok": false
@@ -186,15 +200,15 @@
    {
     "item": "treatment synth-1D-NLTE-openmulti3d",
     "done": 0,
-    "held": 66,
+    "held": 68,
     "owed": 0,
     "unverified": 0,
     "ok": false
    },
    {
     "item": "treatment 1D-LTE",
-    "done": 14,
-    "held": 52,
+    "done": 15,
+    "held": 53,
     "owed": 0,
     "unverified": 0,
     "ok": true
@@ -202,7 +216,7 @@
    {
     "item": "treatment ENGINE-A",
     "done": 12,
-    "held": 54,
+    "held": 56,
     "owed": 0,
     "unverified": 0,
     "ok": true
@@ -210,15 +224,15 @@
    {
     "item": "treatment ENGINE-A-3DNLTE",
     "done": 0,
-    "held": 66,
+    "held": 68,
     "owed": 0,
     "unverified": 0,
     "ok": false
    },
    {
     "item": "instrument CRIRES+",
-    "done": 13,
-    "held": 221,
+    "done": 14,
+    "held": 238,
     "owed": 0,
     "unverified": 0,
     "ok": true

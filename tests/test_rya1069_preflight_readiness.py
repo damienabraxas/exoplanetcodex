@@ -35,7 +35,7 @@ def test_declared_gap_with_no_graded_lines(monkeypatch):
     """A theory-only ion must get coverage evidence even without graded lines."""
     monkeypatch.setattr(pr, "run_data_audit", lambda holding: None)
     monkeypatch.setattr(pr, "holding_spec", lambda holding_id: None)
-    monkeypatch.setattr(pr, "bands_for", lambda instrument: [])
+    monkeypatch.setattr(pr, "bands_for", lambda *_: [])
     monkeypatch.setattr(pr, "_instrument_span_A", lambda instrument: (9479, 26000))
     monkeypatch.setattr(pr, "graded_lines", lambda element, ion: [])
     monkeypatch.setattr(pr.telluric_policy, "applied_state", lambda holding_id: "unknown")

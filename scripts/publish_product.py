@@ -429,8 +429,12 @@ def main() -> int:
                          "thing this store exists to prevent.")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--quarantine-where", default=None, metavar="FIELD=VALUE",
+                    action="append",
                     help="withdraw every CURRENT product whose FIELD equals VALUE "
-                         "(e.g. holding=solar_kpno). Requires --reason. The rows move to "
+                         "(e.g. holding=solar_kpno). Repeat it to narrow: a row is "
+                         "withdrawn only when EVERY condition holds (RYA-724: one field "
+                         "could not name a band's cells without taking other bands'). "
+                         "Requires --reason. The rows move to "
                          "`quarantine` in full — never deleted — so the appendix can still "
                          "defend why they were withdrawn (RYA-711/844).")
     ap.add_argument("--element", default=None, help="element to act on for --quarantine-where")
@@ -538,14 +542,15 @@ def main() -> int:
         if not a.element:
             print("REFUSING: --quarantine-where needs --element.", file=sys.stderr)
             return 5
-        field = value = None
-        if a.quarantine_where:
-            field, _, value = a.quarantine_where.partition("=")
+        conds = [c.partition("=")[::2] for c in (a.quarantine_where or [])]
+        if any(not f for f, _ in conds):
+            print("REFUSING: --quarantine-where takes FIELD=VALUE.", file=sys.stderr)
+            return 5
         doc = load(a.element, a.star)
         doc.setdefault("archive", []); doc.setdefault("quarantine", [])
         keep, pulled = [], []
         for row in doc["products"]:
-            hit = (field is not None and str(row.get(field)) == value)
+            hit = bool(conds) and all(str(row.get(f)) == v for f, v in conds)
             if a.quarantine_older_than:
                 mt = (row.get("provenance") or {}).get("artifact_mtime") or ""
                 hit = hit or (mt < a.quarantine_older_than)
@@ -557,7 +562,7 @@ def main() -> int:
                 keep.append(row)
         if not pulled:
             print("no current product matches "
-                  + (f"{field}={value} " if field else "")
+                  + "".join(f"{f}={v} " for f, v in conds)
                   + (f"older-than {a.quarantine_older_than}" if a.quarantine_older_than else ""))
             return 0
         doc["products"] = keep
@@ -810,6 +815,21 @@ def main() -> int:
     #: record moves to `archive` where superseded values live, and it still names why it
     #: was withdrawn in the first place.
     q_by_key = {key_of(r): i for i, r in enumerate(doc["quarantine"])}
+    # 🔴 RYA-730 -- A WITHDRAWAL MADE BY HAND STANDS UNTIL THE PRODUCT IS RE-MEASURED. A full
+    # republish passes one --reason for every cell, so 15 Mn I IAG products withdrawn on
+    # 2026-12-26 came back live on 2026-12-28 from byte-identical artifacts. The same bytes
+    # are not a fresh run: the row stays in quarantine. (A gate quarantine carries
+    # `quarantine_codes` and is re-judged by the gate below, so it is not covered here.)
+    def _sha(r):
+        return (r.get("provenance") or {}).get("sha256")
+    stands = [r for r in pending if key_of(r) in q_by_key
+              for q in [doc["quarantine"][q_by_key[key_of(r)]]]
+              if not q.get("quarantine_codes") and _sha(q) and _sha(q) == _sha(r)]
+    if stands:
+        pending = [r for r in pending if not any(r is s for s in stands)]
+        print(f"STILL WITHDRAWN {len(stands)} row(s): same artifact as the one withdrawn")
+        for r in stands:
+            print(f"    ! {key_of(r)}")
     revived = []
     for row in pending:
         k = key_of(row)

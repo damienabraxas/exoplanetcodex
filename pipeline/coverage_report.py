@@ -48,7 +48,7 @@ GRADE_OF_POOL = {"codex": "Codex Grade", "deep": "Deep Grade", "reference": "Ref
 
 #: Ryan 2026-11-02/03 (docs/ORCHESTRATOR_RUNBOOK.md "only Deep is dropped"): no NEW Deep
 #: product; an existing one is corrected, never created. An unbuilt Deep cell owes nothing.
-DEEP_POLICY = "Deep dropped (Ryan 2026-11-03): no new Deep product; existing ones are only corrected"
+DEEP_POLICY = rm.DEEP_POLICY
 #: The canonical_gf fields a fit or its synthesis reads. A source tag or gf sigma edit
 #: (RYA-1311 cited Ca II 5001.48 to Asplund, log gf unchanged) moves none of them.
 GF_PHYSICS = ("physical_id", "species", "wavelength_air_A", "excitation_potential_eV",
@@ -77,23 +77,24 @@ def _git_text(commit: str | None, rel: str, _cache: dict = {}) -> str | None:
     return _cache[key]
 
 
-def _git_table(commit: str | None, rel: str, _cache: dict = {}):
+def _git_table(commit: str | None, rel: str, _cache: dict = {}, *, sep: str = ","):
     """`_git_text` parsed as strings; None if unreadable."""
     import io
     import pandas as pd
-    key = (commit, rel)
+    key = (commit, rel, sep)
     if key not in _cache:
         text = _git_text(commit, rel)
         try:
             _cache[key] = (None if text is None else
-                           pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=False))
+                           pd.read_csv(io.StringIO(text), sep=sep, dtype=str,
+                                       keep_default_na=False))
         except Exception:
             _cache[key] = None
     return _cache[key]
 
 
 def _built_table(kind: str, rel: str, commit: str | None, digest: str | None,
-                 lo: float, hi: float):
+                 lo: float, hi: float, element: str | None = None):
     """The table a build read, recovered from its recorded commit -- only when re-hashing that
     commit's file with the build's own scoped fingerprint gives the RECORDED digest. A build
     from a dirty tree records `<sha>-dirty` (RYA-1315 Ti: 7b28c94f-dirty); its data files
@@ -108,9 +109,23 @@ def _built_table(kind: str, rel: str, commit: str | None, digest: str | None,
     with tempfile.TemporaryDirectory() as tmp:
         f = Path(tmp) / Path(rel).name
         f.write_text(text, encoding="utf-8")
-        got = (rm._rows_fingerprint(f, "wavelength_air_A", lo, hi) if kind == "ledger_scoped"
-               else rm.registry_fingerprint(round(lo), round(hi), f))
-    return _git_table(sha, rel) if got == digest else None
+        if kind == "synthesis_list":
+            # RYA-717: the list's identity filters other elements' scoped additions through
+            # the sidecar beside it, so the build's sidecar must sit beside the copy too.
+            from pipeline.published_line_add import SCOPED_ADDITIONS
+            side = _git_text(sha, str(Path(rel).parent / SCOPED_ADDITIONS))
+            if side is not None:
+                (Path(tmp) / SCOPED_ADDITIONS).write_text(side, encoding="utf-8")
+            got = rm._rows_fingerprint(f, "wave_A", lo, hi, sep="\t", for_element=element)
+        elif kind == "ledger_scoped":
+            # RYA-730: computed as run_matrix.input_fingerprints does. Without the element, no
+            # build since RYA-734's overlays could be proven and every moved gf read STALE.
+            got = rm._rows_fingerprint(f, "wavelength_air_A", lo, hi, overlay_element=element)
+        else:
+            got = rm.registry_fingerprint(round(lo), round(hi), f)
+    if got != digest:
+        return None
+    return _git_table(sha, rel, sep="\t") if kind == "synthesis_list" else _git_table(sha, rel)
 
 
 def _registry_moved(rel: str, commit: str | None, digest: str | None,
@@ -136,8 +151,47 @@ def _registry_moved(rel: str, commit: str | None, digest: str | None,
     return any(old.get(t) != new.get(t) for t in tokens)
 
 
+def _set_moved(rel: str, commit: str | None, digest: str | None,
+               window: tuple[float, float]) -> bool | None:
+    """RYA-730: whether a published set gained, lost or changed a line inside the cell's window.
+    The ledger hashes the whole file, so 20 near-UV lines moved every infrared cell of the set.
+    None unless the build commit's file re-hashes to the recorded digest."""
+    import hashlib
+    import subprocess
+    import pandas as pd
+    if not commit or not digest:
+        return None
+    # the bytes, not `_git_text`: text mode drops the CR of these CRLF files, and the ledger
+    # hashed the file as it lies on disk
+    built = subprocess.run(["git", "show", f"{commit.removesuffix('-dirty')}:{rel}"],
+                           cwd=rm.ROOT, capture_output=True)
+    if built.returncode or hashlib.sha256(built.stdout).hexdigest() != digest:
+        return None
+    old, new = _git_table(commit.removesuffix("-dirty"), rel), _git_table(None, rel)
+    if old is None or new is None or list(old.columns) != list(new.columns):
+        return None
+
+    def rows(t):
+        w = pd.to_numeric(t["wavelength_air_A"], errors="coerce")
+        return set(map(tuple, t[(w >= window[0]) & (w <= window[1])].values.tolist()))
+    return rows(old) != rows(new)
+
+
+def _pool_membership(table, species: set[str], window: tuple[float, float]) -> set[tuple]:
+    """(line, graded, laboratory) for the cell's own species: what the GRADED and REFERENCE
+    pools select on. A gf sigma edit that changes neither moves nothing (RYA-1311)."""
+    import pandas as pd
+    from pipeline.gf_grades import is_gf_graded
+    w = pd.to_numeric(table["wavelength_air_A"], errors="coerce")
+    t = table[(w >= window[0]) & (w <= window[1]) & table["species"].isin(species)].copy()
+    t["gf_sigma_dex"] = pd.to_numeric(t["gf_sigma_dex"], errors="coerce")
+    return set(zip(t["line_id"], is_gf_graded(t).astype(bool),
+                   t["gf_tier"].astype(str).str.contains("LAB")))
+
+
 def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, symbol: str,
-                 window: tuple[float, float], waves: list[float] = ()) -> bool | None:
+                 window: tuple[float, float], waves: list[float] = (),
+                 pool_species: set[str] = frozenset()) -> bool | None:
     """Whether a scoped ledger input changed in a way the cell can see, between the build and
     now. True/False; None when it cannot be told (then the cell is STALE).
 
@@ -150,10 +204,31 @@ def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, s
     import pandas as pd
     rel = name.rsplit("[", 1)[0]
     lo, hi = window
-    old, new = _built_table(kind, rel, commit, digest, lo, hi), _git_table(None, rel)
+    old = _built_table(kind, rel, commit, digest, lo, hi, element=symbol)
+    new = _git_table(None, rel, sep="\t") if kind == "synthesis_list" else _git_table(None, rel)
     if old is None or new is None:
         return None
+    if kind == "synthesis_list":
+        # RYA-717: a synthesis-list row is blend opacity for the fit that reads it. Without the
+        # cell's own lines every row in the window counts; with them, only rows inside the span
+        # a fit reads around one of its lines (the same envelope as the gf ledger below).
+        def trows(t):
+            w = pd.to_numeric(t["wave_A"], errors="coerce")
+            return set(map(tuple, t[(w >= lo) & (w <= hi)].values.tolist()))
+        moved = trows(old) ^ trows(new)
+        if waves:
+            from pipeline.local_continuum import ENV_HALF_WIDTH_A
+            span = ENV_HALF_WIDTH_A + 0.5
+            wi = list(old.columns).index("wave_A")
+            moved = {r for r in moved if any(abs(float(r[wi]) - w) <= span for w in waves)}
+        return bool(moved)
     if kind == "ledger_scoped":
+        # RYA-730: a line that gains (or loses) its laboratory gf joins (or leaves) the pool
+        # with its log gf unchanged. A named set's members come from its own file.
+        if pool_species and (_pool_membership(old, pool_species, window)
+                             != _pool_membership(new, pool_species, window)):
+            return True
+
         def rows(t):
             w = pd.to_numeric(t["wavelength_air_A"], errors="coerce")
             return set(map(tuple, t[(w >= lo) & (w <= hi)][list(GF_PHYSICS)].values.tolist()))
@@ -175,28 +250,68 @@ def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, s
     return culls(old) != culls(new)
 
 
+_CITED_REGISTRY = "data/reference/solar_nlte_tables.yaml"
+
+
+def _cited_declarations_moved(symbol: str, commit: str | None, digest: str | None) -> bool | None:
+    """Whether `symbol`'s own entries in the cited-NLTE registry changed since the build.
+    None (-> STALE) unless the build commit's registry re-hashes to the RECORDED digest, the
+    same proof `_built_table` demands before it trusts a recovered file."""
+    import hashlib
+    import yaml
+    if not commit or not digest:
+        return None
+    text = _git_text(commit.removesuffix("-dirty"), _CITED_REGISTRY)
+    now = _git_text(None, _CITED_REGISTRY)
+    if text is None or now is None or hashlib.sha256(text.encode("utf-8")).hexdigest() != digest:
+        return None
+
+    def mine(t):
+        return [d for d in (yaml.safe_load(t) or {}).get("tables", []) if d.get("element") == symbol]
+    return mine(text) != mine(now)
+
+
 def _staleness(rec: dict, now: list[dict], symbol: str, window: tuple[float, float],
-               waves: list[float] = (), tokens: tuple[str, ...] = ()) -> tuple[str, str]:
+               waves: list[float] = (), tokens: tuple[str, ...] = (),
+               ion: str | None = None) -> tuple[str, str]:
     """('', '') current | ('STALE', what moved) | ('CODE_DRIFT', which code)."""
     old = {(r["kind"], r["name"]): r.get("digest") for r in rec.get("inputs") or []}
     if not old:
         return "STALE", "the build record lists no inputs"
     cur = {(r["kind"], r["name"]): r.get("digest") for r in now}
     data, code = [], []
+    # a cell without a named set picks its lines from canonical_gf by grade
+    pool_species = (frozenset() if ion is None or any(k == "line_set" for k, _ in old)
+                    else {f"{symbol} {ion}"})
     for key in sorted(set(old) | set(cur)):
         if old.get(key) == cur.get(key):
             continue
         kind, name = key
         if kind == "stage_script":
             code.append(name)
+        elif kind == "cited_nlte" and name.endswith(".py"):
+            # RYA-740: the table loader is CODE. Hashed as a cited_nlte input it made every
+            # element with a cited table STALE when the loader gained a function -- data
+            # that never moved. A code change reads CODE_DRIFT, as for any stage script.
+            code.append(name)
+        elif kind == "cited_nlte" and name == _CITED_REGISTRY and key in old and key in cur:
+            # RYA-740: the registry holds EVERY element's declaration, so a new Li table (or
+            # a Li competing-model row) moved the digest of Mg, Ca, Na, P, S and Si cells too.
+            # Only this element's own declarations are its input.
+            if _cited_declarations_moved(symbol, rec.get("code_commit"), old[key]) is not False:
+                data.append(name)
         elif kind == "ledger_scoped" and name.endswith("[emitting]") \
                 and key in old and key in cur:
             if _registry_moved(name.rsplit("[", 1)[0], rec.get("code_commit"), old[key],
                                tokens) is not False:
                 data.append(name)
-        elif kind in ("ledger_scoped", "registry_scoped") and key in old and key in cur:
+        elif kind == "line_set" and key in old and key in cur:
+            if _set_moved(name, rec.get("code_commit"), old[key], window) is not False:
+                data.append(name)
+        elif kind in ("ledger_scoped", "registry_scoped", "synthesis_list") \
+                and key in old and key in cur:
             moved = _input_moved(kind, name, rec.get("code_commit"), old[key], symbol,
-                                 window, waves)
+                                 window, waves, pool_species)
             if moved is not False:
                 data.append(name)
         else:
@@ -249,6 +364,24 @@ def _pool_waves(record: dict | None) -> list[float]:
     if not ids or gf is None:
         return []
     return [float(w) for w in gf[gf["physical_id"].isin(ids)]["wavelength_air_A"]]
+
+
+def unchanged_for_its_lines(d, products: list[dict], rec: dict | None, now: list[dict],
+                            symbol: str) -> tuple[bool, str]:
+    """RYA-717 (Ryan 2026-12-02: "it is fucking dumb we cant just run one line and not all of
+    them"): whether a published cell whose window-wide inputs hash moved is still current
+    because nothing its OWN lines can see changed. The run uses this before re-running, so a
+    one-line gf patch re-runs only the cells that fit a line within the continuum envelope of
+    it -- the same verdict `--coverage` reports. Code drift and any other input still re-run."""
+    if not rec or not rec.get("inputs") or not products:
+        return False, "no recorded build inputs or no published product"
+    waves = sorted({w for p in products for w in _pool_waves(p)})
+    if not waves:
+        return False, "the cell's own line wavelengths are unknown"
+    window = (float(d.lo_A) - rm.GF_SCOPE_PAD_A, float(d.hi_A) + rm.GF_SCOPE_PAD_A)
+    tokens = tuple(sorted({str(p.get("treatment")) for p in products if p.get("treatment")}))
+    out, why = _staleness(rec, now, symbol, window, waves, tokens, d.ion)
+    return out == "", why
 
 
 def correction_reach(symbol: str, ion: str, treatment: str, waves: list[float]) -> tuple[int, str]:
@@ -385,13 +518,17 @@ def coverage(star: str, element: str, *, report_dir: Path | None = None) -> dict
         # and on any code edit; neither is work owed.
         window = (float(d.lo_A) - rm.GF_SCOPE_PAD_A, float(d.hi_A) + rm.GF_SCOPE_PAD_A)
         return _staleness(rec, now, symbol, window, _pool_waves(product),
-                          tuple(t for t in [product.get("treatment")] if t))
+                          tuple(t for t in [product.get("treatment")] if t), d.ion)
 
     quarantine_rec = {(q.get("band"), q.get("holding"), str(q.get("ion")), q.get("selector") or "",
                        q.get("treatment")): q for q in feed.get("quarantine", [])}
 
     rows = []
-    for ion in rm.graded_ions(symbol) or ["I"]:
+    # RYA-734: every ion the ORCH dispatches -- graded, plus Theoretical Codex-only ions
+    # (K II/III), the same list run_matrix.expand uses.
+    _ions = rm.graded_ions(symbol) + [i for i in rm.theoretical_codex_ions(symbol, star)
+                                      if i not in rm.graded_ions(symbol)]
+    for ion in _ions or ["I"]:
         # The THREE grades (Ryan): Reference, Codex, Deep. Reference Grade has TWO pools
         # (RYA-1213): the published line set(s) AND the `reference` pool -- every lab-gf line,
         # no depth gate. Both are expected cells.
@@ -462,8 +599,15 @@ def coverage(star: str, element: str, *, report_dir: Path | None = None) -> dict
                              "correction_applied": list(applied) if applied else None})
     counts = {k: sum(r["outcome"] == k for r in rows)
               for k in ("PUBLISHED", "CODE_DRIFT", "HELD", "NOT_RUN", "STALE")}
+    # 🔴 RYA-734: cells done is NOT the element done. Every canonical line, every ion and gf
+    # tier, must have an outcome in every treatment of its band (pipeline/line_coverage).
+    from pipeline import line_coverage as lc
+    lines_cov = lc.line_coverage(star, symbol, coverage_rows=rows)
+    cells_done = counts["NOT_RUN"] == 0 and counts["STALE"] == 0
     return {"star": star, "element": element, "feed_version": feed.get("version"),
-            "counts": counts, "done": counts["NOT_RUN"] == 0 and counts["STALE"] == 0,
+            "counts": counts, "cells_done": cells_done,
+            "done": cells_done and lines_cov["done"],
+            "line_coverage": lines_cov,
             "checklist": checklist(rows),
             "disagreements": disagreements(products),
             "asplund": asplund_comparison(products, symbol),
@@ -546,7 +690,9 @@ def checklist(rows: list[dict]) -> list[dict]:
 def render(cov: dict) -> str:
     lines = [f"COVERAGE  {cov['star']} {cov['element']}  feed v{cov['feed_version']}  "
              + "  ".join(f"{k} {v}" for k, v in cov["counts"].items())
-             + ("  -> DONE" if cov["done"] else "  -> NOT DONE (NOT_RUN / STALE cells owe work)")]
+             + ("  -> DONE" if cov["done"] else
+                ("  -> NOT DONE (lines owed: see LINE COVERAGE)" if cov.get("cells_done")
+                 else "  -> NOT DONE (NOT_RUN / STALE cells owe work)"))]
     lines.append("  CHECKLIST  [x] done, nothing owed   [-] every cell held, with its reason   [ ] work owed")
     for i in cov.get("checklist", []):
         mark = "x" if i["ok"] else ("-" if not i["owed"] else " ")   # '-': all held, each with a reason
@@ -554,6 +700,9 @@ def render(cov: dict) -> str:
                      f"held {i['held']:4}  owed {i['owed']:4}"
                      + (f"  ({i['unverified']} with no per-line evidence of the correction)"
                         if i.get("unverified") else ""))
+    if cov.get("line_coverage"):
+        from pipeline import line_coverage as lc
+        lines.append(lc.render(cov["line_coverage"]))
     flags = cov.get("disagreements", [])
     lines.append(f"  HOLDINGS THAT DISAGREE ({len(flags)}; flagged for a decision, not blocked)")
     for f in flags:

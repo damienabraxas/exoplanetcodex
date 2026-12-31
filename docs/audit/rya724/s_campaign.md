@@ -57,6 +57,19 @@ Read in full from the local PDF unless marked. "NOT HELD" = paywalled; values us
 GRASP (machine-readable, per-line class) and Korotin & Kiselev 2024. Also new: Civis+2024 revised S I levels.
 Still not held: Zerne 1997 full text, Deb & Hibbert 2008, Zatsarinny & Bartschat 2006 (library queue, RYA-1283).
 
+**Post-run sweep (2026-12-02).** Six stellar/collision papers were listed as unchecked when the ORCH ran; checked
+afterwards. None adds an S I line or changes a gf, so the run stands.
+
+| Source | Held | Finding |
+|---|---|---|
+| Caffau+2007, A&A 470 699 | yes | Solar 1045 nm triplet: flux EW 13.66 / 6.87 / 10.65 pm; log gf 0.26 / -0.43 / 0.04 (ours 0.25 / -0.447 / 0.03). Takeda 1D NLTE 7.31 vs 675.7 nm 7.14: independent record of the triplet-high offset (W1, RYA-1416); their EWs match our full-profile EWs, not Amarsi's W_F. |
+| Caffau+2005, A&A 441 533 | yes | 74 stars, optical multiplets; quotes literature solar 7.20-7.22, no solar measurement. |
+| Matrozis+2013 | yes | [S I] 1082 nm in giants; adopts Grevesse+2007 7.14. |
+| Duffau+2017, A&A 604 A128 | yes | GES 1301 stars; adopts 7.16. |
+| Ryde 2006, A&A 455 L13 | NOT HELD | [S I] 1082 nm, disk stars (abstract). |
+| Belyaev & Voronov 2020, ApJ | NOT HELD | S+H rates inside Amarsi's atom; we use Amarsi's corrections, no direct use. |
+| "Kochukhov 2024" | -- | No such S paper found; the entry in my unchecked list was wrong. |
+
 ## 4. Line inventory (Phase 3)
 
 Canonical S I rows: 2201 (near-UV 23, VIS 1404, red-optical 505, NIR 19, H 87, K 76; I-band counts from prepare).
@@ -184,6 +197,64 @@ Literature comparison (photospheric; meteoritic CI 7.14 +/- 0.04 is separate):
 Recommendation (evidence, not tuning): the ORCH product is the record. Read with W1, the two independent routes
 that avoid the profile-core bias -- the triplet by EW with Amarsi's flux 3D NLTE corrections (7.04-7.08) and the H band
 in 1D NLTE (6.98-7.04) -- agree with AG26 7.06 +/- 0.04. The old Codex 7.486 (Costa Silva gf) is retired.
+
+### 8b. VIS holdings disagreement -> S I 4695.443 quarantined (2026-12-02)
+
+`--coverage` flagged 14 holding disagreements; the VIS ones (HARPS 7.4-7.8 vs KP2005 6.76-6.91 on the S_AGSS21 /
+S_AMARSI2025 sets) are one line. Per line, same line list, three spectra:
+
+| line | KP2005 | KP1984 | HARPS |
+|---|---|---|---|
+| 4694.113 | 7.148 | -- | 7.205 |
+| 4695.443 | 6.785 (chi2 5.8) | 7.383 (chi2 7.8) | 7.822 (chi2 66) |
+| 6757.150 | 7.066 | -- | 7.031 |
+
+4694 and 6757 agree across holdings (6757 sits on Amarsi's 7.06). 4695.443 does not, and the cause is measured:
+
+* S-removed synthesis (GESv6 + canonical gf, MARCS 1D LTE) is clean at 4695.44 (0.997-0.999): no V/Nb/Gd blend
+  contributes. At A = 7.06 the line is 8% deep, EW 5.7 mA in +/-0.2 A.
+* The observed model-clean pixels either side of the line differ by 2% in BOTH spectra (1.02 at 4695.29-4695.35,
+  1.00 at 4695.56-4695.62, model 0.999). Over +/-0.2 A each 1% of continuum is ~4 mA of EW, i.e. the whole line,
+  ~0.4 dex. The result is set by where the continuum is put, not by the Sun.
+* The fixed +/-0.62 A synthesis window also contains strong Fe/Cr/Ce features at 4694.85, 4695.13 and 4696.04; a
+  one-parameter fit absorbs their residuals into A(S) (HARPS chi2 66).
+
+Disposition: `data/registry/problem_children.csv` S I 4695.443, CONTINUUM_LIMITED, exclude, active. Measured and
+tabled, not aggregated. Amarsi+2025 keep the line (3D fit, their own continuum); this is a limit of our 1D fixed-window
+fit on a 5 mA line, not a claim about the line.
+
+Feed after the quarantine (v1.108, 2026-12-02; only S|I|VIS records moved, no other element):
+
+| VIS, S_AGSS21 set | KP2005 | KP1984 | HARPS |
+|---|---|---|---|
+| 1D-LTE (n=2: 4694.113, 6757.150) | 7.107 | 7.272 | 7.118 |
+| ENGINE-A 1D NLTE (n=1: 6757.150; 4694 has no departure) | 7.049 | 7.051 | 7.014 |
+
+Withdrawn into `quarantine` with the reason, artifacts kept in `budget/solar_S/superseded/`: the 9 VIS products built
+on 4695.443 alone -- S_AMARSI2025 ENGINE-A and ENGINE-A-3DNLTE (x3 holdings; the set has no other VIS line) and
+S_AGSS21 ENGINE-A-3DNLTE (x3; no other VIS line has a cited 3D-NLTE correction). Withdrawn with
+`publish_product.py --quarantine-where band=VIS --quarantine-where selector=...` (repeat = AND, added here).
+
+Defects in the ORCH found on the way (Warning; logged, not fixed here):
+
+* A treatment that a rebuild correctly does NOT produce (its only line quarantined) leaves its earlier
+  `stage/*_<treatment>_products.csv` in place. Neither the `--patch` path nor a `--force` rebuild removes it, and publish
+  sweeps it back in as current. Fix belongs in `derive_band_products` (remove the stale stage file on NOT PRODUCED)
+  or in `_withdraw_superseded` (a cell that RAN and did not re-emit a treatment withdraws it, even in a narrowed run).
+* The ANOMALOUS_SCATTER gate takes n=1 pools as peers. Their sigma_stat is the 0.01 dex quantiser floor, stated as
+  UNMEASURED, so a sound 2-line pool reads 6-29x "anomalous". The stale n=1 products above quarantined the rebuilt
+  1D-LTE products this way until they were withdrawn.
+
+### 8c. Engine reach, re-checked 2026-12-02
+
+* Gerber+2023 decks cover H, O, Na, Mg, Si, Ca, Ti, Mn, Fe, Co, Ni, Sr, Ba: no S. Gerber 1D and mean-3D legs stay
+  HELD for want of an input, not a run.
+* Amarsi's Zenodo record (v7, 17064337) holds S departure coefficients (already our ENGINE-A grid) but no model atom.
+  RYA-402 (Family-B) routed Amarsi grids through PySME; that stands.
+* OpenMULTI3D / Bride need an S MULTI atom. Amarsi's ingredients are public except one: levels (NIST), gf (Li+2026,
+  held), photoionisation (Opacity Project), e-collisions (OpenADAS), H collisions Kaulakys (formula) + Belyaev &
+  Voronov 2020 charge transfer (paywalled, NOT HELD). Building that atom is a project, not a run.
+* Asplund geometry (mu=1, Liege): owed by the checklist; run 2026-12-02 (`--asplund-mu1`).
 
 ## 9. Atomic Lab / Theoretical Codex candidates
 
