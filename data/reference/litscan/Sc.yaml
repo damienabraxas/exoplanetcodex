@@ -36,4 +36,68 @@ range:
   derivation: best-external-plus-sigma
   is_statistical_spread: false
 verification_owed:
-  - Minimum anchor only; the element's literature sweep adds per-band references.
+  - Per-band references recorded 2026-12-31 (literature_sweep below).
+  - Pehlivan+2015 Sc I IR laboratory gf (CDS J/A+A/582/A98) unreachable 2026-12-31; retry.
+literature_sweep:
+  # RYA-732 (2026-12-31). Read in the local papers: AGSS21, AG26, Scott+2015 (Sect. 6.1, Tables 1-2), Lawler+2019
+  # (Tables 3-5), Zhang+2008 (Table 1), Lodders+2025, Pehlivan+2015 (text only; tables at CDS), Elgueta+2026,
+  # Melendez & Barbuy 1999. NIST ASD Sc I/II (primary_gf/nist_asd_Sc_*_3000_25000.tsv).
+  # Sc I and Sc II are measured as independent products. The literature does not force them to agree: Lawler+2019
+  # find 3.15 vs 3.16 in LTE, Scott+2015 3.14 vs 3.17 in 3D+NLTE, Zhang+2008 reconcile them only with NLTE.
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a near-UV Sc I line (Lawler+2019 measure Sc I in the Sun from 4743-6240 A only). 143 lines in canonical_gf, 9 graded (Lawler+2019 or NIST B): measured and reported, never a headline.'
+    - ion: I
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'Lawler+2019: 11 solar Sc I lines 4743.83-6239.76, LTE 3.15 +/- 0.02 (sigma 0.06). Scott+2015 (the AGSS21 set): 474.38, 508.16, 535.61, 567.18, 623.98 nm; 3D LTE 2.97-3.02, NLTE +0.15/+0.16 from Zhang+2008. Zhang+2008: 5081.55, 5671.80, 5686.83 (and 4023.69, violet), NLTE +0.14..+0.16. AG26 give Sc I zero weight because of the size of the NLTE correction and use Sc II alone. HFS: 45Sc only, I = 7/2; HFS constants in Scott+2015 Table 2 and Lawler+2019. gf: Lawler+2019 Table 3 (laboratory, per-line sigma 0.02-0.12) adopted 2026-12-31.'
+    - ion: I
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a red-optical Sc I line. Lawler+2019 give laboratory gf for 7697.77 and 7800.41 (adopted). 1134 lines in canonical_gf, 5 graded: measured by the Codex pool, never a headline.'
+    - ion: I
+      band: NIR
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a Sc I line in 9199-13000 A. canonical_gf holds none in the band windows; Lawler+2019 lines at 10025.04 and 10057.50 could not be assigned an ion from the levels and were not transcribed. Pehlivan+2015 laboratory gf (63 Sc I lines, R to K) sit only at CDS, which is unreachable (2026-12-31): owed.'
+    - ion: I
+      band: J-edge
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a J-band Sc I line. The 4 lines in canonical_gf carry calculated gf (K09) with no uncertainty. Pehlivan+2015 measured Sc I lines in J; their table is at CDS only, unreachable 2026-12-31: owed.'
+    - ion: I
+      band: H
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses an H-band Sc I line, and canonical_gf holds none.'
+    - ion: I
+      band: K
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a K-band Sc I line. 58 lines in canonical_gf, 3 graded (Lawler+2019 K-band lines to 22065 A). Pehlivan+2015 K-band values owed (CDS). Telluric: K-band holdings only with verified telluric correction.'
+    - ion: II
+      band: near-UV
+      searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a near-UV Sc II line. Lawler+2019 use 3353-3645 A Sc II lines for the metal-poor star HD 84937 only. 96 lines in canonical_gf, 26 graded: measured and reported, never a headline.'
+    - ion: II
+      band: VIS
+      searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'Lawler+2019: 16 solar Sc II lines 4320.73-6604.60, LTE 3.16 +/- 0.01 (sigma 0.03). Scott+2015 (the AGSS21 set): 442.07, 443.14, 535.72, 564.10, 565.84, 566.72, 566.91, 568.42, 660.46 nm; NLTE -0.02..0.00 from Zhang+2008. Zhang+2008 use 17 Sc II lines 4246-6321 (NLTE 0.00 to -0.08). AG26 3.13 +/- 0.04 from Sc II alone. Traps: 4246.82 is saturated (160 mA) and its ground-term HFS is unmeasured (Zhang+2008); 5657.90/5658.36 sit 0.46 A apart. gf: Lawler+2019 (per-line sigma) adopted 2026-12-31.'
+    - ion: II
+      band: red-optical
+      searched: [AGSS21, AG26, Scott+2015 (A&A 573 A26, Table 1), Lawler+2019 (Tables 3-5), Zhang+2008, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a red-optical Sc II line. The 217 lines in canonical_gf carry calculated gf with no uncertainty: measured by the Sc theoretical set, never a headline.'
+    - ion: II
+      band: NIR
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a Sc II line in 9199-13000 A. The one line in canonical_gf carries calculated gf with no uncertainty.'
+    - ion: II
+      band: J-edge
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a J-band Sc II line, and canonical_gf holds none.'
+    - ion: II
+      band: H
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses an H-band Sc II line, and canonical_gf holds none.'
+    - ion: II
+      band: K
+      searched: [AGSS21, AG26, Scott+2015, Lawler+2019, Pehlivan+2015 (A&A 582 A98), Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Lodders+2025, NIST ASD]
+      result: 'No published solar analysis uses a K-band Sc II line. The 4 lines in canonical_gf carry calculated gf with no uncertainty.'

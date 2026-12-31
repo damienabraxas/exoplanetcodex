@@ -74,7 +74,9 @@ NLTE_SCALES = ("1D-NLTE", "<3D>-NLTE", "3D-NLTE")
 #: atom file is byte-identical: the solver differs, and that is the axis.
 #: RYA-717: `korotin` is the Andrievsky & Korotin MULTI family (P I atom, 102 levels; Zenodo
 #: 10.5281/zenodo.18860904), served as a CITED solar 1D NLTE - 1D LTE table on ATLAS9.
-MODELS = ("none", "bergemann", "amarsi", "gerber", "openmulti3d", "korotin")
+#: RYA-732 / RYA-729: `zhang` is the Zhang+2008 Sc I/II atom (S_H 0.1) and `shi` the Shi+2014 Cu I
+#: atom (S_H 0.1), each served as the CITED solar table of Scott+2015 / Grevesse+2015 Table 1.
+MODELS = ("none", "bergemann", "amarsi", "gerber", "openmulti3d", "korotin", "zhang", "shi")
 
 #: `stagger-mean3d` is the ⟨3D⟩ STAGGER model (Magic et al. 2013) averaged on constant
 #: tau500 surfaces -- `data/atmospheres/stagger_avg3d_rya442/sun_avg3d_stagger.mod`,
@@ -261,7 +263,8 @@ _LEGACY_ATMOS = {"gerber": "marcs-ges"}
 _LEGACY_ATMOS_DEFAULT = "atlas9"
 
 DISPLAY_MODEL = {"bergemann": "Bergemann", "amarsi": "Amarsi", "gerber": "Gerber",
-                 "openmulti3d": "OpenMULTI3D", "korotin": "Korotin"}
+                 "openmulti3d": "OpenMULTI3D", "korotin": "Korotin",
+                 "zhang": "Zhang", "shi": "Shi"}
 DISPLAY_ROUTE = {"ew": "EW", "synth": "Synth"}
 #: 🔴 There is deliberately NO entry for an unknown route. A display name is the NAME OF A
 #: PRODUCT, not a status report about it: a placeholder like "route?" is not the name of

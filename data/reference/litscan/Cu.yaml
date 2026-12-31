@@ -36,4 +36,46 @@ range:
   derivation: best-external-plus-sigma
   is_statistical_spread: false
 verification_owed:
-  - Minimum anchor only; the element's literature sweep adds per-band references.
+  - Per-band references recorded 2026-12-31 (literature_sweep below).
+  - Reference pool is EMPTY: the 5 AGSS21 lines carry no gf sigma in canonical_gf (3 rows held by the RYA-466 adjudication, 2 Kurucz K12). Ruling owed (RYA-729).
+  - Kock & Richter 1968 not held; its values reach us through NIST ASD (C+, T1343) and Shi+2014 Table 2.
+literature_sweep:
+  # RYA-729 (2026-12-31). Read in the local papers: AGSS21, AG26 (Sect. 3.5), Grevesse+2015 (Sect. 4.1, Table 1),
+  # Lodders+2025, Shi+2014 (Tables 1-2), Caliskan+2025, Roederer & Barklem 2018, Elgueta+2026, Melendez & Barbuy 1999.
+  # NIST ASD Cu I/II (primary_gf/nist_asd_Cu_*_3000_25000.tsv). Isotopes 69.2% 63Cu / 30.8% 65Cu (Rosman & Taylor 1998),
+  # both I = 3/2; isotope shifts Fischer+1967, HFS Fischer+1967 and Hannaford & McDonald 1978 (Grevesse+2015).
+  # gf: Grevesse+2015 keep Kock & Richter 1968 renormalised to Carlsson+1989 lifetimes (-0.006) for 5105/5218/5220 and
+  # Bielski 1975 for 7933/8092; AGSS21 keep them and reject Liu+2014 theory gf for its line-to-line scatter.
+  # Cu II: no solar study uses an optical Cu II line. Cu is mostly ionised in the photosphere (Grevesse+2015) but its
+  # strong Cu II lines lie below 3000 A (Roederer & Barklem 2018, HST). canonical_gf holds 1671 Cu II lines here
+  # (violet 1, VIS 1046, red-optical 624), all with EP >= 8.2 eV or forbidden, all Kurucz gf: none is detectable in the
+  # solar spectrum and none can enter a cell (no graded Cu II line, so the matrix builds no Cu II cell).
+  bands:
+    - ion: I
+      band: near-UV
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Shi+2014, Caliskan+2025, Roederer & Barklem 2018, NIST ASD]
+      result: 'Shi+2014 use 3010.83, 3247.54 and 3273.96 (EW 23, 286, 239 mA). 3247/3273 are the resonance lines: saturated, damping-dominated, and AGSS21 do not use them. 3010.83 has no Liu gf and Bielski and KR differ by 0.31 dex. canonical_gf holds 188 lines here, 4 graded (NIST C+): measured and reported, never a headline.'
+    - ion: I
+      band: VIS
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Shi+2014, Caliskan+2025, Roederer & Barklem 2018, NIST ASD]
+      result: 'The AGSS21 lines are 5105.54, 5218.20 and 5220.07 (Grevesse+2015: 3D+NLTE 4.172, 4.234, 4.230). Shi+2014 add 5153.24, 5700.24 and 5782.13. NIST ASD grades all six C+ (18%) on the Kock & Richter values. Traps: 5105.54 is a 1.39 eV line in a crowded region; 5153.23 is saturated (EW 46 mA at 3.79 eV, HFS-broadened); 5700/5782 are weak, from a metastable level. Isotope and HFS structure is resolved in the synthesis (RYA-466: the EW route cannot reach these lines).'
+    - ion: I
+      band: red-optical
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Shi+2014, Caliskan+2025, Roederer & Barklem 2018, NIST ASD]
+      result: '7933.13 and 8092.63 are the AGSS21 near-IR lines (Grevesse+2015: 3D+NLTE 4.137, 4.119), gf Bielski 1975 (from Meggers+1961). NIST ASD lists both with no transition probability. NLTE: Shi+2014 -0.05 for 8092 (assumed for 7933 by Grevesse+2015); Caliskan+2025 find corrections of the opposite sign for the two lines (AG26 Sect. 3.5). Both are in the telluric O2/H2O-free part of the band. In canonical_gf they carry Kurucz K12 gf (-0.420, -0.131) with no sigma, so the band has no graded line.'
+    - ion: I
+      band: NIR
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Caliskan+2025, NIST ASD]
+      result: 'No published solar analysis uses a Cu I line in 9199-13000 A, and canonical_gf holds none.'
+    - ion: I
+      band: J-edge
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Caliskan+2025, NIST ASD]
+      result: 'No published solar analysis uses a Cu I line in the J edge, and canonical_gf holds none.'
+    - ion: I
+      band: H
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Caliskan+2025, NIST ASD]
+      result: 'No published solar analysis uses an H-band Cu I line. The 12 lines in canonical_gf carry calculated gf with no uncertainty: measured by the Cu theoretical set, never a headline.'
+    - ion: I
+      band: K
+      searched: [AGSS21, AG26, Grevesse+2015, Lodders+2025, Elgueta+2026 (arXiv 2602.14294), Melendez & Barbuy 1999, Caliskan+2025, NIST ASD]
+      result: 'No published solar analysis uses a K-band Cu I line. The 9 lines in canonical_gf carry calculated gf with no uncertainty: measured by the Cu theoretical set, never a headline.'
