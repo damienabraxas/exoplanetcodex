@@ -60,8 +60,11 @@ def intact(root: Path, entry: dict) -> bool:
 def pack(root: Path, out: Path, star: str, element: str, engines: list[str]) -> dict:
     want = lambda k: (k.split("|")[:2] == [star, element]
                       and (not engines or k.split("|")[6] in engines))
-    # published cells travel by git (feed + ledger); only unpublished builds need carrying
-    cells = {k: e for k, e in _load(root / LEDGER).items() if want(k) and not e.get("products")}
+    # Published cells travel by git (feed + ledger). A published cell measured again keeps its
+    # `products` record, so its files say whether this host holds a build to carry (RYA-735: the
+    # Na re-run's VIS cells were left behind and October's values would have stayed).
+    cells = {k: e for k, e in _load(root / LEDGER).items()
+             if want(k) and (not e.get("products") or intact(root, e))}
     stale = sorted(k for k, e in cells.items() if not intact(root, e))
     for k in stale:
         del cells[k]

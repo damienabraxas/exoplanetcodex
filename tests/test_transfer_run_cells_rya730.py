@@ -29,7 +29,7 @@ def _pack(root, out):
 def test_a_cell_arrives_with_its_files_and_empty_pools(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
     _put(a, "om", "1")
-    _put(a, "pub", "2", products=["p"])
+    _put(a, "pub", "2", products=["p"]).unlink()           # a clone holds no band_products
     t._dump(a / t.EMPTY, {KEY.format("e"): {"inputs_hash": "h", "at": "1"},
                           "solar|Fe|I|VIS|i|h|e|SYNTH|GRADED": {"inputs_hash": "h", "at": "1"}})
     assert _pack(a, tmp_path / "p")["cells"] == 1          # the published one travels by git
@@ -90,3 +90,14 @@ def test_a_rebuild_at_the_same_inputs_is_taken_only_when_asked_and_later(tmp_pat
     assert t.merge(b, [tmp_path / "p"], apply=True, rebuilt=True)["taken"] == [KEY.format("ts")]
     assert f.read_text() == "fixed"
     assert t.merge(b, [tmp_path / "p"], apply=True, rebuilt=True)["taken"] == []
+
+
+def test_a_published_cell_measured_again_is_carried(tmp_path):
+    """RYA-735: it keeps its `products` record, and the other host still holds the old build."""
+    a, b = tmp_path / "a", tmp_path / "b"
+    _put(b, "pub", "october", at="2026-10-27T10:00:00Z", h="h0", products=["p"]).unlink()
+    f = _put(a, "pub", "december", at="2026-12-30T08:00:00Z", products=["p"])
+    r = _pack(a, tmp_path / "p")
+    assert r["cells"] == 1 and r["not_intact"] == []
+    assert t.merge(b, [tmp_path / "p"], apply=True)["taken"] == [KEY.format("pub")]
+    assert (b / f.relative_to(a)).read_text() == "december"
