@@ -1,0 +1,196 @@
+{
+ "schema": "rya1395.lifetimes-v100",
+ "status": "FAILED_RETAINED",
+ "scientific_admission": "HOLD",
+ "adoption_allowed": false,
+ "declared": "RYA-1395 (v100 declaration)",
+ "model": "v91c",
+ "started_utc": "2026-12-22T15:13:21.176410+00:00",
+ "inputs": {
+  "e1-csv": {
+   "path": "/mnt/codex-data/codex/rya1354/runs/rci_n6_v91c/n6_rci_E1/loggf_vs_li2023.csv",
+   "sha256": "554d2efeb9545c9b25b7c75ca3f00f175f9667f0d4acb7ee42f8aaf1bf9735e1"
+  },
+  "li-a1": {
+   "path": "/mnt/codex-data/codex/rya1354/data/reference/li2023_oi/raw/tablea1.tsv",
+   "sha256": "127c0ff567f61c2bef450d4c37bb463c97f3aa17f1cfeee1ba67890554e7fe9b"
+  },
+  "li-a2": {
+   "path": "/mnt/codex-data/codex/rya1354/data/reference/li2023_oi/raw/tablea2.tsv",
+   "sha256": "943672d7e96a688da56e2383acdc6ecab0cb7fbad49d06cad533f6d8be16326f"
+  },
+  "table2": {
+   "path": "/mnt/codex-data/codex/rya1354/evidence/lifetimes_driver_v100/li2023_table2_lifetimes.csv",
+   "sha256": "7f95254a37cdf4cbaecb3952c6f336fe74e68f41ee2eeeee0ef997dbfe7d6dc5"
+  }
+ },
+ "control_li_a2_vs_a1": {
+  "levels": 76,
+  "within_2pct": 36,
+  "median_ratio": 0.9780014951921556,
+  "outside": [
+   [
+    "6p 3P 2",
+    0.9311
+   ],
+   [
+    "6p 3P 1",
+    0.9313
+   ],
+   [
+    "6p 3P 0",
+    0.9315
+   ],
+   [
+    "5p 5P 3",
+    0.9498
+   ],
+   [
+    "5p 5P 2",
+    0.9499
+   ],
+   [
+    "5p 5P 1",
+    0.9505
+   ],
+   [
+    "6p 5P 1",
+    0.9509
+   ],
+   [
+    "6p 5P 3",
+    0.9521
+   ],
+   [
+    "6p 5P 2",
+    0.9522
+   ],
+   [
+    "5p 3P 0",
+    0.9534
+   ],
+   [
+    "5p 3P 1",
+    0.9535
+   ],
+   [
+    "5p 3P 2",
+    0.9543
+   ],
+   [
+    "4p 5P 1",
+    0.9681
+   ],
+   [
+    "4p 5P 2",
+    0.9687
+   ],
+   [
+    "4p 5P 3",
+    0.969
+   ],
+   [
+    "4p 3P 0",
+    0.9709
+   ],
+   [
+    "4p 3P 1",
+    0.9722
+   ],
+   [
+    "4p 3P 2",
+    0.9723
+   ],
+   [
+    "4f 5F 5",
+    0.9744
+   ],
+   [
+    "3p 5P 3",
+    0.9745
+   ],
+   [
+    "3p 3P 1",
+    0.9756
+   ],
+   [
+    "3p 5P 1",
+    0.9759
+   ],
+   [
+    "3p 3P 2",
+    0.9759
+   ],
+   [
+    "5f 5F 4",
+    0.9759
+   ],
+   [
+    "3p 3P 0",
+    0.976
+   ],
+   [
+    "5f 5F 3",
+    0.9761
+   ],
+   [
+    "4f 3F 4",
+    0.9762
+   ],
+   [
+    "3p 5P 2",
+    0.9766
+   ],
+   [
+    "5f 5F 5",
+    0.9768
+   ],
+   [
+    "5f 5F 2",
+    0.977
+   ],
+   [
+    "5f 3F 2",
+    0.9771
+   ],
+   [
+    "4f 5F 4",
+    0.9773
+   ],
+   [
+    "5f 3F 3",
+    0.9774
+   ],
+   [
+    "4f 3F 2",
+    0.9775
+   ],
+   [
+    "4f 5F 2",
+    0.9776
+   ],
+   [
+    "4f 5F 1",
+    0.9777
+   ],
+   [
+    "4f 3F 3",
+    0.9779
+   ],
+   [
+    "5f 5F 1",
+    0.978
+   ],
+   [
+    "5f 3F 4",
+    0.978
+   ],
+   [
+    "4f 5F 3",
+    0.9784
+   ]
+  ]
+ },
+ "error": "ValueError: control: Li A2 reproduces Li A1 for only 36/76 levels",
+ "finished_utc": "2026-12-22T15:13:21.191958+00:00"
+}

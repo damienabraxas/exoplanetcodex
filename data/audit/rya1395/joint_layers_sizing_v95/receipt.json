@@ -1,0 +1,220 @@
+{
+  "schema": "rya1395.joint-layers-sizing-v95",
+  "status": "SIZING_COMPLETED_REVIEW_REQUIRED",
+  "scientific_admission": "HOLD",
+  "adoption_allowed": false,
+  "declared": "RYA-1395 (v95 declaration)",
+  "started_utc": "2026-12-09T04:59:00.787510+00:00",
+  "calibration": {
+    "v93_sum_n2": 6901067883,
+    "v93_s_per_iteration": 6456,
+    "kind": "ESTIMATE"
+  },
+  "layers": {
+    "L1": {
+      "active": "7s,7p,6d,5f",
+      "matches_li_layer": "n3",
+      "rcsfgenerate_even": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 2.821,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3444,
+        "semantic_errors": []
+      },
+      "even": {
+        "blocks": {
+          "0+": 5463,
+          "1+": 14346,
+          "2+": 18792,
+          "3+": 18098,
+          "4+": 14140,
+          "5+": 9121
+        },
+        "csfs": 79960,
+        "separate_li_layer_csfs": 21088
+      },
+      "rcsfgenerate_odd": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 2.169,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3384,
+        "semantic_errors": []
+      },
+      "odd": {
+        "blocks": {
+          "0-": 4995,
+          "1-": 13240,
+          "2-": 17097,
+          "3-": 16298,
+          "4-": 12469
+        },
+        "csfs": 64099,
+        "separate_li_layer_csfs": 8196
+      },
+      "joint_csfs": 144059,
+      "joint_sum_n2": 2113116993,
+      "rmcdhf_s_per_iteration_estimate": 1977,
+      "rmcdhf_h_at_39_iterations_estimate": 21.4
+    },
+    "L2": {
+      "active": "8s,8p,7d,6f",
+      "matches_li_layer": "n4",
+      "rcsfgenerate_even": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 5.376,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3484,
+        "semantic_errors": []
+      },
+      "even": {
+        "blocks": {
+          "0+": 9192,
+          "1+": 24336,
+          "2+": 32197,
+          "3+": 31557,
+          "4+": 25211,
+          "5+": 16767
+        },
+        "csfs": 139260,
+        "separate_li_layer_csfs": 30187
+      },
+      "rcsfgenerate_odd": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 4.224,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3276,
+        "semantic_errors": []
+      },
+      "odd": {
+        "blocks": {
+          "0-": 8446,
+          "1-": 22516,
+          "2-": 29447,
+          "3-": 28598,
+          "4-": 22420
+        },
+        "csfs": 111427,
+        "separate_li_layer_csfs": 17016
+      },
+      "joint_csfs": 250687,
+      "joint_sum_n2": 6391884613,
+      "rmcdhf_s_per_iteration_estimate": 5980,
+      "rmcdhf_h_at_39_iterations_estimate": 64.8
+    },
+    "L3": {
+      "active": "9s,9p,8d,7f,5g",
+      "matches_li_layer": "n5",
+      "rcsfgenerate_even": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 10.887,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3536,
+        "semantic_errors": []
+      },
+      "even": {
+        "blocks": {
+          "0+": 15321,
+          "1+": 41193,
+          "2+": 55977,
+          "3+": 57327,
+          "4+": 48668,
+          "5+": 35156
+        },
+        "csfs": 253642,
+        "separate_li_layer_csfs": 64226
+      },
+      "rcsfgenerate_odd": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 8.03,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3264,
+        "semantic_errors": []
+      },
+      "odd": {
+        "blocks": {
+          "0-": 13591,
+          "1-": 36621,
+          "2-": 49012,
+          "3-": 49329,
+          "4-": 40656
+        },
+        "csfs": 189209,
+        "separate_li_layer_csfs": 41320
+      },
+      "joint_csfs": 442851,
+      "joint_sum_n2": 19970173951,
+      "rmcdhf_s_per_iteration_estimate": 18682,
+      "rmcdhf_h_at_39_iterations_estimate": 202.4
+    },
+    "L4": {
+      "active": "10s,10p,9d,8f,6g,6h",
+      "matches_li_layer": "n6",
+      "rcsfgenerate_even": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 21.208,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3328,
+        "semantic_errors": []
+      },
+      "even": {
+        "blocks": {
+          "0+": 24207,
+          "1+": 66035,
+          "2+": 92167,
+          "3+": 98592,
+          "4+": 88968,
+          "5+": 69803
+        },
+        "csfs": 439772,
+        "separate_li_layer_csfs": 152519
+      },
+      "rcsfgenerate_odd": {
+        "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rcsfgenerate",
+        "sha256": "84e24c774f0f4226434385e3be7e7208224dbe83806697ab492fc6e9d7895608",
+        "returncode": 0,
+        "wall_s": 15.144,
+        "budget_s": 3600,
+        "mem_cap_bytes": 12884901888,
+        "max_rss_kib": 3420,
+        "semantic_errors": []
+      },
+      "odd": {
+        "blocks": {
+          "0-": 21014,
+          "1-": 57408,
+          "2-": 79161,
+          "3-": 83576,
+          "4-": 73853
+        },
+        "csfs": 315012,
+        "separate_li_layer_csfs": 105236
+      },
+      "joint_csfs": 754784,
+      "joint_sum_n2": 58392446226,
+      "rmcdhf_s_per_iteration_estimate": 54627,
+      "rmcdhf_h_at_39_iterations_estimate": 591.8
+    }
+  },
+  "finished_utc": "2026-12-09T05:00:12.283764+00:00"
+}

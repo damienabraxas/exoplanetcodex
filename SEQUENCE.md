@@ -1,3 +1,45 @@
+## 2026-12-24 — #658, #660-#661 landed on main (not yet merged into the RYA-1395 branch)
+
+> **Current as of `main` 19d6ff69** (PR #661).
+
+- **RYA-734** — `22cf7a3d` PR #658: solar K (ORCH publication). Record: the RYA-734 PR.
+- **RYA-730** — `c18020f9` PR #660: solar Mn (ORCH publication).
+- **RYA-730** — `19d6ff69` PR #661: Mn headline text (visible 3D NLTE value on Asplund's lines, 5.412 ± 0.047).
+
+## 2026-12-15 — #655-#656 landed on main (not yet merged into the RYA-1395 branch)
+
+> **Current as of `main` 932cad9b** (PR #656).
+
+- **RYA-740** — `07a82ddf` PR #655: solar Li (ORCH publication; Li v1.42, 0.957 ± 0.071 with the 3D-model spread priced; blend harness on our engine; cited-NLTE registry scoped per element). Record: docs/audit/rya740/li_campaign.md.
+- **RYA-1420** — `932cad9b` PR #656: G6 3D synthesis of the O I 777 triplet on STAGGER from 1.5D Bride NLTE departures (1,600-column trace, A(O) 8.693, limb-centre +0.011 dex).
+
+## 2026-12-02 — #648-#649 landed (merged into the RYA-1395 branch)
+
+> **Current as of `main` 7cd8cfc8** (PR #649).
+
+- **RYA-724** — `657f2c7f` PR #648: first ORCH run for Solar sulfur (88 published, 0 held, 32 dropped).
+- **RYA-717** — `7cd8cfc8` PR #649: P H-band Theoretical Codex set P_NAHAR2025 (P I 17112.45 kept as a held candidate).
+
+## 2026-11-30 — #647 landed (merged into the RYA-1395 branch)
+
+> **Current as of `main` fd587a03** (PR #647).
+
+- **RYA-1282** — `fd587a03` PR #647: Bride O41f departure grid re-solved with the UV line haze (43,218/43,219 nodes); admission HOLD.
+
+## 2026-11-30 — #641-#642 landed (merged into the RYA-1395 branch)
+
+> **Current as of `main` 0341a30e** (PR #642).
+
+- **RYA-1397** — `46d452a0` PR #641: Solar Cr I 4829 Å abundance published.
+- **RYA-717** — `0341a30e` PR #642: Solar phosphorus first ORCH publication (P v1.20, 5.459 ± 0.101).
+
+## 2026-11-27 — RYA-1395 landed (#636); n5 RCI running (this branch)
+
+> **Current as of `main` 700af50c** (PR #636).
+
+- **RYA-1395** — `700af50c` PR #636: own GRASP O I model through v83b (n3–n5 correlated; n6 E1 anomaly traced to rbiotransform conditioning; rtransition has no reverse-order support). HOLD, report only.
+- **RYA-1395** (this branch) — v84 sized the weight-selected RCI on n5 (MR at weight > 0.05 equals the MCDHF MR; 394k even / 173k odd CSFs after rcsfinteract); v85 RCI done (energies fixed; 777/844/130 within 0.01 dex of Li; D/E gauge gap 0.96 → 0.72); v86 Breit + QED done (the 135.6 nm spin-forbidden lines go from +0.10/+0.14 to 0.00 vs Li; strong lines unchanged; D/E gap 0.72/0.70 → 0.67/0.69); v87/v87b graded by Li's own dT~ rule (control reproduces Li 987/989): C 177 / D 214 / E 603, no A/B, because our Coulomb gauge is ~12% off on the strongest lines (Li 1.5%); Babushkin agrees with Li and with all 27 experimental gf. HOLD, report only. v88 (f-orbital relabel control, external drive) FAILED_RETAINED at the n5 fixture gate: strong lines (log gf ≥ −1, no f level) are order-invariant to 0.0006 dex, but weak and 4f/5f-mixed lines move 0.01–8 dex with orbital order (a numerical floor on lines below log gf −4); v88b re-gates the n5 arms on strong-line invariance and ran n6: the f relabel turns 777 from +2.3 dex to within 0.23 of Li and the class A gauge gap from 2.2 to 0.15, but 130 nm stays 0.8–1.9 dex off; the n6 d block is the remaining ill-conditioned one (multiplier 231). v89 relabels d as well (multipliers ≤ 8) and CURES n6: key lines within 0.05 dex of Li (777 +0.02 consistent, 130 −0.05), classes A/B/C at n5 quality, D/E gauge gap 0.96/0.85 → 0.69/0.64. v90/v90b size the n6 RCI: 1.02M / 418k CSFs, ~117 GB angular (98 GB without 6h) — more than the free disk; v91 stopped at a list gate (rcsfinteract selection is basis dependent under relabelling); v91b (the full n6 RCI, f + d relabelled, Breit + QED) FAILED_RETAINED in even rangular at the 12 GiB cap (SORT of 425.7M V(k=2) coefficients); GRASP2018 rci does not read rangular's files at all (it computes angular coefficients itself and keeps the Hamiltonian on disk when large), so v91c drops rangular, gated by a byte-identical rerun of the v86 odd rci; v91c passed its control (byte-identical v86 rci without angular files) and finished the n6 RCI for both parities (21.4 h even, 4.4 h odd, ≤ 2.2 GB); E1 running. 143 GB of regenerable scratch deleted with a manifest (data/audit/rya1395/scratch_cleanup_20261202). v91c E1 done: key lines within 0.035 dex of Li; v92 grading B 63 / C 127 / D 369 / E 435 (first class B). Class A blocked by an even/odd orbital energy imbalance (~14,300 cm-1); v93 sized a joint-parity n6 orbital optimisation: GRASP accepts both parities in one list, rangular 6.4 GB / 0.8 h, ~1.8 h per rmcdhf iteration (~70 h for a full joint n6 vs 60 h separate). v94c built the s0 stage on one shared core (after v94/v94b gate stops at even 4p and odd 5d); s0 balance unchanged (joint -12,755 vs separate -11,899 cm-1 on 3s 5S2). v95 sized joint n=7+ correlation layers: 144k-755k CSFs, ~5 weeks of rmcdhf for the ladder (vs 60 h separate n6). v96 audit: the offset is our s0 even core (optimised on 2p4 alone): -20,707 cm-1 separate vs +226 on the shared core; v97 reruns the n3-n6 layers on the v94c shared core: n3-n5 keep the parity offset at -1.7k to -2.8k cm-1 (v77 -14.5k to -14.9k), D/E gauge gap 0.96/0.85 -> 0.75/0.54 at n5; n6 done (offset -5.9k), but its E1 needs the v89 f+d relabel (multipliers f 2.9e5, d 74 unrelabelled).
+## 2026-11-29 — RYA-717 Solar phosphorus (this branch)
 ## 2026-12-24 — RYA-730 solar Mn published (this branch)
 
 - **RYA-730** — first ORCH publication of solar Mn (feed v1.1099: 818 live products, 28 quarantined; 10,174 lines, theoretical included; cell and line coverage DONE, 0 owed). Graded visible Mn I on HARPS and both Kitt Peak atlases: 1D LTE 5.31-5.34, 1D NLTE 5.34-5.39, cited 3D NLTE 5.41-5.44, mean-3D NLTE 5.46-5.47 (AG26 5.47 +/- 0.08, AGSS21 5.42 +/- 0.06). Asplund mu=1: 12 lines 5.315 in 1D LTE, mean -0.012 from Scott+2015 on the same lines. Resonance lines 0.11 dex low in LTE, 0.07 in mean-3D NLTE. Scatter gate compares measured scatters of one line set and abstains below 3 lines (141 -> 13 Mn quarantines; no new flag on 17 published feeds). IAG near-IR single line 9332.05 (6.73) withdrawn. Record: `docs/audit/rya730/mn_campaign.md`.

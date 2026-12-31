@@ -1,0 +1,179 @@
+{
+  "schema": "rya1395.joint-parity-sizing-v93",
+  "status": "SIZING_COMPLETED_REVIEW_REQUIRED",
+  "scientific_admission": "HOLD",
+  "adoption_allowed": false,
+  "declared": "RYA-1395 (v93 declaration)",
+  "started_utc": "2026-12-07T15:18:55.716654+00:00",
+  "budgets_s": {
+    "rnucleus": 600,
+    "rangular": 14400,
+    "rmcdhf": 43200
+  },
+  "mem_cap_bytes": 12884901888,
+  "nscf": 2,
+  "varied": "6s*,6p*,6d*,6f*,6g*,6h*",
+  "steps": {
+    "rnucleus": {
+      "skipped": "v78 isodata copied (gated identical in both parities)",
+      "sha256": "2a8f3ba250493cce4520cf504d9cdfcebd6e59e6f02ed6c682ef573c824d874e"
+    },
+    "rangular": {
+      "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rangular",
+      "sha256": "d7a9095c53e9eda197676d4e803297ed1be5b62b70a175557835feba223cefa4",
+      "returncode": 0,
+      "wall_s": 2929.711,
+      "budget_s": 14400,
+      "mem_cap_bytes": 12884901888,
+      "max_rss_kib": 6440372,
+      "semantic_errors": []
+    },
+    "rmcdhf": {
+      "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp-strict-scf-v1/rmcdhf",
+      "returncode": 0,
+      "iteration_limit_hit": true,
+      "max_rss_kib": 763096,
+      "wall_s": 12913.0,
+      "iterations": 2
+    }
+  },
+  "stopped": null,
+  "joint_list": {
+    "blocks": {
+      "0+": 7688,
+      "1+": 21193,
+      "2+": 30468,
+      "3+": 33917,
+      "4+": 32291,
+      "5+": 26962,
+      "0-": 6472,
+      "1-": 17977,
+      "2-": 25617,
+      "3-": 28405,
+      "4-": 26765
+    },
+    "csfs": 257755,
+    "sha256": "c03422df05db3c7e528ed209dfcb4fd45fb29702372c0e3889ade21f38c29210",
+    "even_sha256": "698deb3fc33ba49719593cb074e8423f98b94b9a3e652a8e188d090bc05679f4",
+    "odd_sha256": "25eb6ce719134dfa494012885343e6efbfc31f3745106ddd4ed098d0ed9b6d79"
+  },
+  "disk": {
+    "free_bytes": 112866701312,
+    "need_bytes": 34780000000
+  },
+  "angular_bytes": 16522439404,
+  "start_orbitals": {
+    "path": "/mnt/codex-data/codex/rya1354/runs/mcdhf_layers_v78/n6_even/rwfn.out",
+    "sha256": "7d4ab996c4c3b1e4b65fdd1fc34f97fe22a693d589f2322520b06ccba2337752"
+  },
+  "projection": {
+    "separate_even_s": 120561.081,
+    "separate_odd_s": 94916.832,
+    "separate_iterations": {
+      "even": 21,
+      "odd": 39
+    },
+    "separate_per_iteration_s": {
+      "even": 5741,
+      "odd": 2434
+    },
+    "joint_per_iteration_s": 6456,
+    "joint_at_39_iterations_h": 69.9,
+    "separate_total_h": 59.9
+  },
+  "finished_utc": "2026-12-07T19:43:01.190993+00:00",
+  "deleted_regenerable": {
+    "mcp.30": 1337194008,
+    "mcp.31": 33948636,
+    "mcp.32": 300907796,
+    "mcp.33": 1733332604,
+    "mcp.34": 4134285348,
+    "mcp.35": 3808719988,
+    "mcp.36": 2991252908,
+    "mcp.37": 1461025380,
+    "mcp.38": 554636940,
+    "mcp.39": 140470756,
+    "mcp.40": 24592908,
+    "mcp.41": 1858164,
+    "mcp.42": 213476,
+    "mcp.43": 492
+  },
+  "files": {
+    "isodata": {
+      "sha256": "2a8f3ba250493cce4520cf504d9cdfcebd6e59e6f02ed6c682ef573c824d874e",
+      "bytes": 470
+    },
+    "rangular.log": {
+      "sha256": "118b65d67e5a0e01de825e5bf4c8e9d971003c2d278bf4488419b53b73a48758",
+      "bytes": 32
+    },
+    "rangular.stderr": {
+      "sha256": "51f0fd2e908d200a5505ad61dc01812ef3a91be5e5a6f9bb9035024713f01364",
+      "bytes": 27
+    },
+    "rangular.stdin": {
+      "sha256": "3bb2abb69ebb27fbfe63c7639624c6ec5e331b841a5bc8c3ebc10b9285e90877",
+      "bytes": 2
+    },
+    "rangular.stdout": {
+      "sha256": "00f02c6a5490bbf57b963eac225e14bd0e12d755d4d19c562fc21dd52b0e9e38",
+      "bytes": 178563
+    },
+    "rangular.time": {
+      "sha256": "972089b59474fd81fc1cbfc2fb8ecd160fde78fa45c147f05dd5591b19fdfdc4",
+      "bytes": 848
+    },
+    "rcsf.inp": {
+      "sha256": "c03422df05db3c7e528ed209dfcb4fd45fb29702372c0e3889ade21f38c29210",
+      "bytes": 42089905
+    },
+    "rmcdhf.log": {
+      "sha256": "64668020f62ac3616432248a48abf878aa406fd17c0a40f3cd37da57e47d8937",
+      "bytes": 226
+    },
+    "rmcdhf.stderr": {
+      "sha256": "dbfc90f7bb9001137671316e54b88aeaa2e3f4640729c24b913beda03bc297d8",
+      "bytes": 3433
+    },
+    "rmcdhf.stdin": {
+      "sha256": "d6faa5f2471cde9c7d99993c9f89c9218a525e8f13ff225f4c1aaa406557fd2d",
+      "bytes": 321
+    },
+    "rmcdhf.stdout": {
+      "sha256": "9eb42f84916fff620d4fed16ba836b91ae84cc2c23d02071811fae65a99908fa",
+      "bytes": 64514
+    },
+    "rmcdhf.sum": {
+      "sha256": "500b661cfc07d7b9e5efc488a1614ccf6c818944d00ca638f9eadcdf05af851a",
+      "bytes": 26326
+    },
+    "rmcdhf.time": {
+      "sha256": "b150475350517b2c7e708dda43c77c7e8291b8013bc22b9261df03edd716c305",
+      "bytes": 855
+    },
+    "rmix.out": {
+      "sha256": "730025f7b893e33829f0b49993ee8f3fefb8a33455c7d0a480fddfdd5e93db78",
+      "bytes": 15713070
+    },
+    "rwfn.inp": {
+      "sha256": "7d4ab996c4c3b1e4b65fdd1fc34f97fe22a693d589f2322520b06ccba2337752",
+      "bytes": 298886
+    },
+    "rwfn.out": {
+      "sha256": "9e6fafc3c4cf924072f268dffa3f882d257d63fe773fb12ba53de6d31e4b04a3",
+      "bytes": 301526
+    },
+    "rya1354_mcdhf_eol.py": {
+      "sha256": "4a541bacacd81667c1ac126c79e7277807085089a945839572cc981fe9364412",
+      "bytes": 10877
+    },
+    "rya1354_mcdhf_s0_sequential.py": {
+      "sha256": "decfad9e51070ba88258fb915aafa52df13068ab70f697820da3d5b25c13fea1",
+      "bytes": 11302
+    },
+    "rya1395_joint_parity_sizing_v93.py": {
+      "sha256": "51aa46da96df0f8be545f24f3d3650415b1022d9182201d18567542db4d40a5c",
+      "bytes": 9825
+    }
+  }
+}
