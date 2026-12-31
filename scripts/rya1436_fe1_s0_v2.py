@@ -45,7 +45,7 @@ from rya1354_two_method_summary import scf_diagnostics  # noqa: E402
 from rya1354_triplet_correlation import transitions  # noqa: E402
 from rya1354_solver_smoke import sha  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-s0-v2c'
+SCHEMA = 'rya1436.fe1-s0-v2d'
 NSCF = 500
 Z = 26
 RNT = math.exp(-65 / 16) / Z   # GRASP's own default first point, exp(-65/16)/Z (v2: /8 copied from O stalled 1s at 1.8e-6)
@@ -95,8 +95,8 @@ def active(confs):
     return ','.join(f'{top[l]}{l}' for l in L if l in top)
 
 
-def generator_stdin(confs, twoj_max):
-    return '*\n3\n' + '\n'.join(conf_line(c) for c in confs) + f'\n\n{active(confs)}\n0,{twoj_max}\n0\nn\n'
+def generator_stdin(confs, twoj_max, twoj_min=0):
+    return '*\n3\n' + '\n'.join(conf_line(c) for c in confs) + f'\n\n{active(confs)}\n{twoj_min},{twoj_max}\n0\nn\n'
 
 
 def blocks(path):
@@ -120,7 +120,32 @@ def blocks(path):
     return [tuple(x) for x in out]
 
 
-def levels_stdin(blk):
+def parent_series(l):
+    """Levels per 2J of 3d6(5D)4s(6D) nl: the 6D parent (S=5/2, L=2) coupled to one nl electron.
+    v2c FAILED_RETAINED: 4d optimised on all 552 levels of 3d6 4s 4d (many on excited Fe+ parents, near or above
+    the limit) oscillated and IMPROV failed. As in O (v60), a Rydberg orbital is optimised on its lowest-parent
+    series only: 4d 42 levels (NIST 41), 5s 10, 5p 28."""
+    per = Counter()
+    for twoS in (6, 4):
+        for L_ in range(abs(2 - l), 2 + l + 1):
+            for twoJ in range(abs(2 * L_ - twoS), 2 * L_ + twoS + 1, 2):
+                per[twoJ] += 1
+    return dict(sorted(per.items()))
+
+
+def levels_stdin(blk, targets=None):
+    if targets is not None:
+        got = {int(lab[:-1]) * 2 if lab[:-1].isdigit() else None: n for lab, n in blk}
+        if sorted(got) != sorted(targets):
+            raise ValueError(f'CSF blocks {sorted(got)} differ from the targeted 2J {sorted(targets)}')
+        out = ''
+        for lab, n in blk:
+            k = targets[int(lab[:-1]) * 2]
+            if k > n:
+                raise ValueError(f'block {lab}: {k} targets > {n} CSFs')
+            out += (f'1-{k}' if k > 1 else '1') + '\n'
+        return out
+
     # Range syntax: v2b FAILED_RETAINED because '1,2,...,105' overflows rmcdhf's input line (O blocks were small).
     return ''.join((f'1-{n}' if n > 1 else '1') + '\n' for _, n in blk)
 
@@ -213,7 +238,10 @@ def step(a, receipt, seq, k, previous, binding):
     def run(exe, stdin, bin_=None):
         case['native'][exe] = timed((bin_ or a.grasp_bin) / exe, stdin, out, BUDGET[exe], MEM_CAP_BYTES)
 
-    run('rcsfgenerate', generator_stdin(confs, a.twoj_max))
+    series = label in METHOD1
+    targets = parent_series(L.index(label[-1])) if series else None
+    case['eol_targets_per_2J'] = targets
+    run('rcsfgenerate', generator_stdin(confs, max(targets) if series else a.twoj_max, min(targets) if series else 0))
     os.link(out / 'rcsf.out', out / 'rcsf.inp')
     blk = blocks(out / 'rcsf.out')
     case['blocks'] = {lab: n for lab, n in blk}
@@ -228,7 +256,7 @@ def step(a, receipt, seq, k, previous, binding):
         case['estimate_sources'] = [d.name for d in previous]
         run('rwfnestimate', f'n\nn\n\ny\nn\ny\n{GRID}' + ''.join(f'1\nprev{i}.w\n*\n' for i in range(len(previous)))
             + '2\n*\n3\n*\nn\n')
-    levels = levels_stdin(blk)
+    levels = levels_stdin(blk, targets)
     method1 = bool(set(varied) & METHOD1)
     if varied:
         run('rmcdhf', rmcdhf_stdin(levels, varied, method1), a.strict_bin)
