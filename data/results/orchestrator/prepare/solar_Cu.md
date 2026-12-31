@@ -54,5 +54,5 @@ PREPARE solar Cu  -> NOT READY -- blocking: literature_sweep 2
       Cu II 4985.505: rew -4.332 depth 0.637
       Cu II 5067.094: rew -4.669 depth 0.413
       Cu II 5183.366: rew -3.939 depth 0.663
-  D NLTE: 243 graded line(s) not in data/nlte_grids/Cu_Caliskan2024_PySME.csv -> on Sirius: scripts/extend_nlte_grid.py --element Cu --write
+  D NLTE: 225 graded line(s) not in data/nlte_grids/Cu_Caliskan2024_PySME.csv -> on Sirius: scripts/extend_nlte_grid.py --element Cu --write
   E holdings: 21 windows; 0 not serving / frame off rest

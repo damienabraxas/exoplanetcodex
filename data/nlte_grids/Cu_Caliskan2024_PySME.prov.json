@@ -1,0 +1,37 @@
+{
+  "extensions": [
+    {
+      "ticket": "RYA-1233",
+      "date": "2026-12-31",
+      "ion": 1,
+      "added_waves": [
+        3194.094,
+        3247.537,
+        3273.954,
+        3337.842,
+        4022.632,
+        4062.637,
+        4480.345,
+        4530.78,
+        5153.231,
+        5700.237
+      ],
+      "why": "prepare check D: 18 gf-graded Cu I lines had no ENGINE-A row",
+      "atomic_data": "log gf + EP from canonical_gf (the values the measurement used); vdW from the covering synthesis list (RYA-410 rule); labels by pysme_nlte.labels_by_selection_rules",
+      "existing_rows": "untouched",
+      "script": "scripts/extend_nlte_grid.py"
+    }
+  ],
+  "not_derivable_by_ion": {
+    "1": {
+      "4248.956": "Cu: no LS-allowed upper level within 0.06 eV of 7.994 eV from 3d9.(2D).4s.4p.(3P*) 4P* J=0",
+      "4275.103": "Cu: no LS-allowed upper level within 0.06 eV of 7.738 eV from 3d9.(2D).4s.4p.(3P*) 4P* J=2",
+      "4509.370": "Cu: no LS-allowed upper level within 0.06 eV of 7.994 eV from 3d9.(2D).4s.4p.(3P*) 4F* J=2",
+      "4539.708": "Cu: no LS-allowed upper level within 0.06 eV of 7.884 eV from 3d9.(2D).4s.4p.(3P*) 4F* J=2",
+      "4586.953": "Cu: no LS-allowed upper level within 0.06 eV of 7.805 eV from 3d9.(2D).4s.4p.(3P*) 4F* J=4",
+      "4651.119": "Cu: no LS-allowed upper level within 0.06 eV of 7.738 eV from 3d9.(2D).4s.4p.(3P*) 4F* J=4",
+      "4704.591": "Cu: no LS-allowed upper level within 0.06 eV of 7.737 eV from 3d9.(2D).4s.4p.(3P*) 4F* J=4",
+      "5292.510": "Cu: no LS-allowed upper level within 0.06 eV of 7.738 eV from 3d9.(2D).4s.4p.(3P*) 4D* J=4"
+    }
+  }
+}
