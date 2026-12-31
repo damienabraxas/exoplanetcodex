@@ -33,9 +33,14 @@ def overlay_for(base_list) -> Path:
     return OVERLAY_ROOT / Path(str(base_list)).parent.name / "atomic_lines.tsv"
 
 
-def base_list_for(w: float) -> Path:
-    """The synthesis list a line at `w` A is synthesised from (same routing as the bands)."""
-    from config.synth_bands import SYNTH_BANDS
+def base_list_for(w: float, element: str | None = None) -> Path:
+    """The synthesis list a line at `w` A is synthesised from (same routing as the bands).
+    `element`: a gap band this element is declared in owns its wavelengths (RYA-1268: a violet
+    Na line added to the GES overlay would never be read, its cells synthesise from the gap list)."""
+    from config.synth_bands import GAP_BANDS, GAP_SPECS, SYNTH_BANDS
+    for n, g in GAP_BANDS.items():
+        if element and element in GAP_SPECS[n]["elements"] and g.lo_A <= w < g.hi_A:
+            return g.linelist
     b = next((b for b in SYNTH_BANDS.values() if b.lo_A <= w < b.hi_A), None)
     if b is None:
         raise ValueError(f"{w:.3f} A lies in no synthesis band")

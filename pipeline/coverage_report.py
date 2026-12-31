@@ -231,7 +231,15 @@ def _input_moved(kind: str, name: str, commit: str | None, digest: str | None, s
 
         def rows(t):
             w = pd.to_numeric(t["wavelength_air_A"], errors="coerce")
-            return set(map(tuple, t[(w >= lo) & (w <= hi)][list(GF_PHYSICS)].values.tolist()))
+            keep = (w >= lo) & (w <= hi)
+            # RYA-1251: a line another element put in its own overlay is never in this element's
+            # synthesis (run_matrix._rows_fingerprint's rule). The 69 near-UV Na II rows would
+            # otherwise restale every finished element's cells there.
+            if symbol and "adjudication_status" in t:
+                from pipeline.element_overlay import OVERLAY_STATUS
+                keep &= ~(t["adjudication_status"].astype(str).str.startswith(OVERLAY_STATUS)
+                          & (t["species"].astype(str).str.split().str[0] != symbol))
+            return set(map(tuple, t[keep][list(GF_PHYSICS)].values.tolist()))
         moved = rows(old) ^ rows(new)
         if waves:
             from pipeline.local_continuum import ENV_HALF_WIDTH_A

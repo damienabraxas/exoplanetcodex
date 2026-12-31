@@ -1,27 +1,30 @@
 {
  "element": "Zn",
- "n_rows": 43,
+ "n_rows": 47,
  "held_reason": {
-  "UNGRADED_GF": 43
+  "UNGRADED_GF": 24,
+  "GRADED_NOT_LAB": 14,
+  "REGISTRY_EXCLUDED": 9
  },
  "flags": {
-  "UNRATED_GF": 43,
+  "UNRATED_GF": 45,
   "MISSING_GF": 0,
-  "PROVENANCE_GAP": 14,
-  "GF_DISCREPANCY": 9,
-  "SOLAR_DISCREPANCY": 0
+  "PROVENANCE_GAP": 4,
+  "GF_DISCREPANCY": 5,
+  "SOLAR_DISCREPANCY": 14
  },
  "priority": {
-  "1": 43
+  "1": 14,
+  "2": 6,
+  "3": 23,
+  "4": 4
  },
  "no_graded_route": [
+  "Zn I J-edge",
   "Zn I K",
-  "Zn I NIR",
-  "Zn I VIS",
-  "Zn I near-UV",
   "Zn I red-optical"
  ],
- "with_codex_fit_evidence": 0,
+ "with_codex_fit_evidence": 43,
  "candidate_for": "theoretical grade (RYA-1351) or laboratory measurement",
  "gf_source": "data/linelists/canonical_gf.csv, joined by line_id"
 }

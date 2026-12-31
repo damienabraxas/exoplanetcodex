@@ -1,0 +1,13 @@
+v102 M1 (v91c, J<=2 blocks), rescaled to NIST energies (A_M1 ~ sigma^3). E2 not computed: rtransition hit the 72 h budget
+in the E2 angular stage (M1 angular finished after ~58 h; the M1 table was written before the kill).
+Reference: NIST ASD O I 2p4 forbidden lines, retrieved 2026-12-28 (nist_asd_oi_2p4_forbidden_20261228.csv).
+
+line     model sigma   NIST sigma   A_model      A@NIST       NIST A (acc)    ours/NIST
+146 um      68.49        68.712     1.7331e-05   1.7500e-05   1.750e-05 (A)   1.000
+63 um      155.60       158.265     8.4662e-05   8.9087e-05   8.910e-05 (A)   1.000
+636.4    16267.98     15709.597     2.1589e-03   1.9441e-03   1.820e-03 (B+)  1.068
+630.0    16423.58     15867.862     6.5167e-03   5.8773e-03   5.630e-03 (B+)  1.044
+297.2    35625.55     33634.318     8.1574e-02   6.8646e-02   7.540e-02 (B+)  0.910
+
+630.0/636.4 photon ratio: ours (M1) 3.023; with NIST's E2 parts added 3.029; NIST 3.099.
+Nightglow measurement quoted in the literature: 2.997 +- 0.016 (to be verified against the original paper before use).

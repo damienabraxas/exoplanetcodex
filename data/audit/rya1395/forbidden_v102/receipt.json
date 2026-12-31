@@ -1,0 +1,128 @@
+{
+  "schema": "rya1395.forbidden-v102",
+  "status": "FAILED_RETAINED",
+  "scientific_admission": "HOLD",
+  "adoption_allowed": false,
+  "declared": "RYA-1395 (v102 declaration 72bd3f6f)",
+  "started_utc": "2026-12-24T16:49:44.916567+00:00",
+  "operators": "M1,E2",
+  "kept_2J_plus_1": [
+    1,
+    3,
+    5
+  ],
+  "stages": {
+    "control_n3_full": {
+      "source": "runs/layers_joint_core_v97/n3_even",
+      "trimmed": false,
+      "steps": {
+        "rbiotransform": {
+          "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rbiotransform",
+          "sha256": "a78cf0525b1a2f3d867d29375aab9cf4ff95bad4df322a6bbcb1609e4584da88",
+          "returncode": 0,
+          "wall_s": 24.715,
+          "budget_s": 259200,
+          "mem_cap_bytes": 12884901888,
+          "max_rss_kib": 32808,
+          "semantic_errors": []
+        },
+        "rtransition": {
+          "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rtransition",
+          "sha256": "d047a93f01c01adc5c3751d22a3758531f714a9f8979d46eb6d77d11472854a5",
+          "returncode": 0,
+          "wall_s": 215.719,
+          "budget_s": 259200,
+          "mem_cap_bytes": 12884901888,
+          "max_rss_kib": 125600,
+          "semantic_errors": []
+        }
+      },
+      "channels": 1252,
+      "blocks": null
+    },
+    "control_n3_trimmed": {
+      "source": "runs/layers_joint_core_v97/n3_even",
+      "trimmed": true,
+      "steps": {
+        "rbiotransform": {
+          "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rbiotransform",
+          "sha256": "a78cf0525b1a2f3d867d29375aab9cf4ff95bad4df322a6bbcb1609e4584da88",
+          "returncode": 0,
+          "wall_s": 8.684,
+          "budget_s": 259200,
+          "mem_cap_bytes": 12884901888,
+          "max_rss_kib": 17336,
+          "semantic_errors": []
+        },
+        "rtransition": {
+          "executable": "/mnt/codex-data/codex/rya1354/toolchains/grasp/build/bin/rtransition",
+          "sha256": "d047a93f01c01adc5c3751d22a3758531f714a9f8979d46eb6d77d11472854a5",
+          "returncode": 0,
+          "wall_s": 50.515,
+          "budget_s": 259200,
+          "mem_cap_bytes": 12884901888,
+          "max_rss_kib": 68368,
+          "semantic_errors": []
+        }
+      },
+      "channels": 746,
+      "blocks": [
+        {
+          "nb": 1,
+          "ncf": 1354,
+          "nev": 6,
+          "two_j_plus_1": 1,
+          "parity": 1
+        },
+        {
+          "nb": 2,
+          "ncf": 3551,
+          "nev": 11,
+          "two_j_plus_1": 3,
+          "parity": 1
+        },
+        {
+          "nb": 3,
+          "ncf": 4787,
+          "nev": 14,
+          "two_j_plus_1": 5,
+          "parity": 1
+        },
+        {
+          "nb": 4,
+          "ncf": 4761,
+          "nev": 8,
+          "two_j_plus_1": 7,
+          "parity": 1
+        },
+        {
+          "nb": 5,
+          "ncf": 3928,
+          "nev": 4,
+          "two_j_plus_1": 9,
+          "parity": 1
+        },
+        {
+          "nb": 6,
+          "ncf": 2707,
+          "nev": 2,
+          "two_j_plus_1": 11,
+          "parity": 1
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "runs/rci_n6_v91c/even/state.cm": "a31037983fa90144d2aa376789afbc409ef9eee2128e0f5fe0ace6eb635c8467",
+    "runs/rci_n6_v91c/even/state.w": "d52b67c989a00b52eefc57063bf4dc2311119df7c4f8aea7dda71e725f117fd9",
+    "runs/layers_joint_core_v97/n3_even/state.m": "fa90ecc719035abab123088acf7378b23ac4bc54caa65013a667bec678204fbe",
+    "runs/layers_joint_core_v97/n3_even/state.w": "e489259dffb278882b8c43ff2dcdedee571835aaf0ed5fb8fcec5991ab0216c5"
+  },
+  "gate_b": {
+    "channels_J_le_2": 746,
+    "channels_full": 1252,
+    "max_rel_diff": 0.0
+  },
+  "error": "BudgetExceeded: rtransition exceeded 259200 s in v91c_M1E2",
+  "finished_utc": "2026-12-27T22:03:41.811928+00:00"
+}

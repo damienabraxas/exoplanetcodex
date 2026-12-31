@@ -247,7 +247,12 @@ def apply(plans: list[dict], *, citation: dict, tier: str | None = None, status:
     for i, p in enumerate(plans):
         el, ion = p["species"].split()
         same = canon[canon.species == p["species"]]
-        z = int(same.key_z.iloc[0]) if len(same) else None
+        # RYA-1251/1268: the first line of an ion (Na II, Zn II) takes Z from the element's other ions.
+        # A row with no Z made gf_resolver fail for EVERY element that reads canonical_gf.
+        kin = same if len(same) else canon[canon.species.astype(str).str.split().str[0] == el]
+        if not kin.key_z.notna().any():
+            raise ValueError(f"no canonical row gives the atomic number of {el}")
+        z = int(kin.key_z.dropna().iloc[0])
         wave = round(p["centroid_A"] if at_centroid else p["wavelength_A"], 3)
         cit = citation.get(p["set"], {})
         rows.append({

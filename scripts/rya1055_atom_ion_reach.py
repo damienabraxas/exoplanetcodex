@@ -51,8 +51,9 @@ sys.path.insert(0, str(ROOT))
 
 from config.constants import codex_path, require_codex_path  # noqa: E402
 
-#: A level line: `  energy_cm   g   'label'   ion_stage`.
-_LEVEL = re.compile(r"^\s*(-?[\d.]+)\s+([\d.eE+-]+)\s+'([^']*)'\s+(\d+)\s*$")
+#: A level line: `  energy_cm   g   'label'   ion_stage`, with the level's own number after it
+#: in the FoRMATo-2.1 atoms (Na, Al).
+_LEVEL = re.compile(r"^\s*(-?[\d.]+)\s+([\d.eE+-]+)\s+'([^']*)'\s+(\d+)(?:\s+(\d+))?\s*$")
 #: A bound-bound line: `  UP  LOW  f  nq  qmax  q0  iw  ga  gv  gq  PROFILE`.
 _TRANS = re.compile(r"^\s*(\d+)\s+(\d+)\s+([-\d.eE+]+)\s+")
 
@@ -88,6 +89,8 @@ def measure(path: Path) -> dict:
         m = _LEVEL.match(text[j].rstrip())
         if m:
             idx = len(stage) + 1
+            if m.group(5) and int(m.group(5)) != idx:
+                raise AtomParseError(f"{path}: level {idx} is numbered {m.group(5)} in the file")
             stage[idx] = int(m.group(4))
             energy_eV[idx] = float(m.group(1)) / 8065.543937
         j += 1

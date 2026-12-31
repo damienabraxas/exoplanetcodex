@@ -4215,6 +4215,18 @@ gf_178202,S I,22526.053,-0.51,OTHER,BQZ,-0.546,0.0969,NIST-C+,"NIST ASD (accurac
 gf_178318,S I,22707.738,0.4399999999999999,OTHER,BQZ,0.405,0.0719,NIST-C+,"NIST ASD (accuracy C+; TP ref T8595,T7942c84)",C+,adopted_rya1268_nist_asd
 gf_178348,S I,22795.026,-0.48,KURUCZ,K04,-0.783,0.0719,NIST-C+,"NIST ASD (accuracy C+; TP ref T10762,T7952)",C+,adopted_rya1268_nist_asd
 gf_178394,S I,22888.4906,-0.788,KURUCZ,K04,-1.094,0.0969,NIST-C+,"NIST ASD (accuracy C; TP ref T10762,T7952)",C,adopted_rya1268_nist_asd
+gf_145014,Zn I,4810.528,-0.137,VALD3,VALD3,-0.15,0.019,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_145013,Zn I,4722.153,-0.338,OTHER,Wa,-0.37,0.0197,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_145012,Zn I,4680.134,-0.815,OTHER,Wa,-0.85,0.0226,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_156076,Zn I,3345.937,-1.678,VALD3,VALD3,-1.66,0.0212,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_156065,Zn I,3345.57,-0.502,VALD3,VALD3,-0.51,0.0223,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_156052,Zn I,3345.015,0.246,VALD3,VALD3,0.26,0.0217,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_154779,Zn I,3302.941,-0.534,VALD3,VALD3,-0.48,0.0193,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_154769,Zn I,3302.584,-0.0569999999999999,VALD3,VALD3,-0.02,0.0215,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_154218,Zn I,3282.328,-0.377,VALD3,VALD3,-0.36,0.0235,LAB,"Roederer & Lawler 2012 (ApJ 750, 76), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
+gf_148218,Zn I,3075.895,-3.9,VALD3,VALD3,-3.8,0.0414,NIST-C+,NIST ASD (accuracy B; TP ref T7574),B,adopted_rya1268_nist_asd
+gf_145021,Zn I,6362.338,0.15,VALD3,VALD3,0.16,0.0969,NIST-C+,NIST ASD (accuracy C; TP ref T2177),C,adopted_rya1268_nist_asd
+gf_167509,Zn I,11054.253,-0.3,VALD3,VALD3,-0.35,0.0969,NIST-C+,NIST ASD (accuracy C; TP ref T2177),C,adopted_rya1268_nist_asd
 gf_156732,Sc II,3368.936,-0.3899996415758631,VALD3,VALD3,-0.39,0.02,LAB,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
 gf_158797,Sc I,3444.577,-2.7099436186674675,VALD3,VALD3,-2.71,0.07,LAB,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
 gf_159080,Sc I,3455.892,-2.7698878507483915,VALD3,VALD3,-2.77,0.12,LAB,"Lawler et al. 2019 (ApJS 241, 21), table parsed from the paper's PDF (stated uncertainty)",,adopted_rya1268_lab_table
@@ -4266,6 +4278,6 @@ gf_047779,Cu I,5105.537,-1.542,VALD3,VALD3,-1.516,0.0719,LAB,Grevesse et al. 201
 gf_047815,Cu I,5218.198,0.364,VALD3,VALD3,0.264,0.0719,LAB,Grevesse et al. 2015 (A&A 573 A27) Table 1: Kock & Richter 1968 renormalised to Carlsson+1989 lifetimes (-0.006); sigma = NIST ASD C+ (T1343) on the same gf,C+,adopted_rya729_agss21_set
 gf_047817,Cu I,5220.066,-0.59,VALD3,VALD3,-0.616,0.0719,LAB,Grevesse et al. 2015 (A&A 573 A27) Table 1: Kock & Richter 1968 renormalised to Carlsson+1989 lifetimes (-0.006); sigma = NIST ASD C+ (T1343) on the same gf,C+,adopted_rya729_agss21_set
 gf_048015,Cu I,5700.237,-2.583,VALD3,VALD3,-2.319,0.0719,NIST-C+,NIST ASD (accuracy C+; TP ref T1343),C+,adopted_rya729_nist_asd
-gf_048042,Cu I,5782.122,-1.7889,OTHER,KR|1989ZPh,-1.781,0.0719,NIST-C+,NIST ASD (accuracy C+; TP ref T1343),C+,adopted_rya729_nist_asd
+gf_048042,Cu I,5782.122,-1.7889,OTHER,KR|1989ZPh,-1.7889,0.0719,OTHER,RYA-1075 gf kept; NIST ASD C+ sigma attached,C+,sigma_only_rya729
 gf_048563,Cu I,7933.125,-0.42,KURUCZ,K12,-0.372,,LAB,Grevesse et al. 2015 (A&A 573 A27) Table 1: Bielski 1975 (from Meggers+1961); no published uncertainty,,adopted_rya729_agss21_set
 gf_048585,Cu I,8092.631,-0.131,KURUCZ,K12,-0.045,,LAB,Grevesse et al. 2015 (A&A 573 A27) Table 1: Bielski 1975 (from Meggers+1961); no published uncertainty,,adopted_rya729_agss21_set

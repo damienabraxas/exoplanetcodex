@@ -1,0 +1,26 @@
+{
+ "schema": "rya1395.solar-test-v103",
+ "origin_main": "caff26898df1104808c9e314b532b5b17c99f28f",
+ "inputs": {
+  "data/products/solar/O.json": "e79b52bcffe4afa4b9735c8abfb34e9770d68279ef9c1c1241c6c5daf5661684",
+  "data/linelists/canonical_gf.csv": "a6fab8356dfe5c25b67b5dd1b1bffd81a371b75abcb3a7febdb2e8533aeda6ac",
+  "data/linelists/ispec_ir_9200_13000/atomic_lines.tsv": "dd3de099408603e2782b429d245e7bfda3e9c2fc79e817e2da00d8a5bd1e1d8c",
+  "data/audit/rya1395/grading_v92/graded_v91c.csv": "5df79835a419c228ed3a32dc6c44949bf0e07d113f786b6f88dcf11c1e146e7e",
+  "data/audit/rya1395/forbidden_v102/m1_vs_nist.txt": "da963514ac6481db5fcbada6c010c740f174fc62c8654736b807baad2451c931",
+  "data/audit/rya1395/forbidden_v102/nist_asd_oi_2p4_forbidden_20261228.csv": "f6982abf0077e10c68e59bba47a3fac0c8f871451a9759995630f9cf922ee6a2",
+  "data/audit/rya1395/solar_test_v103/nist_asd_oi_6154_6160_20261228.csv": "30a02053cd05704e4f1c55cd29725e6188a6570acb9fdd06925b95cc6df719b1",
+  "origin/main:data/audit/rya1397/execution/oi-6158-publication-v1/publication": "caff26898df1104808c9e314b532b5b17c99f28f"
+ },
+ "gates": {
+  "a_reproduce_published": "PASS: 31 / 31 products reproduced to 0.0005 dex",
+  "b_v91c_match": "PASS: 19 components matched uniquely"
+ },
+ "status": "SOLAR_TEST_COMPLETE_REVIEW_REQUIRED",
+ "publication_changed": false,
+ "reference": {
+  "AAG21": [
+   8.69,
+   0.04
+  ]
+ }
+}
