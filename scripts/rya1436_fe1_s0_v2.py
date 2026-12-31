@@ -47,7 +47,7 @@ from rya1354_solver_smoke import sha  # noqa: E402
 import rya1395_hydrogenic_rwfn as HYD  # noqa: E402
 import numpy as np  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-s0-v2g'
+SCHEMA = 'rya1436.fe1-s0-v2h'
 NSCF = 500
 Z = 26
 RNT = math.exp(-65 / 16) / Z   # GRASP's own default first point, exp(-65/16)/Z (v2: /8 copied from O stalled 1s at 1.8e-6)
@@ -342,8 +342,9 @@ def e1_unlabelled(a, receipt, seq):
     src = a.out / f'E1_{seq}'
     dst = a.out / f'E1_{seq}_unlabelled'
     shutil.copytree(src, dst)
-    for name in ('lower.lsj.lbl', 'upper.lsj.lbl', 'lower.upper.t', 'lower.upper.t.lsj'):
-        (dst / name).unlink(missing_ok=True)
+    for f in dst.iterdir():   # v2g FAILED_RETAINED: timed() refuses to overwrite the copied rtransition.* records
+        if f.name in ('lower.lsj.lbl', 'upper.lsj.lbl', 'lower.upper.t', 'lower.upper.t.lsj') or f.name.startswith('rtransition.'):
+            f.unlink()
     stdin = (src / 'rtransition.stdin').read_text()
     rec = timed(a.grasp_bin / 'rtransition', stdin, dst, 3600, MEM_CAP_BYTES)
     if 'INCORRECT INPUT' in (dst / 'rtransition.stdout').read_text():
