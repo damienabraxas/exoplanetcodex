@@ -44,8 +44,10 @@ from rya1354_mcdhf_s0_controls import prompt_check  # noqa: E402
 from rya1354_two_method_summary import scf_diagnostics  # noqa: E402
 from rya1354_triplet_correlation import transitions  # noqa: E402
 from rya1354_solver_smoke import sha  # noqa: E402
+import rya1395_hydrogenic_rwfn as HYD  # noqa: E402
+import numpy as np  # noqa: E402
 
-SCHEMA = 'rya1436.fe1-s0-v2d'
+SCHEMA = 'rya1436.fe1-s0-v2e'
 NSCF = 500
 Z = 26
 RNT = math.exp(-65 / 16) / Z   # GRASP's own default first point, exp(-65/16)/Z (v2: /8 copied from O stalled 1s at 1.8e-6)
@@ -60,6 +62,12 @@ HARTREE_CM = 219474.6313632
 GATE_REL = 0.30
 L = 'spdfgh'
 METHOD1 = {'5s', '4d', '5p'}
+# v2d FAILED_RETAINED: 4d (TF/screened-hydrogenic start) fell into the inner (3d-like) well of the d double-well
+# potential: method 1 diverged, method 3 found NNP 2/4 roots, a hydrogenic start was worse. Diagnostics
+# (~/scratch/rya1436/diag_4d_*): on the pure top-J levels of the series 4d (j=5/2) converges to 0.0604 Ha
+# (NIST 0.0610); seeding BOTH j components with that shape, the full 42-level series converges strictly and
+# methods 1 and 3 agree (4d- 0.05778, 4d 0.05769, NNP 1). So l>0 Rydberg orbitals get a seed stage.
+SEEDED = {'4d', '5p'}
 CORE = ['1s', '2s', '2p', '3s', '3p']
 
 STEPS = {
@@ -225,6 +233,49 @@ def lsj_summary(text):
     return dict(sorted(per.items()))
 
 
+def seed_stage(a, out, case, run_in, confs, nl, targets, previous):
+    """Optimise nl on the top two 2J blocks of its series (method 3), copy the j=l+1/2 shape to both j."""
+    sd = out / 'seed'
+    sd.mkdir()
+    top = sorted(targets)[-2:]
+    sub = {j: targets[j] for j in top}
+    case['seed'] = dict(twoJ=top, levels=sub, native={})
+
+    def run(exe, stdin, bin_=None):
+        case['seed']['native'][exe] = timed((bin_ or a.grasp_bin) / exe, stdin, sd, BUDGET[exe], MEM_CAP_BYTES)
+
+    run('rcsfgenerate', generator_stdin(confs, top[-1], top[0]))
+    os.link(sd / 'rcsf.out', sd / 'rcsf.inp')
+    run('rnucleus', f'{Z}\n0\n0\n0\n0\n0\n')
+    run('rangular', 'y\n')
+    for i, d in enumerate(previous):
+        os.link(d / 'rwfn.out', sd / f'prev{i}.w')
+    run('rwfnestimate', f'n\nn\n\ny\nn\ny\n{GRID}' + ''.join(f'1\nprev{i}.w\n*\n' for i in range(len(previous)))
+        + '2\n*\n3\n*\nn\n')
+    run('rmcdhf', rmcdhf_stdin(levels_stdin(blocks(sd / 'rcsf.out'), sub), [nl], False), a.strict_bin)
+    prompt_check(sd, 'method3_all')
+    diag = scf_diagnostics((sd / 'rmcdhf.stdout').read_text(), (sd / 'rmcdhf.stderr').read_text())
+    case['seed']['scf'] = diag
+    if diag['iteration_limit_hit'] or not diag['all_reported_functions_below_ACC']:
+        raise ValueError(f'{out.name}/seed: strict orbital criterion unmet')
+    rows = final_rows((sd / 'rmcdhf.stdout').read_text())
+    want = int(nl[:-1]) - L.index(nl[-1]) - 1
+    case['seed']['rows'] = rows
+    if rows[nl]['nnp'] != want:   # only j=l+1/2 is gated: j=l-1/2 may not reach the top J (v2d: 4d- free at J=7)
+        raise ValueError(f'{out.name}/seed: {nl} NNP {rows[nl]["nnp"]} != {want}')
+    o = [x for x in HYD.read_rwfn(sd / 'rwfn.out') if HYD.label(x) == nl][0]
+    P, R, seed = o['P'], o['R'], []
+    lq = L.index(nl[-1])
+    for jm in (True, False):
+        kap = HYD.kappa(lq, jm)
+        dP = np.gradient(P, R, edge_order=2)
+        Q = np.where(R > 0, (dP + kap * P / np.where(R > 0, R, 1.0)) / (2 * HYD.C_AU), 0.0)
+        nrm = float(np.sqrt(np.sum((P ** 2 + Q ** 2) * np.gradient(R))))
+        seed.append((o['n'], kap, o['eps'], o['my'], o['p0'] / nrm, P / nrm, Q / nrm, R))
+    HYD.write_rwfn(out / 'seed.w', seed)
+    case['seed']['eps'] = o['eps']
+
+
 def step(a, receipt, seq, k, previous, binding):
     label, confs, varied = STEPS[seq][k]
     name = f'{seq}_{k}_{label}'
@@ -251,11 +302,15 @@ def step(a, receipt, seq, k, previous, binding):
     if not previous:
         run('rwfnestimate', f'n\nn\n\ny\nn\ny\n{GRID}2\n*\n3\n*\nn\n')
     else:
+        seeded = ''
+        if label in SEEDED:
+            seed_stage(a, out, case, run, confs, label, targets, previous)
+            seeded = f'1\nseed.w\n{label}*\n'
         for i, d in enumerate(previous):
             os.link(d / 'rwfn.out', out / f'prev{i}.w')
-        case['estimate_sources'] = [d.name for d in previous]
-        run('rwfnestimate', f'n\nn\n\ny\nn\ny\n{GRID}' + ''.join(f'1\nprev{i}.w\n*\n' for i in range(len(previous)))
-            + '2\n*\n3\n*\nn\n')
+        case['estimate_sources'] = (['seed.w'] if seeded else []) + [d.name for d in previous]
+        run('rwfnestimate', f'n\nn\n\ny\nn\ny\n{GRID}' + seeded
+            + ''.join(f'1\nprev{i}.w\n*\n' for i in range(len(previous))) + '2\n*\n3\n*\nn\n')
     levels = levels_stdin(blk, targets)
     method1 = bool(set(varied) & METHOD1)
     if varied:
