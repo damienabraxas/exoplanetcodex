@@ -332,6 +332,9 @@ def line_coverage(star: str, symbol: str, *, coverage_rows: list[dict]) -> dict:
                 # no cell of this treatment produced anything, and every one is held with
                 # a reason (no deck / no model atom for the element, a process hold)
                 st, ev = HELD, reasons[0][:140]
+            if st == OWED and ev == NO_SELECTION and (
+                    weak := _too_weak(star, f"{symbol} {ion}", float(w))):
+                st, ev = HELD, f"too weak to measure: {weak}"
             out_rows.append({**base, "band": band, "treatment": t, "status": st,
                              "evidence": ev})
     for r in out_rows:
@@ -489,7 +492,7 @@ def _line_in_treatment(symbol, ion, band, t, w, sel_hits, fits, missing, nd_cach
     if missing and not sel_hits:
         return OWED, f"cannot verify on this host: {len(missing)} artifact(s) absent"
     if not sel_hits:
-        return OWED, "no selection record for this band's cells (re-run the band)"
+        return OWED, NO_SELECTION
     return OWED, "never fitted: " + "; ".join(notes)[:140]
 
 
@@ -504,6 +507,30 @@ def _unobserved(star: str, w: float) -> str | None:
     d = pd.read_csv(UNOBSERVED, comment="#")
     hit = d[(d.star == star) & (d.lo_A <= w) & (w < d.hi_A)]
     return str(hit.evidence.iloc[0]) if len(hit) else None
+
+
+NO_SELECTION = "no selection record for this band's cells (re-run the band)"
+TOO_WEAK = ROOT / "data" / "catalog" / "solar_too_weak_lines_rya735.csv"
+#: a listed line must add less than this fraction of the absorption observed at its wavelength
+TOO_WEAK_MAX_SHARE = 0.05
+
+
+def _too_weak(star: str, species: str, w: float) -> str | None:
+    """The measured reason a never-fitted line cannot be seen, or None (data/catalog file).
+
+    Named lines only, and only where no cell of the band selected the line: a line that was
+    fitted, or that is strong enough to see, keeps its own outcome."""
+    import pandas as pd
+    if not TOO_WEAK.exists():
+        return None
+    d = pd.read_csv(TOO_WEAK, comment="#")
+    hit = d[(d.star == star) & (d.species == species) & ((d.wavelength_air_A - w).abs() <= 1.1e-3)]
+    if not len(hit):
+        return None
+    r = hit.iloc[0]
+    if not float(r.depth_added) < TOO_WEAK_MAX_SHARE * float(r.observed_depth_min):
+        raise ValueError(f"{TOO_WEAK.name}: {species} {w} is not too weak to see; measure it")
+    return str(r.evidence)
 
 
 def _cited_3d_waves(symbol: str, ion: str, star: str, waves: list[float]) -> list[float]:

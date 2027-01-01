@@ -1,0 +1,8 @@
+# RYA-735 -- catalogued lines no cell fits because they fall where the band's blend list has ended,
+# and which are measured to be too weak to see in any spectrum held there. A row needs both numbers:
+# the depth the line adds at the solar abundance and the absorption observed at that wavelength
+# (data/audit/rya735_na_line_scan/na_line_scan.csv, depth_added and obs_* columns).
+# A line strong enough to see does not belong here: extend the band's list and measure it.
+star,species,wavelength_air_A,depth_added,observed_depth_min,evidence
+solar,Na I,12982.935,0.00003,0.00401,"sodium adds 0.00003 at A(Na)=6.22; observed absorption 0.004 (CRIRES+ J) to 0.022 (Kitt Peak)"
+solar,Na I,12983.042,0.00003,0.00273,"sodium adds 0.00003 at A(Na)=6.22; observed absorption 0.003 (CRIRES+ J) to 0.022 (Kitt Peak)"
